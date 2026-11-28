@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 85,
-  "dispatch_only": 83,
+  "dispatch": 86,
+  "dispatch_only": 84,
   "here": 0,
   "here_matched": 0,
   "matched": 2,
-  "tomtom": 318,
-  "tomtom_only": 316
+  "tomtom": 340,
+  "tomtom_only": 338
  },
  "date": "2026-11-28",
  "dispatch_life_capped": true,
@@ -38,17 +38,17 @@
   },
   "dispatch_surface": {
    "matched": 1,
-   "n": 68,
-   "pct": 1.5
+   "n": 69,
+   "pct": 1.4
   },
   "tomtom_highway": {
    "matched": 2,
-   "n": 119,
-   "pct": 1.7
+   "n": 130,
+   "pct": 1.5
   },
   "tomtom_surface": {
    "matched": 0,
-   "n": 199,
+   "n": 210,
    "pct": 0.0
   }
  },
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 292,
+  "hotspot_buckets": 311,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 304
+  "unreported_congestion": 325
  },
  "sampling": {
   "flow_spent_this_month": 6822,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 1019,
+  "incidents_spent_this_month": 1020,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -140,6 +140,27 @@
    "seg": "30.205,-97.671"
   },
   {
+   "from": "Onion Creek Pkwy/Exit 225 (I-35)",
+   "hour_of_week": 136,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.159,-97.790"
+  },
+  {
+   "from": "Esperanza Xing",
+   "hour_of_week": 140,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.402,-97.726"
+  },
+  {
+   "from": "W 2nd St (San Antonio St)",
+   "hour_of_week": 132,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.267,-97.748"
+  },
+  {
    "from": "Mopac Expy S",
    "hour_of_week": 117,
    "n": 2,
@@ -159,13 +180,6 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.448,-97.631"
-  },
-  {
-   "from": "W 2nd St (San Antonio St)",
-   "hour_of_week": 132,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.267,-97.748"
   },
   {
    "from": "N Interstate 35",
@@ -201,31 +215,17 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.476,-97.793"
-  },
-  {
-   "from": "FM-620/Exit 252 (I-35)",
-   "hour_of_week": 119,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.525,-97.690"
-  },
-  {
-   "from": "I-35/FM-3406 (I-35)",
-   "hour_of_week": 114,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.520,-97.689"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 97.6,
+  "dispatch": 97.7,
   "tomtom": 99.4
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 85,
-  "neither": 83,
+  "n": 86,
+  "neither": 84,
   "tomtom_only": 2
  }
 }
