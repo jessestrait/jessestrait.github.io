@@ -14,8 +14,8 @@
   "here": 0,
   "here_matched": 0,
   "matched": 6,
-  "tomtom": 242,
-  "tomtom_only": 236
+  "tomtom": 253,
+  "tomtom_only": 247
  },
  "date": "2026-11-29",
  "dispatch_life_capped": true,
@@ -43,13 +43,13 @@
   },
   "tomtom_highway": {
    "matched": 5,
-   "n": 92,
-   "pct": 5.4
+   "n": 95,
+   "pct": 5.3
   },
   "tomtom_surface": {
    "matched": 1,
-   "n": 150,
-   "pct": 0.7
+   "n": 158,
+   "pct": 0.6
   }
  },
  "matcher": {
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 209,
+  "hotspot_buckets": 219,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 220
+  "unreported_congestion": 231
  },
  "sampling": {
   "flow_spent_this_month": 7020,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 1036,
+  "incidents_spent_this_month": 1037,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -138,6 +138,13 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.300,-97.703"
+  },
+  {
+   "from": "Rental Car Ln",
+   "hour_of_week": 165,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.205,-97.671"
   },
   {
    "from": "Mopac Expy S",
@@ -208,18 +215,11 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.535,-97.692"
-  },
-  {
-   "from": "N Mo Pac Expy",
-   "hour_of_week": 141,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.402,-97.728"
   }
  ],
  "unmatched_pct": {
   "dispatch": 94.7,
-  "tomtom": 97.5
+  "tomtom": 97.6
  },
  "witnesses": {
   "both": 0,
