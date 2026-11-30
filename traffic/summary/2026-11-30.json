@@ -9,23 +9,23 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 13,
-  "dispatch_only": 10,
+  "dispatch": 14,
+  "dispatch_only": 11,
   "here": 0,
   "here_matched": 0,
   "matched": 3,
-  "tomtom": 124,
-  "tomtom_only": 121
+  "tomtom": 142,
+  "tomtom_only": 139
  },
  "date": "2026-11-30",
  "dispatch_life_capped": false,
  "dispatch_record_life_min": {
   "max": 118.7,
-  "median": 117.4,
+  "median": 116.8,
   "min": 115.2,
-  "n": 4,
-  "q1": 115.6,
-  "q3": 118.5
+  "n": 5,
+  "q1": 115.2,
+  "q3": 118.3
  },
  "here_onset_offset_min": {
   "n": 0
@@ -38,18 +38,18 @@
   },
   "dispatch_surface": {
    "matched": 2,
-   "n": 10,
-   "pct": 20.0
+   "n": 11,
+   "pct": 18.2
   },
   "tomtom_highway": {
    "matched": 2,
-   "n": 43,
-   "pct": 4.7
+   "n": 48,
+   "pct": 4.2
   },
   "tomtom_surface": {
    "matched": 1,
-   "n": 81,
-   "pct": 1.2
+   "n": 94,
+   "pct": 1.1
   }
  },
  "matcher": {
@@ -67,7 +67,12 @@
   "q3": 88.4
  },
  "persistence_min": {
-  "n": 0
+  "max": -25.4,
+  "median": -30.5,
+  "min": -35.6,
+  "n": 2,
+  "q1": -35.6,
+  "q3": -25.4
  },
  "poll_interval_min": 5.0,
  "probe_agreement": {
@@ -84,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 102,
+  "hotspot_buckets": 119,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 110
+  "unreported_congestion": 128
  },
  "sampling": {
   "flow_spent_this_month": 7083,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 1039,
+  "incidents_spent_this_month": 1040,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -155,6 +160,13 @@
    "seg": "30.148,-97.704"
   },
   {
+   "from": "Domain Blvd",
+   "hour_of_week": 0,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.405,-97.723"
+  },
+  {
    "from": "Burnet Rd / Rosalind Way",
    "hour_of_week": 167,
    "n": 1,
@@ -202,24 +214,17 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.356,-97.689"
-  },
-  {
-   "from": "State Highway 130 / Copper Mine Dr",
-   "hour_of_week": 167,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.470,-97.593"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 76.9,
-  "tomtom": 97.6
+  "dispatch": 78.6,
+  "tomtom": 97.9
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 13,
-  "neither": 10,
+  "n": 14,
+  "neither": 11,
   "tomtom_only": 3
  }
 }
