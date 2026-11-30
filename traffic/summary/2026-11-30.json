@@ -14,8 +14,8 @@
   "here": 0,
   "here_matched": 0,
   "matched": 6,
-  "tomtom": 201,
-  "tomtom_only": 195
+  "tomtom": 207,
+  "tomtom_only": 201
  },
  "date": "2026-11-30",
  "dispatch_life_capped": true,
@@ -43,13 +43,13 @@
   },
   "tomtom_highway": {
    "matched": 5,
-   "n": 85,
-   "pct": 5.9
+   "n": 89,
+   "pct": 5.6
   },
   "tomtom_surface": {
    "matched": 1,
-   "n": 116,
-   "pct": 0.9
+   "n": 118,
+   "pct": 0.8
   }
  },
  "matcher": {
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 173,
+  "hotspot_buckets": 178,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 184
+  "unreported_congestion": 190
  },
  "sampling": {
-  "flow_spent_this_month": 7128,
+  "flow_spent_this_month": 7137,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 1054,
+  "incidents_spent_this_month": 1055,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -112,6 +112,13 @@
  },
  "structural_hotspots": [
   {
+   "from": "Austin-Bergstrom International Airport (Presidential Blvd)",
+   "hour_of_week": 12,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.203,-97.669"
+  },
+  {
    "from": "Buenos Aires Pkwy",
    "hour_of_week": 15,
    "n": 3,
@@ -124,13 +131,6 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.405,-97.723"
-  },
-  {
-   "from": "Austin-Bergstrom International Airport (Presidential Blvd)",
-   "hour_of_week": 12,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.203,-97.669"
   },
   {
    "from": "S Interstate 35",
@@ -219,7 +219,7 @@
  ],
  "unmatched_pct": {
   "dispatch": 86.8,
-  "tomtom": 97.0
+  "tomtom": 97.1
  },
  "witnesses": {
   "both": 0,
