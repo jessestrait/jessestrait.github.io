@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 122,
-  "dispatch_only": 97,
+  "dispatch": 126,
+  "dispatch_only": 98,
   "here": 0,
   "here_matched": 0,
-  "matched": 39,
-  "tomtom": 1046,
-  "tomtom_only": 1006
+  "matched": 43,
+  "tomtom": 1101,
+  "tomtom_only": 1054
  },
  "date": "2026-11-30",
  "dispatch_life_capped": true,
@@ -33,23 +33,23 @@
  "match_rate": {
   "dispatch_highway": {
    "matched": 8,
-   "n": 23,
-   "pct": 34.8
+   "n": 24,
+   "pct": 33.3
   },
   "dispatch_surface": {
-   "matched": 17,
-   "n": 99,
-   "pct": 17.2
+   "matched": 20,
+   "n": 102,
+   "pct": 19.6
   },
   "tomtom_highway": {
-   "matched": 36,
-   "n": 561,
-   "pct": 6.4
+   "matched": 41,
+   "n": 598,
+   "pct": 6.9
   },
   "tomtom_surface": {
-   "matched": 4,
-   "n": 485,
-   "pct": 0.8
+   "matched": 6,
+   "n": 503,
+   "pct": 1.2
   }
  },
  "matcher": {
@@ -62,8 +62,8 @@
   "max": 88.8,
   "median": 16.0,
   "min": -62.6,
-  "n": 39,
-  "q1": -0.1,
+  "n": 43,
+  "q1": -1.9,
   "q3": 48.5
  },
  "persistence_min": {
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 928,
+  "hotspot_buckets": 971,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 995
+  "unreported_congestion": 1043
  },
  "sampling": {
   "flow_spent_this_month": 7380,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 1092,
+  "incidents_spent_this_month": 1093,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -218,14 +218,14 @@
   }
  ],
  "unmatched_pct": {
-  "dispatch": 79.5,
-  "tomtom": 96.2
+  "dispatch": 77.8,
+  "tomtom": 95.7
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 122,
-  "neither": 97,
-  "tomtom_only": 25
+  "n": 126,
+  "neither": 98,
+  "tomtom_only": 28
  }
 }
