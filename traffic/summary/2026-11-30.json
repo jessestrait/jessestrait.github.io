@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 42,
-  "dispatch_only": 36,
+  "dispatch": 43,
+  "dispatch_only": 35,
   "here": 0,
   "here_matched": 0,
-  "matched": 8,
-  "tomtom": 255,
-  "tomtom_only": 247
+  "matched": 11,
+  "tomtom": 289,
+  "tomtom_only": 279
  },
  "date": "2026-11-30",
  "dispatch_life_capped": true,
@@ -33,23 +33,23 @@
  "match_rate": {
   "dispatch_highway": {
    "matched": 2,
-   "n": 8,
-   "pct": 25.0
+   "n": 9,
+   "pct": 22.2
   },
   "dispatch_surface": {
-   "matched": 4,
+   "matched": 6,
    "n": 34,
-   "pct": 11.8
+   "pct": 17.6
   },
   "tomtom_highway": {
-   "matched": 7,
-   "n": 114,
-   "pct": 6.1
+   "matched": 9,
+   "n": 134,
+   "pct": 6.7
   },
   "tomtom_surface": {
    "matched": 1,
-   "n": 141,
-   "pct": 0.7
+   "n": 155,
+   "pct": 0.6
   }
  },
  "matcher": {
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 88.4,
-  "median": 60.0,
+  "median": 58.4,
   "min": -1.9,
-  "n": 8,
-  "q1": 16.5,
-  "q3": 71.4
+  "n": 11,
+  "q1": 14.9,
+  "q3": 71.6
  },
  "persistence_min": {
   "max": -5.0,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 224,
+  "hotspot_buckets": 252,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 236
+  "unreported_congestion": 268
  },
  "sampling": {
   "flow_spent_this_month": 7146,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 1059,
+  "incidents_spent_this_month": 1060,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -140,11 +140,25 @@
    "seg": "30.145,-97.800"
   },
   {
+   "from": "Pearce Ln (FM-973)",
+   "hour_of_week": 13,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.201,-97.640"
+  },
+  {
    "from": "Mopac Expy S",
    "hour_of_week": 117,
    "n": 2,
    "roadworks": false,
    "seg": "30.176,-97.889"
+  },
+  {
+   "from": "S Interstate 35",
+   "hour_of_week": 11,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.186,-97.773"
   },
   {
    "from": "Marsha St",
@@ -182,50 +196,36 @@
    "seg": "30.148,-97.704"
   },
   {
+   "from": "S Interstate 35",
+   "hour_of_week": 13,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.109,-97.808"
+  },
+  {
+   "from": "E Parmer Ln",
+   "hour_of_week": 13,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.388,-97.651"
+  },
+  {
    "from": "Burnet Rd / Rosalind Way",
    "hour_of_week": 167,
    "n": 1,
    "roadworks": false,
    "seg": "30.403,-97.721"
-  },
-  {
-   "from": "Burnet Rd",
-   "hour_of_week": 167,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.400,-97.726"
-  },
-  {
-   "from": "Sundrop Valley Dr",
-   "hour_of_week": 167,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.188,-97.872"
-  },
-  {
-   "from": "Wells Branch Pkwy (I-35)",
-   "hour_of_week": 166,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.427,-97.671"
-  },
-  {
-   "from": "TX-1 Loop/Mopac Expy (Barton Springs Rd)",
-   "hour_of_week": 167,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.266,-97.770"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 85.7,
-  "tomtom": 96.9
+  "dispatch": 81.4,
+  "tomtom": 96.5
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 42,
-  "neither": 36,
-  "tomtom_only": 6
+  "n": 43,
+  "neither": 35,
+  "tomtom_only": 8
  }
 }
