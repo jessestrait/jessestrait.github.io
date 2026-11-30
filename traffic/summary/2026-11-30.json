@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 47,
-  "dispatch_only": 37,
+  "dispatch": 50,
+  "dispatch_only": 39,
   "here": 0,
   "here_matched": 0,
-  "matched": 14,
-  "tomtom": 411,
-  "tomtom_only": 398
+  "matched": 17,
+  "tomtom": 436,
+  "tomtom_only": 421
  },
  "date": "2026-11-30",
  "dispatch_life_capped": true,
@@ -37,19 +37,19 @@
    "pct": 25.0
   },
   "dispatch_surface": {
-   "matched": 7,
-   "n": 35,
-   "pct": 20.0
+   "matched": 8,
+   "n": 38,
+   "pct": 21.1
   },
   "tomtom_highway": {
-   "matched": 12,
-   "n": 196,
-   "pct": 6.1
+   "matched": 13,
+   "n": 211,
+   "pct": 6.2
   },
   "tomtom_surface": {
-   "matched": 1,
-   "n": 215,
-   "pct": 0.5
+   "matched": 2,
+   "n": 225,
+   "pct": 0.9
   }
  },
  "matcher": {
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 88.4,
-  "median": 31.3,
-  "min": -3.1,
-  "n": 14,
-  "q1": 3.6,
-  "q3": 71.1
+  "median": 19.9,
+  "min": -33.2,
+  "n": 17,
+  "q1": 1.8,
+  "q3": 66.2
  },
  "persistence_min": {
   "max": -5.0,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 366,
+  "hotspot_buckets": 387,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 387
+  "unreported_congestion": 410
  },
  "sampling": {
   "flow_spent_this_month": 7155,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 1064,
+  "incidents_spent_this_month": 1065,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -189,6 +189,20 @@
    "seg": "30.144,-97.805"
   },
   {
+   "from": "W Slaughter Ln (I-35)",
+   "hour_of_week": 13,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.181,-97.776"
+  },
+  {
+   "from": "Immanuel Rd",
+   "hour_of_week": 13,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.424,-97.625"
+  },
+  {
    "from": "Albert Brown Dr (TX-71)",
    "hour_of_week": 13,
    "n": 2,
@@ -201,31 +215,17 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.447,-97.668"
-  },
-  {
-   "from": "Adage Dr / Epiphany Ln",
-   "hour_of_week": 60,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.448,-97.631"
-  },
-  {
-   "from": "N Interstate 35",
-   "hour_of_week": 18,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.320,-97.706"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 78.7,
-  "tomtom": 96.8
+  "dispatch": 78.0,
+  "tomtom": 96.6
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 47,
-  "neither": 37,
-  "tomtom_only": 10
+  "n": 50,
+  "neither": 39,
+  "tomtom_only": 11
  }
 }
