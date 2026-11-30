@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 117,
-  "dispatch_only": 93,
+  "dispatch": 118,
+  "dispatch_only": 94,
   "here": 0,
   "here_matched": 0,
   "matched": 33,
-  "tomtom": 857,
-  "tomtom_only": 824
+  "tomtom": 902,
+  "tomtom_only": 869
  },
  "date": "2026-11-30",
  "dispatch_life_capped": true,
@@ -38,17 +38,17 @@
   },
   "dispatch_surface": {
    "matched": 16,
-   "n": 95,
-   "pct": 16.8
+   "n": 96,
+   "pct": 16.7
   },
   "tomtom_highway": {
    "matched": 31,
-   "n": 462,
-   "pct": 6.7
+   "n": 486,
+   "pct": 6.4
   },
   "tomtom_surface": {
    "matched": 2,
-   "n": 395,
+   "n": 416,
    "pct": 0.5
   }
  },
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 757,
+  "hotspot_buckets": 797,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 813
+  "unreported_congestion": 858
  },
  "sampling": {
   "flow_spent_this_month": 7371,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 1087,
+  "incidents_spent_this_month": 1088,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -111,6 +111,13 @@
   "this_poll": "rush"
  },
  "structural_hotspots": [
+  {
+   "from": "N Interstate 35",
+   "hour_of_week": 21,
+   "n": 4,
+   "roadworks": false,
+   "seg": "30.353,-97.691"
+  },
   {
    "from": "W Ben White Blvd",
    "hour_of_week": 21,
@@ -147,18 +154,18 @@
    "seg": "30.144,-97.805"
   },
   {
-   "from": "N Interstate 35",
-   "hour_of_week": 21,
-   "n": 3,
-   "roadworks": false,
-   "seg": "30.353,-97.691"
-  },
-  {
    "from": "US-183/N Bell Blvd (Whitestone Blvd)",
    "hour_of_week": 21,
    "n": 3,
    "roadworks": false,
    "seg": "30.515,-97.849"
+  },
+  {
+   "from": "Bloor Rd (FM-973)",
+   "hour_of_week": 21,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.337,-97.559"
   },
   {
    "from": "N Interstate 35 / Park Plz",
@@ -208,24 +215,17 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.388,-97.651"
-  },
-  {
-   "from": "S 2nd St",
-   "hour_of_week": 13,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.230,-97.768"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 79.5,
-  "tomtom": 96.1
+  "dispatch": 79.7,
+  "tomtom": 96.3
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 117,
-  "neither": 93,
+  "n": 118,
+  "neither": 94,
   "tomtom_only": 24
  }
 }
