@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 36,
-  "dispatch_only": 31,
+  "dispatch": 38,
+  "dispatch_only": 33,
   "here": 0,
   "here_matched": 0,
   "matched": 5,
-  "tomtom": 189,
-  "tomtom_only": 184
+  "tomtom": 193,
+  "tomtom_only": 188
  },
  "date": "2026-11-30",
  "dispatch_life_capped": true,
@@ -38,17 +38,17 @@
   },
   "dispatch_surface": {
    "matched": 3,
-   "n": 30,
-   "pct": 10.0
+   "n": 32,
+   "pct": 9.4
   },
   "tomtom_highway": {
    "matched": 4,
-   "n": 79,
-   "pct": 5.1
+   "n": 81,
+   "pct": 4.9
   },
   "tomtom_surface": {
    "matched": 1,
-   "n": 110,
+   "n": 112,
    "pct": 0.9
   }
  },
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 164,
+  "hotspot_buckets": 166,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 173
+  "unreported_congestion": 177
  },
  "sampling": {
   "flow_spent_this_month": 7128,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 1051,
+  "incidents_spent_this_month": 1052,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -124,6 +124,20 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.405,-97.723"
+  },
+  {
+   "from": "Austin-Bergstrom International Airport (Presidential Blvd)",
+   "hour_of_week": 12,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.203,-97.669"
+  },
+  {
+   "from": "S Interstate 35",
+   "hour_of_week": 11,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.186,-97.773"
   },
   {
    "from": "Mopac Expy S",
@@ -201,31 +215,17 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.266,-97.770"
-  },
-  {
-   "from": "San Antonio St",
-   "hour_of_week": 167,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.284,-97.742"
-  },
-  {
-   "from": "US-183/E Anderson Ln (I-35)",
-   "hour_of_week": 165,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.356,-97.689"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 86.1,
+  "dispatch": 86.8,
   "tomtom": 97.4
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 36,
-  "neither": 31,
+  "n": 38,
+  "neither": 33,
   "tomtom_only": 5
  }
 }
