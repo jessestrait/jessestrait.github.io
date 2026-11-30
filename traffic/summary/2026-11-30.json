@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 43,
-  "dispatch_only": 35,
+  "dispatch": 46,
+  "dispatch_only": 37,
   "here": 0,
   "here_matched": 0,
-  "matched": 11,
-  "tomtom": 317,
-  "tomtom_only": 307
+  "matched": 12,
+  "tomtom": 352,
+  "tomtom_only": 341
  },
  "date": "2026-11-30",
  "dispatch_life_capped": true,
@@ -32,9 +32,9 @@
  },
  "match_rate": {
   "dispatch_highway": {
-   "matched": 2,
-   "n": 9,
-   "pct": 22.2
+   "matched": 3,
+   "n": 12,
+   "pct": 25.0
   },
   "dispatch_surface": {
    "matched": 6,
@@ -42,14 +42,14 @@
    "pct": 17.6
   },
   "tomtom_highway": {
-   "matched": 9,
-   "n": 148,
-   "pct": 6.1
+   "matched": 10,
+   "n": 166,
+   "pct": 6.0
   },
   "tomtom_surface": {
    "matched": 1,
-   "n": 169,
-   "pct": 0.6
+   "n": 186,
+   "pct": 0.5
   }
  },
  "matcher": {
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 88.4,
-  "median": 58.4,
-  "min": -1.9,
-  "n": 11,
-  "q1": 14.9,
-  "q3": 71.6
+  "median": 52.5,
+  "min": -3.1,
+  "n": 12,
+  "q1": 8.6,
+  "q3": 71.4
  },
  "persistence_min": {
   "max": -5.0,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 277,
+  "hotspot_buckets": 310,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 296
+  "unreported_congestion": 330
  },
  "sampling": {
   "flow_spent_this_month": 7146,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 1061,
+  "incidents_spent_this_month": 1062,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -117,6 +117,13 @@
    "n": 3,
    "roadworks": false,
    "seg": "30.203,-97.669"
+  },
+  {
+   "from": "Pearce Ln (FM-973)",
+   "hour_of_week": 13,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.201,-97.640"
   },
   {
    "from": "S Interstate 35",
@@ -140,20 +147,6 @@
    "seg": "30.405,-97.723"
   },
   {
-   "from": "S Interstate 35",
-   "hour_of_week": 12,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.145,-97.800"
-  },
-  {
-   "from": "Pearce Ln (FM-973)",
-   "hour_of_week": 13,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.201,-97.640"
-  },
-  {
    "from": "Cameron Rd",
    "hour_of_week": 13,
    "n": 2,
@@ -175,18 +168,25 @@
    "seg": "30.115,-97.806"
   },
   {
-   "from": "E Parmer Ln",
-   "hour_of_week": 13,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.388,-97.651"
-  },
-  {
    "from": "Berkman Dr (US-290)",
    "hour_of_week": 13,
    "n": 2,
    "roadworks": false,
    "seg": "30.322,-97.699"
+  },
+  {
+   "from": "Braker Ln (US-183)",
+   "hour_of_week": 13,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.379,-97.738"
+  },
+  {
+   "from": "Lake Forest Dr",
+   "hour_of_week": 13,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.500,-97.622"
   },
   {
    "from": "Marsha St",
@@ -218,14 +218,14 @@
   }
  ],
  "unmatched_pct": {
-  "dispatch": 81.4,
-  "tomtom": 96.8
+  "dispatch": 80.4,
+  "tomtom": 96.9
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 43,
-  "neither": 35,
-  "tomtom_only": 8
+  "n": 46,
+  "neither": 37,
+  "tomtom_only": 9
  }
 }
