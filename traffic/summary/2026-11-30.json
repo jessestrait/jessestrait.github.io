@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 114,
+  "dispatch": 115,
   "dispatch_only": 91,
   "here": 0,
   "here_matched": 0,
-  "matched": 31,
-  "tomtom": 765,
-  "tomtom_only": 734
+  "matched": 32,
+  "tomtom": 791,
+  "tomtom_only": 759
  },
  "date": "2026-11-30",
  "dispatch_life_capped": true,
@@ -37,19 +37,19 @@
    "pct": 36.4
   },
   "dispatch_surface": {
-   "matched": 15,
-   "n": 92,
-   "pct": 16.3
+   "matched": 16,
+   "n": 93,
+   "pct": 17.2
   },
   "tomtom_highway": {
-   "matched": 29,
-   "n": 410,
+   "matched": 30,
+   "n": 422,
    "pct": 7.1
   },
   "tomtom_surface": {
    "matched": 2,
-   "n": 355,
-   "pct": 0.6
+   "n": 369,
+   "pct": 0.5
   }
  },
  "matcher": {
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 88.8,
-  "median": 15.0,
+  "median": 15.5,
   "min": -62.6,
-  "n": 31,
-  "q1": -1.9,
-  "q3": 58.4
+  "n": 32,
+  "q1": -1.4,
+  "q3": 55.4
  },
  "persistence_min": {
   "max": 0.0,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 685,
+  "hotspot_buckets": 706,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 723
+  "unreported_congestion": 748
  },
  "sampling": {
   "flow_spent_this_month": 7362,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 1084,
+  "incidents_spent_this_month": 1085,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -138,6 +138,13 @@
    "n": 3,
    "roadworks": false,
    "seg": "30.144,-97.805"
+  },
+  {
+   "from": "N Interstate 35",
+   "hour_of_week": 21,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.353,-97.691"
   },
   {
    "from": "W Ben White Blvd",
@@ -208,24 +215,17 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.145,-97.805"
-  },
-  {
-   "from": "W Slaughter Ln (I-35)",
-   "hour_of_week": 13,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.181,-97.776"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 79.8,
-  "tomtom": 95.9
+  "dispatch": 79.1,
+  "tomtom": 96.0
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 114,
+  "n": 115,
   "neither": 91,
-  "tomtom_only": 23
+  "tomtom_only": 24
  }
 }
