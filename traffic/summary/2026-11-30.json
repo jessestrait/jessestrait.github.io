@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 115,
-  "dispatch_only": 91,
+  "dispatch": 117,
+  "dispatch_only": 93,
   "here": 0,
   "here_matched": 0,
-  "matched": 32,
-  "tomtom": 831,
-  "tomtom_only": 799
+  "matched": 33,
+  "tomtom": 857,
+  "tomtom_only": 824
  },
  "date": "2026-11-30",
  "dispatch_life_capped": true,
@@ -38,17 +38,17 @@
   },
   "dispatch_surface": {
    "matched": 16,
-   "n": 93,
-   "pct": 17.2
+   "n": 95,
+   "pct": 16.8
   },
   "tomtom_highway": {
-   "matched": 30,
-   "n": 448,
+   "matched": 31,
+   "n": 462,
    "pct": 6.7
   },
   "tomtom_surface": {
    "matched": 2,
-   "n": 383,
+   "n": 395,
    "pct": 0.5
   }
  },
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 88.8,
-  "median": 15.5,
+  "median": 16.0,
   "min": -62.6,
-  "n": 32,
-  "q1": -1.4,
-  "q3": 55.4
+  "n": 33,
+  "q1": -1.0,
+  "q3": 52.5
  },
  "persistence_min": {
   "max": 51.1,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 739,
+  "hotspot_buckets": 757,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 788
+  "unreported_congestion": 813
  },
  "sampling": {
-  "flow_spent_this_month": 7362,
+  "flow_spent_this_month": 7371,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 1086,
+  "incidents_spent_this_month": 1087,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -154,6 +154,20 @@
    "seg": "30.353,-97.691"
   },
   {
+   "from": "US-183/N Bell Blvd (Whitestone Blvd)",
+   "hour_of_week": 21,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.515,-97.849"
+  },
+  {
+   "from": "N Interstate 35 / Park Plz",
+   "hour_of_week": 21,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.354,-97.686"
+  },
+  {
    "from": "Buenos Aires Pkwy",
    "hour_of_week": 15,
    "n": 3,
@@ -201,31 +215,17 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.230,-97.768"
-  },
-  {
-   "from": "Berkman Dr (US-290)",
-   "hour_of_week": 13,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.322,-97.699"
-  },
-  {
-   "from": "Taft Ln (S 1st St)",
-   "hour_of_week": 13,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.145,-97.805"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 79.1,
+  "dispatch": 79.5,
   "tomtom": 96.1
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 115,
-  "neither": 91,
+  "n": 117,
+  "neither": 93,
   "tomtom_only": 24
  }
 }
