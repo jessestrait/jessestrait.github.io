@@ -1,7 +1,7 @@
 {
  "caveats": [
   "Dispatch published_date is when APD published, not when it happened.",
-  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 106, q3 118 min over 31 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
+  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 107, q3 118 min over 33 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
   "Clearance resolution equals the poll interval; shorter incidents are invisible.",
   "Incident Details is sampled every 5 minutes during weekday rush hours and every 45 minutes otherwise, to stay inside TomTom's 2,500/month allowance. The onset figure is therefore weighted toward rush hour: it is closer to 'how long a rush-hour incident takes to become a jam' than to a figure for all hours equally. Off-peak episodes shorter than 45 minutes can be missed entirely.",
   "Statistics from matched pairs are subject to the matcher's own tolerances; the unmatched rate is reported beside them for that reason.",
@@ -13,7 +13,7 @@
   "dispatch_only": 39,
   "here": 0,
   "here_matched": 0,
-  "matched": 17,
+  "matched": 18,
   "tomtom": 468,
   "tomtom_only": 453
  },
@@ -21,11 +21,11 @@
  "dispatch_life_capped": true,
  "dispatch_record_life_min": {
   "max": 119.3,
-  "median": 116.8,
+  "median": 116.4,
   "min": 21.3,
-  "n": 31,
-  "q1": 106.2,
-  "q3": 118.5
+  "n": 33,
+  "q1": 106.8,
+  "q3": 118.2
  },
  "here_onset_offset_min": {
   "n": 0
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 88.4,
-  "median": 19.9,
+  "median": 17.9,
   "min": -33.2,
-  "n": 17,
-  "q1": 1.8,
-  "q3": 66.2
+  "n": 18,
+  "q1": 3.6,
+  "q3": 63.9
  },
  "persistence_min": {
   "max": -5.0,
@@ -96,7 +96,7 @@
   "unreported_congestion": 442
  },
  "sampling": {
-  "flow_spent_this_month": 7155,
+  "flow_spent_this_month": 7164,
   "incident_budget": 2500,
   "incidents_spent_this_month": 1066,
   "off_peak_min": 45,
@@ -108,7 +108,7 @@
    18
   ],
   "rush_min": 5,
-  "this_poll": "rush"
+  "this_poll": "off-peak"
  },
  "structural_hotspots": [
   {
