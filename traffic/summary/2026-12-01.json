@@ -1,7 +1,7 @@
 {
  "caveats": [
   "Dispatch published_date is when APD published, not when it happened.",
-  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 115, q3 118 min over 69 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
+  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 115, q3 118 min over 70 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
   "Clearance resolution equals the poll interval; shorter incidents are invisible.",
   "Incident Details is sampled every 5 minutes during weekday rush hours and every 45 minutes otherwise, to stay inside TomTom's 2,500/month allowance. The onset figure is therefore weighted toward rush hour: it is closer to 'how long a rush-hour incident takes to become a jam' than to a figure for all hours equally. Off-peak episodes shorter than 45 minutes can be missed entirely.",
   "Statistics from matched pairs are subject to the matcher's own tolerances; the unmatched rate is reported beside them for that reason.",
@@ -13,9 +13,9 @@
   "dispatch_only": 58,
   "here": 0,
   "here_matched": 0,
-  "matched": 30,
-  "tomtom": 1319,
-  "tomtom_only": 1285
+  "matched": 31,
+  "tomtom": 1385,
+  "tomtom_only": 1350
  },
  "date": "2026-12-01",
  "dispatch_life_capped": true,
@@ -23,8 +23,8 @@
   "max": 119.9,
   "median": 116.7,
   "min": 16.8,
-  "n": 69,
-  "q1": 115.0,
+  "n": 70,
+  "q1": 115.1,
   "q3": 118.5
  },
  "here_onset_offset_min": {
@@ -42,13 +42,13 @@
    "pct": 31.3
   },
   "tomtom_highway": {
-   "matched": 27,
-   "n": 710,
+   "matched": 28,
+   "n": 737,
    "pct": 3.8
   },
   "tomtom_surface": {
    "matched": 7,
-   "n": 609,
+   "n": 648,
    "pct": 1.1
   }
  },
@@ -60,19 +60,19 @@
  },
  "onset_offset_min": {
   "max": 70.8,
-  "median": 6.9,
+  "median": 7.5,
   "min": -80.2,
-  "n": 30,
-  "q1": -25.6,
-  "q3": 22.7
+  "n": 31,
+  "q1": -25.3,
+  "q3": 26.8
  },
  "persistence_min": {
   "max": 46.1,
-  "median": -61.5,
+  "median": -76.6,
   "min": -137.6,
-  "n": 18,
-  "q1": -95.3,
-  "q3": -21.8,
+  "n": 20,
+  "q1": -95.9,
+  "q3": -28.2,
   "unreliable": "dispatch records are capped, so their end is administrative rather than a clearance"
  },
  "poll_interval_min": 5.0,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 1135,
+  "hotspot_buckets": 1184,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 1256
+  "unreported_congestion": 1321
  },
  "sampling": {
   "flow_spent_this_month": 117,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 27,
+  "incidents_spent_this_month": 28,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -168,6 +168,13 @@
    "seg": "30.265,-97.784"
   },
   {
+   "from": "Secretariat Ridge Ln",
+   "hour_of_week": 46,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.501,-97.579"
+  },
+  {
    "from": "Allred Dr",
    "hour_of_week": 23,
    "n": 2,
@@ -208,18 +215,11 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.405,-97.759"
-  },
-  {
-   "from": "N Capital of Texas Highway South Bound / N Capital of Texas Hwy",
-   "hour_of_week": 14,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.383,-97.767"
   }
  ],
  "unmatched_pct": {
   "dispatch": 69.9,
-  "tomtom": 97.4
+  "tomtom": 97.5
  },
  "witnesses": {
   "both": 0,
