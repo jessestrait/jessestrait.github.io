@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 75,
+  "dispatch": 76,
   "dispatch_only": 54,
   "here": 0,
   "here_matched": 0,
-  "matched": 23,
-  "tomtom": 899,
-  "tomtom_only": 875
+  "matched": 24,
+  "tomtom": 942,
+  "tomtom_only": 917
  },
  "date": "2026-12-01",
  "dispatch_life_capped": true,
@@ -37,18 +37,18 @@
    "pct": 18.8
   },
   "dispatch_surface": {
-   "matched": 18,
-   "n": 59,
-   "pct": 30.5
+   "matched": 19,
+   "n": 60,
+   "pct": 31.7
   },
   "tomtom_highway": {
-   "matched": 17,
-   "n": 469,
+   "matched": 18,
+   "n": 498,
    "pct": 3.6
   },
   "tomtom_surface": {
    "matched": 7,
-   "n": 430,
+   "n": 444,
    "pct": 1.6
   }
  },
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 70.8,
-  "median": 6.3,
-  "min": -63.1,
-  "n": 23,
-  "q1": -26.5,
-  "q3": 19.9
+  "median": 5.1,
+  "min": -80.2,
+  "n": 24,
+  "q1": -37.8,
+  "q3": 19.2
  },
  "persistence_min": {
   "max": 46.1,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 763,
+  "hotspot_buckets": 799,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 846
+  "unreported_congestion": 888
  },
  "sampling": {
   "flow_spent_this_month": 99,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 18,
+  "incidents_spent_this_month": 19,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -140,11 +140,32 @@
    "seg": "30.148,-97.704"
   },
   {
+   "from": "Southwest Pkwy (TX-71)",
+   "hour_of_week": 45,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.263,-97.908"
+  },
+  {
    "from": "N Interstate 35",
    "hour_of_week": 45,
    "n": 3,
    "roadworks": false,
    "seg": "30.353,-97.691"
+  },
+  {
+   "from": "Domain Dr",
+   "hour_of_week": 45,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.406,-97.722"
+  },
+  {
+   "from": "W Rundberg Ln (Metric Blvd)",
+   "hour_of_week": 45,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.372,-97.721"
   },
   {
    "from": "Allred Dr",
@@ -194,38 +215,17 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.383,-97.767"
-  },
-  {
-   "from": "Spicewood Springs Rd / Adirondack Trl",
-   "hour_of_week": 12,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.383,-97.767"
-  },
-  {
-   "from": "Alterra Pkwy",
-   "hour_of_week": 68,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.406,-97.717"
-  },
-  {
-   "from": "Saunders Ln",
-   "hour_of_week": 116,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.380,-97.724"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 72.0,
+  "dispatch": 71.1,
   "tomtom": 97.3
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 75,
+  "n": 76,
   "neither": 54,
-  "tomtom_only": 21
+  "tomtom_only": 22
  }
 }
