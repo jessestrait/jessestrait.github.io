@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 88,
+  "dispatch": 89,
   "dispatch_only": 61,
   "here": 0,
   "here_matched": 0,
-  "matched": 36,
-  "tomtom": 1836,
-  "tomtom_only": 1795
+  "matched": 38,
+  "tomtom": 1916,
+  "tomtom_only": 1872
  },
  "date": "2026-12-01",
  "dispatch_life_capped": true,
@@ -37,19 +37,19 @@
    "pct": 25.0
   },
   "dispatch_surface": {
-   "matched": 23,
-   "n": 72,
-   "pct": 31.9
+   "matched": 24,
+   "n": 73,
+   "pct": 32.9
   },
   "tomtom_highway": {
    "matched": 32,
-   "n": 981,
-   "pct": 3.3
+   "n": 1019,
+   "pct": 3.1
   },
   "tomtom_surface": {
-   "matched": 9,
-   "n": 855,
-   "pct": 1.1
+   "matched": 12,
+   "n": 897,
+   "pct": 1.3
   }
  },
  "matcher": {
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 70.8,
-  "median": 6.9,
+  "median": 5.1,
   "min": -80.2,
-  "n": 36,
-  "q1": -26.2,
-  "q3": 21.0
+  "n": 38,
+  "q1": -25.6,
+  "q3": 20.3
  },
  "persistence_min": {
   "max": 46.1,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 1582,
+  "hotspot_buckets": 1654,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 1762
+  "unreported_congestion": 1839
  },
  "sampling": {
   "flow_spent_this_month": 135,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 35,
+  "incidents_spent_this_month": 36,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -161,6 +161,13 @@
    "seg": "30.406,-97.722"
   },
   {
+   "from": "N Lamar Blvd",
+   "hour_of_week": 46,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.408,-97.678"
+  },
+  {
    "from": "TX-45 Toll (FM-620)",
    "hour_of_week": 46,
    "n": 3,
@@ -203,29 +210,22 @@
    "seg": "30.501,-97.579"
   },
   {
-   "from": "Allred Dr",
-   "hour_of_week": 23,
-   "n": 2,
+   "from": "I-35/US-290 (E Cesar Chavez St/E 1st St/State Spur 343)",
+   "hour_of_week": 46,
+   "n": 3,
    "roadworks": false,
-   "seg": "30.174,-97.827"
-  },
-  {
-   "from": "N Lamar Blvd",
-   "hour_of_week": 24,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.267,-97.755"
+   "seg": "30.263,-97.742"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 69.3,
-  "tomtom": 97.8
+  "dispatch": 68.5,
+  "tomtom": 97.7
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 88,
+  "n": 89,
   "neither": 61,
-  "tomtom_only": 27
+  "tomtom_only": 28
  }
 }
