@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 73,
-  "dispatch_only": 53,
+  "dispatch": 74,
+  "dispatch_only": 54,
   "here": 0,
   "here_matched": 0,
   "matched": 22,
-  "tomtom": 790,
-  "tomtom_only": 767
+  "tomtom": 825,
+  "tomtom_only": 802
  },
  "date": "2026-12-01",
  "dispatch_life_capped": true,
@@ -33,8 +33,8 @@
  "match_rate": {
   "dispatch_highway": {
    "matched": 3,
-   "n": 15,
-   "pct": 20.0
+   "n": 16,
+   "pct": 18.8
   },
   "dispatch_surface": {
    "matched": 17,
@@ -43,12 +43,12 @@
   },
   "tomtom_highway": {
    "matched": 16,
-   "n": 409,
-   "pct": 3.9
+   "n": 429,
+   "pct": 3.7
   },
   "tomtom_surface": {
    "matched": 7,
-   "n": 381,
+   "n": 396,
    "pct": 1.8
   }
  },
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 666,
+  "hotspot_buckets": 697,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 738
+  "unreported_congestion": 773
  },
  "sampling": {
   "flow_spent_this_month": 90,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 15,
+  "incidents_spent_this_month": 16,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -138,6 +138,13 @@
    "n": 3,
    "roadworks": false,
    "seg": "30.148,-97.704"
+  },
+  {
+   "from": "N Interstate 35",
+   "hour_of_week": 45,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.353,-97.691"
   },
   {
    "from": "Allred Dr",
@@ -208,24 +215,17 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.380,-97.724"
-  },
-  {
-   "from": "Burnet Rd",
-   "hour_of_week": 61,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.394,-97.717"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 72.6,
-  "tomtom": 97.1
+  "dispatch": 73.0,
+  "tomtom": 97.2
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 73,
-  "neither": 53,
+  "n": 74,
+  "neither": 54,
   "tomtom_only": 20
  }
 }
