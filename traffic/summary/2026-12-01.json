@@ -14,8 +14,8 @@
   "here": 0,
   "here_matched": 0,
   "matched": 11,
-  "tomtom": 340,
-  "tomtom_only": 329
+  "tomtom": 397,
+  "tomtom_only": 386
  },
  "date": "2026-12-01",
  "dispatch_life_capped": false,
@@ -42,14 +42,14 @@
    "pct": 52.9
   },
   "tomtom_highway": {
-   "matched": 6,
-   "n": 186,
+   "matched": 7,
+   "n": 218,
    "pct": 3.2
   },
   "tomtom_surface": {
-   "matched": 5,
-   "n": 154,
-   "pct": 3.2
+   "matched": 4,
+   "n": 179,
+   "pct": 2.2
   }
  },
  "matcher": {
@@ -84,15 +84,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 310,
+  "hotspot_buckets": 365,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 318
+  "unreported_congestion": 375
  },
  "sampling": {
-  "flow_spent_this_month": 0,
+  "flow_spent_this_month": 9,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 0,
+  "incidents_spent_this_month": 1,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -106,6 +106,13 @@
  },
  "structural_hotspots": [
   {
+   "from": "Bolm Rd/Linger Ln (Ed Bluestein Blvd/US-183)",
+   "hour_of_week": 22,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.242,-97.690"
+  },
+  {
    "from": "Buenos Aires Pkwy",
    "hour_of_week": 15,
    "n": 3,
@@ -118,13 +125,6 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.174,-97.827"
-  },
-  {
-   "from": "Bolm Rd/Linger Ln (Ed Bluestein Blvd/US-183)",
-   "hour_of_week": 22,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.242,-97.690"
   },
   {
    "from": "Marsha St",
@@ -155,18 +155,18 @@
    "seg": "30.274,-97.721"
   },
   {
+   "from": "N Lamar Blvd",
+   "hour_of_week": 24,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.267,-97.755"
+  },
+  {
    "from": "US-183/N Bell Blvd (Whitestone Blvd)",
    "hour_of_week": 22,
    "n": 1,
    "roadworks": false,
    "seg": "30.515,-97.849"
-  },
-  {
-   "from": "FM-1431/Whitestone Blvd (N Bell Blvd/US-183)",
-   "hour_of_week": 23,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.503,-97.819"
   },
   {
    "from": "Oasis Bluff Dr",
@@ -183,37 +183,37 @@
    "seg": "30.481,-97.829"
   },
   {
-   "from": "Lakeline Blvd (S Bell Blvd/US-183)",
-   "hour_of_week": 22,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.499,-97.815"
-  },
-  {
-   "from": "FM-2769 (Anderson Mill Rd)",
+   "from": "Murfin Rd (FM-620)",
    "hour_of_week": 23,
    "n": 1,
    "roadworks": false,
-   "seg": "30.456,-97.827"
+   "seg": "30.402,-97.855"
   },
   {
-   "from": "US-183/Research Blvd (FM-620)",
+   "from": "Old Bee Caves Rd / Cedar Elm Trl",
    "hour_of_week": 23,
    "n": 1,
    "roadworks": false,
-   "seg": "30.461,-97.819"
+   "seg": "30.248,-97.888"
   },
   {
-   "from": "N TX-183 (Anderson Mill Rd)",
-   "hour_of_week": 22,
+   "from": "Lakemoore Dr",
+   "hour_of_week": 23,
    "n": 1,
    "roadworks": false,
-   "seg": "30.454,-97.824"
+   "seg": "30.360,-97.788"
+  },
+  {
+   "from": "S Interstate 35",
+   "hour_of_week": 23,
+   "n": 1,
+   "roadworks": false,
+   "seg": "30.489,-97.677"
   }
  ],
  "unmatched_pct": {
   "dispatch": 52.2,
-  "tomtom": 96.8
+  "tomtom": 97.2
  },
  "witnesses": {
   "both": 0,
