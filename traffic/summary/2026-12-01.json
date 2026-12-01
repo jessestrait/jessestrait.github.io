@@ -10,12 +10,12 @@
  ],
  "counts": {
   "dispatch": 73,
-  "dispatch_only": 54,
+  "dispatch_only": 53,
   "here": 0,
   "here_matched": 0,
-  "matched": 21,
-  "tomtom": 751,
-  "tomtom_only": 729
+  "matched": 22,
+  "tomtom": 770,
+  "tomtom_only": 747
  },
  "date": "2026-12-01",
  "dispatch_life_capped": true,
@@ -37,19 +37,19 @@
    "pct": 20.0
   },
   "dispatch_surface": {
-   "matched": 16,
+   "matched": 17,
    "n": 58,
-   "pct": 27.6
+   "pct": 29.3
   },
   "tomtom_highway": {
    "matched": 16,
-   "n": 385,
-   "pct": 4.2
+   "n": 397,
+   "pct": 4.0
   },
   "tomtom_surface": {
-   "matched": 6,
-   "n": 366,
-   "pct": 1.6
+   "matched": 7,
+   "n": 373,
+   "pct": 1.9
   }
  },
  "matcher": {
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 70.8,
-  "median": 6.3,
+  "median": 6.9,
   "min": -63.1,
-  "n": 21,
-  "q1": -34.0,
-  "q3": 19.4
+  "n": 22,
+  "q1": -30.3,
+  "q3": 20.3
  },
  "persistence_min": {
   "max": 46.1,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 634,
+  "hotspot_buckets": 648,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 700
+  "unreported_congestion": 718
  },
  "sampling": {
   "flow_spent_this_month": 90,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 13,
+  "incidents_spent_this_month": 14,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -131,6 +131,13 @@
    "n": 3,
    "roadworks": false,
    "seg": "30.148,-97.704"
+  },
+  {
+   "from": "Rental Car Ln",
+   "hour_of_week": 45,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.203,-97.669"
   },
   {
    "from": "Allred Dr",
@@ -208,24 +215,17 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.394,-97.717"
-  },
-  {
-   "from": "W Braker Ln",
-   "hour_of_week": 13,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.394,-97.717"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 74.0,
-  "tomtom": 97.1
+  "dispatch": 72.6,
+  "tomtom": 97.0
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
   "n": 73,
-  "neither": 54,
-  "tomtom_only": 19
+  "neither": 53,
+  "tomtom_only": 20
  }
 }
