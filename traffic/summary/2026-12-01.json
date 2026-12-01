@@ -1,7 +1,7 @@
 {
  "caveats": [
   "Dispatch published_date is when APD published, not when it happened.",
-  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 115, q3 118 min over 70 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
+  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 115, q3 118 min over 71 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
   "Clearance resolution equals the poll interval; shorter incidents are invisible.",
   "Incident Details is sampled every 5 minutes during weekday rush hours and every 45 minutes otherwise, to stay inside TomTom's 2,500/month allowance. The onset figure is therefore weighted toward rush hour: it is closer to 'how long a rush-hour incident takes to become a jam' than to a figure for all hours equally. Off-peak episodes shorter than 45 minutes can be missed entirely.",
   "Statistics from matched pairs are subject to the matcher's own tolerances; the unmatched rate is reported beside them for that reason.",
@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 83,
+  "dispatch": 84,
   "dispatch_only": 58,
   "here": 0,
   "here_matched": 0,
-  "matched": 31,
-  "tomtom": 1385,
-  "tomtom_only": 1350
+  "matched": 32,
+  "tomtom": 1457,
+  "tomtom_only": 1421
  },
  "date": "2026-12-01",
  "dispatch_life_capped": true,
@@ -23,7 +23,7 @@
   "max": 119.9,
   "median": 116.7,
   "min": 16.8,
-  "n": 70,
+  "n": 71,
   "q1": 115.1,
   "q3": 118.5
  },
@@ -37,19 +37,19 @@
    "pct": 25.0
   },
   "dispatch_surface": {
-   "matched": 21,
-   "n": 67,
-   "pct": 31.3
+   "matched": 22,
+   "n": 68,
+   "pct": 32.4
   },
   "tomtom_highway": {
-   "matched": 28,
-   "n": 737,
-   "pct": 3.8
+   "matched": 29,
+   "n": 775,
+   "pct": 3.7
   },
   "tomtom_surface": {
    "matched": 7,
-   "n": 648,
-   "pct": 1.1
+   "n": 682,
+   "pct": 1.0
   }
  },
  "matcher": {
@@ -60,19 +60,19 @@
  },
  "onset_offset_min": {
   "max": 70.8,
-  "median": 7.5,
+  "median": 6.9,
   "min": -80.2,
-  "n": 31,
-  "q1": -25.3,
-  "q3": 26.8
+  "n": 32,
+  "q1": -26.2,
+  "q3": 25.5
  },
  "persistence_min": {
   "max": 46.1,
-  "median": -76.6,
+  "median": -81.7,
   "min": -137.6,
-  "n": 20,
-  "q1": -95.9,
-  "q3": -28.2,
+  "n": 21,
+  "q1": -97.3,
+  "q3": -30.7,
   "unreliable": "dispatch records are capped, so their end is administrative rather than a clearance"
  },
  "poll_interval_min": 5.0,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 1184,
+  "hotspot_buckets": 1239,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 1321
+  "unreported_congestion": 1392
  },
  "sampling": {
-  "flow_spent_this_month": 117,
+  "flow_spent_this_month": 126,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 28,
+  "incidents_spent_this_month": 29,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -161,6 +161,13 @@
    "seg": "30.406,-97.722"
   },
   {
+   "from": "TX-45 Toll (FM-620)",
+   "hour_of_week": 46,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.511,-97.689"
+  },
+  {
    "from": "S Mo Pac Expy",
    "hour_of_week": 46,
    "n": 3,
@@ -208,24 +215,17 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.405,-97.759"
-  },
-  {
-   "from": "Rising Hills Dr",
-   "hour_of_week": 86,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.405,-97.759"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 69.9,
+  "dispatch": 69.0,
   "tomtom": 97.5
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 83,
+  "n": 84,
   "neither": 58,
-  "tomtom_only": 25
+  "tomtom_only": 26
  }
 }
