@@ -10,12 +10,12 @@
  ],
  "counts": {
   "dispatch": 38,
-  "dispatch_only": 24,
+  "dispatch_only": 22,
   "here": 0,
   "here_matched": 0,
-  "matched": 14,
-  "tomtom": 397,
-  "tomtom_only": 383
+  "matched": 17,
+  "tomtom": 433,
+  "tomtom_only": 416
  },
  "date": "2026-12-01",
  "dispatch_life_capped": false,
@@ -23,9 +23,9 @@
   "max": 119.8,
   "median": 117.8,
   "min": 115.0,
-  "n": 13,
-  "q1": 116.6,
-  "q3": 119.0
+  "n": 15,
+  "q1": 116.7,
+  "q3": 119.1
  },
  "here_onset_offset_min": {
   "n": 0
@@ -37,19 +37,19 @@
    "pct": 22.2
   },
   "dispatch_surface": {
-   "matched": 12,
+   "matched": 14,
    "n": 29,
-   "pct": 41.4
+   "pct": 48.3
   },
   "tomtom_highway": {
-   "matched": 8,
-   "n": 218,
-   "pct": 3.7
+   "matched": 11,
+   "n": 237,
+   "pct": 4.6
   },
   "tomtom_surface": {
    "matched": 6,
-   "n": 179,
-   "pct": 3.4
+   "n": 196,
+   "pct": 3.1
   }
  },
  "matcher": {
@@ -59,15 +59,20 @@
   "tolerance_min": 20.0
  },
  "onset_offset_min": {
-  "max": 62.7,
-  "median": -21.0,
+  "max": 70.8,
+  "median": -13.6,
   "min": -63.1,
-  "n": 14,
-  "q1": -45.8,
-  "q3": 14.7
+  "n": 17,
+  "q1": -42.5,
+  "q3": 17.0
  },
  "persistence_min": {
-  "n": 0
+  "max": -25.7,
+  "median": -38.6,
+  "min": -51.5,
+  "n": 2,
+  "q1": -51.5,
+  "q3": -25.7
  },
  "poll_interval_min": 5.0,
  "probe_agreement": {
@@ -84,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 362,
+  "hotspot_buckets": 396,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 372
+  "unreported_congestion": 405
  },
  "sampling": {
   "flow_spent_this_month": 27,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 1,
+  "incidents_spent_this_month": 2,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -105,13 +110,6 @@
   "this_poll": "off-peak"
  },
  "structural_hotspots": [
-  {
-   "from": "Bolm Rd/Linger Ln (Ed Bluestein Blvd/US-183)",
-   "hour_of_week": 22,
-   "n": 3,
-   "roadworks": false,
-   "seg": "30.242,-97.690"
-  },
   {
    "from": "Buenos Aires Pkwy",
    "hour_of_week": 15,
@@ -132,6 +130,13 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.267,-97.755"
+  },
+  {
+   "from": "Grand Avenue Pkwy (I-35)",
+   "hour_of_week": 24,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.443,-97.668"
   },
   {
    "from": "Marsha St",
@@ -212,14 +217,14 @@
   }
  ],
  "unmatched_pct": {
-  "dispatch": 63.2,
-  "tomtom": 96.5
+  "dispatch": 57.9,
+  "tomtom": 96.1
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
   "n": 38,
-  "neither": 24,
-  "tomtom_only": 14
+  "neither": 22,
+  "tomtom_only": 16
  }
 }
