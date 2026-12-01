@@ -13,9 +13,9 @@
   "dispatch_only": 58,
   "here": 0,
   "here_matched": 0,
-  "matched": 32,
-  "tomtom": 1457,
-  "tomtom_only": 1421
+  "matched": 33,
+  "tomtom": 1506,
+  "tomtom_only": 1469
  },
  "date": "2026-12-01",
  "dispatch_life_capped": true,
@@ -43,13 +43,13 @@
   },
   "tomtom_highway": {
    "matched": 29,
-   "n": 775,
-   "pct": 3.7
+   "n": 803,
+   "pct": 3.6
   },
   "tomtom_surface": {
-   "matched": 7,
-   "n": 682,
-   "pct": 1.0
+   "matched": 8,
+   "n": 703,
+   "pct": 1.1
   }
  },
  "matcher": {
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 70.8,
-  "median": 6.9,
+  "median": 7.5,
   "min": -80.2,
-  "n": 32,
-  "q1": -26.2,
-  "q3": 25.5
+  "n": 33,
+  "q1": -25.9,
+  "q3": 24.1
  },
  "persistence_min": {
   "max": 46.1,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 1239,
+  "hotspot_buckets": 1280,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 1392
+  "unreported_congestion": 1440
  },
  "sampling": {
   "flow_spent_this_month": 126,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 29,
+  "incidents_spent_this_month": 30,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -161,6 +161,13 @@
    "seg": "30.406,-97.722"
   },
   {
+   "from": "N Interstate 35",
+   "hour_of_week": 46,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.270,-97.733"
+  },
+  {
    "from": "TX-45 Toll (FM-620)",
    "hour_of_week": 46,
    "n": 3,
@@ -173,6 +180,13 @@
    "n": 3,
    "roadworks": false,
    "seg": "30.265,-97.784"
+  },
+  {
+   "from": "S Interstate 35",
+   "hour_of_week": 46,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.480,-97.674"
   },
   {
    "from": "Secretariat Ridge Ln",
@@ -201,20 +215,6 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.502,-97.721"
-  },
-  {
-   "from": "N RM 620 Rd",
-   "hour_of_week": 19,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.502,-97.721"
-  },
-  {
-   "from": "Raindrop Cv",
-   "hour_of_week": 88,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.405,-97.759"
   }
  ],
  "unmatched_pct": {
