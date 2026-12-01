@@ -1,7 +1,7 @@
 {
  "caveats": [
   "Dispatch published_date is when APD published, not when it happened.",
-  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 115, q3 118 min over 68 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
+  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 115, q3 118 min over 69 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
   "Clearance resolution equals the poll interval; shorter incidents are invisible.",
   "Incident Details is sampled every 5 minutes during weekday rush hours and every 45 minutes otherwise, to stay inside TomTom's 2,500/month allowance. The onset figure is therefore weighted toward rush hour: it is closer to 'how long a rush-hour incident takes to become a jam' than to a figure for all hours equally. Off-peak episodes shorter than 45 minutes can be missed entirely.",
   "Statistics from matched pairs are subject to the matcher's own tolerances; the unmatched rate is reported beside them for that reason.",
@@ -14,8 +14,8 @@
   "here": 0,
   "here_matched": 0,
   "matched": 30,
-  "tomtom": 1264,
-  "tomtom_only": 1230
+  "tomtom": 1319,
+  "tomtom_only": 1285
  },
  "date": "2026-12-01",
  "dispatch_life_capped": true,
@@ -23,7 +23,7 @@
   "max": 119.9,
   "median": 116.7,
   "min": 16.8,
-  "n": 68,
+  "n": 69,
   "q1": 115.0,
   "q3": 118.5
  },
@@ -43,13 +43,13 @@
   },
   "tomtom_highway": {
    "matched": 27,
-   "n": 686,
-   "pct": 3.9
+   "n": 710,
+   "pct": 3.8
   },
   "tomtom_surface": {
    "matched": 7,
-   "n": 578,
-   "pct": 1.2
+   "n": 609,
+   "pct": 1.1
   }
  },
  "matcher": {
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 1094,
+  "hotspot_buckets": 1135,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 1201
+  "unreported_congestion": 1256
  },
  "sampling": {
   "flow_spent_this_month": 117,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 26,
+  "incidents_spent_this_month": 27,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -161,11 +161,11 @@
    "seg": "30.406,-97.722"
   },
   {
-   "from": "TX-45 Toll (FM-620)",
+   "from": "S Mo Pac Expy",
    "hour_of_week": 46,
    "n": 3,
    "roadworks": false,
-   "seg": "30.511,-97.689"
+   "seg": "30.265,-97.784"
   },
   {
    "from": "Allred Dr",
@@ -219,7 +219,7 @@
  ],
  "unmatched_pct": {
   "dispatch": 69.9,
-  "tomtom": 97.3
+  "tomtom": 97.4
  },
  "witnesses": {
   "both": 0,
