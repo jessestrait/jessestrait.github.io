@@ -9,8 +9,8 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 28,
-  "dispatch_only": 15,
+  "dispatch": 32,
+  "dispatch_only": 19,
   "here": 0,
   "here_matched": 0,
   "matched": 13,
@@ -33,13 +33,13 @@
  "match_rate": {
   "dispatch_highway": {
    "matched": 2,
-   "n": 6,
-   "pct": 33.3
+   "n": 8,
+   "pct": 25.0
   },
   "dispatch_surface": {
    "matched": 11,
-   "n": 22,
-   "pct": 50.0
+   "n": 24,
+   "pct": 45.8
   },
   "tomtom_highway": {
    "matched": 7,
@@ -90,7 +90,7 @@
   "unreported_congestion": 373
  },
  "sampling": {
-  "flow_spent_this_month": 9,
+  "flow_spent_this_month": 18,
   "incident_budget": 2500,
   "incidents_spent_this_month": 1,
   "off_peak_min": 45,
@@ -212,14 +212,14 @@
   }
  ],
  "unmatched_pct": {
-  "dispatch": 53.6,
+  "dispatch": 59.4,
   "tomtom": 96.7
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 28,
-  "neither": 15,
+  "n": 32,
+  "neither": 19,
   "tomtom_only": 13
  }
 }
