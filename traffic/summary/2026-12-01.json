@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 91,
-  "dispatch_only": 61,
+  "dispatch": 92,
+  "dispatch_only": 62,
   "here": 0,
   "here_matched": 0,
-  "matched": 42,
-  "tomtom": 2092,
-  "tomtom_only": 2043
+  "matched": 43,
+  "tomtom": 2137,
+  "tomtom_only": 2087
  },
  "date": "2026-12-01",
  "dispatch_life_capped": true,
@@ -38,18 +38,18 @@
   },
   "dispatch_surface": {
    "matched": 26,
-   "n": 75,
-   "pct": 34.7
+   "n": 76,
+   "pct": 34.2
   },
   "tomtom_highway": {
    "matched": 35,
-   "n": 1115,
+   "n": 1137,
    "pct": 3.1
   },
   "tomtom_surface": {
-   "matched": 14,
-   "n": 977,
-   "pct": 1.4
+   "matched": 15,
+   "n": 1000,
+   "pct": 1.5
   }
  },
  "matcher": {
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 70.8,
-  "median": 5.1,
+  "median": 6.3,
   "min": -80.2,
-  "n": 42,
-  "q1": -25.6,
-  "q3": 18.0
+  "n": 43,
+  "q1": -25.3,
+  "q3": 17.3
  },
  "persistence_min": {
   "max": 46.1,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 1789,
+  "hotspot_buckets": 1815,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 2010
+  "unreported_congestion": 2054
  },
  "sampling": {
   "flow_spent_this_month": 144,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 39,
+  "incidents_spent_this_month": 40,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -131,6 +131,13 @@
    "n": 4,
    "roadworks": false,
    "seg": "30.502,-97.682"
+  },
+  {
+   "from": "E Martin Luther King Jr Blvd (Airport Blvd)",
+   "hour_of_week": 47,
+   "n": 4,
+   "roadworks": false,
+   "seg": "30.278,-97.701"
   },
   {
    "from": "Eastside Dr (Woodland Ave)",
@@ -196,11 +203,11 @@
    "seg": "30.501,-97.579"
   },
   {
-   "from": "E Martin Luther King Jr Blvd (Airport Blvd)",
-   "hour_of_week": 47,
+   "from": "I-35/US-290 (E Cesar Chavez St/E 1st St/State Spur 343)",
+   "hour_of_week": 46,
    "n": 3,
    "roadworks": false,
-   "seg": "30.278,-97.701"
+   "seg": "30.263,-97.742"
   },
   {
    "from": "S 1st St/Conroy Ln (FM-1626)",
@@ -208,24 +215,17 @@
    "n": 3,
    "roadworks": false,
    "seg": "30.141,-97.797"
-  },
-  {
-   "from": "TX-1 Loop/S Capital of Texas Hwy (TX-1)",
-   "hour_of_week": 46,
-   "n": 3,
-   "roadworks": false,
-   "seg": "30.292,-97.760"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 67.0,
+  "dispatch": 67.4,
   "tomtom": 97.7
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 91,
-  "neither": 61,
+  "n": 92,
+  "neither": 62,
   "tomtom_only": 30
  }
 }
