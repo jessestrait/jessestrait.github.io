@@ -14,8 +14,8 @@
   "here": 0,
   "here_matched": 0,
   "matched": 14,
-  "tomtom": 652,
-  "tomtom_only": 637
+  "tomtom": 671,
+  "tomtom_only": 656
  },
  "date": "2026-12-02",
  "dispatch_life_capped": true,
@@ -43,12 +43,12 @@
   },
   "tomtom_highway": {
    "matched": 8,
-   "n": 387,
-   "pct": 2.1
+   "n": 397,
+   "pct": 2.0
   },
   "tomtom_surface": {
    "matched": 7,
-   "n": 265,
+   "n": 274,
    "pct": 2.6
   }
  },
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 596,
+  "hotspot_buckets": 614,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 611
+  "unreported_congestion": 630
  },
  "sampling": {
-  "flow_spent_this_month": 324,
+  "flow_spent_this_month": 333,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 73,
+  "incidents_spent_this_month": 74,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -175,11 +175,18 @@
    "seg": "30.204,-97.640"
   },
   {
-   "from": "Wells Branch Pkwy/Exit 248 (I-35)",
+   "from": "Elroy Rd (FM-812)",
    "hour_of_week": 60,
    "n": 2,
    "roadworks": false,
-   "seg": "30.427,-97.671"
+   "seg": "30.139,-97.662"
+  },
+  {
+   "from": "S Interstate 35",
+   "hour_of_week": 61,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.146,-97.794"
   },
   {
    "from": "Adage Dr / Epiphany Ln",
@@ -208,18 +215,11 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.148,-97.704"
-  },
-  {
-   "from": "Woodall Dr",
-   "hour_of_week": 47,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.516,-97.872"
   }
  ],
  "unmatched_pct": {
   "dispatch": 78.1,
-  "tomtom": 97.7
+  "tomtom": 97.8
  },
  "witnesses": {
   "both": 0,
