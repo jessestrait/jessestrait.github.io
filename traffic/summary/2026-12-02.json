@@ -10,20 +10,20 @@
  ],
  "counts": {
   "dispatch": 36,
-  "dispatch_only": 24,
+  "dispatch_only": 23,
   "here": 0,
   "here_matched": 0,
-  "matched": 12,
-  "tomtom": 473,
-  "tomtom_only": 461
+  "matched": 13,
+  "tomtom": 478,
+  "tomtom_only": 464
  },
  "date": "2026-12-02",
  "dispatch_life_capped": false,
  "dispatch_record_life_min": {
   "max": 119.8,
-  "median": 118.0,
+  "median": 117.9,
   "min": 115.0,
-  "n": 14,
+  "n": 15,
   "q1": 116.7,
   "q3": 118.4
  },
@@ -37,19 +37,19 @@
    "pct": 60.0
   },
   "dispatch_surface": {
-   "matched": 9,
+   "matched": 10,
    "n": 31,
-   "pct": 29.0
+   "pct": 32.3
   },
   "tomtom_highway": {
    "matched": 7,
-   "n": 264,
-   "pct": 2.7
+   "n": 266,
+   "pct": 2.6
   },
   "tomtom_surface": {
-   "matched": 5,
-   "n": 209,
-   "pct": 2.4
+   "matched": 7,
+   "n": 212,
+   "pct": 3.3
   }
  },
  "matcher": {
@@ -60,19 +60,19 @@
  },
  "onset_offset_min": {
   "max": 29.9,
-  "median": -2.0,
+  "median": 0.2,
   "min": -64.0,
-  "n": 12,
-  "q1": -33.0,
-  "q3": 3.1
+  "n": 13,
+  "q1": -30.1,
+  "q3": 7.3
  },
  "persistence_min": {
   "max": -10.1,
-  "median": -53.5,
-  "min": -81.5,
-  "n": 4,
-  "q1": -76.4,
-  "q3": -19.0
+  "median": -61.2,
+  "min": -86.5,
+  "n": 5,
+  "q1": -84.0,
+  "q3": -28.0
  },
  "poll_interval_min": 5.0,
  "probe_agreement": {
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 433,
+  "hotspot_buckets": 435,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 442
+  "unreported_congestion": 444
  },
  "sampling": {
   "flow_spent_this_month": 180,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 43,
+  "incidents_spent_this_month": 44,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -217,14 +217,14 @@
   }
  ],
  "unmatched_pct": {
-  "dispatch": 66.7,
-  "tomtom": 97.5
+  "dispatch": 63.9,
+  "tomtom": 97.1
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
   "n": 36,
-  "neither": 24,
-  "tomtom_only": 12
+  "neither": 23,
+  "tomtom_only": 13
  }
 }
