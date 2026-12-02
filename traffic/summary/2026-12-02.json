@@ -13,9 +13,9 @@
   "dispatch_only": 55,
   "here": 0,
   "here_matched": 0,
-  "matched": 15,
-  "tomtom": 827,
-  "tomtom_only": 811
+  "matched": 16,
+  "tomtom": 871,
+  "tomtom_only": 854
  },
  "date": "2026-12-02",
  "dispatch_life_capped": true,
@@ -43,13 +43,13 @@
   },
   "tomtom_highway": {
    "matched": 8,
-   "n": 473,
-   "pct": 1.7
+   "n": 497,
+   "pct": 1.6
   },
   "tomtom_surface": {
-   "matched": 8,
-   "n": 354,
-   "pct": 2.3
+   "matched": 9,
+   "n": 374,
+   "pct": 2.4
   }
  },
  "matcher": {
@@ -59,12 +59,12 @@
   "tolerance_min": 20.0
  },
  "onset_offset_min": {
-  "max": 74.3,
+  "max": 87.3,
   "median": 0.2,
   "min": -64.0,
-  "n": 15,
-  "q1": -27.2,
-  "q3": 11.1
+  "n": 16,
+  "q1": -26.5,
+  "q3": 11.3
  },
  "persistence_min": {
   "max": -10.1,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 756,
+  "hotspot_buckets": 796,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 785
+  "unreported_congestion": 828
  },
  "sampling": {
   "flow_spent_this_month": 342,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 78,
+  "incidents_spent_this_month": 79,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -111,6 +111,20 @@
   "this_poll": "rush"
  },
  "structural_hotspots": [
+  {
+   "from": "S Interstate 35",
+   "hour_of_week": 61,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.146,-97.794"
+  },
+  {
+   "from": "N Interstate 35",
+   "hour_of_week": 61,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.310,-97.711"
+  },
   {
    "from": "Buenos Aires Pkwy",
    "hour_of_week": 15,
@@ -182,18 +196,11 @@
    "seg": "30.427,-97.671"
   },
   {
-   "from": "Chris Kelley Blvd",
+   "from": "TX-45 Toll/TX-130 Toll (E Parmer Ln/FM-734)",
    "hour_of_week": 61,
    "n": 2,
    "roadworks": false,
-   "seg": "30.503,-97.581"
-  },
-  {
-   "from": "S Interstate 35",
-   "hour_of_week": 61,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.146,-97.794"
+   "seg": "30.368,-97.611"
   },
   {
    "from": "Genome Dr",
@@ -208,18 +215,11 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.509,-97.775"
-  },
-  {
-   "from": "FM-1100 (US-290)",
-   "hour_of_week": 61,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.349,-97.537"
   }
  ],
  "unmatched_pct": {
   "dispatch": 78.6,
-  "tomtom": 98.1
+  "tomtom": 98.0
  },
  "witnesses": {
   "both": 0,
