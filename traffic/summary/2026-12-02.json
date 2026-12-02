@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 64,
-  "dispatch_only": 50,
+  "dispatch": 66,
+  "dispatch_only": 51,
   "here": 0,
   "here_matched": 0,
-  "matched": 14,
-  "tomtom": 701,
-  "tomtom_only": 686
+  "matched": 15,
+  "tomtom": 743,
+  "tomtom_only": 727
  },
  "date": "2026-12-02",
  "dispatch_life_capped": true,
@@ -37,19 +37,19 @@
    "pct": 50.0
   },
   "dispatch_surface": {
-   "matched": 10,
-   "n": 56,
-   "pct": 17.9
+   "matched": 11,
+   "n": 58,
+   "pct": 19.0
   },
   "tomtom_highway": {
    "matched": 8,
-   "n": 415,
-   "pct": 1.9
+   "n": 436,
+   "pct": 1.8
   },
   "tomtom_surface": {
-   "matched": 7,
-   "n": 286,
-   "pct": 2.4
+   "matched": 8,
+   "n": 307,
+   "pct": 2.6
   }
  },
  "matcher": {
@@ -59,12 +59,12 @@
   "tolerance_min": 20.0
  },
  "onset_offset_min": {
-  "max": 29.9,
-  "median": -2.0,
+  "max": 74.3,
+  "median": 0.2,
   "min": -64.0,
-  "n": 14,
-  "q1": -29.4,
-  "q3": 5.5
+  "n": 15,
+  "q1": -27.2,
+  "q3": 11.1
  },
  "persistence_min": {
   "max": -10.1,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 643,
+  "hotspot_buckets": 677,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 660
+  "unreported_congestion": 701
  },
  "sampling": {
   "flow_spent_this_month": 333,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 75,
+  "incidents_spent_this_month": 76,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -182,6 +182,13 @@
    "seg": "30.427,-97.671"
   },
   {
+   "from": "FM-973 (FM-969)",
+   "hour_of_week": 61,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.276,-97.636"
+  },
+  {
    "from": "Chris Kelley Blvd",
    "hour_of_week": 61,
    "n": 2,
@@ -196,36 +203,29 @@
    "seg": "30.146,-97.794"
   },
   {
-   "from": "Adage Dr / Epiphany Ln",
-   "hour_of_week": 59,
+   "from": "TX-45 Toll/TX-130 Toll (E Parmer Ln/FM-734)",
+   "hour_of_week": 61,
    "n": 2,
    "roadworks": false,
-   "seg": "30.448,-97.631"
+   "seg": "30.368,-97.611"
   },
   {
-   "from": "N Interstate 35",
-   "hour_of_week": 19,
+   "from": "Genome Dr",
+   "hour_of_week": 61,
    "n": 2,
    "roadworks": false,
-   "seg": "30.320,-97.706"
-  },
-  {
-   "from": "Eastside Dr (Woodland Ave)",
-   "hour_of_week": 17,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.245,-97.744"
+   "seg": "30.349,-97.563"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 78.1,
-  "tomtom": 97.9
+  "dispatch": 77.3,
+  "tomtom": 97.8
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 64,
-  "neither": 50,
-  "tomtom_only": 14
+  "n": 66,
+  "neither": 51,
+  "tomtom_only": 15
  }
 }
