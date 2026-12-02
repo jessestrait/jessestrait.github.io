@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 90,
-  "dispatch_only": 67,
+  "dispatch": 91,
+  "dispatch_only": 68,
   "here": 0,
   "here_matched": 0,
-  "matched": 25,
-  "tomtom": 1044,
-  "tomtom_only": 1019
+  "matched": 26,
+  "tomtom": 1056,
+  "tomtom_only": 1028
  },
  "date": "2026-12-02",
  "dispatch_life_capped": true,
@@ -38,17 +38,17 @@
   },
   "dispatch_surface": {
    "matched": 15,
-   "n": 77,
-   "pct": 19.5
+   "n": 78,
+   "pct": 19.2
   },
   "tomtom_highway": {
-   "matched": 16,
-   "n": 603,
-   "pct": 2.7
+   "matched": 19,
+   "n": 608,
+   "pct": 3.1
   },
   "tomtom_surface": {
    "matched": 9,
-   "n": 441,
+   "n": 448,
    "pct": 2.0
   }
  },
@@ -62,9 +62,9 @@
   "max": 87.3,
   "median": 0.2,
   "min": -79.1,
-  "n": 25,
-  "q1": -28.9,
-  "q3": 11.2
+  "n": 26,
+  "q1": -28.1,
+  "q3": 11.1
  },
  "persistence_min": {
   "max": -10.1,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 941,
+  "hotspot_buckets": 949,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 993
+  "unreported_congestion": 1001
  },
  "sampling": {
   "flow_spent_this_month": 405,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 83,
+  "incidents_spent_this_month": 84,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -182,13 +182,6 @@
    "seg": "30.142,-97.568"
   },
   {
-   "from": "S Interstate 35",
-   "hour_of_week": 60,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.195,-97.767"
-  },
-  {
    "from": "S Farm to Market 973 Rd",
    "hour_of_week": 60,
    "n": 2,
@@ -215,17 +208,24 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.368,-97.611"
+  },
+  {
+   "from": "Genome Dr",
+   "hour_of_week": 61,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.349,-97.563"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 74.4,
-  "tomtom": 97.6
+  "dispatch": 74.7,
+  "tomtom": 97.3
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 90,
-  "neither": 67,
+  "n": 91,
+  "neither": 68,
   "tomtom_only": 23
  }
 }
