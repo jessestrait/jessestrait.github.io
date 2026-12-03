@@ -1,7 +1,7 @@
 {
  "caveats": [
   "Dispatch published_date is when APD published, not when it happened.",
-  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 112, q3 118 min over 43 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
+  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 113, q3 119 min over 44 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
   "Clearance resolution equals the poll interval; shorter incidents are invisible.",
   "Incident Details is sampled every 5 minutes during weekday rush hours and every 45 minutes otherwise, to stay inside TomTom's 2,500/month allowance. The onset figure is therefore weighted toward rush hour: it is closer to 'how long a rush-hour incident takes to become a jam' than to a figure for all hours equally. Off-peak episodes shorter than 45 minutes can be missed entirely.",
   "Statistics from matched pairs are subject to the matcher's own tolerances; the unmatched rate is reported beside them for that reason.",
@@ -9,23 +9,23 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 60,
-  "dispatch_only": 45,
+  "dispatch": 61,
+  "dispatch_only": 46,
   "here": 0,
   "here_matched": 0,
-  "matched": 23,
-  "tomtom": 803,
-  "tomtom_only": 776
+  "matched": 25,
+  "tomtom": 853,
+  "tomtom_only": 825
  },
  "date": "2026-12-03",
  "dispatch_life_capped": true,
  "dispatch_record_life_min": {
   "max": 119.7,
-  "median": 116.2,
+  "median": 116.4,
   "min": 16.3,
-  "n": 43,
-  "q1": 112.4,
-  "q3": 118.3
+  "n": 44,
+  "q1": 113.1,
+  "q3": 118.6
  },
  "here_onset_offset_min": {
   "n": 0
@@ -38,18 +38,18 @@
   },
   "dispatch_surface": {
    "matched": 10,
-   "n": 50,
-   "pct": 20.0
+   "n": 51,
+   "pct": 19.6
   },
   "tomtom_highway": {
-   "matched": 21,
-   "n": 417,
+   "matched": 22,
+   "n": 443,
    "pct": 5.0
   },
   "tomtom_surface": {
    "matched": 6,
-   "n": 386,
-   "pct": 1.6
+   "n": 410,
+   "pct": 1.5
   }
  },
  "matcher": {
@@ -60,19 +60,19 @@
  },
  "onset_offset_min": {
   "max": 71.4,
-  "median": 13.3,
+  "median": 15.2,
   "min": -37.5,
-  "n": 23,
-  "q1": -8.7,
-  "q3": 36.3
+  "n": 25,
+  "q1": -5.8,
+  "q3": 34.6
  },
  "persistence_min": {
   "max": -5.1,
-  "median": -51.0,
+  "median": -56.1,
   "min": -117.3,
-  "n": 11,
-  "q1": -91.7,
-  "q3": -15.1,
+  "n": 12,
+  "q1": -87.9,
+  "q3": -20.3,
   "unreliable": "dispatch records are capped, so their end is administrative rather than a clearance"
  },
  "poll_interval_min": 5.0,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 698,
+  "hotspot_buckets": 745,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 759
+  "unreported_congestion": 808
  },
  "sampling": {
-  "flow_spent_this_month": 522,
+  "flow_spent_this_month": 531,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 104,
+  "incidents_spent_this_month": 105,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -117,13 +117,6 @@
    "n": 4,
    "roadworks": false,
    "seg": "30.480,-97.674"
-  },
-  {
-   "from": "E Martin Luther King Junior Blvd / FM 969 Rd",
-   "hour_of_week": 93,
-   "n": 3,
-   "roadworks": false,
-   "seg": "30.302,-97.660"
   },
   {
    "from": "Far West Blvd (TX-1)",
@@ -145,13 +138,6 @@
    "n": 3,
    "roadworks": false,
    "seg": "30.407,-97.719"
-  },
-  {
-   "from": "Winsted Ln",
-   "hour_of_week": 93,
-   "n": 3,
-   "roadworks": false,
-   "seg": "30.278,-97.769"
   },
   {
    "from": "Buenos Aires Pkwy",
@@ -189,6 +175,13 @@
    "seg": "30.219,-97.744"
   },
   {
+   "from": "E Martin Luther King Junior Blvd / FM 969 Rd",
+   "hour_of_week": 93,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.302,-97.660"
+  },
+  {
    "from": "Anderson Mill Rd",
    "hour_of_week": 93,
    "n": 2,
@@ -215,17 +208,24 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.406,-97.722"
+  },
+  {
+   "from": "E 12th St (Airport Blvd)",
+   "hour_of_week": 93,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.282,-97.703"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 75.0,
-  "tomtom": 96.6
+  "dispatch": 75.4,
+  "tomtom": 96.7
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 60,
-  "neither": 45,
+  "n": 61,
+  "neither": 46,
   "tomtom_only": 15
  }
 }
