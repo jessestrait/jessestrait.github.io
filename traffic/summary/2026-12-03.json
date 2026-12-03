@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 63,
+  "dispatch": 64,
   "dispatch_only": 46,
   "here": 0,
   "here_matched": 0,
-  "matched": 31,
-  "tomtom": 1031,
-  "tomtom_only": 996
+  "matched": 32,
+  "tomtom": 1083,
+  "tomtom_only": 1045
  },
  "date": "2026-12-03",
  "dispatch_life_capped": true,
@@ -37,19 +37,19 @@
    "pct": 50.0
   },
   "dispatch_surface": {
-   "matched": 12,
-   "n": 53,
-   "pct": 22.6
+   "matched": 13,
+   "n": 54,
+   "pct": 24.1
   },
   "tomtom_highway": {
-   "matched": 25,
-   "n": 536,
-   "pct": 4.7
+   "matched": 28,
+   "n": 564,
+   "pct": 5.0
   },
   "tomtom_surface": {
    "matched": 10,
-   "n": 495,
-   "pct": 2.0
+   "n": 519,
+   "pct": 1.9
   }
  },
  "matcher": {
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 71.4,
-  "median": 17.1,
+  "median": 16.1,
   "min": -37.5,
-  "n": 31,
-  "q1": -8.7,
-  "q3": 36.3
+  "n": 32,
+  "q1": -7.3,
+  "q3": 36.1
  },
  "persistence_min": {
   "max": 30.6,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 896,
+  "hotspot_buckets": 939,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 979
+  "unreported_congestion": 1028
  },
  "sampling": {
-  "flow_spent_this_month": 531,
+  "flow_spent_this_month": 540,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 108,
+  "incidents_spent_this_month": 109,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -140,11 +140,32 @@
    "seg": "30.480,-97.674"
   },
   {
+   "from": "Braker Ln (I-35)",
+   "hour_of_week": 94,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.358,-97.688"
+  },
+  {
    "from": "N Lamar Blvd",
    "hour_of_week": 94,
    "n": 3,
    "roadworks": false,
    "seg": "30.267,-97.755"
+  },
+  {
+   "from": "Genome Dr",
+   "hour_of_week": 94,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.349,-97.563"
+  },
+  {
+   "from": "Fairfield Dr (Research Blvd)",
+   "hour_of_week": 94,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.372,-97.724"
   },
   {
    "from": "Buenos Aires Pkwy",
@@ -175,6 +196,13 @@
    "seg": "30.502,-97.682"
   },
   {
+   "from": "TX-71/Ben White Blvd/Exit 230 (I-35)",
+   "hour_of_week": 92,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.209,-97.756"
+  },
+  {
    "from": "Austin",
    "hour_of_week": 92,
    "n": 2,
@@ -187,45 +215,17 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.302,-97.660"
-  },
-  {
-   "from": "Anderson Mill Rd",
-   "hour_of_week": 93,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.453,-97.771"
-  },
-  {
-   "from": "N Interstate 35",
-   "hour_of_week": 93,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.273,-97.732"
-  },
-  {
-   "from": "W Ben White Blvd",
-   "hour_of_week": 93,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.223,-97.764"
-  },
-  {
-   "from": "Domain Dr",
-   "hour_of_week": 93,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.406,-97.722"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 73.0,
-  "tomtom": 96.6
+  "dispatch": 71.9,
+  "tomtom": 96.5
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 63,
+  "n": 64,
   "neither": 46,
-  "tomtom_only": 17
+  "tomtom_only": 18
  }
 }
