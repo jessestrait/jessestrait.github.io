@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 72,
-  "dispatch_only": 47,
+  "dispatch": 74,
+  "dispatch_only": 48,
   "here": 0,
   "here_matched": 0,
-  "matched": 43,
-  "tomtom": 1375,
-  "tomtom_only": 1322
+  "matched": 47,
+  "tomtom": 1447,
+  "tomtom_only": 1390
  },
  "date": "2026-12-03",
  "dispatch_life_capped": true,
@@ -32,24 +32,24 @@
  },
  "match_rate": {
   "dispatch_highway": {
-   "matched": 7,
-   "n": 12,
-   "pct": 58.3
+   "matched": 8,
+   "n": 13,
+   "pct": 61.5
   },
   "dispatch_surface": {
    "matched": 18,
-   "n": 60,
-   "pct": 30.0
+   "n": 61,
+   "pct": 29.5
   },
   "tomtom_highway": {
-   "matched": 36,
-   "n": 723,
-   "pct": 5.0
+   "matched": 37,
+   "n": 756,
+   "pct": 4.9
   },
   "tomtom_surface": {
-   "matched": 17,
-   "n": 652,
-   "pct": 2.6
+   "matched": 20,
+   "n": 691,
+   "pct": 2.9
   }
  },
  "matcher": {
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 85.6,
-  "median": 13.9,
+  "median": 14.9,
   "min": -66.2,
-  "n": 43,
-  "q1": -9.2,
-  "q3": 35.7
+  "n": 47,
+  "q1": -8.7,
+  "q3": 36.3
  },
  "persistence_min": {
   "max": 30.6,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 1171,
+  "hotspot_buckets": 1241,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 1303
+  "unreported_congestion": 1371
  },
  "sampling": {
   "flow_spent_this_month": 549,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 114,
+  "incidents_spent_this_month": 115,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -112,13 +112,6 @@
  },
  "structural_hotspots": [
   {
-   "from": "Braker Ln (I-35)",
-   "hour_of_week": 94,
-   "n": 5,
-   "roadworks": false,
-   "seg": "30.358,-97.688"
-  },
-  {
    "from": "W Louis Henna Blvd",
    "hour_of_week": 93,
    "n": 4,
@@ -126,18 +119,18 @@
    "seg": "30.480,-97.674"
   },
   {
+   "from": "Braker Ln (I-35)",
+   "hour_of_week": 94,
+   "n": 4,
+   "roadworks": false,
+   "seg": "30.358,-97.688"
+  },
+  {
    "from": "N Lamar Blvd",
    "hour_of_week": 94,
    "n": 4,
    "roadworks": false,
    "seg": "30.267,-97.755"
-  },
-  {
-   "from": "Genome Dr",
-   "hour_of_week": 94,
-   "n": 4,
-   "roadworks": false,
-   "seg": "30.349,-97.563"
   },
   {
    "from": "Fairfield Dr (Research Blvd)",
@@ -166,6 +159,13 @@
    "n": 3,
    "roadworks": false,
    "seg": "30.496,-97.775"
+  },
+  {
+   "from": "Genome Dr",
+   "hour_of_week": 94,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.349,-97.563"
   },
   {
    "from": "W 15th St (N Lamar Blvd)",
@@ -218,14 +218,14 @@
   }
  ],
  "unmatched_pct": {
-  "dispatch": 65.3,
+  "dispatch": 64.9,
   "tomtom": 96.1
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 72,
-  "neither": 47,
-  "tomtom_only": 25
+  "n": 74,
+  "neither": 48,
+  "tomtom_only": 26
  }
 }
