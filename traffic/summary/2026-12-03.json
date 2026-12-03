@@ -1,7 +1,7 @@
 {
  "caveats": [
   "Dispatch published_date is when APD published, not when it happened.",
-  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 112, q3 118 min over 42 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
+  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 112, q3 118 min over 43 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
   "Clearance resolution equals the poll interval; shorter incidents are invisible.",
   "Incident Details is sampled every 5 minutes during weekday rush hours and every 45 minutes otherwise, to stay inside TomTom's 2,500/month allowance. The onset figure is therefore weighted toward rush hour: it is closer to 'how long a rush-hour incident takes to become a jam' than to a figure for all hours equally. Off-peak episodes shorter than 45 minutes can be missed entirely.",
   "Statistics from matched pairs are subject to the matcher's own tolerances; the unmatched rate is reported beside them for that reason.",
@@ -9,23 +9,23 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 59,
-  "dispatch_only": 44,
+  "dispatch": 60,
+  "dispatch_only": 45,
   "here": 0,
   "here_matched": 0,
   "matched": 23,
-  "tomtom": 735,
-  "tomtom_only": 708
+  "tomtom": 803,
+  "tomtom_only": 776
  },
  "date": "2026-12-03",
  "dispatch_life_capped": true,
  "dispatch_record_life_min": {
   "max": 119.7,
-  "median": 116.4,
+  "median": 116.2,
   "min": 16.3,
-  "n": 42,
-  "q1": 112.1,
-  "q3": 118.4
+  "n": 43,
+  "q1": 112.4,
+  "q3": 118.3
  },
  "here_onset_offset_min": {
   "n": 0
@@ -38,18 +38,18 @@
   },
   "dispatch_surface": {
    "matched": 10,
-   "n": 49,
-   "pct": 20.4
+   "n": 50,
+   "pct": 20.0
   },
   "tomtom_highway": {
    "matched": 21,
-   "n": 378,
-   "pct": 5.6
+   "n": 417,
+   "pct": 5.0
   },
   "tomtom_surface": {
    "matched": 6,
-   "n": 357,
-   "pct": 1.7
+   "n": 386,
+   "pct": 1.6
   }
  },
  "matcher": {
@@ -68,11 +68,11 @@
  },
  "persistence_min": {
   "max": -5.1,
-  "median": -53.5,
+  "median": -51.0,
   "min": -117.3,
-  "n": 10,
-  "q1": -93.0,
-  "q3": -13.9,
+  "n": 11,
+  "q1": -91.7,
+  "q3": -15.1,
   "unreliable": "dispatch records are capped, so their end is administrative rather than a clearance"
  },
  "poll_interval_min": 5.0,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 634,
+  "hotspot_buckets": 698,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 691
+  "unreported_congestion": 759
  },
  "sampling": {
   "flow_spent_this_month": 522,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 103,
+  "incidents_spent_this_month": 104,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -111,6 +111,13 @@
   "this_poll": "rush"
  },
  "structural_hotspots": [
+  {
+   "from": "W Louis Henna Blvd",
+   "hour_of_week": 93,
+   "n": 4,
+   "roadworks": false,
+   "seg": "30.480,-97.674"
+  },
   {
    "from": "E Martin Luther King Junior Blvd / FM 969 Rd",
    "hour_of_week": 93,
@@ -138,13 +145,6 @@
    "n": 3,
    "roadworks": false,
    "seg": "30.407,-97.719"
-  },
-  {
-   "from": "W Louis Henna Blvd",
-   "hour_of_week": 93,
-   "n": 3,
-   "roadworks": false,
-   "seg": "30.480,-97.674"
   },
   {
    "from": "Winsted Ln",
@@ -218,14 +218,14 @@
   }
  ],
  "unmatched_pct": {
-  "dispatch": 74.6,
-  "tomtom": 96.3
+  "dispatch": 75.0,
+  "tomtom": 96.6
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 59,
-  "neither": 44,
+  "n": 60,
+  "neither": 45,
   "tomtom_only": 15
  }
 }
