@@ -9,22 +9,22 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 39,
+  "dispatch": 40,
   "dispatch_only": 33,
   "here": 0,
   "here_matched": 0,
-  "matched": 7,
+  "matched": 8,
   "tomtom": 168,
-  "tomtom_only": 161
+  "tomtom_only": 160
  },
  "date": "2026-12-03",
  "dispatch_life_capped": false,
  "dispatch_record_life_min": {
   "max": 119.5,
-  "median": 111.8,
+  "median": 112.4,
   "min": 16.3,
-  "n": 20,
-  "q1": 77.5,
+  "n": 21,
+  "q1": 84.3,
   "q3": 117.2
  },
  "here_onset_offset_min": {
@@ -37,14 +37,14 @@
    "pct": 40.0
   },
   "dispatch_surface": {
-   "matched": 4,
-   "n": 34,
-   "pct": 11.8
+   "matched": 5,
+   "n": 35,
+   "pct": 14.3
   },
   "tomtom_highway": {
-   "matched": 5,
+   "matched": 6,
    "n": 66,
-   "pct": 7.6
+   "pct": 9.1
   },
   "tomtom_surface": {
    "matched": 2,
@@ -60,19 +60,19 @@
  },
  "onset_offset_min": {
   "max": 71.4,
-  "median": 15.2,
+  "median": 10.4,
   "min": -37.5,
-  "n": 7,
-  "q1": 2.8,
-  "q3": 32.9
+  "n": 8,
+  "q1": -5.8,
+  "q3": 30.6
  },
  "persistence_min": {
   "max": -10.1,
-  "median": -15.1,
-  "min": -61.1,
-  "n": 3,
-  "q1": -61.1,
-  "q3": -10.1
+  "median": -38.1,
+  "min": -96.9,
+  "n": 4,
+  "q1": -88.0,
+  "q3": -11.4
  },
  "poll_interval_min": 5.0,
  "probe_agreement": {
@@ -89,13 +89,13 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 139,
+  "hotspot_buckets": 138,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 145
+  "unreported_congestion": 144
  },
  "sampling": {
-  "flow_spent_this_month": 459,
+  "flow_spent_this_month": 468,
   "incident_budget": 2500,
   "incidents_spent_this_month": 87,
   "off_peak_min": 45,
@@ -217,14 +217,14 @@
   }
  ],
  "unmatched_pct": {
-  "dispatch": 84.6,
-  "tomtom": 95.8
+  "dispatch": 82.5,
+  "tomtom": 95.2
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 39,
+  "n": 40,
   "neither": 33,
-  "tomtom_only": 6
+  "tomtom_only": 7
  }
 }
