@@ -14,8 +14,8 @@
   "here": 0,
   "here_matched": 0,
   "matched": 16,
-  "tomtom": 369,
-  "tomtom_only": 353
+  "tomtom": 399,
+  "tomtom_only": 383
  },
  "date": "2026-12-03",
  "dispatch_life_capped": true,
@@ -43,12 +43,12 @@
   },
   "tomtom_highway": {
    "matched": 14,
-   "n": 177,
-   "pct": 7.9
+   "n": 190,
+   "pct": 7.4
   },
   "tomtom_surface": {
    "matched": 2,
-   "n": 192,
+   "n": 209,
    "pct": 1.0
   }
  },
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 323,
+  "hotspot_buckets": 352,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 336
+  "unreported_congestion": 366
  },
  "sampling": {
   "flow_spent_this_month": 504,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 93,
+  "incidents_spent_this_month": 94,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -154,18 +154,25 @@
    "seg": "30.273,-97.732"
   },
   {
-   "from": "E Riverside Dr (E Ben White Blvd/TX-71)",
-   "hour_of_week": 93,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.222,-97.677"
-  },
-  {
    "from": "Domain Dr",
    "hour_of_week": 93,
    "n": 2,
    "roadworks": false,
    "seg": "30.406,-97.722"
+  },
+  {
+   "from": "Independence Loop",
+   "hour_of_week": 93,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.175,-97.814"
+  },
+  {
+   "from": "Austin-Bergstrom International Airport (Presidential Blvd)",
+   "hour_of_week": 93,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.211,-97.660"
   },
   {
    "from": "Adage Dr / Epiphany Ln",
@@ -208,18 +215,11 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.475,-97.794"
-  },
-  {
-   "from": "Duval Rd (Burnet Rd)",
-   "hour_of_week": 64,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.404,-97.717"
   }
  ],
  "unmatched_pct": {
   "dispatch": 78.7,
-  "tomtom": 95.7
+  "tomtom": 96.0
  },
  "witnesses": {
   "both": 0,
