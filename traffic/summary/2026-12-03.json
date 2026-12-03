@@ -1,7 +1,7 @@
 {
  "caveats": [
   "Dispatch published_date is when APD published, not when it happened.",
-  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 115, q3 119 min over 47 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
+  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 115, q3 119 min over 48 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
   "Clearance resolution equals the poll interval; shorter incidents are invisible.",
   "Incident Details is sampled every 5 minutes during weekday rush hours and every 45 minutes otherwise, to stay inside TomTom's 2,500/month allowance. The onset figure is therefore weighted toward rush hour: it is closer to 'how long a rush-hour incident takes to become a jam' than to a figure for all hours equally. Off-peak episodes shorter than 45 minutes can be missed entirely.",
   "Statistics from matched pairs are subject to the matcher's own tolerances; the unmatched rate is reported beside them for that reason.",
@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 75,
-  "dispatch_only": 48,
+  "dispatch": 77,
+  "dispatch_only": 50,
   "here": 0,
   "here_matched": 0,
-  "matched": 50,
-  "tomtom": 1556,
-  "tomtom_only": 1495
+  "matched": 52,
+  "tomtom": 1636,
+  "tomtom_only": 1573
  },
  "date": "2026-12-03",
  "dispatch_life_capped": true,
@@ -23,9 +23,9 @@
   "max": 119.8,
   "median": 116.2,
   "min": 16.3,
-  "n": 47,
+  "n": 48,
   "q1": 115.2,
-  "q3": 118.7
+  "q3": 118.6
  },
  "here_onset_offset_min": {
   "n": 0
@@ -38,17 +38,17 @@
   },
   "dispatch_surface": {
    "matched": 19,
-   "n": 62,
-   "pct": 30.6
+   "n": 64,
+   "pct": 29.7
   },
   "tomtom_highway": {
-   "matched": 40,
-   "n": 819,
-   "pct": 4.9
+   "matched": 41,
+   "n": 860,
+   "pct": 4.8
   },
   "tomtom_surface": {
-   "matched": 21,
-   "n": 737,
+   "matched": 22,
+   "n": 776,
    "pct": 2.8
   }
  },
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 85.6,
-  "median": 14.4,
+  "median": 15.1,
   "min": -66.2,
-  "n": 50,
-  "q1": -9.6,
-  "q3": 35.9
+  "n": 52,
+  "q1": -9.1,
+  "q3": 36.1
  },
  "persistence_min": {
   "max": 30.6,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 1339,
+  "hotspot_buckets": 1403,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 1476
+  "unreported_congestion": 1554
  },
  "sampling": {
-  "flow_spent_this_month": 549,
+  "flow_spent_this_month": 558,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 116,
+  "incidents_spent_this_month": 117,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -131,6 +131,13 @@
    "n": 4,
    "roadworks": false,
    "seg": "30.372,-97.724"
+  },
+  {
+   "from": "FM-620 (W Parmer Ln/FM-734)",
+   "hour_of_week": 93,
+   "n": 4,
+   "roadworks": false,
+   "seg": "30.496,-97.774"
   },
   {
    "from": "Far West Blvd (TX-1)",
@@ -196,13 +203,6 @@
    "seg": "30.496,-97.613"
   },
   {
-   "from": "FM-620 (W Parmer Ln/FM-734)",
-   "hour_of_week": 93,
-   "n": 3,
-   "roadworks": false,
-   "seg": "30.496,-97.774"
-  },
-  {
    "from": "Buenos Aires Pkwy",
    "hour_of_week": 15,
    "n": 3,
@@ -218,14 +218,14 @@
   }
  ],
  "unmatched_pct": {
-  "dispatch": 64.0,
+  "dispatch": 64.9,
   "tomtom": 96.1
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 75,
-  "neither": 48,
+  "n": 77,
+  "neither": 50,
   "tomtom_only": 27
  }
 }
