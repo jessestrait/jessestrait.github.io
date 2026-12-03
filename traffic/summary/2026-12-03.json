@@ -13,9 +13,9 @@
   "dispatch_only": 36,
   "here": 0,
   "here_matched": 0,
-  "matched": 13,
-  "tomtom": 253,
-  "tomtom_only": 240
+  "matched": 14,
+  "tomtom": 283,
+  "tomtom_only": 269
  },
  "date": "2026-12-03",
  "dispatch_life_capped": true,
@@ -42,14 +42,14 @@
    "pct": 17.9
   },
   "tomtom_highway": {
-   "matched": 11,
-   "n": 116,
-   "pct": 9.5
+   "matched": 12,
+   "n": 128,
+   "pct": 9.4
   },
   "tomtom_surface": {
    "matched": 2,
-   "n": 137,
-   "pct": 1.5
+   "n": 155,
+   "pct": 1.3
   }
  },
  "matcher": {
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 71.4,
-  "median": 23.6,
+  "median": 19.4,
   "min": -37.5,
-  "n": 13,
-  "q1": -2.9,
-  "q3": 38.6
+  "n": 14,
+  "q1": -0.1,
+  "q3": 37.4
  },
  "persistence_min": {
   "max": -10.1,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 215,
+  "hotspot_buckets": 243,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 223
+  "unreported_congestion": 252
  },
  "sampling": {
   "flow_spent_this_month": 495,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 89,
+  "incidents_spent_this_month": 90,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -124,6 +124,13 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.273,-97.753"
+  },
+  {
+   "from": "Austin",
+   "hour_of_week": 92,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.219,-97.744"
   },
   {
    "from": "Adage Dr / Epiphany Ln",
@@ -154,11 +161,11 @@
    "seg": "30.148,-97.704"
   },
   {
-   "from": "San Marino Dr",
-   "hour_of_week": 92,
+   "from": "Round Rock-Georgetown",
+   "hour_of_week": 93,
    "n": 2,
    "roadworks": false,
-   "seg": "30.219,-97.744"
+   "seg": "30.453,-97.771"
   },
   {
    "from": "Wilson Parke Ave",
@@ -208,18 +215,11 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.280,-97.750"
-  },
-  {
-   "from": "Colorado Sand Dr",
-   "hour_of_week": 60,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.471,-97.590"
   }
  ],
  "unmatched_pct": {
   "dispatch": 78.3,
-  "tomtom": 94.9
+  "tomtom": 95.1
  },
  "witnesses": {
   "both": 0,
