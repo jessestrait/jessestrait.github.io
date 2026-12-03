@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 37,
+  "dispatch": 39,
   "dispatch_only": 33,
   "here": 0,
   "here_matched": 0,
-  "matched": 5,
-  "tomtom": 152,
-  "tomtom_only": 147
+  "matched": 7,
+  "tomtom": 168,
+  "tomtom_only": 161
  },
  "date": "2026-12-03",
  "dispatch_life_capped": false,
@@ -32,24 +32,24 @@
  },
  "match_rate": {
   "dispatch_highway": {
-   "matched": 1,
-   "n": 4,
-   "pct": 25.0
+   "matched": 2,
+   "n": 5,
+   "pct": 40.0
   },
   "dispatch_surface": {
-   "matched": 3,
-   "n": 33,
-   "pct": 9.1
+   "matched": 4,
+   "n": 34,
+   "pct": 11.8
   },
   "tomtom_highway": {
-   "matched": 4,
-   "n": 55,
-   "pct": 7.3
+   "matched": 5,
+   "n": 66,
+   "pct": 7.6
   },
   "tomtom_surface": {
-   "matched": 1,
-   "n": 97,
-   "pct": 1.0
+   "matched": 2,
+   "n": 102,
+   "pct": 2.0
   }
  },
  "matcher": {
@@ -61,16 +61,16 @@
  "onset_offset_min": {
   "max": 71.4,
   "median": 15.2,
-  "min": 2.8,
-  "n": 5,
-  "q1": 4.2,
-  "q3": 52.2
+  "min": -37.5,
+  "n": 7,
+  "q1": 2.8,
+  "q3": 32.9
  },
  "persistence_min": {
   "max": -10.1,
-  "median": -35.6,
+  "median": -15.1,
   "min": -61.1,
-  "n": 2,
+  "n": 3,
   "q1": -61.1,
   "q3": -10.1
  },
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 125,
+  "hotspot_buckets": 139,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 131
+  "unreported_congestion": 145
  },
  "sampling": {
   "flow_spent_this_month": 459,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 86,
+  "incidents_spent_this_month": 87,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -217,14 +217,14 @@
   }
  ],
  "unmatched_pct": {
-  "dispatch": 89.2,
-  "tomtom": 96.7
+  "dispatch": 84.6,
+  "tomtom": 95.8
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 37,
+  "n": 39,
   "neither": 33,
-  "tomtom_only": 4
+  "tomtom_only": 6
  }
 }
