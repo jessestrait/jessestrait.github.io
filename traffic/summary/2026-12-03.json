@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 64,
+  "dispatch": 66,
   "dispatch_only": 46,
   "here": 0,
   "here_matched": 0,
-  "matched": 32,
-  "tomtom": 1083,
-  "tomtom_only": 1045
+  "matched": 34,
+  "tomtom": 1149,
+  "tomtom_only": 1107
  },
  "date": "2026-12-03",
  "dispatch_life_capped": true,
@@ -32,24 +32,24 @@
  },
  "match_rate": {
   "dispatch_highway": {
-   "matched": 5,
-   "n": 10,
-   "pct": 50.0
+   "matched": 6,
+   "n": 11,
+   "pct": 54.5
   },
   "dispatch_surface": {
-   "matched": 13,
-   "n": 54,
-   "pct": 24.1
+   "matched": 14,
+   "n": 55,
+   "pct": 25.5
   },
   "tomtom_highway": {
-   "matched": 28,
-   "n": 564,
+   "matched": 30,
+   "n": 596,
    "pct": 5.0
   },
   "tomtom_surface": {
-   "matched": 10,
-   "n": 519,
-   "pct": 1.9
+   "matched": 12,
+   "n": 553,
+   "pct": 2.2
   }
  },
  "matcher": {
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 71.4,
-  "median": 16.1,
+  "median": 14.2,
   "min": -37.5,
-  "n": 32,
-  "q1": -7.3,
-  "q3": 36.1
+  "n": 34,
+  "q1": -8.8,
+  "q3": 35.9
  },
  "persistence_min": {
   "max": 30.6,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 939,
+  "hotspot_buckets": 987,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 1028
+  "unreported_congestion": 1090
  },
  "sampling": {
   "flow_spent_this_month": 540,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 109,
+  "incidents_spent_this_month": 110,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -111,6 +111,13 @@
   "this_poll": "rush"
  },
  "structural_hotspots": [
+  {
+   "from": "Braker Ln (I-35)",
+   "hour_of_week": 94,
+   "n": 4,
+   "roadworks": false,
+   "seg": "30.358,-97.688"
+  },
   {
    "from": "Far West Blvd (TX-1)",
    "hour_of_week": 93,
@@ -140,11 +147,11 @@
    "seg": "30.480,-97.674"
   },
   {
-   "from": "Braker Ln (I-35)",
-   "hour_of_week": 94,
+   "from": "N Interstate 35",
+   "hour_of_week": 93,
    "n": 3,
    "roadworks": false,
-   "seg": "30.358,-97.688"
+   "seg": "30.415,-97.673"
   },
   {
    "from": "N Lamar Blvd",
@@ -196,13 +203,6 @@
    "seg": "30.502,-97.682"
   },
   {
-   "from": "TX-71/Ben White Blvd/Exit 230 (I-35)",
-   "hour_of_week": 92,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.209,-97.756"
-  },
-  {
    "from": "Austin",
    "hour_of_week": 92,
    "n": 2,
@@ -218,14 +218,14 @@
   }
  ],
  "unmatched_pct": {
-  "dispatch": 71.9,
-  "tomtom": 96.5
+  "dispatch": 69.7,
+  "tomtom": 96.3
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 64,
+  "n": 66,
   "neither": 46,
-  "tomtom_only": 18
+  "tomtom_only": 20
  }
 }
