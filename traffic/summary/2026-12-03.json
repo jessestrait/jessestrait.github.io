@@ -1,7 +1,7 @@
 {
  "caveats": [
   "Dispatch published_date is when APD published, not when it happened.",
-  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 115, q3 118 min over 52 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
+  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 115, q3 118 min over 54 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
   "Clearance resolution equals the poll interval; shorter incidents are invisible.",
   "Incident Details is sampled every 5 minutes during weekday rush hours and every 45 minutes otherwise, to stay inside TomTom's 2,500/month allowance. The onset figure is therefore weighted toward rush hour: it is closer to 'how long a rush-hour incident takes to become a jam' than to a figure for all hours equally. Off-peak episodes shorter than 45 minutes can be missed entirely.",
   "Statistics from matched pairs are subject to the matcher's own tolerances; the unmatched rate is reported beside them for that reason.",
@@ -13,19 +13,19 @@
   "dispatch_only": 50,
   "here": 0,
   "here_matched": 0,
-  "matched": 59,
-  "tomtom": 1793,
-  "tomtom_only": 1723
+  "matched": 60,
+  "tomtom": 1843,
+  "tomtom_only": 1771
  },
  "date": "2026-12-03",
  "dispatch_life_capped": true,
  "dispatch_record_life_min": {
   "max": 119.8,
-  "median": 116.6,
+  "median": 116.4,
   "min": 16.3,
-  "n": 52,
+  "n": 54,
   "q1": 115.2,
-  "q3": 118.3
+  "q3": 118.2
  },
  "here_onset_offset_min": {
   "n": 0
@@ -43,13 +43,13 @@
   },
   "tomtom_highway": {
    "matched": 47,
-   "n": 946,
-   "pct": 5.0
+   "n": 975,
+   "pct": 4.8
   },
   "tomtom_surface": {
-   "matched": 23,
-   "n": 847,
-   "pct": 2.7
+   "matched": 25,
+   "n": 868,
+   "pct": 2.9
   }
  },
  "matcher": {
@@ -60,19 +60,19 @@
  },
  "onset_offset_min": {
   "max": 85.6,
-  "median": 13.9,
+  "median": 14.4,
   "min": -66.2,
-  "n": 59,
-  "q1": -12.1,
-  "q3": 35.2
+  "n": 60,
+  "q1": -11.9,
+  "q3": 34.6
  },
  "persistence_min": {
   "max": 30.6,
   "median": -51.0,
   "min": -117.3,
-  "n": 19,
-  "q1": -76.8,
-  "q3": -10.1,
+  "n": 21,
+  "q1": -81.9,
+  "q3": -7.6,
   "unreliable": "dispatch records are capped, so their end is administrative rather than a clearance"
  },
  "poll_interval_min": 5.0,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 1518,
+  "hotspot_buckets": 1558,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 1704
+  "unreported_congestion": 1752
  },
  "sampling": {
-  "flow_spent_this_month": 558,
+  "flow_spent_this_month": 567,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 120,
+  "incidents_spent_this_month": 121,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -114,7 +114,7 @@
   {
    "from": "Braker Ln (I-35)",
    "hour_of_week": 94,
-   "n": 5,
+   "n": 4,
    "roadworks": false,
    "seg": "30.358,-97.688"
   },
@@ -203,18 +203,18 @@
    "seg": "30.496,-97.613"
   },
   {
+   "from": "N Interstate 35",
+   "hour_of_week": 95,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.273,-97.732"
+  },
+  {
    "from": "Metlink Dr",
    "hour_of_week": 95,
    "n": 3,
    "roadworks": false,
    "seg": "30.203,-97.710"
-  },
-  {
-   "from": "Southwest Pkwy (TX-71)",
-   "hour_of_week": 94,
-   "n": 3,
-   "roadworks": false,
-   "seg": "30.265,-97.909"
   }
  ],
  "unmatched_pct": {
