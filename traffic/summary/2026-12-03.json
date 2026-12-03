@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 67,
-  "dispatch_only": 46,
+  "dispatch": 70,
+  "dispatch_only": 47,
   "here": 0,
   "here_matched": 0,
-  "matched": 37,
-  "tomtom": 1281,
-  "tomtom_only": 1235
+  "matched": 41,
+  "tomtom": 1322,
+  "tomtom_only": 1270
  },
  "date": "2026-12-03",
  "dispatch_life_capped": true,
@@ -37,19 +37,19 @@
    "pct": 54.5
   },
   "dispatch_surface": {
-   "matched": 15,
-   "n": 56,
-   "pct": 26.8
+   "matched": 17,
+   "n": 59,
+   "pct": 28.8
   },
   "tomtom_highway": {
-   "matched": 32,
-   "n": 667,
-   "pct": 4.8
+   "matched": 35,
+   "n": 695,
+   "pct": 5.0
   },
   "tomtom_surface": {
-   "matched": 14,
-   "n": 614,
-   "pct": 2.3
+   "matched": 17,
+   "n": 627,
+   "pct": 2.7
   }
  },
  "matcher": {
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 85.6,
-  "median": 15.2,
+  "median": 14.9,
   "min": -37.5,
-  "n": 37,
+  "n": 41,
   "q1": -5.8,
-  "q3": 38.6
+  "q3": 36.0
  },
  "persistence_min": {
   "max": 30.6,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 1087,
+  "hotspot_buckets": 1114,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 1218
+  "unreported_congestion": 1251
  },
  "sampling": {
-  "flow_spent_this_month": 540,
+  "flow_spent_this_month": 549,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 112,
+  "incidents_spent_this_month": 113,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -114,9 +114,16 @@
   {
    "from": "Braker Ln (I-35)",
    "hour_of_week": 94,
-   "n": 4,
+   "n": 5,
    "roadworks": false,
    "seg": "30.358,-97.688"
+  },
+  {
+   "from": "W Louis Henna Blvd",
+   "hour_of_week": 93,
+   "n": 4,
+   "roadworks": false,
+   "seg": "30.480,-97.674"
   },
   {
    "from": "N Lamar Blvd",
@@ -154,25 +161,18 @@
    "seg": "30.195,-97.767"
   },
   {
-   "from": "Rock Rose Ave",
+   "from": "FM-620 (W Parmer Ln/FM-734)",
    "hour_of_week": 93,
    "n": 3,
    "roadworks": false,
-   "seg": "30.407,-97.719"
+   "seg": "30.496,-97.775"
   },
   {
-   "from": "W Louis Henna Blvd",
-   "hour_of_week": 93,
+   "from": "W 15th St (N Lamar Blvd)",
+   "hour_of_week": 94,
    "n": 3,
    "roadworks": false,
-   "seg": "30.480,-97.674"
-  },
-  {
-   "from": "Winsted Ln",
-   "hour_of_week": 93,
-   "n": 3,
-   "roadworks": false,
-   "seg": "30.278,-97.769"
+   "seg": "30.274,-97.753"
   },
   {
    "from": "Christina Garza Dr",
@@ -218,14 +218,14 @@
   }
  ],
  "unmatched_pct": {
-  "dispatch": 68.7,
-  "tomtom": 96.4
+  "dispatch": 67.1,
+  "tomtom": 96.1
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 67,
-  "neither": 46,
-  "tomtom_only": 21
+  "n": 70,
+  "neither": 47,
+  "tomtom_only": 23
  }
 }
