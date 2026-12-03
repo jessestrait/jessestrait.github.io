@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 58,
+  "dispatch": 59,
   "dispatch_only": 44,
   "here": 0,
   "here_matched": 0,
-  "matched": 21,
-  "tomtom": 690,
-  "tomtom_only": 665
+  "matched": 23,
+  "tomtom": 735,
+  "tomtom_only": 708
  },
  "date": "2026-12-03",
  "dispatch_life_capped": true,
@@ -37,19 +37,19 @@
    "pct": 50.0
   },
   "dispatch_surface": {
-   "matched": 9,
-   "n": 48,
-   "pct": 18.8
+   "matched": 10,
+   "n": 49,
+   "pct": 20.4
   },
   "tomtom_highway": {
-   "matched": 20,
-   "n": 358,
+   "matched": 21,
+   "n": 378,
    "pct": 5.6
   },
   "tomtom_surface": {
-   "matched": 5,
-   "n": 332,
-   "pct": 1.5
+   "matched": 6,
+   "n": 357,
+   "pct": 1.7
   }
  },
  "matcher": {
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 71.4,
-  "median": 15.2,
+  "median": 13.3,
   "min": -37.5,
-  "n": 21,
-  "q1": -0.1,
-  "q3": 38.6
+  "n": 23,
+  "q1": -8.7,
+  "q3": 36.3
  },
  "persistence_min": {
   "max": -5.1,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 592,
+  "hotspot_buckets": 634,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 648
+  "unreported_congestion": 691
  },
  "sampling": {
   "flow_spent_this_month": 522,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 102,
+  "incidents_spent_this_month": 103,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -111,6 +111,13 @@
   "this_poll": "rush"
  },
  "structural_hotspots": [
+  {
+   "from": "E Martin Luther King Junior Blvd / FM 969 Rd",
+   "hour_of_week": 93,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.302,-97.660"
+  },
   {
    "from": "Far West Blvd (TX-1)",
    "hour_of_week": 93,
@@ -145,13 +152,6 @@
    "n": 3,
    "roadworks": false,
    "seg": "30.278,-97.769"
-  },
-  {
-   "from": "FM-620 (W Parmer Ln/FM-734)",
-   "hour_of_week": 93,
-   "n": 3,
-   "roadworks": false,
-   "seg": "30.496,-97.775"
   },
   {
    "from": "Buenos Aires Pkwy",
@@ -189,13 +189,6 @@
    "seg": "30.219,-97.744"
   },
   {
-   "from": "E Martin Luther King Junior Blvd / FM 969 Rd",
-   "hour_of_week": 93,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.302,-97.660"
-  },
-  {
    "from": "Anderson Mill Rd",
    "hour_of_week": 93,
    "n": 2,
@@ -215,17 +208,24 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.223,-97.764"
+  },
+  {
+   "from": "Domain Dr",
+   "hour_of_week": 93,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.406,-97.722"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 75.9,
-  "tomtom": 96.4
+  "dispatch": 74.6,
+  "tomtom": 96.3
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 58,
+  "n": 59,
   "neither": 44,
-  "tomtom_only": 14
+  "tomtom_only": 15
  }
 }
