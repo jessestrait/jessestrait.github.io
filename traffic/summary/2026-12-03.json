@@ -1,7 +1,7 @@
 {
  "caveats": [
   "Dispatch published_date is when APD published, not when it happened.",
-  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 111, q3 118 min over 36 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
+  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 111, q3 118 min over 37 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
   "Clearance resolution equals the poll interval; shorter incidents are invisible.",
   "Incident Details is sampled every 5 minutes during weekday rush hours and every 45 minutes otherwise, to stay inside TomTom's 2,500/month allowance. The onset figure is therefore weighted toward rush hour: it is closer to 'how long a rush-hour incident takes to become a jam' than to a figure for all hours equally. Off-peak episodes shorter than 45 minutes can be missed entirely.",
   "Statistics from matched pairs are subject to the matcher's own tolerances; the unmatched rate is reported beside them for that reason.",
@@ -9,23 +9,23 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 50,
-  "dispatch_only": 40,
+  "dispatch": 51,
+  "dispatch_only": 41,
   "here": 0,
   "here_matched": 0,
   "matched": 17,
-  "tomtom": 463,
-  "tomtom_only": 446
+  "tomtom": 499,
+  "tomtom_only": 482
  },
  "date": "2026-12-03",
  "dispatch_life_capped": true,
  "dispatch_record_life_min": {
   "max": 119.7,
-  "median": 116.4,
+  "median": 116.2,
   "min": 16.3,
-  "n": 36,
-  "q1": 110.8,
-  "q3": 118.3
+  "n": 37,
+  "q1": 110.9,
+  "q3": 118.2
  },
  "here_onset_offset_min": {
   "n": 0
@@ -38,18 +38,18 @@
   },
   "dispatch_surface": {
    "matched": 7,
-   "n": 43,
-   "pct": 16.3
+   "n": 44,
+   "pct": 15.9
   },
   "tomtom_highway": {
    "matched": 15,
-   "n": 233,
-   "pct": 6.4
+   "n": 253,
+   "pct": 5.9
   },
   "tomtom_surface": {
    "matched": 2,
-   "n": 230,
-   "pct": 0.9
+   "n": 246,
+   "pct": 0.8
   }
  },
  "matcher": {
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 406,
+  "hotspot_buckets": 436,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 429
+  "unreported_congestion": 465
  },
  "sampling": {
-  "flow_spent_this_month": 504,
+  "flow_spent_this_month": 513,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 96,
+  "incidents_spent_this_month": 97,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -147,6 +147,13 @@
    "seg": "30.219,-97.744"
   },
   {
+   "from": "E Martin Luther King Junior Blvd / FM 969 Rd",
+   "hour_of_week": 93,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.302,-97.660"
+  },
+  {
    "from": "Anderson Mill Rd",
    "hour_of_week": 93,
    "n": 2,
@@ -166,6 +173,13 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.406,-97.722"
+  },
+  {
+   "from": "Far West Blvd (TX-1)",
+   "hour_of_week": 93,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.367,-97.743"
   },
   {
    "from": "Dessau Rd (E Parmer Ln/FM-734)",
@@ -201,31 +215,17 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.301,-97.759"
-  },
-  {
-   "from": "51st St/Cameron Rd/Exit 237 (I-35)",
-   "hour_of_week": 92,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.325,-97.706"
-  },
-  {
-   "from": "N Interstate 35",
-   "hour_of_week": 93,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.353,-97.691"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 80.0,
-  "tomtom": 96.3
+  "dispatch": 80.4,
+  "tomtom": 96.6
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 50,
-  "neither": 40,
+  "n": 51,
+  "neither": 41,
   "tomtom_only": 10
  }
 }
