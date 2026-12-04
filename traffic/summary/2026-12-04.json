@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 123,
-  "dispatch_only": 84,
+  "dispatch": 124,
+  "dispatch_only": 85,
   "here": 0,
   "here_matched": 0,
-  "matched": 52,
-  "tomtom": 1675,
-  "tomtom_only": 1622
+  "matched": 53,
+  "tomtom": 1726,
+  "tomtom_only": 1672
  },
  "date": "2026-12-04",
  "dispatch_life_capped": true,
@@ -33,8 +33,8 @@
  "match_rate": {
   "dispatch_highway": {
    "matched": 9,
-   "n": 25,
-   "pct": 36.0
+   "n": 26,
+   "pct": 34.6
   },
   "dispatch_surface": {
    "matched": 30,
@@ -43,12 +43,12 @@
   },
   "tomtom_highway": {
    "matched": 35,
-   "n": 913,
-   "pct": 3.8
+   "n": 940,
+   "pct": 3.7
   },
   "tomtom_surface": {
-   "matched": 18,
-   "n": 762,
+   "matched": 19,
+   "n": 786,
    "pct": 2.4
   }
  },
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 88.4,
-  "median": 10.2,
+  "median": 10.6,
   "min": -50.0,
-  "n": 52,
-  "q1": -4.8,
-  "q3": 37.2
+  "n": 53,
+  "q1": -3.5,
+  "q3": 41.4
  },
  "persistence_min": {
   "max": 15.7,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 1478,
+  "hotspot_buckets": 1512,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 1595
+  "unreported_congestion": 1645
  },
  "sampling": {
   "flow_spent_this_month": 783,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 162,
+  "incidents_spent_this_month": 163,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -131,6 +131,13 @@
    "n": 4,
    "roadworks": false,
    "seg": "30.267,-97.755"
+  },
+  {
+   "from": "Christina Garza Dr",
+   "hour_of_week": 118,
+   "n": 4,
+   "roadworks": false,
+   "seg": "30.350,-97.556"
   },
   {
    "from": "Westlake Dr (TX-360 Loop/N Capital of Texas Hwy)",
@@ -175,11 +182,11 @@
    "seg": "30.263,-97.908"
   },
   {
-   "from": "Christina Garza Dr",
+   "from": "W Braker Ln (Burnet Rd)",
    "hour_of_week": 118,
    "n": 3,
    "roadworks": false,
-   "seg": "30.350,-97.556"
+   "seg": "30.375,-97.726"
   },
   {
    "from": "S Interstate 35",
@@ -187,6 +194,13 @@
    "n": 3,
    "roadworks": false,
    "seg": "30.186,-97.773"
+  },
+  {
+   "from": "N Lamar Blvd",
+   "hour_of_week": 118,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.267,-97.755"
   },
   {
    "from": "S Interstate 35",
@@ -201,31 +215,17 @@
    "n": 3,
    "roadworks": false,
    "seg": "30.169,-97.623"
-  },
-  {
-   "from": "N FM 620",
-   "hour_of_week": 95,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.477,-97.765"
-  },
-  {
-   "from": "Decker Ln (FM-969)",
-   "hour_of_week": 95,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.259,-97.614"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 68.3,
-  "tomtom": 96.8
+  "dispatch": 68.5,
+  "tomtom": 96.9
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 123,
-  "neither": 84,
+  "n": 124,
+  "neither": 85,
   "tomtom_only": 39
  }
 }
