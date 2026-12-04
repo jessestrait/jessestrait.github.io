@@ -10,22 +10,22 @@
  ],
  "counts": {
   "dispatch": 27,
-  "dispatch_only": 19,
+  "dispatch_only": 18,
   "here": 0,
   "here_matched": 0,
-  "matched": 8,
-  "tomtom": 393,
-  "tomtom_only": 385
+  "matched": 10,
+  "tomtom": 462,
+  "tomtom_only": 452
  },
  "date": "2026-12-04",
  "dispatch_life_capped": false,
  "dispatch_record_life_min": {
   "max": 119.4,
-  "median": 117.5,
+  "median": 116.8,
   "min": 114.9,
-  "n": 6,
-  "q1": 116.2,
-  "q3": 118.9
+  "n": 8,
+  "q1": 115.5,
+  "q3": 118.6
  },
  "here_onset_offset_min": {
   "n": 0
@@ -37,19 +37,19 @@
    "pct": 25.0
   },
   "dispatch_surface": {
-   "matched": 7,
+   "matched": 8,
    "n": 23,
-   "pct": 30.4
+   "pct": 34.8
   },
   "tomtom_highway": {
    "matched": 6,
-   "n": 216,
-   "pct": 2.8
+   "n": 243,
+   "pct": 2.5
   },
   "tomtom_surface": {
-   "matched": 2,
-   "n": 177,
-   "pct": 1.1
+   "matched": 4,
+   "n": 219,
+   "pct": 1.8
   }
  },
  "matcher": {
@@ -62,12 +62,17 @@
   "max": 52.8,
   "median": 28.8,
   "min": -6.0,
-  "n": 8,
-  "q1": 16.5,
-  "q3": 42.9
+  "n": 10,
+  "q1": 13.6,
+  "q3": 38.4
  },
  "persistence_min": {
-  "n": 0
+  "max": -5.1,
+  "median": -30.7,
+  "min": -40.9,
+  "n": 3,
+  "q1": -40.9,
+  "q3": -5.1
  },
  "poll_interval_min": 5.0,
  "probe_agreement": {
@@ -84,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 362,
+  "hotspot_buckets": 427,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 371
+  "unreported_congestion": 437
  },
  "sampling": {
   "flow_spent_this_month": 585,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 123,
+  "incidents_spent_this_month": 124,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -120,18 +125,25 @@
    "seg": "30.477,-97.765"
   },
   {
-   "from": "W Slaughter Ln (I-35)",
-   "hour_of_week": 94,
+   "from": "Martin Luther King Blvd/19th St/Exit 235 (I-35)",
+   "hour_of_week": 93,
    "n": 2,
    "roadworks": false,
-   "seg": "30.186,-97.773"
+   "seg": "30.257,-97.737"
   },
   {
-   "from": "E Stassney Ln",
+   "from": "Woodward St (I-35)",
+   "hour_of_week": 93,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.173,-97.782"
+  },
+  {
+   "from": "Decker Ln (FM-969)",
    "hour_of_week": 95,
    "n": 2,
    "roadworks": false,
-   "seg": "30.199,-97.765"
+   "seg": "30.259,-97.614"
   },
   {
    "from": "Adage Dr / Epiphany Ln",
@@ -183,20 +195,6 @@
    "seg": "30.492,-97.803"
   },
   {
-   "from": "Ridgeline Blvd (S Lakeline Blvd)",
-   "hour_of_week": 94,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.480,-97.823"
-  },
-  {
-   "from": "Lakeline Blvd (S Bell Blvd/US-183)",
-   "hour_of_week": 95,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.496,-97.812"
-  },
-  {
    "from": "Murfin Rd (FM-620)",
    "hour_of_week": 94,
    "n": 1,
@@ -209,17 +207,24 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.457,-97.822"
+  },
+  {
+   "from": "FM-2769 (Anderson Mill Rd)",
+   "hour_of_week": 95,
+   "n": 1,
+   "roadworks": false,
+   "seg": "30.456,-97.827"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 70.4,
-  "tomtom": 98.0
+  "dispatch": 66.7,
+  "tomtom": 97.8
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
   "n": 27,
-  "neither": 19,
-  "tomtom_only": 8
+  "neither": 18,
+  "tomtom_only": 9
  }
 }
