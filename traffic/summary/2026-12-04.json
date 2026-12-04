@@ -14,8 +14,8 @@
   "here": 0,
   "here_matched": 0,
   "matched": 33,
-  "tomtom": 1092,
-  "tomtom_only": 1058
+  "tomtom": 1150,
+  "tomtom_only": 1115
  },
  "date": "2026-12-04",
  "dispatch_life_capped": true,
@@ -42,14 +42,14 @@
    "pct": 24.7
   },
   "tomtom_highway": {
-   "matched": 24,
-   "n": 611,
+   "matched": 25,
+   "n": 638,
    "pct": 3.9
   },
   "tomtom_surface": {
    "matched": 10,
-   "n": 481,
-   "pct": 2.1
+   "n": 512,
+   "pct": 2.0
   }
  },
  "matcher": {
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 990,
+  "hotspot_buckets": 1036,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 1032
+  "unreported_congestion": 1089
  },
  "sampling": {
   "flow_spent_this_month": 756,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 150,
+  "incidents_spent_this_month": 151,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -119,6 +119,13 @@
    "seg": "30.195,-97.767"
   },
   {
+   "from": "N Interstate 35",
+   "hour_of_week": 117,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.270,-97.733"
+  },
+  {
    "from": "W Braker Ln (Burnet Rd)",
    "hour_of_week": 117,
    "n": 3,
@@ -131,6 +138,20 @@
    "n": 3,
    "roadworks": false,
    "seg": "30.223,-97.764"
+  },
+  {
+   "from": "Metric Blvd",
+   "hour_of_week": 117,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.372,-97.724"
+  },
+  {
+   "from": "N Lamar Blvd",
+   "hour_of_week": 117,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.267,-97.755"
   },
   {
    "from": "Buenos Aires Pkwy",
@@ -194,32 +215,11 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.186,-97.773"
-  },
-  {
-   "from": "Mopac Expy S",
-   "hour_of_week": 117,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.309,-97.758"
-  },
-  {
-   "from": "Chicon St (E Cesar Chavez St/E 1st St)",
-   "hour_of_week": 117,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.253,-97.714"
-  },
-  {
-   "from": "W 29th St (N Lamar Blvd)",
-   "hour_of_week": 117,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.303,-97.744"
   }
  ],
  "unmatched_pct": {
   "dispatch": 72.8,
-  "tomtom": 96.9
+  "tomtom": 97.0
  },
  "witnesses": {
   "both": 0,
