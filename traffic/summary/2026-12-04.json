@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 91,
-  "dispatch_only": 74,
+  "dispatch": 93,
+  "dispatch_only": 76,
   "here": 0,
   "here_matched": 0,
   "matched": 20,
-  "tomtom": 654,
-  "tomtom_only": 634
+  "tomtom": 723,
+  "tomtom_only": 703
  },
  "date": "2026-12-04",
  "dispatch_life_capped": true,
@@ -38,18 +38,18 @@
   },
   "dispatch_surface": {
    "matched": 11,
-   "n": 71,
-   "pct": 15.5
+   "n": 73,
+   "pct": 15.1
   },
   "tomtom_highway": {
    "matched": 15,
-   "n": 359,
-   "pct": 4.2
+   "n": 412,
+   "pct": 3.6
   },
   "tomtom_surface": {
    "matched": 5,
-   "n": 295,
-   "pct": 1.7
+   "n": 311,
+   "pct": 1.6
   }
  },
  "matcher": {
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 598,
+  "hotspot_buckets": 665,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 609
+  "unreported_congestion": 678
  },
  "sampling": {
   "flow_spent_this_month": 729,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 139,
+  "incidents_spent_this_month": 140,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -154,6 +154,20 @@
    "seg": "30.258,-97.739"
   },
   {
+   "from": "W 15th St (N Lamar Blvd)",
+   "hour_of_week": 116,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.273,-97.753"
+  },
+  {
+   "from": "S Interstate 35",
+   "hour_of_week": 116,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.186,-97.773"
+  },
+  {
    "from": "Adage Dr / Epiphany Ln",
    "hour_of_week": 59,
    "n": 2,
@@ -201,31 +215,17 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.492,-97.803"
-  },
-  {
-   "from": "Murfin Rd (FM-620)",
-   "hour_of_week": 94,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.391,-97.888"
-  },
-  {
-   "from": "Fence Post Trl",
-   "hour_of_week": 95,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.457,-97.822"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 81.3,
-  "tomtom": 96.9
+  "dispatch": 81.7,
+  "tomtom": 97.2
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 91,
-  "neither": 74,
+  "n": 93,
+  "neither": 76,
   "tomtom_only": 17
  }
 }
