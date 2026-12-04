@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 38,
-  "dispatch_only": 29,
+  "dispatch": 41,
+  "dispatch_only": 32,
   "here": 0,
   "here_matched": 0,
   "matched": 11,
-  "tomtom": 477,
-  "tomtom_only": 465
+  "tomtom": 482,
+  "tomtom_only": 470
  },
  "date": "2026-12-04",
  "dispatch_life_capped": true,
@@ -33,23 +33,23 @@
  "match_rate": {
   "dispatch_highway": {
    "matched": 1,
-   "n": 5,
-   "pct": 20.0
+   "n": 7,
+   "pct": 14.3
   },
   "dispatch_surface": {
    "matched": 8,
-   "n": 33,
-   "pct": 24.2
+   "n": 34,
+   "pct": 23.5
   },
   "tomtom_highway": {
    "matched": 8,
-   "n": 250,
+   "n": 253,
    "pct": 3.2
   },
   "tomtom_surface": {
    "matched": 4,
-   "n": 227,
-   "pct": 1.8
+   "n": 229,
+   "pct": 1.7
   }
  },
  "matcher": {
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 441,
+  "hotspot_buckets": 445,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 449
+  "unreported_congestion": 454
  },
  "sampling": {
   "flow_spent_this_month": 603,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 125,
+  "incidents_spent_this_month": 126,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -131,6 +131,13 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.259,-97.614"
+  },
+  {
+   "from": "N Interstate 35",
+   "hour_of_week": 97,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.261,-97.738"
   },
   {
    "from": "Adage Dr / Epiphany Ln",
@@ -208,24 +215,17 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.461,-97.820"
-  },
-  {
-   "from": "FM-2222/Bullick Hollow Rd (FM-620)",
-   "hour_of_week": 95,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.448,-97.831"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 76.3,
+  "dispatch": 78.0,
   "tomtom": 97.5
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 38,
-  "neither": 29,
+  "n": 41,
+  "neither": 32,
   "tomtom_only": 9
  }
 }
