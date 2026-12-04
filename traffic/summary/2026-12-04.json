@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 98,
-  "dispatch_only": 72,
+  "dispatch": 100,
+  "dispatch_only": 73,
   "here": 0,
   "here_matched": 0,
-  "matched": 30,
-  "tomtom": 925,
-  "tomtom_only": 896
+  "matched": 31,
+  "tomtom": 963,
+  "tomtom_only": 931
  },
  "date": "2026-12-04",
  "dispatch_life_capped": true,
@@ -37,19 +37,19 @@
    "pct": 33.3
   },
   "dispatch_surface": {
-   "matched": 19,
-   "n": 77,
-   "pct": 24.7
+   "matched": 20,
+   "n": 79,
+   "pct": 25.3
   },
   "tomtom_highway": {
    "matched": 22,
-   "n": 518,
-   "pct": 4.2
+   "n": 539,
+   "pct": 4.1
   },
   "tomtom_surface": {
-   "matched": 7,
-   "n": 407,
-   "pct": 1.7
+   "matched": 10,
+   "n": 424,
+   "pct": 2.4
   }
  },
  "matcher": {
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 69.1,
-  "median": 27.9,
+  "median": 24.6,
   "min": -21.7,
-  "n": 30,
-  "q1": 7.5,
-  "q3": 39.3
+  "n": 31,
+  "q1": 7.4,
+  "q3": 37.3
  },
  "persistence_min": {
   "max": 15.7,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 852,
+  "hotspot_buckets": 882,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 870
+  "unreported_congestion": 905
  },
  "sampling": {
   "flow_spent_this_month": 747,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 146,
+  "incidents_spent_this_month": 147,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -111,6 +111,13 @@
   "this_poll": "rush"
  },
  "structural_hotspots": [
+  {
+   "from": "Wm Cannon Dr exit [228]",
+   "hour_of_week": 117,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.195,-97.767"
+  },
   {
    "from": "Buenos Aires Pkwy",
    "hour_of_week": 15,
@@ -168,18 +175,11 @@
    "seg": "30.227,-97.769"
   },
   {
-   "from": "W Slaughter Ln (I-35)",
+   "from": "S Interstate 35",
    "hour_of_week": 116,
    "n": 2,
    "roadworks": false,
-   "seg": "30.188,-97.772"
-  },
-  {
-   "from": "Wm Cannon Dr exit [228]",
-   "hour_of_week": 117,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.195,-97.767"
+   "seg": "30.186,-97.773"
   },
   {
    "from": "N Interstate 35",
@@ -189,6 +189,13 @@
    "seg": "30.270,-97.733"
   },
   {
+   "from": "W Braker Ln (Burnet Rd)",
+   "hour_of_week": 117,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.375,-97.726"
+  },
+  {
    "from": "FM 685",
    "hour_of_week": 117,
    "n": 2,
@@ -196,36 +203,29 @@
    "seg": "30.501,-97.578"
   },
   {
+   "from": "US-183/Research Blvd (FM-620)",
+   "hour_of_week": 117,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.458,-97.824"
+  },
+  {
    "from": "Airport Blvd/Exit 237 (I-35)",
    "hour_of_week": 116,
    "n": 2,
    "roadworks": false,
    "seg": "30.284,-97.727"
-  },
-  {
-   "from": "Adage Dr / Epiphany Ln",
-   "hour_of_week": 59,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.448,-97.631"
-  },
-  {
-   "from": "N Interstate 35",
-   "hour_of_week": 19,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.320,-97.706"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 73.5,
-  "tomtom": 96.9
+  "dispatch": 73.0,
+  "tomtom": 96.7
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 98,
-  "neither": 72,
-  "tomtom_only": 26
+  "n": 100,
+  "neither": 73,
+  "tomtom_only": 27
  }
 }
