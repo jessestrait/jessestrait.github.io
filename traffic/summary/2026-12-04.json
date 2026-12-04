@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 128,
-  "dispatch_only": 88,
+  "dispatch": 129,
+  "dispatch_only": 87,
   "here": 0,
   "here_matched": 0,
-  "matched": 63,
-  "tomtom": 1975,
-  "tomtom_only": 1912
+  "matched": 66,
+  "tomtom": 2027,
+  "tomtom_only": 1959
  },
  "date": "2026-12-04",
  "dispatch_life_capped": true,
@@ -32,24 +32,24 @@
  },
  "match_rate": {
   "dispatch_highway": {
-   "matched": 9,
+   "matched": 10,
    "n": 26,
-   "pct": 34.6
+   "pct": 38.5
   },
   "dispatch_surface": {
-   "matched": 31,
-   "n": 102,
-   "pct": 30.4
+   "matched": 32,
+   "n": 103,
+   "pct": 31.1
   },
   "tomtom_highway": {
-   "matched": 39,
-   "n": 1082,
-   "pct": 3.6
+   "matched": 44,
+   "n": 1115,
+   "pct": 3.9
   },
   "tomtom_surface": {
    "matched": 24,
-   "n": 893,
-   "pct": 2.7
+   "n": 912,
+   "pct": 2.6
   }
  },
  "matcher": {
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 88.4,
-  "median": 10.6,
+  "median": 10.2,
   "min": -64.4,
-  "n": 63,
-  "q1": -1.1,
-  "q3": 46.9
+  "n": 66,
+  "q1": -7.8,
+  "q3": 45.9
  },
  "persistence_min": {
   "max": 15.7,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 1734,
+  "hotspot_buckets": 1775,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 1885
+  "unreported_congestion": 1932
  },
  "sampling": {
   "flow_spent_this_month": 801,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 168,
+  "incidents_spent_this_month": 169,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -175,6 +175,13 @@
    "seg": "30.495,-97.750"
   },
   {
+   "from": "Old TX-20 (US-290)",
+   "hour_of_week": 117,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.346,-97.571"
+  },
+  {
    "from": "Southwest Pkwy (TX-71)",
    "hour_of_week": 118,
    "n": 3,
@@ -208,24 +215,17 @@
    "n": 3,
    "roadworks": false,
    "seg": "30.186,-97.773"
-  },
-  {
-   "from": "S Heatherwilde Blvd (Wells Branch Pkwy)",
-   "hour_of_week": 118,
-   "n": 3,
-   "roadworks": false,
-   "seg": "30.441,-97.665"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 68.8,
-  "tomtom": 96.8
+  "dispatch": 67.4,
+  "tomtom": 96.6
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 128,
-  "neither": 88,
-  "tomtom_only": 40
+  "n": 129,
+  "neither": 87,
+  "tomtom_only": 42
  }
 }
