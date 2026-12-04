@@ -1,7 +1,7 @@
 {
  "caveats": [
   "Dispatch published_date is when APD published, not when it happened.",
-  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 116, q3 118 min over 72 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
+  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 116, q3 118 min over 75 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
   "Clearance resolution equals the poll interval; shorter incidents are invisible.",
   "Incident Details is sampled every 5 minutes during weekday rush hours and every 45 minutes otherwise, to stay inside TomTom's 2,500/month allowance. The onset figure is therefore weighted toward rush hour: it is closer to 'how long a rush-hour incident takes to become a jam' than to a figure for all hours equally. Off-peak episodes shorter than 45 minutes can be missed entirely.",
   "Statistics from matched pairs are subject to the matcher's own tolerances; the unmatched rate is reported beside them for that reason.",
@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 93,
-  "dispatch_only": 73,
+  "dispatch": 94,
+  "dispatch_only": 74,
   "here": 0,
   "here_matched": 0,
   "matched": 23,
-  "tomtom": 790,
-  "tomtom_only": 769
+  "tomtom": 821,
+  "tomtom_only": 800
  },
  "date": "2026-12-04",
  "dispatch_life_capped": true,
@@ -23,9 +23,9 @@
   "max": 119.8,
   "median": 116.9,
   "min": 56.6,
-  "n": 72,
-  "q1": 115.5,
-  "q3": 118.4
+  "n": 75,
+  "q1": 115.6,
+  "q3": 118.3
  },
  "here_onset_offset_min": {
   "n": 0
@@ -38,17 +38,17 @@
   },
   "dispatch_surface": {
    "matched": 14,
-   "n": 73,
-   "pct": 19.2
+   "n": 74,
+   "pct": 18.9
   },
   "tomtom_highway": {
    "matched": 16,
-   "n": 443,
-   "pct": 3.6
+   "n": 455,
+   "pct": 3.5
   },
   "tomtom_surface": {
    "matched": 5,
-   "n": 347,
+   "n": 366,
    "pct": 1.4
   }
  },
@@ -70,9 +70,9 @@
   "max": -5.1,
   "median": -71.6,
   "min": -112.2,
-  "n": 18,
-  "q1": -93.0,
-  "q3": -29.4,
+  "n": 19,
+  "q1": -97.0,
+  "q3": -30.7,
   "unreliable": "dispatch records are capped, so their end is administrative rather than a clearance"
  },
  "poll_interval_min": 5.0,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 729,
+  "hotspot_buckets": 761,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 743
+  "unreported_congestion": 774
  },
  "sampling": {
   "flow_spent_this_month": 738,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 142,
+  "incidents_spent_this_month": 143,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -154,13 +154,6 @@
    "seg": "30.258,-97.739"
   },
   {
-   "from": "Metric Blvd (W Parmer Ln/FM-734)",
-   "hour_of_week": 116,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.408,-97.678"
-  },
-  {
    "from": "W Oltorf St (S 1st St)",
    "hour_of_week": 116,
    "n": 2,
@@ -168,11 +161,11 @@
    "seg": "30.227,-97.769"
   },
   {
-   "from": "W Slaughter Ln (I-35)",
+   "from": "S Interstate 35",
    "hour_of_week": 116,
    "n": 2,
    "roadworks": false,
-   "seg": "30.188,-97.772"
+   "seg": "30.186,-97.773"
   },
   {
    "from": "Adage Dr / Epiphany Ln",
@@ -215,17 +208,24 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.466,-97.845"
+  },
+  {
+   "from": "US-183 (TX-183A)",
+   "hour_of_week": 94,
+   "n": 1,
+   "roadworks": false,
+   "seg": "30.492,-97.803"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 78.5,
-  "tomtom": 97.3
+  "dispatch": 78.7,
+  "tomtom": 97.4
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 93,
-  "neither": 73,
+  "n": 94,
+  "neither": 74,
   "tomtom_only": 20
  }
 }
