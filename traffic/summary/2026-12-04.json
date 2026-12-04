@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 124,
-  "dispatch_only": 85,
+  "dispatch": 125,
+  "dispatch_only": 86,
   "here": 0,
   "here_matched": 0,
-  "matched": 53,
-  "tomtom": 1726,
-  "tomtom_only": 1672
+  "matched": 54,
+  "tomtom": 1769,
+  "tomtom_only": 1714
  },
  "date": "2026-12-04",
  "dispatch_life_capped": true,
@@ -38,17 +38,17 @@
   },
   "dispatch_surface": {
    "matched": 30,
-   "n": 98,
-   "pct": 30.6
+   "n": 99,
+   "pct": 30.3
   },
   "tomtom_highway": {
-   "matched": 35,
-   "n": 940,
+   "matched": 36,
+   "n": 965,
    "pct": 3.7
   },
   "tomtom_surface": {
    "matched": 19,
-   "n": 786,
+   "n": 804,
    "pct": 2.4
   }
  },
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 88.4,
-  "median": 10.6,
+  "median": 11.1,
   "min": -50.0,
-  "n": 53,
-  "q1": -3.5,
-  "q3": 41.4
+  "n": 54,
+  "q1": -2.3,
+  "q3": 45.9
  },
  "persistence_min": {
   "max": 15.7,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 1512,
+  "hotspot_buckets": 1544,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 1645
+  "unreported_congestion": 1687
  },
  "sampling": {
-  "flow_spent_this_month": 783,
+  "flow_spent_this_month": 792,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 163,
+  "incidents_spent_this_month": 164,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -131,6 +131,13 @@
    "n": 4,
    "roadworks": false,
    "seg": "30.267,-97.755"
+  },
+  {
+   "from": "N Interstate 35",
+   "hour_of_week": 118,
+   "n": 4,
+   "roadworks": false,
+   "seg": "30.273,-97.732"
   },
   {
    "from": "Christina Garza Dr",
@@ -168,18 +175,18 @@
    "seg": "30.495,-97.750"
   },
   {
-   "from": "N Interstate 35",
-   "hour_of_week": 118,
-   "n": 3,
-   "roadworks": false,
-   "seg": "30.273,-97.732"
-  },
-  {
    "from": "Southwest Pkwy (TX-71)",
    "hour_of_week": 118,
    "n": 3,
    "roadworks": false,
    "seg": "30.263,-97.908"
+  },
+  {
+   "from": "Genome Dr",
+   "hour_of_week": 118,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.349,-97.563"
   },
   {
    "from": "W Braker Ln (Burnet Rd)",
@@ -189,43 +196,36 @@
    "seg": "30.375,-97.726"
   },
   {
+   "from": "S Capital of Texas Hwy",
+   "hour_of_week": 118,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.234,-97.797"
+  },
+  {
+   "from": "E Martin Luther King Jr Blvd (Airport Blvd)",
+   "hour_of_week": 118,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.278,-97.701"
+  },
+  {
    "from": "S Interstate 35",
    "hour_of_week": 118,
    "n": 3,
    "roadworks": false,
    "seg": "30.186,-97.773"
-  },
-  {
-   "from": "N Lamar Blvd",
-   "hour_of_week": 118,
-   "n": 3,
-   "roadworks": false,
-   "seg": "30.267,-97.755"
-  },
-  {
-   "from": "S Interstate 35",
-   "hour_of_week": 118,
-   "n": 3,
-   "roadworks": false,
-   "seg": "30.195,-97.767"
-  },
-  {
-   "from": "Buenos Aires Pkwy",
-   "hour_of_week": 15,
-   "n": 3,
-   "roadworks": false,
-   "seg": "30.169,-97.623"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 68.5,
+  "dispatch": 68.8,
   "tomtom": 96.9
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 124,
-  "neither": 85,
+  "n": 125,
+  "neither": 86,
   "tomtom_only": 39
  }
 }
