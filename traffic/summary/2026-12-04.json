@@ -14,8 +14,8 @@
   "here": 0,
   "here_matched": 0,
   "matched": 13,
-  "tomtom": 530,
-  "tomtom_only": 516
+  "tomtom": 535,
+  "tomtom_only": 521
  },
  "date": "2026-12-04",
  "dispatch_life_capped": true,
@@ -43,12 +43,12 @@
   },
   "tomtom_highway": {
    "matched": 10,
-   "n": 280,
-   "pct": 3.6
+   "n": 283,
+   "pct": 3.5
   },
   "tomtom_surface": {
    "matched": 4,
-   "n": 250,
+   "n": 252,
    "pct": 1.6
   }
  },
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 488,
+  "hotspot_buckets": 493,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 498
+  "unreported_congestion": 504
  },
  "sampling": {
   "flow_spent_this_month": 657,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 133,
+  "incidents_spent_this_month": 134,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -142,6 +142,13 @@
   {
    "from": "Davis St",
    "hour_of_week": 102,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.258,-97.739"
+  },
+  {
+   "from": "Driskill St",
+   "hour_of_week": 103,
    "n": 2,
    "roadworks": false,
    "seg": "30.258,-97.739"
@@ -208,13 +215,6 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.457,-97.822"
-  },
-  {
-   "from": "FM-2769 (Anderson Mill Rd)",
-   "hour_of_week": 95,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.456,-97.827"
   }
  ],
  "unmatched_pct": {
