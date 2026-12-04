@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 100,
-  "dispatch_only": 73,
+  "dispatch": 102,
+  "dispatch_only": 75,
   "here": 0,
   "here_matched": 0,
   "matched": 31,
-  "tomtom": 963,
-  "tomtom_only": 931
+  "tomtom": 996,
+  "tomtom_only": 964
  },
  "date": "2026-12-04",
  "dispatch_life_capped": true,
@@ -38,18 +38,18 @@
   },
   "dispatch_surface": {
    "matched": 20,
-   "n": 79,
-   "pct": 25.3
+   "n": 81,
+   "pct": 24.7
   },
   "tomtom_highway": {
    "matched": 22,
-   "n": 539,
-   "pct": 4.1
+   "n": 560,
+   "pct": 3.9
   },
   "tomtom_surface": {
    "matched": 10,
-   "n": 424,
-   "pct": 2.4
+   "n": 436,
+   "pct": 2.3
   }
  },
  "matcher": {
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 882,
+  "hotspot_buckets": 916,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 905
+  "unreported_congestion": 938
  },
  "sampling": {
-  "flow_spent_this_month": 747,
+  "flow_spent_this_month": 756,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 147,
+  "incidents_spent_this_month": 148,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -175,11 +175,11 @@
    "seg": "30.227,-97.769"
   },
   {
-   "from": "S Interstate 35",
+   "from": "W Slaughter Ln (I-35)",
    "hour_of_week": 116,
    "n": 2,
    "roadworks": false,
-   "seg": "30.186,-97.773"
+   "seg": "30.188,-97.772"
   },
   {
    "from": "N Interstate 35",
@@ -196,13 +196,6 @@
    "seg": "30.375,-97.726"
   },
   {
-   "from": "FM 685",
-   "hour_of_week": 117,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.501,-97.578"
-  },
-  {
    "from": "US-183/Research Blvd (FM-620)",
    "hour_of_week": 117,
    "n": 2,
@@ -210,22 +203,29 @@
    "seg": "30.458,-97.824"
   },
   {
-   "from": "Airport Blvd/Exit 237 (I-35)",
-   "hour_of_week": 116,
+   "from": "W Parmer Ln",
+   "hour_of_week": 117,
    "n": 2,
    "roadworks": false,
-   "seg": "30.284,-97.727"
+   "seg": "30.408,-97.678"
+  },
+  {
+   "from": "W 5th St",
+   "hour_of_week": 117,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.271,-97.753"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 73.0,
-  "tomtom": 96.7
+  "dispatch": 73.5,
+  "tomtom": 96.8
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 100,
-  "neither": 73,
+  "n": 102,
+  "neither": 75,
   "tomtom_only": 27
  }
 }
