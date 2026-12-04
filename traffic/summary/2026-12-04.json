@@ -1,7 +1,7 @@
 {
  "caveats": [
   "Dispatch published_date is when APD published, not when it happened.",
-  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 116, q3 119 min over 100 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
+  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 116, q3 119 min over 103 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
   "Clearance resolution equals the poll interval; shorter incidents are invisible.",
   "Incident Details is sampled every 5 minutes during weekday rush hours and every 45 minutes otherwise, to stay inside TomTom's 2,500/month allowance. The onset figure is therefore weighted toward rush hour: it is closer to 'how long a rush-hour incident takes to become a jam' than to a figure for all hours equally. Off-peak episodes shorter than 45 minutes can be missed entirely.",
   "Statistics from matched pairs are subject to the matcher's own tolerances; the unmatched rate is reported beside them for that reason.",
@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 130,
-  "dispatch_only": 88,
+  "dispatch": 132,
+  "dispatch_only": 90,
   "here": 0,
   "here_matched": 0,
-  "matched": 68,
-  "tomtom": 2086,
-  "tomtom_only": 2014
+  "matched": 69,
+  "tomtom": 2119,
+  "tomtom_only": 2046
  },
  "date": "2026-12-04",
  "dispatch_life_capped": true,
@@ -23,9 +23,9 @@
   "max": 119.9,
   "median": 117.0,
   "min": 56.6,
-  "n": 100,
-  "q1": 115.7,
-  "q3": 118.6
+  "n": 103,
+  "q1": 115.8,
+  "q3": 118.7
  },
  "here_onset_offset_min": {
   "n": 0
@@ -33,22 +33,22 @@
  "match_rate": {
   "dispatch_highway": {
    "matched": 10,
-   "n": 26,
-   "pct": 38.5
+   "n": 27,
+   "pct": 37.0
   },
   "dispatch_surface": {
    "matched": 32,
-   "n": 104,
-   "pct": 30.8
+   "n": 105,
+   "pct": 30.5
   },
   "tomtom_highway": {
-   "matched": 46,
-   "n": 1149,
+   "matched": 47,
+   "n": 1175,
    "pct": 4.0
   },
   "tomtom_surface": {
    "matched": 26,
-   "n": 937,
+   "n": 944,
    "pct": 2.8
   }
  },
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 88.4,
-  "median": 11.1,
+  "median": 10.6,
   "min": -64.4,
-  "n": 68,
-  "q1": -4.8,
-  "q3": 46.5
+  "n": 69,
+  "q1": -9.6,
+  "q3": 46.2
  },
  "persistence_min": {
   "max": 15.7,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 1823,
+  "hotspot_buckets": 1849,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 1987
+  "unreported_congestion": 2019
  },
  "sampling": {
   "flow_spent_this_month": 801,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 170,
+  "incidents_spent_this_month": 171,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -152,6 +152,13 @@
    "n": 4,
    "roadworks": false,
    "seg": "30.290,-97.828"
+  },
+  {
+   "from": "Heatherwilde Blvd (TX-45 Toll/TX-45)",
+   "hour_of_week": 119,
+   "n": 4,
+   "roadworks": false,
+   "seg": "30.477,-97.599"
   },
   {
    "from": "N Interstate 35",
@@ -208,24 +215,17 @@
    "n": 3,
    "roadworks": false,
    "seg": "30.186,-97.773"
-  },
-  {
-   "from": "S Heatherwilde Blvd (Wells Branch Pkwy)",
-   "hour_of_week": 118,
-   "n": 3,
-   "roadworks": false,
-   "seg": "30.441,-97.665"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 67.7,
-  "tomtom": 96.5
+  "dispatch": 68.2,
+  "tomtom": 96.6
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 130,
-  "neither": 88,
+  "n": 132,
+  "neither": 90,
   "tomtom_only": 42
  }
 }
