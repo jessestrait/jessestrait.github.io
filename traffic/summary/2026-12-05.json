@@ -14,8 +14,8 @@
   "here": 0,
   "here_matched": 0,
   "matched": 17,
-  "tomtom": 392,
-  "tomtom_only": 379
+  "tomtom": 437,
+  "tomtom_only": 424
  },
  "date": "2026-12-05",
  "dispatch_life_capped": true,
@@ -43,13 +43,13 @@
   },
   "tomtom_highway": {
    "matched": 10,
-   "n": 218,
-   "pct": 4.6
+   "n": 239,
+   "pct": 4.2
   },
   "tomtom_surface": {
    "matched": 3,
-   "n": 174,
-   "pct": 1.7
+   "n": 198,
+   "pct": 1.5
   }
  },
  "matcher": {
@@ -67,11 +67,11 @@
   "q3": 70.8
  },
  "persistence_min": {
-  "max": -25.5,
-  "median": -48.6,
+  "max": 20.6,
+  "median": -35.4,
   "min": -76.4,
-  "n": 6,
-  "q1": -68.9,
+  "n": 9,
+  "q1": -58.8,
   "q3": -25.5,
   "unreliable": "dispatch records are capped, so their end is administrative rather than a clearance"
  },
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 349,
+  "hotspot_buckets": 391,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 359
+  "unreported_congestion": 403
  },
  "sampling": {
   "flow_spent_this_month": 837,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 176,
+  "incidents_spent_this_month": 177,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -147,6 +147,13 @@
    "seg": "30.323,-97.670"
   },
   {
+   "from": "E 38 1/2 St/Exit 236 (I-35)",
+   "hour_of_week": 120,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.284,-97.727"
+  },
+  {
    "from": "Adage Dr / Epiphany Ln",
    "hour_of_week": 59,
    "n": 2,
@@ -175,6 +182,13 @@
    "seg": "30.148,-97.704"
   },
   {
+   "from": "Domain Dr",
+   "hour_of_week": 121,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.403,-97.722"
+  },
+  {
    "from": "New Hope Dr (Whitestone Blvd)",
    "hour_of_week": 119,
    "n": 1,
@@ -201,25 +215,11 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.466,-97.845"
-  },
-  {
-   "from": "Avery Ranch Blvd (TX-183A)",
-   "hour_of_week": 119,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.506,-97.810"
-  },
-  {
-   "from": "FM-2769 (Anderson Mill Rd)",
-   "hour_of_week": 119,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.456,-97.827"
   }
  ],
  "unmatched_pct": {
   "dispatch": 66.7,
-  "tomtom": 96.7
+  "tomtom": 97.0
  },
  "witnesses": {
   "both": 0,
