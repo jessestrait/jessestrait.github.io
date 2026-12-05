@@ -10,12 +10,12 @@
  ],
  "counts": {
   "dispatch": 92,
-  "dispatch_only": 76,
+  "dispatch_only": 74,
   "here": 0,
   "here_matched": 0,
-  "matched": 19,
-  "tomtom": 539,
-  "tomtom_only": 524
+  "matched": 21,
+  "tomtom": 578,
+  "tomtom_only": 559
  },
  "date": "2026-12-05",
  "dispatch_life_capped": true,
@@ -32,9 +32,9 @@
  },
  "match_rate": {
   "dispatch_highway": {
-   "matched": 3,
+   "matched": 5,
    "n": 26,
-   "pct": 11.5
+   "pct": 19.2
   },
   "dispatch_surface": {
    "matched": 13,
@@ -42,14 +42,14 @@
    "pct": 19.7
   },
   "tomtom_highway": {
-   "matched": 11,
-   "n": 302,
-   "pct": 3.6
+   "matched": 15,
+   "n": 326,
+   "pct": 4.6
   },
   "tomtom_surface": {
    "matched": 4,
-   "n": 237,
-   "pct": 1.7
+   "n": 252,
+   "pct": 1.6
   }
  },
  "matcher": {
@@ -62,9 +62,9 @@
   "max": 78.2,
   "median": 2.1,
   "min": -78.1,
-  "n": 19,
-  "q1": -39.7,
-  "q3": 66.4
+  "n": 21,
+  "q1": -36.6,
+  "q3": 66.2
  },
  "persistence_min": {
   "max": 76.3,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 485,
+  "hotspot_buckets": 519,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 499
+  "unreported_congestion": 534
  },
  "sampling": {
-  "flow_spent_this_month": 1071,
+  "flow_spent_this_month": 1080,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 189,
+  "incidents_spent_this_month": 190,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -168,6 +168,13 @@
    "seg": "30.186,-97.773"
   },
   {
+   "from": "I-35/US-290 (E Cesar Chavez St/E 1st St/State Spur 343)",
+   "hour_of_week": 138,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.263,-97.742"
+  },
+  {
    "from": "Adage Dr / Epiphany Ln",
    "hour_of_week": 59,
    "n": 2,
@@ -208,24 +215,17 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.513,-97.857"
-  },
-  {
-   "from": "FM-1431/Whitestone Blvd (N Bell Blvd/US-183)",
-   "hour_of_week": 119,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.505,-97.820"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 82.6,
-  "tomtom": 97.2
+  "dispatch": 80.4,
+  "tomtom": 96.7
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
   "n": 92,
-  "neither": 76,
-  "tomtom_only": 16
+  "neither": 74,
+  "tomtom_only": 18
  }
 }
