@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 110,
-  "dispatch_only": 96,
+  "dispatch": 112,
+  "dispatch_only": 94,
   "here": 0,
   "here_matched": 0,
-  "matched": 18,
-  "tomtom": 494,
-  "tomtom_only": 477
+  "matched": 23,
+  "tomtom": 517,
+  "tomtom_only": 496
  },
  "date": "2026-12-06",
  "dispatch_life_capped": true,
@@ -32,24 +32,24 @@
  },
  "match_rate": {
   "dispatch_highway": {
-   "matched": 2,
+   "matched": 3,
    "n": 22,
-   "pct": 9.1
-  },
-  "dispatch_surface": {
-   "matched": 12,
-   "n": 88,
    "pct": 13.6
   },
-  "tomtom_highway": {
+  "dispatch_surface": {
    "matched": 15,
-   "n": 235,
-   "pct": 6.4
+   "n": 90,
+   "pct": 16.7
+  },
+  "tomtom_highway": {
+   "matched": 19,
+   "n": 246,
+   "pct": 7.7
   },
   "tomtom_surface": {
    "matched": 2,
-   "n": 259,
-   "pct": 0.8
+   "n": 271,
+   "pct": 0.7
   }
  },
  "matcher": {
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 88.9,
-  "median": 25.5,
+  "median": 24.9,
   "min": -21.5,
-  "n": 18,
-  "q1": -7.4,
-  "q3": 35.8
+  "n": 23,
+  "q1": -5.3,
+  "q3": 38.9
  },
  "persistence_min": {
   "max": -5.2,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 430,
+  "hotspot_buckets": 448,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 454
+  "unreported_congestion": 472
  },
  "sampling": {
   "flow_spent_this_month": 1287,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 208,
+  "incidents_spent_this_month": 209,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -196,13 +196,6 @@
    "seg": "30.216,-97.751"
   },
   {
-   "from": "7th St/Exit 234 (I-35)",
-   "hour_of_week": 162,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.258,-97.737"
-  },
-  {
    "from": "N Mo Pac Expy",
    "hour_of_week": 164,
    "n": 2,
@@ -215,17 +208,24 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.215,-97.829"
+  },
+  {
+   "from": "Aldrich St",
+   "hour_of_week": 157,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.300,-97.703"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 87.3,
-  "tomtom": 96.6
+  "dispatch": 83.9,
+  "tomtom": 95.9
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 110,
-  "neither": 96,
-  "tomtom_only": 14
+  "n": 112,
+  "neither": 94,
+  "tomtom_only": 18
  }
 }
