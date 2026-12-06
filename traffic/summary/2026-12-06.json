@@ -14,8 +14,8 @@
   "here": 0,
   "here_matched": 0,
   "matched": 6,
-  "tomtom": 262,
-  "tomtom_only": 256
+  "tomtom": 272,
+  "tomtom_only": 266
  },
  "date": "2026-12-06",
  "dispatch_life_capped": false,
@@ -43,13 +43,13 @@
   },
   "tomtom_highway": {
    "matched": 5,
-   "n": 109,
-   "pct": 4.6
+   "n": 114,
+   "pct": 4.4
   },
   "tomtom_surface": {
    "matched": 1,
-   "n": 153,
-   "pct": 0.7
+   "n": 158,
+   "pct": 0.6
   }
  },
  "matcher": {
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 225,
+  "hotspot_buckets": 234,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 236
+  "unreported_congestion": 246
  },
  "sampling": {
   "flow_spent_this_month": 1107,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 193,
+  "incidents_spent_this_month": 194,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -137,6 +137,13 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.260,-97.733"
+  },
+  {
+   "from": "E 2nd St (Brazos St)",
+   "hour_of_week": 146,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.267,-97.742"
   },
   {
    "from": "Nature Center Dr",
@@ -207,18 +214,11 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.449,-97.830"
-  },
-  {
-   "from": "US Highway 183",
-   "hour_of_week": 139,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.470,-97.797"
   }
  ],
  "unmatched_pct": {
   "dispatch": 88.2,
-  "tomtom": 97.7
+  "tomtom": 97.8
  },
  "witnesses": {
   "both": 0,
