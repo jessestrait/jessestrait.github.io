@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 46,
+  "dispatch": 47,
   "dispatch_only": 41,
   "here": 0,
   "here_matched": 0,
-  "matched": 5,
-  "tomtom": 251,
-  "tomtom_only": 246
+  "matched": 6,
+  "tomtom": 262,
+  "tomtom_only": 256
  },
  "date": "2026-12-06",
  "dispatch_life_capped": false,
@@ -37,18 +37,18 @@
    "pct": 22.2
   },
   "dispatch_surface": {
-   "matched": 3,
-   "n": 37,
-   "pct": 8.1
+   "matched": 4,
+   "n": 38,
+   "pct": 10.5
   },
   "tomtom_highway": {
-   "matched": 4,
-   "n": 104,
-   "pct": 3.8
+   "matched": 5,
+   "n": 109,
+   "pct": 4.6
   },
   "tomtom_surface": {
    "matched": 1,
-   "n": 147,
+   "n": 153,
    "pct": 0.7
   }
  },
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 31.0,
-  "median": -5.3,
+  "median": 11.6,
   "min": -21.5,
-  "n": 5,
-  "q1": -13.9,
-  "q3": 29.8
+  "n": 6,
+  "q1": -10.2,
+  "q3": 30.7
  },
  "persistence_min": {
   "max": -5.2,
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 215,
+  "hotspot_buckets": 225,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 226
+  "unreported_congestion": 236
  },
  "sampling": {
   "flow_spent_this_month": 1098,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 192,
+  "incidents_spent_this_month": 193,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -132,18 +132,18 @@
    "seg": "30.262,-97.736"
   },
   {
-   "from": "Austin",
-   "hour_of_week": 145,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.258,-97.739"
-  },
-  {
    "from": "Willow St",
    "hour_of_week": 145,
    "n": 2,
    "roadworks": false,
    "seg": "30.260,-97.733"
+  },
+  {
+   "from": "Nature Center Dr",
+   "hour_of_week": 143,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.269,-97.770"
   },
   {
    "from": "Adage Dr / Epiphany Ln",
@@ -217,14 +217,14 @@
   }
  ],
  "unmatched_pct": {
-  "dispatch": 89.1,
-  "tomtom": 98.0
+  "dispatch": 87.2,
+  "tomtom": 97.7
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 46,
+  "n": 47,
   "neither": 41,
-  "tomtom_only": 5
+  "tomtom_only": 6
  }
 }
