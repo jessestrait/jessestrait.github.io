@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 60,
-  "dispatch_only": 53,
+  "dispatch": 61,
+  "dispatch_only": 54,
   "here": 0,
   "here_matched": 0,
-  "matched": 8,
-  "tomtom": 306,
-  "tomtom_only": 298
+  "matched": 9,
+  "tomtom": 310,
+  "tomtom_only": 301
  },
  "date": "2026-12-06",
  "dispatch_life_capped": true,
@@ -38,17 +38,17 @@
   },
   "dispatch_surface": {
    "matched": 5,
-   "n": 50,
-   "pct": 10.0
+   "n": 51,
+   "pct": 9.8
   },
   "tomtom_highway": {
-   "matched": 7,
-   "n": 127,
-   "pct": 5.5
+   "matched": 8,
+   "n": 129,
+   "pct": 6.2
   },
   "tomtom_surface": {
    "matched": 1,
-   "n": 179,
+   "n": 181,
    "pct": 0.6
   }
  },
@@ -59,12 +59,12 @@
   "tolerance_min": 20.0
  },
  "onset_offset_min": {
-  "max": 34.8,
-  "median": 11.6,
+  "max": 51.8,
+  "median": 28.5,
   "min": -21.5,
-  "n": 8,
-  "q1": -15.2,
-  "q3": 30.9
+  "n": 9,
+  "q1": -12.3,
+  "q3": 32.9
  },
  "persistence_min": {
   "max": -5.2,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 263,
+  "hotspot_buckets": 266,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 277
+  "unreported_congestion": 280
  },
  "sampling": {
   "flow_spent_this_month": 1134,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 197,
+  "incidents_spent_this_month": 198,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -168,11 +168,11 @@
    "seg": "30.272,-97.740"
   },
   {
-   "from": "River St",
-   "hour_of_week": 148,
+   "from": "I-35 (E 5th St)",
+   "hour_of_week": 149,
    "n": 2,
    "roadworks": false,
-   "seg": "30.260,-97.738"
+   "seg": "30.266,-97.738"
   },
   {
    "from": "Adage Dr / Epiphany Ln",
@@ -218,14 +218,14 @@
   }
  ],
  "unmatched_pct": {
-  "dispatch": 88.3,
-  "tomtom": 97.4
+  "dispatch": 88.5,
+  "tomtom": 97.1
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 60,
-  "neither": 53,
+  "n": 61,
+  "neither": 54,
   "tomtom_only": 7
  }
 }
