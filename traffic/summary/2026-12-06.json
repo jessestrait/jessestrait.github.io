@@ -14,8 +14,8 @@
   "here": 0,
   "here_matched": 0,
   "matched": 6,
-  "tomtom": 279,
-  "tomtom_only": 273
+  "tomtom": 295,
+  "tomtom_only": 289
  },
  "date": "2026-12-06",
  "dispatch_life_capped": false,
@@ -43,12 +43,12 @@
   },
   "tomtom_highway": {
    "matched": 5,
-   "n": 117,
-   "pct": 4.3
+   "n": 122,
+   "pct": 4.1
   },
   "tomtom_surface": {
    "matched": 1,
-   "n": 162,
+   "n": 173,
    "pct": 0.6
   }
  },
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 242,
+  "hotspot_buckets": 256,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 253
+  "unreported_congestion": 269
  },
  "sampling": {
   "flow_spent_this_month": 1116,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 195,
+  "incidents_spent_this_month": 196,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -139,6 +139,13 @@
    "seg": "30.260,-97.733"
   },
   {
+   "from": "Driskill St",
+   "hour_of_week": 148,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.258,-97.739"
+  },
+  {
    "from": "Nature Center Dr",
    "hour_of_week": 143,
    "n": 2,
@@ -151,13 +158,6 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.448,-97.631"
-  },
-  {
-   "from": "Barton Springs Rd",
-   "hour_of_week": 144,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.266,-97.767"
   },
   {
    "from": "N Interstate 35",
@@ -181,6 +181,20 @@
    "seg": "30.148,-97.704"
   },
   {
+   "from": "W 2nd St/W Willie Nelson Blvd (Colorado St)",
+   "hour_of_week": 148,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.264,-97.746"
+  },
+  {
+   "from": "E 2nd St (San Jacinto Blvd)",
+   "hour_of_week": 148,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.263,-97.742"
+  },
+  {
    "from": "New Hope Dr (Whitestone Blvd)",
    "hour_of_week": 138,
    "n": 1,
@@ -200,25 +214,11 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.438,-97.837"
-  },
-  {
-   "from": "FM-2769/Volente Rd (FM-620)",
-   "hour_of_week": 138,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.449,-97.830"
-  },
-  {
-   "from": "US Highway 183",
-   "hour_of_week": 139,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.470,-97.797"
   }
  ],
  "unmatched_pct": {
   "dispatch": 89.1,
-  "tomtom": 97.8
+  "tomtom": 98.0
  },
  "witnesses": {
   "both": 0,
