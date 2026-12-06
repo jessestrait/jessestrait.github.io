@@ -9,8 +9,8 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 39,
-  "dispatch_only": 34,
+  "dispatch": 40,
+  "dispatch_only": 35,
   "here": 0,
   "here_matched": 0,
   "matched": 5,
@@ -21,10 +21,10 @@
  "dispatch_life_capped": false,
  "dispatch_record_life_min": {
   "max": 120.0,
-  "median": 80.7,
+  "median": 87.1,
   "min": 10.7,
-  "n": 24,
-  "q1": 43.2,
+  "n": 25,
+  "q1": 45.8,
   "q3": 115.2
  },
  "here_onset_offset_min": {
@@ -38,8 +38,8 @@
   },
   "dispatch_surface": {
    "matched": 3,
-   "n": 31,
-   "pct": 9.7
+   "n": 32,
+   "pct": 9.4
   },
   "tomtom_highway": {
    "matched": 4,
@@ -132,6 +132,20 @@
    "seg": "30.262,-97.736"
   },
   {
+   "from": "Austin",
+   "hour_of_week": 145,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.258,-97.739"
+  },
+  {
+   "from": "Willow St",
+   "hour_of_week": 145,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.260,-97.733"
+  },
+  {
    "from": "Adage Dr / Epiphany Ln",
    "hour_of_week": 59,
    "n": 2,
@@ -165,20 +179,6 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.148,-97.704"
-  },
-  {
-   "from": "Austin",
-   "hour_of_week": 145,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.258,-97.739"
-  },
-  {
-   "from": "Willow St",
-   "hour_of_week": 145,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.260,-97.733"
   },
   {
    "from": "New Hope Dr (Whitestone Blvd)",
@@ -217,14 +217,14 @@
   }
  ],
  "unmatched_pct": {
-  "dispatch": 87.2,
+  "dispatch": 87.5,
   "tomtom": 98.0
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 39,
-  "neither": 34,
+  "n": 40,
+  "neither": 35,
   "tomtom_only": 5
  }
 }
