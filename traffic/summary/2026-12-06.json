@@ -10,12 +10,12 @@
  ],
  "counts": {
   "dispatch": 109,
-  "dispatch_only": 96,
+  "dispatch_only": 95,
   "here": 0,
   "here_matched": 0,
-  "matched": 17,
-  "tomtom": 465,
-  "tomtom_only": 450
+  "matched": 18,
+  "tomtom": 494,
+  "tomtom_only": 477
  },
  "date": "2026-12-06",
  "dispatch_life_capped": true,
@@ -37,18 +37,18 @@
    "pct": 9.5
   },
   "dispatch_surface": {
-   "matched": 11,
+   "matched": 12,
    "n": 88,
-   "pct": 12.5
+   "pct": 13.6
   },
   "tomtom_highway": {
-   "matched": 13,
-   "n": 217,
-   "pct": 6.0
+   "matched": 15,
+   "n": 235,
+   "pct": 6.4
   },
   "tomtom_surface": {
    "matched": 2,
-   "n": 248,
+   "n": 259,
    "pct": 0.8
   }
  },
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 88.9,
-  "median": 26.1,
+  "median": 25.5,
   "min": -21.5,
-  "n": 17,
-  "q1": -8.4,
-  "q3": 36.8
+  "n": 18,
+  "q1": -7.4,
+  "q3": 35.8
  },
  "persistence_min": {
   "max": -5.2,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 407,
+  "hotspot_buckets": 430,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 427
+  "unreported_congestion": 454
  },
  "sampling": {
   "flow_spent_this_month": 1269,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 207,
+  "incidents_spent_this_month": 208,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -210,22 +210,22 @@
    "seg": "30.406,-97.722"
   },
   {
-   "from": "Aldrich St",
-   "hour_of_week": 157,
+   "from": "US-290 (Brodie Ln)",
+   "hour_of_week": 164,
    "n": 2,
    "roadworks": false,
-   "seg": "30.300,-97.703"
+   "seg": "30.215,-97.829"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 88.1,
-  "tomtom": 96.8
+  "dispatch": 87.2,
+  "tomtom": 96.6
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
   "n": 109,
-  "neither": 96,
-  "tomtom_only": 13
+  "neither": 95,
+  "tomtom_only": 14
  }
 }
