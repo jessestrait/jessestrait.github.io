@@ -1,7 +1,7 @@
 {
  "caveats": [
   "Dispatch published_date is when APD published, not when it happened.",
-  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 89, q3 117 min over 52 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
+  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 91, q3 117 min over 53 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
   "Clearance resolution equals the poll interval; shorter incidents are invisible.",
   "Incident Details is sampled every 5 minutes during weekday rush hours and every 45 minutes otherwise, to stay inside TomTom's 2,500/month allowance. The onset figure is therefore weighted toward rush hour: it is closer to 'how long a rush-hour incident takes to become a jam' than to a figure for all hours equally. Off-peak episodes shorter than 45 minutes can be missed entirely.",
   "Statistics from matched pairs are subject to the matcher's own tolerances; the unmatched rate is reported beside them for that reason.",
@@ -13,9 +13,9 @@
   "dispatch_only": 52,
   "here": 0,
   "here_matched": 0,
-  "matched": 7,
-  "tomtom": 295,
-  "tomtom_only": 288
+  "matched": 8,
+  "tomtom": 306,
+  "tomtom_only": 298
  },
  "date": "2026-12-06",
  "dispatch_life_capped": true,
@@ -23,8 +23,8 @@
   "max": 120.0,
   "median": 115.8,
   "min": 10.7,
-  "n": 52,
-  "q1": 89.1,
+  "n": 53,
+  "q1": 91.0,
   "q3": 117.4
  },
  "here_onset_offset_min": {
@@ -42,13 +42,13 @@
    "pct": 10.2
   },
   "tomtom_highway": {
-   "matched": 6,
-   "n": 122,
-   "pct": 4.9
+   "matched": 7,
+   "n": 127,
+   "pct": 5.5
   },
   "tomtom_surface": {
    "matched": 1,
-   "n": 173,
+   "n": 179,
    "pct": 0.6
   }
  },
@@ -59,12 +59,12 @@
   "tolerance_min": 20.0
  },
  "onset_offset_min": {
-  "max": 31.0,
-  "median": -5.3,
+  "max": 34.8,
+  "median": 11.6,
   "min": -21.5,
-  "n": 7,
-  "q1": -18.2,
-  "q3": 30.6
+  "n": 8,
+  "q1": -15.2,
+  "q3": 30.9
  },
  "persistence_min": {
   "max": -5.2,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 255,
+  "hotspot_buckets": 263,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 268
+  "unreported_congestion": 277
  },
  "sampling": {
   "flow_spent_this_month": 1125,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 196,
+  "incidents_spent_this_month": 197,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -154,18 +154,25 @@
    "seg": "30.263,-97.742"
   },
   {
-   "from": "River St",
-   "hour_of_week": 148,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.258,-97.739"
-  },
-  {
    "from": "Nature Center Dr",
    "hour_of_week": 143,
    "n": 2,
    "roadworks": false,
    "seg": "30.269,-97.770"
+  },
+  {
+   "from": "San Jacinto Blvd",
+   "hour_of_week": 143,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.272,-97.740"
+  },
+  {
+   "from": "River St",
+   "hour_of_week": 148,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.260,-97.738"
   },
   {
    "from": "Adage Dr / Epiphany Ln",
@@ -208,18 +215,11 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.505,-97.820"
-  },
-  {
-   "from": "FM-2222/Bullick Hollow Rd (FM-620)",
-   "hour_of_week": 138,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.438,-97.837"
   }
  ],
  "unmatched_pct": {
   "dispatch": 88.1,
-  "tomtom": 97.6
+  "tomtom": 97.4
  },
  "witnesses": {
   "both": 0,
