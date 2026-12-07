@@ -13,9 +13,9 @@
   "dispatch_only": 30,
   "here": 0,
   "here_matched": 0,
-  "matched": 6,
-  "tomtom": 445,
-  "tomtom_only": 438
+  "matched": 7,
+  "tomtom": 481,
+  "tomtom_only": 473
  },
  "date": "2026-12-07",
  "dispatch_life_capped": false,
@@ -42,13 +42,13 @@
    "pct": 10.7
   },
   "tomtom_highway": {
-   "matched": 5,
-   "n": 232,
-   "pct": 2.2
+   "matched": 6,
+   "n": 258,
+   "pct": 2.3
   },
   "tomtom_surface": {
    "matched": 2,
-   "n": 213,
+   "n": 223,
    "pct": 0.9
   }
  },
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 87.7,
-  "median": 19.7,
+  "median": 27.5,
   "min": 2.4,
-  "n": 6,
-  "q1": 5.2,
-  "q3": 56.5
+  "n": 7,
+  "q1": 6.2,
+  "q3": 74.7
  },
  "persistence_min": {
   "max": 182.9,
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 396,
+  "hotspot_buckets": 431,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 424
+  "unreported_congestion": 459
  },
  "sampling": {
   "flow_spent_this_month": 1467,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 243,
+  "incidents_spent_this_month": 244,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -167,13 +167,6 @@
    "seg": "30.338,-97.558"
   },
   {
-   "from": "US-290/Exit 238 (I-35)",
-   "hour_of_week": 13,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.309,-97.711"
-  },
-  {
    "from": "Tinnapark Ln",
    "hour_of_week": 13,
    "n": 2,
@@ -214,11 +207,18 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.423,-97.748"
+  },
+  {
+   "from": "Research Blvd",
+   "hour_of_week": 13,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.374,-97.726"
   }
  ],
  "unmatched_pct": {
   "dispatch": 83.3,
-  "tomtom": 98.4
+  "tomtom": 98.3
  },
  "witnesses": {
   "both": 0,
