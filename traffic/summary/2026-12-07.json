@@ -10,12 +10,12 @@
  ],
  "counts": {
   "dispatch": 29,
-  "dispatch_only": 27,
+  "dispatch_only": 26,
   "here": 0,
   "here_matched": 0,
-  "matched": 2,
-  "tomtom": 169,
-  "tomtom_only": 167
+  "matched": 3,
+  "tomtom": 176,
+  "tomtom_only": 173
  },
  "date": "2026-12-07",
  "dispatch_life_capped": false,
@@ -37,19 +37,19 @@
    "pct": 28.6
   },
   "dispatch_surface": {
-   "matched": 0,
+   "matched": 1,
    "n": 22,
-   "pct": 0.0
+   "pct": 4.5
   },
   "tomtom_highway": {
    "matched": 2,
-   "n": 76,
-   "pct": 2.6
+   "n": 81,
+   "pct": 2.5
   },
   "tomtom_surface": {
-   "matched": 0,
-   "n": 93,
-   "pct": 0.0
+   "matched": 1,
+   "n": 95,
+   "pct": 1.1
   }
  },
  "matcher": {
@@ -60,10 +60,10 @@
  },
  "onset_offset_min": {
   "max": 46.1,
-  "median": 36.8,
-  "min": 27.5,
-  "n": 2,
-  "q1": 27.5,
+  "median": 27.5,
+  "min": 11.9,
+  "n": 3,
+  "q1": 11.9,
   "q3": 46.1
  },
  "persistence_min": {
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 145,
+  "hotspot_buckets": 150,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 153
+  "unreported_congestion": 159
  },
  "sampling": {
   "flow_spent_this_month": 1413,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 227,
+  "incidents_spent_this_month": 228,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -130,6 +130,13 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.139,-97.564"
+  },
+  {
+   "from": "Cameron Rd",
+   "hour_of_week": 12,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.418,-97.576"
   },
   {
    "from": "Adage Dr / Epiphany Ln",
@@ -207,24 +214,17 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.470,-97.593"
-  },
-  {
-   "from": "US-290/Exit 238 (I-35)",
-   "hour_of_week": 167,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.305,-97.713"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 93.1,
-  "tomtom": 98.8
+  "dispatch": 89.7,
+  "tomtom": 98.3
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
   "n": 29,
-  "neither": 27,
-  "tomtom_only": 2
+  "neither": 26,
+  "tomtom_only": 3
  }
 }
