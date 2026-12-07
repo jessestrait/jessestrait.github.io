@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 31,
-  "dispatch_only": 27,
+  "dispatch": 32,
+  "dispatch_only": 28,
   "here": 0,
   "here_matched": 0,
   "matched": 4,
-  "tomtom": 299,
-  "tomtom_only": 295
+  "tomtom": 328,
+  "tomtom_only": 324
  },
  "date": "2026-12-07",
  "dispatch_life_capped": false,
@@ -38,18 +38,18 @@
   },
   "dispatch_surface": {
    "matched": 1,
-   "n": 23,
-   "pct": 4.3
+   "n": 24,
+   "pct": 4.2
   },
   "tomtom_highway": {
    "matched": 3,
-   "n": 157,
-   "pct": 1.9
+   "n": 167,
+   "pct": 1.8
   },
   "tomtom_surface": {
    "matched": 1,
-   "n": 142,
-   "pct": 0.7
+   "n": 161,
+   "pct": 0.6
   }
  },
  "matcher": {
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 267,
+  "hotspot_buckets": 296,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 281
+  "unreported_congestion": 310
  },
  "sampling": {
   "flow_spent_this_month": 1440,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 238,
+  "incidents_spent_this_month": 239,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -110,13 +110,6 @@
   "this_poll": "rush"
  },
  "structural_hotspots": [
-  {
-   "from": "Tinnapark Ln",
-   "hour_of_week": 13,
-   "n": 3,
-   "roadworks": false,
-   "seg": "30.161,-97.727"
-  },
   {
    "from": "Buenos Aires Pkwy",
    "hour_of_week": 15,
@@ -158,6 +151,20 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.338,-97.558"
+  },
+  {
+   "from": "Tinnapark Ln",
+   "hour_of_week": 13,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.161,-97.727"
+  },
+  {
+   "from": "FM-969 (FM-973)",
+   "hour_of_week": 13,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.205,-97.639"
   },
   {
    "from": "Creston St",
@@ -207,24 +214,17 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.425,-97.673"
-  },
-  {
-   "from": "Wells Branch Pkwy (I-35)",
-   "hour_of_week": 165,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.427,-97.671"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 87.1,
-  "tomtom": 98.7
+  "dispatch": 87.5,
+  "tomtom": 98.8
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 31,
-  "neither": 27,
+  "n": 32,
+  "neither": 28,
   "tomtom_only": 4
  }
 }
