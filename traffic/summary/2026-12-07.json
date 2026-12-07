@@ -10,12 +10,12 @@
  ],
  "counts": {
   "dispatch": 40,
-  "dispatch_only": 34,
+  "dispatch_only": 33,
   "here": 0,
   "here_matched": 0,
-  "matched": 7,
-  "tomtom": 481,
-  "tomtom_only": 473
+  "matched": 8,
+  "tomtom": 591,
+  "tomtom_only": 582
  },
  "date": "2026-12-07",
  "dispatch_life_capped": false,
@@ -32,9 +32,9 @@
  },
  "match_rate": {
   "dispatch_highway": {
-   "matched": 3,
+   "matched": 4,
    "n": 11,
-   "pct": 27.3
+   "pct": 36.4
   },
   "dispatch_surface": {
    "matched": 3,
@@ -42,14 +42,14 @@
    "pct": 10.3
   },
   "tomtom_highway": {
-   "matched": 6,
-   "n": 258,
-   "pct": 2.3
+   "matched": 7,
+   "n": 290,
+   "pct": 2.4
   },
   "tomtom_surface": {
    "matched": 2,
-   "n": 223,
-   "pct": 0.9
+   "n": 301,
+   "pct": 0.7
   }
  },
  "matcher": {
@@ -60,19 +60,19 @@
  },
  "onset_offset_min": {
   "max": 87.7,
-  "median": 27.5,
+  "median": 30.4,
   "min": 2.4,
-  "n": 7,
-  "q1": 6.2,
-  "q3": 74.7
+  "n": 8,
+  "q1": 7.6,
+  "q3": 67.6
  },
  "persistence_min": {
   "max": 182.9,
-  "median": -20.3,
+  "median": -28.0,
   "min": -81.5,
-  "n": 5,
-  "q1": -68.7,
-  "q3": 104.2
+  "n": 6,
+  "q1": -62.3,
+  "q3": 64.8
  },
  "poll_interval_min": 5.0,
  "probe_agreement": {
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 431,
+  "hotspot_buckets": 467,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 459
+  "unreported_congestion": 557
  },
  "sampling": {
-  "flow_spent_this_month": 1485,
+  "flow_spent_this_month": 1494,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 244,
+  "incidents_spent_this_month": 245,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -111,6 +111,27 @@
  },
  "structural_hotspots": [
   {
+   "from": "Buenos Aires Pkwy",
+   "hour_of_week": 15,
+   "n": 6,
+   "roadworks": false,
+   "seg": "30.169,-97.623"
+  },
+  {
+   "from": "Eastside Dr (Woodland Ave)",
+   "hour_of_week": 17,
+   "n": 4,
+   "roadworks": false,
+   "seg": "30.245,-97.744"
+  },
+  {
+   "from": "Ellas Inlet Dr / Felix Sparke Dr",
+   "hour_of_week": 68,
+   "n": 4,
+   "roadworks": false,
+   "seg": "30.148,-97.704"
+  },
+  {
    "from": "S Interstate 35",
    "hour_of_week": 13,
    "n": 3,
@@ -123,13 +144,6 @@
    "n": 3,
    "roadworks": false,
    "seg": "30.305,-97.714"
-  },
-  {
-   "from": "Buenos Aires Pkwy",
-   "hour_of_week": 15,
-   "n": 3,
-   "roadworks": false,
-   "seg": "30.169,-97.623"
   },
   {
    "from": "Bluebonnet Ln",
@@ -200,31 +214,17 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.520,-97.559"
-  },
-  {
-   "from": "Oak Knoll Dr (US-183)",
-   "hour_of_week": 13,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.423,-97.748"
-  },
-  {
-   "from": "Research Blvd",
-   "hour_of_week": 13,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.374,-97.726"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 85.0,
-  "tomtom": 98.3
+  "dispatch": 82.5,
+  "tomtom": 98.5
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
   "n": 40,
-  "neither": 34,
-  "tomtom_only": 6
+  "neither": 33,
+  "tomtom_only": 7
  }
 }
