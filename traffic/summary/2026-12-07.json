@@ -14,8 +14,8 @@
   "here": 0,
   "here_matched": 0,
   "matched": 5,
-  "tomtom": 385,
-  "tomtom_only": 379
+  "tomtom": 413,
+  "tomtom_only": 407
  },
  "date": "2026-12-07",
  "dispatch_life_capped": false,
@@ -43,13 +43,13 @@
   },
   "tomtom_highway": {
    "matched": 4,
-   "n": 197,
-   "pct": 2.0
+   "n": 212,
+   "pct": 1.9
   },
   "tomtom_surface": {
    "matched": 2,
-   "n": 188,
-   "pct": 1.1
+   "n": 201,
+   "pct": 1.0
   }
  },
  "matcher": {
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 343,
+  "hotspot_buckets": 371,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 365
+  "unreported_congestion": 393
  },
  "sampling": {
   "flow_spent_this_month": 1449,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 241,
+  "incidents_spent_this_month": 242,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -146,13 +146,6 @@
    "seg": "30.418,-97.576"
   },
   {
-   "from": "State Highway 130",
-   "hour_of_week": 13,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.202,-97.637"
-  },
-  {
    "from": "US-290/Exit 238 (I-35)",
    "hour_of_week": 13,
    "n": 2,
@@ -181,25 +174,18 @@
    "seg": "30.161,-97.727"
   },
   {
-   "from": "FM-969 (FM-973)",
-   "hour_of_week": 13,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.205,-97.639"
-  },
-  {
-   "from": "US-183/Research Blvd (Burnet Rd)",
-   "hour_of_week": 13,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.375,-97.726"
-  },
-  {
    "from": "FM 1327",
    "hour_of_week": 13,
    "n": 2,
    "roadworks": false,
    "seg": "30.130,-97.800"
+  },
+  {
+   "from": "S Interstate 35",
+   "hour_of_week": 13,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.195,-97.767"
   },
   {
    "from": "Escarpment Blvd (La Crosse Ave)",
@@ -214,11 +200,25 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.520,-97.559"
+  },
+  {
+   "from": "Research Blvd",
+   "hour_of_week": 13,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.374,-97.726"
+  },
+  {
+   "from": "Adage Dr / Epiphany Ln",
+   "hour_of_week": 59,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.448,-97.631"
   }
  ],
  "unmatched_pct": {
   "dispatch": 84.4,
-  "tomtom": 98.4
+  "tomtom": 98.5
  },
  "witnesses": {
   "both": 0,
