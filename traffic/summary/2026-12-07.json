@@ -10,12 +10,12 @@
  ],
  "counts": {
   "dispatch": 31,
-  "dispatch_only": 28,
+  "dispatch_only": 27,
   "here": 0,
   "here_matched": 0,
-  "matched": 3,
-  "tomtom": 273,
-  "tomtom_only": 270
+  "matched": 4,
+  "tomtom": 299,
+  "tomtom_only": 295
  },
  "date": "2026-12-07",
  "dispatch_life_capped": false,
@@ -32,9 +32,9 @@
  },
  "match_rate": {
   "dispatch_highway": {
-   "matched": 2,
+   "matched": 3,
    "n": 8,
-   "pct": 25.0
+   "pct": 37.5
   },
   "dispatch_surface": {
    "matched": 1,
@@ -42,14 +42,14 @@
    "pct": 4.3
   },
   "tomtom_highway": {
-   "matched": 2,
-   "n": 142,
-   "pct": 1.4
+   "matched": 3,
+   "n": 157,
+   "pct": 1.9
   },
   "tomtom_surface": {
    "matched": 1,
-   "n": 131,
-   "pct": 0.8
+   "n": 142,
+   "pct": 0.7
   }
  },
  "matcher": {
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 46.1,
-  "median": 27.5,
-  "min": 11.9,
-  "n": 3,
-  "q1": 11.9,
-  "q3": 46.1
+  "median": 19.7,
+  "min": 6.2,
+  "n": 4,
+  "q1": 7.6,
+  "q3": 41.5
  },
  "persistence_min": {
   "max": 182.9,
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 244,
+  "hotspot_buckets": 267,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 256
+  "unreported_congestion": 281
  },
  "sampling": {
   "flow_spent_this_month": 1440,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 237,
+  "incidents_spent_this_month": 238,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -110,6 +110,13 @@
   "this_poll": "rush"
  },
  "structural_hotspots": [
+  {
+   "from": "Tinnapark Ln",
+   "hour_of_week": 13,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.161,-97.727"
+  },
   {
    "from": "Buenos Aires Pkwy",
    "hour_of_week": 15,
@@ -146,11 +153,11 @@
    "seg": "30.146,-97.794"
   },
   {
-   "from": "Tinnapark Ln",
+   "from": "Bloor Rd (FM-973)",
    "hour_of_week": 13,
    "n": 2,
    "roadworks": false,
-   "seg": "30.161,-97.727"
+   "seg": "30.338,-97.558"
   },
   {
    "from": "Creston St",
@@ -207,24 +214,17 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.427,-97.671"
-  },
-  {
-   "from": "Northeast Travis",
-   "hour_of_week": 166,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.474,-97.595"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 90.3,
-  "tomtom": 98.9
+  "dispatch": 87.1,
+  "tomtom": 98.7
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
   "n": 31,
-  "neither": 28,
-  "tomtom_only": 3
+  "neither": 27,
+  "tomtom_only": 4
  }
 }
