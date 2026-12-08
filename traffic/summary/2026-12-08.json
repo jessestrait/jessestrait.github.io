@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 37,
-  "dispatch_only": 35,
+  "dispatch": 38,
+  "dispatch_only": 36,
   "here": 0,
   "here_matched": 0,
   "matched": 3,
-  "tomtom": 273,
-  "tomtom_only": 270
+  "tomtom": 304,
+  "tomtom_only": 301
  },
  "date": "2026-12-08",
  "dispatch_life_capped": false,
@@ -33,8 +33,8 @@
  "match_rate": {
   "dispatch_highway": {
    "matched": 2,
-   "n": 8,
-   "pct": 25.0
+   "n": 9,
+   "pct": 22.2
   },
   "dispatch_surface": {
    "matched": 0,
@@ -43,12 +43,12 @@
   },
   "tomtom_highway": {
    "matched": 3,
-   "n": 149,
-   "pct": 2.0
+   "n": 170,
+   "pct": 1.8
   },
   "tomtom_surface": {
    "matched": 0,
-   "n": 124,
+   "n": 134,
    "pct": 0.0
   }
  },
@@ -84,15 +84,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 238,
+  "hotspot_buckets": 268,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 255
+  "unreported_congestion": 286
  },
  "sampling": {
   "flow_spent_this_month": 1656,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 272,
+  "incidents_spent_this_month": 273,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -111,6 +111,13 @@
    "n": 3,
    "roadworks": false,
    "seg": "30.169,-97.623"
+  },
+  {
+   "from": "TX-4 Loop/221 Dr/Exit 221 (I-35)",
+   "hour_of_week": 35,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.119,-97.804"
   },
   {
    "from": "TX-45 Toll/TX-130 Toll (E Parmer Ln/FM-734)",
@@ -202,24 +209,17 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.245,-97.744"
-  },
-  {
-   "from": "E 13th St",
-   "hour_of_week": 94,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.274,-97.721"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 94.6,
-  "tomtom": 98.9
+  "dispatch": 94.7,
+  "tomtom": 99.0
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 37,
-  "neither": 35,
+  "n": 38,
+  "neither": 36,
   "tomtom_only": 2
  }
 }
