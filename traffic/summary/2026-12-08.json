@@ -9,22 +9,22 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 39,
-  "dispatch_only": 37,
+  "dispatch": 40,
+  "dispatch_only": 38,
   "here": 0,
   "here_matched": 0,
   "matched": 3,
-  "tomtom": 345,
-  "tomtom_only": 342
+  "tomtom": 381,
+  "tomtom_only": 378
  },
  "date": "2026-12-08",
  "dispatch_life_capped": false,
  "dispatch_record_life_min": {
   "max": 120.0,
-  "median": 104.4,
+  "median": 109.7,
   "min": 9.4,
-  "n": 31,
-  "q1": 40.5,
+  "n": 32,
+  "q1": 40.9,
   "q3": 118.3
  },
  "here_onset_offset_min": {
@@ -38,17 +38,17 @@
   },
   "dispatch_surface": {
    "matched": 0,
-   "n": 30,
+   "n": 31,
    "pct": 0.0
   },
   "tomtom_highway": {
    "matched": 3,
-   "n": 186,
-   "pct": 1.6
+   "n": 203,
+   "pct": 1.5
   },
   "tomtom_surface": {
    "matched": 0,
-   "n": 159,
+   "n": 178,
    "pct": 0.0
   }
  },
@@ -84,15 +84,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 306,
+  "hotspot_buckets": 340,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 327
+  "unreported_congestion": 363
  },
  "sampling": {
-  "flow_spent_this_month": 1656,
+  "flow_spent_this_month": 1665,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 274,
+  "incidents_spent_this_month": 275,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -176,18 +176,25 @@
    "seg": "30.305,-97.749"
   },
   {
-   "from": "E William Cannon Dr (McKinney Falls Pkwy)",
-   "hour_of_week": 37,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.191,-97.700"
-  },
-  {
    "from": "Genome Dr",
    "hour_of_week": 37,
    "n": 2,
    "roadworks": false,
    "seg": "30.349,-97.563"
+  },
+  {
+   "from": "Howard Ln exit [246]",
+   "hour_of_week": 37,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.436,-97.670"
+  },
+  {
+   "from": "S Farm to Market 973 Rd",
+   "hour_of_week": 37,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.204,-97.640"
   },
   {
    "from": "Austin",
@@ -197,29 +204,22 @@
    "seg": "30.193,-97.622"
   },
   {
-   "from": "N Interstate 35",
-   "hour_of_week": 36,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.430,-97.671"
-  },
-  {
-   "from": "Creston St",
+   "from": "Airport Blvd/Exit 237 (I-35)",
    "hour_of_week": 37,
    "n": 2,
    "roadworks": false,
-   "seg": "30.520,-97.559"
+   "seg": "30.297,-97.718"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 94.9,
-  "tomtom": 99.1
+  "dispatch": 95.0,
+  "tomtom": 99.2
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 39,
-  "neither": 37,
+  "n": 40,
+  "neither": 38,
   "tomtom_only": 2
  }
 }
