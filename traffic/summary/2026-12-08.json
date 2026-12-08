@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 35,
-  "dispatch_only": 33,
+  "dispatch": 36,
+  "dispatch_only": 34,
   "here": 0,
   "here_matched": 0,
   "matched": 3,
-  "tomtom": 198,
-  "tomtom_only": 195
+  "tomtom": 209,
+  "tomtom_only": 206
  },
  "date": "2026-12-08",
  "dispatch_life_capped": false,
@@ -33,8 +33,8 @@
  "match_rate": {
   "dispatch_highway": {
    "matched": 2,
-   "n": 6,
-   "pct": 33.3
+   "n": 7,
+   "pct": 28.6
   },
   "dispatch_surface": {
    "matched": 0,
@@ -43,12 +43,12 @@
   },
   "tomtom_highway": {
    "matched": 3,
-   "n": 101,
-   "pct": 3.0
+   "n": 110,
+   "pct": 2.7
   },
   "tomtom_surface": {
    "matched": 0,
-   "n": 97,
+   "n": 99,
    "pct": 0.0
   }
  },
@@ -84,15 +84,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 164,
+  "hotspot_buckets": 176,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 181
+  "unreported_congestion": 192
  },
  "sampling": {
   "flow_spent_this_month": 1647,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 267,
+  "incidents_spent_this_month": 268,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -111,13 +111,6 @@
    "n": 3,
    "roadworks": false,
    "seg": "30.169,-97.623"
-  },
-  {
-   "from": "Onion Creek Pkwy/Exit 225 (I-35)",
-   "hour_of_week": 35,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.160,-97.789"
   },
   {
    "from": "TX-45 Toll/TX-130 Toll (E Parmer Ln/FM-734)",
@@ -209,17 +202,24 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.274,-97.721"
+  },
+  {
+   "from": "Ellas Inlet Dr / Felix Sparke Dr",
+   "hour_of_week": 68,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.148,-97.704"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 94.3,
-  "tomtom": 98.5
+  "dispatch": 94.4,
+  "tomtom": 98.6
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 35,
-  "neither": 33,
+  "n": 36,
+  "neither": 34,
   "tomtom_only": 2
  }
 }
