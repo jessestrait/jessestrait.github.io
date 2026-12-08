@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 55,
-  "dispatch_only": 46,
+  "dispatch": 56,
+  "dispatch_only": 47,
   "here": 0,
   "here_matched": 0,
   "matched": 12,
-  "tomtom": 674,
-  "tomtom_only": 664
+  "tomtom": 688,
+  "tomtom_only": 678
  },
  "date": "2026-12-08",
  "dispatch_life_capped": false,
@@ -38,17 +38,17 @@
   },
   "dispatch_surface": {
    "matched": 2,
-   "n": 39,
-   "pct": 5.1
+   "n": 40,
+   "pct": 5.0
   },
   "tomtom_highway": {
    "matched": 8,
-   "n": 378,
+   "n": 387,
    "pct": 2.1
   },
   "tomtom_surface": {
    "matched": 2,
-   "n": 296,
+   "n": 301,
    "pct": 0.7
   }
  },
@@ -67,12 +67,12 @@
   "q3": 54.0
  },
  "persistence_min": {
-  "max": 35.7,
-  "median": -46.2,
+  "max": 97.5,
+  "median": -43.6,
   "min": -82.3,
-  "n": 5,
-  "q1": -79.5,
-  "q3": -2.7
+  "n": 6,
+  "q1": -78.2,
+  "q3": 51.2
  },
  "poll_interval_min": 5.0,
  "probe_agreement": {
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 607,
+  "hotspot_buckets": 622,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 649
+  "unreported_congestion": 663
  },
  "sampling": {
   "flow_spent_this_month": 1710,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 281,
+  "incidents_spent_this_month": 282,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -116,13 +116,6 @@
    "n": 3,
    "roadworks": false,
    "seg": "30.204,-97.640"
-  },
-  {
-   "from": "exit [232B]",
-   "hour_of_week": 37,
-   "n": 3,
-   "roadworks": false,
-   "seg": "30.235,-97.740"
   },
   {
    "from": "Buenos Aires Pkwy",
@@ -214,17 +207,24 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.251,-97.593"
+  },
+  {
+   "from": "I-35 Service Rd (E Koenig Ln/FM-2222)",
+   "hour_of_week": 37,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.320,-97.713"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 83.6,
+  "dispatch": 83.9,
   "tomtom": 98.5
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 55,
-  "neither": 46,
+  "n": 56,
+  "neither": 47,
   "tomtom_only": 9
  }
 }
