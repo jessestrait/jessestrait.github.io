@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 61,
+  "dispatch": 62,
   "dispatch_only": 51,
   "here": 0,
   "here_matched": 0,
-  "matched": 14,
-  "tomtom": 698,
-  "tomtom_only": 686
+  "matched": 15,
+  "tomtom": 701,
+  "tomtom_only": 688
  },
  "date": "2026-12-08",
  "dispatch_life_capped": true,
@@ -33,23 +33,23 @@
  "match_rate": {
   "dispatch_highway": {
    "matched": 8,
-   "n": 19,
-   "pct": 42.1
+   "n": 20,
+   "pct": 40.0
   },
   "dispatch_surface": {
-   "matched": 2,
+   "matched": 3,
    "n": 42,
-   "pct": 4.8
+   "pct": 7.1
   },
   "tomtom_highway": {
    "matched": 10,
-   "n": 393,
+   "n": 395,
    "pct": 2.5
   },
   "tomtom_surface": {
-   "matched": 2,
-   "n": 305,
-   "pct": 0.7
+   "matched": 3,
+   "n": 306,
+   "pct": 1.0
   }
  },
  "matcher": {
@@ -60,19 +60,19 @@
  },
  "onset_offset_min": {
   "max": 81.7,
-  "median": 4.2,
+  "median": 3.5,
   "min": -53.8,
-  "n": 14,
+  "n": 15,
   "q1": -12.8,
-  "q3": 52.8
+  "q3": 52.2
  },
  "persistence_min": {
   "max": 97.5,
-  "median": -51.5,
+  "median": -46.4,
   "min": -129.1,
-  "n": 12,
-  "q1": -80.9,
-  "q3": -42.4,
+  "n": 13,
+  "q1": -79.5,
+  "q3": -2.7,
   "unreliable": "dispatch records are capped, so their end is administrative rather than a clearance"
  },
  "poll_interval_min": 5.0,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 630,
+  "hotspot_buckets": 632,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 671
+  "unreported_congestion": 673
  },
  "sampling": {
   "flow_spent_this_month": 1755,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 283,
+  "incidents_spent_this_month": 284,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -218,14 +218,14 @@
   }
  ],
  "unmatched_pct": {
-  "dispatch": 83.6,
-  "tomtom": 98.3
+  "dispatch": 82.3,
+  "tomtom": 98.1
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 61,
+  "n": 62,
   "neither": 51,
-  "tomtom_only": 10
+  "tomtom_only": 11
  }
 }
