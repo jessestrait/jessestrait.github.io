@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 40,
-  "dispatch_only": 38,
+  "dispatch": 42,
+  "dispatch_only": 36,
   "here": 0,
   "here_matched": 0,
-  "matched": 3,
-  "tomtom": 420,
-  "tomtom_only": 417
+  "matched": 7,
+  "tomtom": 480,
+  "tomtom_only": 475
  },
  "date": "2026-12-08",
  "dispatch_life_capped": false,
@@ -32,9 +32,9 @@
  },
  "match_rate": {
   "dispatch_highway": {
-   "matched": 2,
-   "n": 9,
-   "pct": 22.2
+   "matched": 6,
+   "n": 11,
+   "pct": 54.5
   },
   "dispatch_surface": {
    "matched": 0,
@@ -42,13 +42,13 @@
    "pct": 0.0
   },
   "tomtom_highway": {
-   "matched": 3,
-   "n": 221,
-   "pct": 1.4
+   "matched": 5,
+   "n": 254,
+   "pct": 2.0
   },
   "tomtom_surface": {
    "matched": 0,
-   "n": 199,
+   "n": 226,
    "pct": 0.0
   }
  },
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 81.7,
-  "median": 52.2,
-  "min": 7.1,
-  "n": 3,
-  "q1": 7.1,
-  "q3": 81.7
+  "median": 5.0,
+  "min": -53.8,
+  "n": 7,
+  "q1": 1.4,
+  "q3": 52.2
  },
  "persistence_min": {
   "n": 0
@@ -84,15 +84,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 377,
+  "hotspot_buckets": 429,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 402
+  "unreported_congestion": 460
  },
  "sampling": {
   "flow_spent_this_month": 1665,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 276,
+  "incidents_spent_this_month": 277,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -197,29 +197,29 @@
    "seg": "30.348,-97.556"
   },
   {
-   "from": "S Farm to Market 973 Rd",
+   "from": "Hunters Bend Rd (FM-969)",
    "hour_of_week": 37,
    "n": 2,
    "roadworks": false,
-   "seg": "30.204,-97.640"
+   "seg": "30.251,-97.593"
   },
   {
-   "from": "Austin",
-   "hour_of_week": 36,
+   "from": "Greenlawn Blvd (TX-45)",
+   "hour_of_week": 37,
    "n": 2,
    "roadworks": false,
-   "seg": "30.193,-97.622"
+   "seg": "30.480,-97.679"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 95.0,
-  "tomtom": 99.3
+  "dispatch": 85.7,
+  "tomtom": 99.0
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 40,
-  "neither": 38,
-  "tomtom_only": 2
+  "n": 42,
+  "neither": 36,
+  "tomtom_only": 6
  }
 }
