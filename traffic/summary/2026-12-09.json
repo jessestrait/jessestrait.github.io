@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 69,
-  "dispatch_only": 58,
+  "dispatch": 71,
+  "dispatch_only": 59,
   "here": 0,
   "here_matched": 0,
-  "matched": 14,
-  "tomtom": 725,
-  "tomtom_only": 707
+  "matched": 16,
+  "tomtom": 748,
+  "tomtom_only": 728
  },
  "date": "2026-12-09",
  "dispatch_life_capped": true,
@@ -32,24 +32,24 @@
  },
  "match_rate": {
   "dispatch_highway": {
-   "matched": 2,
+   "matched": 3,
    "n": 16,
-   "pct": 12.5
+   "pct": 18.8
   },
   "dispatch_surface": {
    "matched": 9,
-   "n": 53,
-   "pct": 17.0
+   "n": 55,
+   "pct": 16.4
   },
   "tomtom_highway": {
-   "matched": 7,
-   "n": 373,
-   "pct": 1.9
+   "matched": 9,
+   "n": 386,
+   "pct": 2.3
   },
   "tomtom_surface": {
    "matched": 11,
-   "n": 352,
-   "pct": 3.1
+   "n": 362,
+   "pct": 3.0
   }
  },
  "matcher": {
@@ -59,20 +59,20 @@
   "tolerance_min": 20.0
  },
  "onset_offset_min": {
-  "max": 15.6,
-  "median": -10.3,
+  "max": 54.4,
+  "median": -5.6,
   "min": -89.0,
-  "n": 14,
-  "q1": -44.9,
-  "q3": 6.7
+  "n": 16,
+  "q1": -32.3,
+  "q3": 7.0
  },
  "persistence_min": {
-  "max": -71.3,
-  "median": -103.3,
+  "max": 41.5,
+  "median": -103.2,
   "min": -117.0,
-  "n": 6,
-  "q1": -114.8,
-  "q3": -91.6,
+  "n": 7,
+  "q1": -114.1,
+  "q3": -71.3,
   "unreliable": "dispatch records are capped, so their end is administrative rather than a clearance"
  },
  "poll_interval_min": 5.0,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 629,
+  "hotspot_buckets": 648,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 674
+  "unreported_congestion": 695
  },
  "sampling": {
-  "flow_spent_this_month": 1962,
+  "flow_spent_this_month": 1971,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 321,
+  "incidents_spent_this_month": 322,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -218,14 +218,14 @@
   }
  ],
  "unmatched_pct": {
-  "dispatch": 84.1,
-  "tomtom": 97.5
+  "dispatch": 83.1,
+  "tomtom": 97.3
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 69,
-  "neither": 58,
-  "tomtom_only": 11
+  "n": 71,
+  "neither": 59,
+  "tomtom_only": 12
  }
 }
