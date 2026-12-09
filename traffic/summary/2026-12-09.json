@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 51,
-  "dispatch_only": 46,
+  "dispatch": 52,
+  "dispatch_only": 47,
   "here": 0,
   "here_matched": 0,
   "matched": 8,
-  "tomtom": 455,
-  "tomtom_only": 443
+  "tomtom": 515,
+  "tomtom_only": 503
  },
  "date": "2026-12-09",
  "dispatch_life_capped": true,
@@ -38,18 +38,18 @@
   },
   "dispatch_surface": {
    "matched": 4,
-   "n": 39,
-   "pct": 10.3
+   "n": 40,
+   "pct": 10.0
   },
   "tomtom_highway": {
    "matched": 2,
-   "n": 231,
-   "pct": 0.9
+   "n": 256,
+   "pct": 0.8
   },
   "tomtom_surface": {
    "matched": 10,
-   "n": 224,
-   "pct": 4.5
+   "n": 259,
+   "pct": 3.9
   }
  },
  "matcher": {
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 387,
+  "hotspot_buckets": 446,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 414
+  "unreported_congestion": 472
  },
  "sampling": {
   "flow_spent_this_month": 1917,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 316,
+  "incidents_spent_this_month": 317,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -117,6 +117,13 @@
    "n": 3,
    "roadworks": false,
    "seg": "30.204,-97.640"
+  },
+  {
+   "from": "Hunters Bend Rd (FM-969)",
+   "hour_of_week": 61,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.251,-97.598"
   },
   {
    "from": "Buenos Aires Pkwy",
@@ -161,18 +168,11 @@
    "seg": "30.213,-97.620"
   },
   {
-   "from": "Shropshire Blvd",
+   "from": "I-35 (FM-1327)",
    "hour_of_week": 61,
    "n": 2,
    "roadworks": false,
-   "seg": "30.390,-97.658"
-  },
-  {
-   "from": "Pearce Ln (FM-973)",
-   "hour_of_week": 61,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.201,-97.640"
+   "seg": "30.113,-97.785"
   },
   {
    "from": "Bloor Rd (FM-973)",
@@ -182,25 +182,11 @@
    "seg": "30.338,-97.558"
   },
   {
-   "from": "US-183/E Anderson Ln (I-35)",
-   "hour_of_week": 61,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.357,-97.688"
-  },
-  {
    "from": "N Interstate 35",
    "hour_of_week": 61,
    "n": 2,
    "roadworks": false,
    "seg": "30.305,-97.714"
-  },
-  {
-   "from": "Hunters Bend Rd (FM-969)",
-   "hour_of_week": 61,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.251,-97.598"
   },
   {
    "from": "D.K. Ranch Rd",
@@ -210,22 +196,36 @@
    "seg": "30.415,-97.781"
   },
   {
+   "from": "TX-130 Toll (TX-290 Toll)",
+   "hour_of_week": 61,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.328,-97.667"
+  },
+  {
    "from": "N Lakeline Blvd / S Lakeline Blvd",
    "hour_of_week": 61,
    "n": 2,
    "roadworks": false,
    "seg": "30.504,-97.850"
+  },
+  {
+   "from": "Steck Ave (Burnet Rd)",
+   "hour_of_week": 61,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.374,-97.726"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 90.2,
-  "tomtom": 97.4
+  "dispatch": 90.4,
+  "tomtom": 97.7
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 51,
-  "neither": 46,
+  "n": 52,
+  "neither": 47,
   "tomtom_only": 5
  }
 }
