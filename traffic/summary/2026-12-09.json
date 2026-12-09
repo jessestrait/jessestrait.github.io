@@ -14,8 +14,8 @@
   "here": 0,
   "here_matched": 0,
   "matched": 7,
-  "tomtom": 267,
-  "tomtom_only": 258
+  "tomtom": 287,
+  "tomtom_only": 278
  },
  "date": "2026-12-09",
  "dispatch_life_capped": true,
@@ -43,13 +43,13 @@
   },
   "tomtom_highway": {
    "matched": 2,
-   "n": 136,
-   "pct": 1.5
+   "n": 145,
+   "pct": 1.4
   },
   "tomtom_surface": {
    "matched": 7,
-   "n": 131,
-   "pct": 5.3
+   "n": 142,
+   "pct": 4.9
   }
  },
  "matcher": {
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 216,
+  "hotspot_buckets": 237,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 231
+  "unreported_congestion": 251
  },
  "sampling": {
   "flow_spent_this_month": 1908,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 311,
+  "incidents_spent_this_month": 312,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -152,13 +152,6 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.348,-97.562"
-  },
-  {
-   "from": "Wolf Ln (Pearce Ln)",
-   "hour_of_week": 60,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.162,-97.607"
   },
   {
    "from": "Austin",
@@ -215,11 +208,18 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.475,-97.794"
+  },
+  {
+   "from": "Central Commerce Dr (Grand Avenue Pkwy)",
+   "hour_of_week": 40,
+   "n": 1,
+   "roadworks": false,
+   "seg": "30.456,-97.664"
   }
  ],
  "unmatched_pct": {
   "dispatch": 92.0,
-  "tomtom": 96.6
+  "tomtom": 96.9
  },
  "witnesses": {
   "both": 0,
