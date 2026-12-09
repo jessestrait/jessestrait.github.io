@@ -10,12 +10,12 @@
  ],
  "counts": {
   "dispatch": 52,
-  "dispatch_only": 47,
+  "dispatch_only": 46,
   "here": 0,
   "here_matched": 0,
-  "matched": 8,
-  "tomtom": 515,
-  "tomtom_only": 503
+  "matched": 9,
+  "tomtom": 554,
+  "tomtom_only": 541
  },
  "date": "2026-12-09",
  "dispatch_life_capped": true,
@@ -37,18 +37,18 @@
    "pct": 8.3
   },
   "dispatch_surface": {
-   "matched": 4,
+   "matched": 5,
    "n": 40,
-   "pct": 10.0
+   "pct": 12.5
   },
   "tomtom_highway": {
    "matched": 2,
-   "n": 256,
-   "pct": 0.8
+   "n": 273,
+   "pct": 0.7
   },
   "tomtom_surface": {
-   "matched": 10,
-   "n": 259,
+   "matched": 11,
+   "n": 281,
    "pct": 3.9
   }
  },
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 15.6,
-  "median": -1.0,
+  "median": 1.4,
   "min": -81.9,
-  "n": 8,
-  "q1": -25.5,
-  "q3": 9.1
+  "n": 9,
+  "q1": -19.6,
+  "q3": 8.4
  },
  "persistence_min": {
   "max": -71.3,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 446,
+  "hotspot_buckets": 469,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 472
+  "unreported_congestion": 503
  },
  "sampling": {
-  "flow_spent_this_month": 1917,
+  "flow_spent_this_month": 1926,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 317,
+  "incidents_spent_this_month": 318,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -168,6 +168,20 @@
    "seg": "30.213,-97.620"
   },
   {
+   "from": "E Anderson Ln",
+   "hour_of_week": 61,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.337,-97.696"
+  },
+  {
+   "from": "Pearce Ln (FM-973)",
+   "hour_of_week": 61,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.201,-97.640"
+  },
+  {
    "from": "I-35 (FM-1327)",
    "hour_of_week": 61,
    "n": 2,
@@ -182,50 +196,36 @@
    "seg": "30.338,-97.558"
   },
   {
+   "from": "US Highway 183",
+   "hour_of_week": 61,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.379,-97.739"
+  },
+  {
+   "from": "Marjorie Dr",
+   "hour_of_week": 61,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.501,-97.574"
+  },
+  {
    "from": "N Interstate 35",
    "hour_of_week": 61,
    "n": 2,
    "roadworks": false,
    "seg": "30.305,-97.714"
-  },
-  {
-   "from": "D.K. Ranch Rd",
-   "hour_of_week": 61,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.415,-97.781"
-  },
-  {
-   "from": "TX-130 Toll (TX-290 Toll)",
-   "hour_of_week": 61,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.328,-97.667"
-  },
-  {
-   "from": "N Lakeline Blvd / S Lakeline Blvd",
-   "hour_of_week": 61,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.504,-97.850"
-  },
-  {
-   "from": "Steck Ave (Burnet Rd)",
-   "hour_of_week": 61,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.374,-97.726"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 90.4,
+  "dispatch": 88.5,
   "tomtom": 97.7
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
   "n": 52,
-  "neither": 47,
-  "tomtom_only": 5
+  "neither": 46,
+  "tomtom_only": 6
  }
 }
