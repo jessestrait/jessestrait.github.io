@@ -13,9 +13,9 @@
   "dispatch_only": 43,
   "here": 0,
   "here_matched": 0,
-  "matched": 5,
-  "tomtom": 227,
-  "tomtom_only": 221
+  "matched": 6,
+  "tomtom": 238,
+  "tomtom_only": 231
  },
  "date": "2026-12-09",
  "dispatch_life_capped": true,
@@ -43,13 +43,13 @@
   },
   "tomtom_highway": {
    "matched": 2,
-   "n": 110,
-   "pct": 1.8
+   "n": 118,
+   "pct": 1.7
   },
   "tomtom_surface": {
-   "matched": 4,
-   "n": 117,
-   "pct": 3.4
+   "matched": 5,
+   "n": 120,
+   "pct": 4.2
   }
  },
  "matcher": {
@@ -59,12 +59,12 @@
   "tolerance_min": 20.0
  },
  "onset_offset_min": {
-  "max": 9.7,
-  "median": -3.4,
+  "max": 15.6,
+  "median": 1.9,
   "min": -81.9,
-  "n": 5,
-  "q1": -56.7,
-  "q3": 8.4
+  "n": 6,
+  "q1": -44.0,
+  "q3": 11.2
  },
  "persistence_min": {
   "max": -71.3,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 179,
+  "hotspot_buckets": 190,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 194
+  "unreported_congestion": 204
  },
  "sampling": {
   "flow_spent_this_month": 1899,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 308,
+  "incidents_spent_this_month": 309,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -111,6 +111,13 @@
   "this_poll": "rush"
  },
  "structural_hotspots": [
+  {
+   "from": "S Farm to Market 973 Rd",
+   "hour_of_week": 60,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.204,-97.640"
+  },
   {
    "from": "Buenos Aires Pkwy",
    "hour_of_week": 15,
@@ -145,27 +152,6 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.348,-97.562"
-  },
-  {
-   "from": "Teri Rd",
-   "hour_of_week": 60,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.228,-97.618"
-  },
-  {
-   "from": "US-290/Exit 238 (I-35)",
-   "hour_of_week": 60,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.309,-97.711"
-  },
-  {
-   "from": "S Farm to Market 973 Rd",
-   "hour_of_week": 60,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.204,-97.640"
   },
   {
    "from": "Austin",
@@ -215,11 +201,25 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.475,-97.795"
+  },
+  {
+   "from": "N Lake Creek Pkwy",
+   "hour_of_week": 41,
+   "n": 1,
+   "roadworks": false,
+   "seg": "30.475,-97.794"
+  },
+  {
+   "from": "Central Commerce Dr (Grand Avenue Pkwy)",
+   "hour_of_week": 40,
+   "n": 1,
+   "roadworks": false,
+   "seg": "30.456,-97.664"
   }
  ],
  "unmatched_pct": {
   "dispatch": 93.5,
-  "tomtom": 97.4
+  "tomtom": 97.1
  },
  "witnesses": {
   "both": 0,
