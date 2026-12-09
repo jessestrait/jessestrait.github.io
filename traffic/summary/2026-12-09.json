@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 52,
-  "dispatch_only": 46,
+  "dispatch": 53,
+  "dispatch_only": 47,
   "here": 0,
   "here_matched": 0,
   "matched": 9,
-  "tomtom": 602,
-  "tomtom_only": 589
+  "tomtom": 653,
+  "tomtom_only": 640
  },
  "date": "2026-12-09",
  "dispatch_life_capped": true,
@@ -38,18 +38,18 @@
   },
   "dispatch_surface": {
    "matched": 5,
-   "n": 40,
-   "pct": 12.5
+   "n": 41,
+   "pct": 12.2
   },
   "tomtom_highway": {
    "matched": 2,
-   "n": 300,
-   "pct": 0.7
+   "n": 328,
+   "pct": 0.6
   },
   "tomtom_surface": {
    "matched": 11,
-   "n": 302,
-   "pct": 3.6
+   "n": 325,
+   "pct": 3.4
   }
  },
  "matcher": {
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 507,
+  "hotspot_buckets": 561,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 549
+  "unreported_congestion": 609
  },
  "sampling": {
   "flow_spent_this_month": 1926,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 319,
+  "incidents_spent_this_month": 320,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -117,6 +117,27 @@
    "n": 3,
    "roadworks": false,
    "seg": "30.204,-97.640"
+  },
+  {
+   "from": "W Parmer Ln",
+   "hour_of_week": 61,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.406,-97.669"
+  },
+  {
+   "from": "I-35 (FM-1327)",
+   "hour_of_week": 61,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.113,-97.785"
+  },
+  {
+   "from": "N Interstate 35",
+   "hour_of_week": 61,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.305,-97.714"
   },
   {
    "from": "Hunters Bend Rd (FM-969)",
@@ -175,6 +196,13 @@
    "seg": "30.337,-97.696"
   },
   {
+   "from": "FM-1431/Whitestone Blvd (N Bell Blvd/US-183)",
+   "hour_of_week": 61,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.512,-97.824"
+  },
+  {
    "from": "John Henry Faulk Dr",
    "hour_of_week": 61,
    "n": 2,
@@ -182,50 +210,22 @@
    "seg": "30.432,-97.653"
   },
   {
-   "from": "W Parmer Ln",
+   "from": "Pearce Ln (FM-973)",
    "hour_of_week": 61,
    "n": 2,
    "roadworks": false,
-   "seg": "30.406,-97.669"
-  },
-  {
-   "from": "I-35 Service Rd (E Koenig Ln/FM-2222)",
-   "hour_of_week": 61,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.321,-97.712"
-  },
-  {
-   "from": "I-35 (FM-1327)",
-   "hour_of_week": 61,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.113,-97.785"
-  },
-  {
-   "from": "Bloor Rd (FM-973)",
-   "hour_of_week": 61,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.338,-97.558"
-  },
-  {
-   "from": "US Highway 183",
-   "hour_of_week": 61,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.379,-97.739"
+   "seg": "30.201,-97.640"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 88.5,
-  "tomtom": 97.8
+  "dispatch": 88.7,
+  "tomtom": 98.0
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 52,
-  "neither": 46,
+  "n": 53,
+  "neither": 47,
   "tomtom_only": 6
  }
 }
