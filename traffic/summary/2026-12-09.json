@@ -13,9 +13,9 @@
   "dispatch_only": 41,
   "here": 0,
   "here_matched": 0,
-  "matched": 3,
-  "tomtom": 171,
-  "tomtom_only": 168
+  "matched": 4,
+  "tomtom": 176,
+  "tomtom_only": 172
  },
  "date": "2026-12-09",
  "dispatch_life_capped": true,
@@ -43,13 +43,13 @@
   },
   "tomtom_highway": {
    "matched": 2,
-   "n": 75,
-   "pct": 2.7
+   "n": 78,
+   "pct": 2.6
   },
   "tomtom_surface": {
-   "matched": 1,
-   "n": 96,
-   "pct": 1.0
+   "matched": 2,
+   "n": 98,
+   "pct": 2.0
   }
  },
  "matcher": {
@@ -59,12 +59,12 @@
   "tolerance_min": 20.0
  },
  "onset_offset_min": {
-  "max": 7.2,
-  "median": -3.4,
+  "max": 9.7,
+  "median": 1.9,
   "min": -81.9,
-  "n": 3,
-  "q1": -81.9,
-  "q3": 7.2
+  "n": 4,
+  "q1": -62.3,
+  "q3": 9.1
  },
  "persistence_min": {
   "max": -71.3,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 134,
+  "hotspot_buckets": 137,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 141
+  "unreported_congestion": 145
  },
  "sampling": {
-  "flow_spent_this_month": 1881,
+  "flow_spent_this_month": 1890,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 301,
+  "incidents_spent_this_month": 302,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -117,6 +117,13 @@
    "n": 3,
    "roadworks": false,
    "seg": "30.169,-97.623"
+  },
+  {
+   "from": "Kellam Rd (Pearce Ln)",
+   "hour_of_week": 60,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.142,-97.568"
   },
   {
    "from": "Adage Dr / Epiphany Ln",
@@ -208,18 +215,11 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.198,-97.764"
-  },
-  {
-   "from": "Oltorf St/Exit 232 (I-35)",
-   "hour_of_week": 37,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.247,-97.735"
   }
  ],
  "unmatched_pct": {
   "dispatch": 95.3,
-  "tomtom": 98.2
+  "tomtom": 97.7
  },
  "witnesses": {
   "both": 0,
