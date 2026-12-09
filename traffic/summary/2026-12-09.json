@@ -14,8 +14,8 @@
   "here": 0,
   "here_matched": 0,
   "matched": 4,
-  "tomtom": 182,
-  "tomtom_only": 178
+  "tomtom": 192,
+  "tomtom_only": 188
  },
  "date": "2026-12-09",
  "dispatch_life_capped": true,
@@ -43,13 +43,13 @@
   },
   "tomtom_highway": {
    "matched": 2,
-   "n": 80,
-   "pct": 2.5
+   "n": 88,
+   "pct": 2.3
   },
   "tomtom_surface": {
    "matched": 2,
-   "n": 102,
-   "pct": 2.0
+   "n": 104,
+   "pct": 1.9
   }
  },
  "matcher": {
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 143,
+  "hotspot_buckets": 152,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 151
+  "unreported_congestion": 161
  },
  "sampling": {
   "flow_spent_this_month": 1890,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 303,
+  "incidents_spent_this_month": 304,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -124,6 +124,13 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.142,-97.568"
+  },
+  {
+   "from": "S Interstate 35",
+   "hour_of_week": 60,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.195,-97.767"
   },
   {
    "from": "Adage Dr / Epiphany Ln",
@@ -208,18 +215,11 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.187,-97.773"
-  },
-  {
-   "from": "TX-71/Ben White Blvd/Exit 230 (I-35)",
-   "hour_of_week": 41,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.198,-97.764"
   }
  ],
  "unmatched_pct": {
   "dispatch": 95.3,
-  "tomtom": 97.8
+  "tomtom": 97.9
  },
  "witnesses": {
   "both": 0,
