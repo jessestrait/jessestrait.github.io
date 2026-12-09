@@ -14,8 +14,8 @@
   "here": 0,
   "here_matched": 0,
   "matched": 7,
-  "tomtom": 287,
-  "tomtom_only": 278
+  "tomtom": 318,
+  "tomtom_only": 309
  },
  "date": "2026-12-09",
  "dispatch_life_capped": true,
@@ -43,13 +43,13 @@
   },
   "tomtom_highway": {
    "matched": 2,
-   "n": 145,
-   "pct": 1.4
+   "n": 162,
+   "pct": 1.2
   },
   "tomtom_surface": {
    "matched": 7,
-   "n": 142,
-   "pct": 4.9
+   "n": 156,
+   "pct": 4.5
   }
  },
  "matcher": {
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 237,
+  "hotspot_buckets": 267,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 251
+  "unreported_congestion": 282
  },
  "sampling": {
   "flow_spent_this_month": 1908,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 312,
+  "incidents_spent_this_month": 313,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -161,6 +161,13 @@
    "seg": "30.213,-97.620"
   },
   {
+   "from": "Creston St",
+   "hour_of_week": 61,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.520,-97.559"
+  },
+  {
    "from": "Adage Dr / Epiphany Ln",
    "hour_of_week": 60,
    "n": 2,
@@ -208,18 +215,11 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.475,-97.794"
-  },
-  {
-   "from": "Central Commerce Dr (Grand Avenue Pkwy)",
-   "hour_of_week": 40,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.456,-97.664"
   }
  ],
  "unmatched_pct": {
   "dispatch": 92.0,
-  "tomtom": 96.9
+  "tomtom": 97.2
  },
  "witnesses": {
   "both": 0,
