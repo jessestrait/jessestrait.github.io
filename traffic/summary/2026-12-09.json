@@ -14,8 +14,8 @@
   "here": 0,
   "here_matched": 0,
   "matched": 5,
-  "tomtom": 213,
-  "tomtom_only": 208
+  "tomtom": 227,
+  "tomtom_only": 221
  },
  "date": "2026-12-09",
  "dispatch_life_capped": true,
@@ -43,13 +43,13 @@
   },
   "tomtom_highway": {
    "matched": 2,
-   "n": 104,
-   "pct": 1.9
+   "n": 110,
+   "pct": 1.8
   },
   "tomtom_surface": {
-   "matched": 3,
-   "n": 109,
-   "pct": 2.8
+   "matched": 4,
+   "n": 117,
+   "pct": 3.4
   }
  },
  "matcher": {
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 169,
+  "hotspot_buckets": 179,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 181
+  "unreported_congestion": 194
  },
  "sampling": {
   "flow_spent_this_month": 1899,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 307,
+  "incidents_spent_this_month": 308,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -138,6 +138,27 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.195,-97.767"
+  },
+  {
+   "from": "Genome Dr",
+   "hour_of_week": 60,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.348,-97.562"
+  },
+  {
+   "from": "Teri Rd",
+   "hour_of_week": 60,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.228,-97.618"
+  },
+  {
+   "from": "US-290/Exit 238 (I-35)",
+   "hour_of_week": 60,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.309,-97.711"
   },
   {
    "from": "S Farm to Market 973 Rd",
@@ -194,32 +215,11 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.475,-97.795"
-  },
-  {
-   "from": "N Lake Creek Pkwy",
-   "hour_of_week": 41,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.475,-97.794"
-  },
-  {
-   "from": "Central Commerce Dr (Grand Avenue Pkwy)",
-   "hour_of_week": 40,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.456,-97.664"
-  },
-  {
-   "from": "S Heatherwilde Blvd (Wells Branch Pkwy)",
-   "hour_of_week": 41,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.441,-97.664"
   }
  ],
  "unmatched_pct": {
   "dispatch": 93.5,
-  "tomtom": 97.7
+  "tomtom": 97.4
  },
  "witnesses": {
   "both": 0,
