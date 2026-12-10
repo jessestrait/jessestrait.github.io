@@ -1,7 +1,7 @@
 {
  "caveats": [
   "Dispatch published_date is when APD published, not when it happened.",
-  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 116, q3 119 min over 93 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
+  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 116, q3 119 min over 94 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
   "Clearance resolution equals the poll interval; shorter incidents are invisible.",
   "Incident Details is sampled every 5 minutes during weekday rush hours and every 45 minutes otherwise, to stay inside TomTom's 2,500/month allowance. The onset figure is therefore weighted toward rush hour: it is closer to 'how long a rush-hour incident takes to become a jam' than to a figure for all hours equally. Off-peak episodes shorter than 45 minutes can be missed entirely.",
   "Statistics from matched pairs are subject to the matcher's own tolerances; the unmatched rate is reported beside them for that reason.",
@@ -14,8 +14,8 @@
   "here": 0,
   "here_matched": 0,
   "matched": 41,
-  "tomtom": 1607,
-  "tomtom_only": 1560
+  "tomtom": 1656,
+  "tomtom_only": 1609
  },
  "date": "2026-12-10",
  "dispatch_life_capped": true,
@@ -23,7 +23,7 @@
   "max": 119.9,
   "median": 117.5,
   "min": 14.4,
-  "n": 93,
+  "n": 94,
   "q1": 115.7,
   "q3": 118.8
  },
@@ -43,12 +43,12 @@
   },
   "tomtom_highway": {
    "matched": 33,
-   "n": 878,
-   "pct": 3.8
+   "n": 901,
+   "pct": 3.7
   },
   "tomtom_surface": {
    "matched": 14,
-   "n": 729,
+   "n": 755,
    "pct": 1.9
   }
  },
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 1432,
+  "hotspot_buckets": 1472,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 1534
+  "unreported_congestion": 1583
  },
  "sampling": {
-  "flow_spent_this_month": 2358,
+  "flow_spent_this_month": 2367,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 382,
+  "incidents_spent_this_month": 383,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -147,6 +147,13 @@
    "seg": "30.438,-97.772"
   },
   {
+   "from": "Domain Dr",
+   "hour_of_week": 93,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.406,-97.722"
+  },
+  {
    "from": "Rental Car Ln",
    "hour_of_week": 93,
    "n": 3,
@@ -189,6 +196,13 @@
    "seg": "30.372,-97.724"
   },
   {
+   "from": "N Interstate 35",
+   "hour_of_week": 94,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.265,-97.735"
+  },
+  {
    "from": "Buenos Aires Pkwy",
    "hour_of_week": 15,
    "n": 3,
@@ -201,25 +215,11 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.189,-97.772"
-  },
-  {
-   "from": "TX-45 Toll/TX-130 Toll (E Parmer Ln/FM-734)",
-   "hour_of_week": 84,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.368,-97.611"
-  },
-  {
-   "from": "Cameron Rd",
-   "hour_of_week": 84,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.418,-97.576"
   }
  ],
  "unmatched_pct": {
   "dispatch": 69.7,
-  "tomtom": 97.1
+  "tomtom": 97.2
  },
  "witnesses": {
   "both": 0,
