@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 20,
-  "dispatch_only": 19,
+  "dispatch": 22,
+  "dispatch_only": 21,
   "here": 0,
   "here_matched": 0,
   "matched": 2,
-  "tomtom": 339,
-  "tomtom_only": 337
+  "tomtom": 380,
+  "tomtom_only": 378
  },
  "date": "2026-12-10",
  "dispatch_life_capped": false,
@@ -33,22 +33,22 @@
  "match_rate": {
   "dispatch_highway": {
    "matched": 0,
-   "n": 3,
+   "n": 4,
    "pct": 0.0
   },
   "dispatch_surface": {
    "matched": 1,
-   "n": 17,
-   "pct": 5.9
+   "n": 18,
+   "pct": 5.6
   },
   "tomtom_highway": {
    "matched": 2,
-   "n": 177,
-   "pct": 1.1
+   "n": 195,
+   "pct": 1.0
   },
   "tomtom_surface": {
    "matched": 0,
-   "n": 162,
+   "n": 185,
    "pct": 0.0
   }
  },
@@ -84,15 +84,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 300,
+  "hotspot_buckets": 340,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 315
+  "unreported_congestion": 356
  },
  "sampling": {
   "flow_spent_this_month": 2124,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 349,
+  "incidents_spent_this_month": 350,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -148,18 +148,11 @@
    "seg": "30.500,-97.581"
   },
   {
-   "from": "W Slaughter Ln (I-35)",
-   "hour_of_week": 85,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.181,-97.777"
-  },
-  {
    "from": "FM-1325/Burnet Rd (US-183)",
    "hour_of_week": 85,
    "n": 2,
    "roadworks": false,
-   "seg": "30.347,-97.712"
+   "seg": "30.348,-97.713"
   },
   {
    "from": "N Interstate 35",
@@ -167,6 +160,20 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.404,-97.675"
+  },
+  {
+   "from": "S Interstate 35",
+   "hour_of_week": 85,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.146,-97.794"
+  },
+  {
+   "from": "exit [444]",
+   "hour_of_week": 85,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.253,-97.604"
   },
   {
    "from": "Adage Dr / Epiphany Ln",
@@ -202,24 +209,17 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.148,-97.704"
-  },
-  {
-   "from": "RM-1431/W Whitestone Blvd (N Lakeline Blvd)",
-   "hour_of_week": 64,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.482,-97.835"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 95.0,
-  "tomtom": 99.4
+  "dispatch": 95.5,
+  "tomtom": 99.5
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 20,
-  "neither": 19,
+  "n": 22,
+  "neither": 21,
   "tomtom_only": 1
  }
 }
