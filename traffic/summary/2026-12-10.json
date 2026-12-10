@@ -1,7 +1,7 @@
 {
  "caveats": [
   "Dispatch published_date is when APD published, not when it happened.",
-  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 116, q3 119 min over 90 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
+  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 116, q3 119 min over 92 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
   "Clearance resolution equals the poll interval; shorter incidents are invisible.",
   "Incident Details is sampled every 5 minutes during weekday rush hours and every 45 minutes otherwise, to stay inside TomTom's 2,500/month allowance. The onset figure is therefore weighted toward rush hour: it is closer to 'how long a rush-hour incident takes to become a jam' than to a figure for all hours equally. Off-peak episodes shorter than 45 minutes can be missed entirely.",
   "Statistics from matched pairs are subject to the matcher's own tolerances; the unmatched rate is reported beside them for that reason.",
@@ -10,12 +10,12 @@
  ],
  "counts": {
   "dispatch": 108,
-  "dispatch_only": 78,
+  "dispatch_only": 75,
   "here": 0,
   "here_matched": 0,
-  "matched": 36,
-  "tomtom": 1421,
-  "tomtom_only": 1380
+  "matched": 39,
+  "tomtom": 1478,
+  "tomtom_only": 1434
  },
  "date": "2026-12-10",
  "dispatch_life_capped": true,
@@ -23,7 +23,7 @@
   "max": 119.9,
   "median": 117.5,
   "min": 14.4,
-  "n": 90,
+  "n": 92,
   "q1": 115.7,
   "q3": 118.8
  },
@@ -37,19 +37,19 @@
    "pct": 45.8
   },
   "dispatch_surface": {
-   "matched": 19,
+   "matched": 22,
    "n": 84,
-   "pct": 22.6
+   "pct": 26.2
   },
   "tomtom_highway": {
-   "matched": 29,
-   "n": 782,
+   "matched": 30,
+   "n": 820,
    "pct": 3.7
   },
   "tomtom_surface": {
-   "matched": 12,
-   "n": 639,
-   "pct": 1.9
+   "matched": 14,
+   "n": 658,
+   "pct": 2.1
   }
  },
  "matcher": {
@@ -60,19 +60,19 @@
  },
  "onset_offset_min": {
   "max": 86.5,
-  "median": 13.3,
+  "median": 17.4,
   "min": -79.8,
-  "n": 36,
-  "q1": -23.6,
-  "q3": 52.1
+  "n": 39,
+  "q1": -18.1,
+  "q3": 50.2
  },
  "persistence_min": {
   "max": 82.7,
-  "median": -72.4,
+  "median": -72.3,
   "min": -226.7,
-  "n": 25,
-  "q1": -121.0,
-  "q3": -43.5,
+  "n": 26,
+  "q1": -119.5,
+  "q3": -47.4,
   "unreliable": "dispatch records are capped, so their end is administrative rather than a clearance"
  },
  "poll_interval_min": 5.0,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 1271,
+  "hotspot_buckets": 1319,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 1354
+  "unreported_congestion": 1408
  },
  "sampling": {
   "flow_spent_this_month": 2358,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 379,
+  "incidents_spent_this_month": 380,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -145,6 +145,13 @@
    "n": 3,
    "roadworks": false,
    "seg": "30.438,-97.772"
+  },
+  {
+   "from": "Domain Dr",
+   "hour_of_week": 93,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.406,-97.722"
   },
   {
    "from": "Rental Car Ln",
@@ -208,24 +215,17 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.500,-97.581"
-  },
-  {
-   "from": "W Slaughter Ln (I-35)",
-   "hour_of_week": 85,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.181,-97.777"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 72.2,
-  "tomtom": 97.1
+  "dispatch": 69.4,
+  "tomtom": 97.0
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
   "n": 108,
-  "neither": 78,
-  "tomtom_only": 30
+  "neither": 75,
+  "tomtom_only": 33
  }
 }
