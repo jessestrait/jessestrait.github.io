@@ -1,7 +1,7 @@
 {
  "caveats": [
   "Dispatch published_date is when APD published, not when it happened.",
-  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 116, q3 119 min over 103 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
+  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 116, q3 119 min over 105 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
   "Clearance resolution equals the poll interval; shorter incidents are invisible.",
   "Incident Details is sampled every 5 minutes during weekday rush hours and every 45 minutes otherwise, to stay inside TomTom's 2,500/month allowance. The onset figure is therefore weighted toward rush hour: it is closer to 'how long a rush-hour incident takes to become a jam' than to a figure for all hours equally. Off-peak episodes shorter than 45 minutes can be missed entirely.",
   "Statistics from matched pairs are subject to the matcher's own tolerances; the unmatched rate is reported beside them for that reason.",
@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 125,
-  "dispatch_only": 79,
+  "dispatch": 126,
+  "dispatch_only": 78,
   "here": 0,
   "here_matched": 0,
-  "matched": 69,
-  "tomtom": 2657,
-  "tomtom_only": 2577
+  "matched": 73,
+  "tomtom": 2716,
+  "tomtom_only": 2632
  },
  "date": "2026-12-10",
  "dispatch_life_capped": true,
@@ -23,33 +23,33 @@
   "max": 119.9,
   "median": 117.5,
   "min": 14.4,
-  "n": 103,
+  "n": 105,
   "q1": 115.7,
-  "q3": 118.8
+  "q3": 118.7
  },
  "here_onset_offset_min": {
   "n": 0
  },
  "match_rate": {
   "dispatch_highway": {
-   "matched": 14,
-   "n": 28,
-   "pct": 50.0
+   "matched": 15,
+   "n": 29,
+   "pct": 51.7
   },
   "dispatch_surface": {
-   "matched": 32,
+   "matched": 33,
    "n": 97,
-   "pct": 33.0
+   "pct": 34.0
   },
   "tomtom_highway": {
-   "matched": 60,
-   "n": 1413,
-   "pct": 4.2
+   "matched": 62,
+   "n": 1446,
+   "pct": 4.3
   },
   "tomtom_surface": {
-   "matched": 20,
-   "n": 1244,
-   "pct": 1.6
+   "matched": 22,
+   "n": 1270,
+   "pct": 1.7
   }
  },
  "matcher": {
@@ -62,17 +62,17 @@
   "max": 86.5,
   "median": 7.5,
   "min": -79.8,
-  "n": 69,
-  "q1": -14.2,
+  "n": 73,
+  "q1": -16.1,
   "q3": 39.6
  },
  "persistence_min": {
   "max": 82.7,
-  "median": -69.2,
+  "median": -72.3,
   "min": -591.1,
-  "n": 36,
-  "q1": -118.1,
-  "q3": -27.9,
+  "n": 37,
+  "q1": -121.0,
+  "q3": -30.5,
   "unreliable": "dispatch records are capped, so their end is administrative rather than a clearance"
  },
  "poll_interval_min": 5.0,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 2282,
+  "hotspot_buckets": 2320,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 2550
+  "unreported_congestion": 2605
  },
  "sampling": {
   "flow_spent_this_month": 2394,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 396,
+  "incidents_spent_this_month": 397,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -111,6 +111,13 @@
   "this_poll": "rush"
  },
  "structural_hotspots": [
+  {
+   "from": "E 11th St (I-35)",
+   "hour_of_week": 94,
+   "n": 5,
+   "roadworks": false,
+   "seg": "30.268,-97.734"
+  },
   {
    "from": "Lake Austin Blvd",
    "hour_of_week": 93,
@@ -131,13 +138,6 @@
    "n": 4,
    "roadworks": false,
    "seg": "30.372,-97.724"
-  },
-  {
-   "from": "E 11th St (I-35)",
-   "hour_of_week": 94,
-   "n": 4,
-   "roadworks": false,
-   "seg": "30.268,-97.734"
   },
   {
    "from": "Oltorf St exit [232A]",
@@ -218,14 +218,14 @@
   }
  ],
  "unmatched_pct": {
-  "dispatch": 63.2,
-  "tomtom": 97.0
+  "dispatch": 61.9,
+  "tomtom": 96.9
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 125,
-  "neither": 79,
-  "tomtom_only": 46
+  "n": 126,
+  "neither": 78,
+  "tomtom_only": 48
  }
 }
