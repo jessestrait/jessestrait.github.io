@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 44,
+  "dispatch": 45,
   "dispatch_only": 36,
   "here": 0,
   "here_matched": 0,
-  "matched": 9,
-  "tomtom": 623,
-  "tomtom_only": 614
+  "matched": 10,
+  "tomtom": 654,
+  "tomtom_only": 644
  },
  "date": "2026-12-10",
  "dispatch_life_capped": false,
@@ -37,19 +37,19 @@
    "pct": 50.0
   },
   "dispatch_surface": {
-   "matched": 4,
-   "n": 36,
-   "pct": 11.1
+   "matched": 5,
+   "n": 37,
+   "pct": 13.5
   },
   "tomtom_highway": {
    "matched": 8,
-   "n": 331,
-   "pct": 2.4
+   "n": 346,
+   "pct": 2.3
   },
   "tomtom_surface": {
-   "matched": 1,
-   "n": 292,
-   "pct": 0.3
+   "matched": 2,
+   "n": 308,
+   "pct": 0.6
   }
  },
  "matcher": {
@@ -60,19 +60,19 @@
  },
  "onset_offset_min": {
   "max": 50.2,
-  "median": -2.1,
+  "median": -1.6,
   "min": -74.4,
-  "n": 9,
-  "q1": -61.0,
-  "q3": 16.2
+  "n": 10,
+  "q1": -59.1,
+  "q3": 12.8
  },
  "persistence_min": {
-  "max": -20.4,
-  "median": -20.4,
+  "max": 25.6,
+  "median": 2.6,
   "min": -20.4,
-  "n": 1,
+  "n": 2,
   "q1": -20.4,
-  "q3": -20.4
+  "q3": 25.6
  },
  "poll_interval_min": 5.0,
  "probe_agreement": {
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 557,
+  "hotspot_buckets": 587,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 592
+  "unreported_congestion": 621
  },
  "sampling": {
-  "flow_spent_this_month": 2169,
+  "flow_spent_this_month": 2178,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 355,
+  "incidents_spent_this_month": 356,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -144,13 +144,6 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.418,-97.576"
-  },
-  {
-   "from": "S Interstate 35",
-   "hour_of_week": 84,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.195,-97.767"
   },
   {
    "from": "FM 685",
@@ -214,17 +207,24 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.444,-97.668"
+  },
+  {
+   "from": "Cameron Rd",
+   "hour_of_week": 85,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.418,-97.576"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 81.8,
-  "tomtom": 98.6
+  "dispatch": 80.0,
+  "tomtom": 98.5
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 44,
+  "n": 45,
   "neither": 36,
-  "tomtom_only": 8
+  "tomtom_only": 9
  }
 }
