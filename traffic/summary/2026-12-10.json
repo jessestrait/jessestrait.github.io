@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 113,
+  "dispatch": 116,
   "dispatch_only": 76,
   "here": 0,
   "here_matched": 0,
-  "matched": 48,
-  "tomtom": 1943,
-  "tomtom_only": 1889
+  "matched": 51,
+  "tomtom": 2006,
+  "tomtom_only": 1948
  },
  "date": "2026-12-10",
  "dispatch_life_capped": true,
@@ -32,24 +32,24 @@
  },
  "match_rate": {
   "dispatch_highway": {
-   "matched": 11,
-   "n": 24,
-   "pct": 45.8
+   "matched": 12,
+   "n": 26,
+   "pct": 46.2
   },
   "dispatch_surface": {
-   "matched": 26,
-   "n": 89,
-   "pct": 29.2
+   "matched": 28,
+   "n": 90,
+   "pct": 31.1
   },
   "tomtom_highway": {
-   "matched": 38,
-   "n": 1047,
-   "pct": 3.6
+   "matched": 42,
+   "n": 1083,
+   "pct": 3.9
   },
   "tomtom_surface": {
    "matched": 16,
-   "n": 896,
-   "pct": 1.8
+   "n": 923,
+   "pct": 1.7
   }
  },
  "matcher": {
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 86.5,
-  "median": 18.5,
+  "median": 18.0,
   "min": -79.8,
-  "n": 48,
-  "q1": -13.2,
-  "q3": 43.0
+  "n": 51,
+  "q1": -10.1,
+  "q3": 43.5
  },
  "persistence_min": {
   "max": 82.7,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 1706,
+  "hotspot_buckets": 1757,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 1863
+  "unreported_congestion": 1922
  },
  "sampling": {
   "flow_spent_this_month": 2376,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 387,
+  "incidents_spent_this_month": 388,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -124,6 +124,13 @@
    "n": 4,
    "roadworks": false,
    "seg": "30.372,-97.724"
+  },
+  {
+   "from": "N Interstate 35",
+   "hour_of_week": 94,
+   "n": 4,
+   "roadworks": false,
+   "seg": "30.265,-97.735"
   },
   {
    "from": "N Interstate 35",
@@ -154,13 +161,6 @@
    "seg": "30.438,-97.772"
   },
   {
-   "from": "Domain Dr",
-   "hour_of_week": 93,
-   "n": 3,
-   "roadworks": false,
-   "seg": "30.406,-97.722"
-  },
-  {
    "from": "Rental Car Ln",
    "hour_of_week": 93,
    "n": 3,
@@ -189,43 +189,43 @@
    "seg": "30.408,-97.678"
   },
   {
-   "from": "W 15th St (N Lamar Blvd)",
-   "hour_of_week": 93,
-   "n": 3,
-   "roadworks": false,
-   "seg": "30.275,-97.752"
-  },
-  {
-   "from": "N Interstate 35",
-   "hour_of_week": 94,
-   "n": 3,
-   "roadworks": false,
-   "seg": "30.265,-97.735"
-  },
-  {
-   "from": "S Interstate 35",
-   "hour_of_week": 94,
-   "n": 3,
-   "roadworks": false,
-   "seg": "30.195,-97.767"
-  },
-  {
    "from": "Berardi Pl",
    "hour_of_week": 94,
    "n": 3,
    "roadworks": false,
    "seg": "30.466,-97.845"
+  },
+  {
+   "from": "Mopac Expy N",
+   "hour_of_week": 94,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.264,-97.787"
+  },
+  {
+   "from": "Mopac Expy S",
+   "hour_of_week": 94,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.301,-97.759"
+  },
+  {
+   "from": "Airport Blvd/Exit 236-237 (I-35)",
+   "hour_of_week": 94,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.308,-97.711"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 67.3,
-  "tomtom": 97.2
+  "dispatch": 65.5,
+  "tomtom": 97.1
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 113,
+  "n": 116,
   "neither": 76,
-  "tomtom_only": 37
+  "tomtom_only": 40
  }
 }
