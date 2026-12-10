@@ -13,9 +13,9 @@
   "dispatch_only": 78,
   "here": 0,
   "here_matched": 0,
-  "matched": 73,
-  "tomtom": 2716,
-  "tomtom_only": 2632
+  "matched": 74,
+  "tomtom": 2782,
+  "tomtom_only": 2697
  },
  "date": "2026-12-10",
  "dispatch_life_capped": true,
@@ -42,13 +42,13 @@
    "pct": 34.0
   },
   "tomtom_highway": {
-   "matched": 62,
-   "n": 1446,
-   "pct": 4.3
+   "matched": 63,
+   "n": 1484,
+   "pct": 4.2
   },
   "tomtom_surface": {
    "matched": 22,
-   "n": 1270,
+   "n": 1298,
    "pct": 1.7
   }
  },
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 86.5,
-  "median": 7.5,
+  "median": 7.0,
   "min": -79.8,
-  "n": 73,
-  "q1": -16.1,
-  "q3": 39.6
+  "n": 74,
+  "q1": -15.2,
+  "q3": 38.8
  },
  "persistence_min": {
   "max": 82.7,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 2320,
+  "hotspot_buckets": 2363,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 2605
+  "unreported_congestion": 2670
  },
  "sampling": {
   "flow_spent_this_month": 2394,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 397,
+  "incidents_spent_this_month": 398,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -138,6 +138,13 @@
    "n": 4,
    "roadworks": false,
    "seg": "30.372,-97.724"
+  },
+  {
+   "from": "N Mo Pac Expy",
+   "hour_of_week": 95,
+   "n": 4,
+   "roadworks": false,
+   "seg": "30.408,-97.719"
   },
   {
    "from": "Oltorf St exit [232A]",
@@ -208,13 +215,6 @@
    "n": 3,
    "roadworks": false,
    "seg": "30.408,-97.678"
-  },
-  {
-   "from": "N Interstate 35",
-   "hour_of_week": 94,
-   "n": 3,
-   "roadworks": false,
-   "seg": "30.265,-97.735"
   }
  ],
  "unmatched_pct": {
