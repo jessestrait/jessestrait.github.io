@@ -14,18 +14,18 @@
   "here": 0,
   "here_matched": 0,
   "matched": 1,
-  "tomtom": 196,
-  "tomtom_only": 195
+  "tomtom": 206,
+  "tomtom_only": 205
  },
  "date": "2026-12-10",
  "dispatch_life_capped": false,
  "dispatch_record_life_min": {
-  "max": 119.2,
-  "median": 94.8,
+  "max": 119.3,
+  "median": 104.8,
   "min": 14.4,
-  "n": 17,
-  "q1": 39.0,
-  "q3": 117.3
+  "n": 18,
+  "q1": 41.2,
+  "q3": 117.7
  },
  "here_onset_offset_min": {
   "n": 0
@@ -43,12 +43,12 @@
   },
   "tomtom_highway": {
    "matched": 1,
-   "n": 93,
-   "pct": 1.1
+   "n": 102,
+   "pct": 1.0
   },
   "tomtom_surface": {
    "matched": 0,
-   "n": 103,
+   "n": 104,
    "pct": 0.0
   }
  },
@@ -84,15 +84,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 163,
+  "hotspot_buckets": 172,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 173
+  "unreported_congestion": 183
  },
  "sampling": {
   "flow_spent_this_month": 2106,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 341,
+  "incidents_spent_this_month": 342,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -132,6 +132,13 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.418,-97.576"
+  },
+  {
+   "from": "S Interstate 35",
+   "hour_of_week": 84,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.195,-97.767"
   },
   {
    "from": "Adage Dr / Epiphany Ln",
@@ -202,13 +209,6 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.233,-97.825"
-  },
-  {
-   "from": "TX-1 Loop (Slaughter Ln)",
-   "hour_of_week": 64,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.185,-97.853"
   }
  ],
  "unmatched_pct": {
