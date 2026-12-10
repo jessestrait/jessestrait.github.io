@@ -1,7 +1,7 @@
 {
  "caveats": [
   "Dispatch published_date is when APD published, not when it happened.",
-  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 116, q3 119 min over 99 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
+  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 116, q3 119 min over 100 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
   "Clearance resolution equals the poll interval; shorter incidents are invisible.",
   "Incident Details is sampled every 5 minutes during weekday rush hours and every 45 minutes otherwise, to stay inside TomTom's 2,500/month allowance. The onset figure is therefore weighted toward rush hour: it is closer to 'how long a rush-hour incident takes to become a jam' than to a figure for all hours equally. Off-peak episodes shorter than 45 minutes can be missed entirely.",
   "Statistics from matched pairs are subject to the matcher's own tolerances; the unmatched rate is reported beside them for that reason.",
@@ -13,9 +13,9 @@
   "dispatch_only": 77,
   "here": 0,
   "here_matched": 0,
-  "matched": 65,
-  "tomtom": 2361,
-  "tomtom_only": 2288
+  "matched": 66,
+  "tomtom": 2433,
+  "tomtom_only": 2359
  },
  "date": "2026-12-10",
  "dispatch_life_capped": true,
@@ -23,7 +23,7 @@
   "max": 119.9,
   "median": 117.1,
   "min": 14.4,
-  "n": 99,
+  "n": 100,
   "q1": 115.7,
   "q3": 118.8
  },
@@ -42,13 +42,13 @@
    "pct": 33.0
   },
   "tomtom_highway": {
-   "matched": 55,
-   "n": 1266,
+   "matched": 56,
+   "n": 1310,
    "pct": 4.3
   },
   "tomtom_surface": {
    "matched": 18,
-   "n": 1095,
+   "n": 1123,
    "pct": 1.6
   }
  },
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 86.5,
-  "median": 9.3,
+  "median": 8.4,
   "min": -79.8,
-  "n": 65,
-  "q1": -12.1,
-  "q3": 39.6
+  "n": 66,
+  "q1": -14.2,
+  "q3": 38.8
  },
  "persistence_min": {
   "max": 82.7,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 2073,
+  "hotspot_buckets": 2125,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 2261
+  "unreported_congestion": 2332
  },
  "sampling": {
   "flow_spent_this_month": 2385,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 392,
+  "incidents_spent_this_month": 393,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -119,6 +119,13 @@
    "seg": "30.292,-97.783"
   },
   {
+   "from": "FM-620 (W Parmer Ln/FM-734)",
+   "hour_of_week": 91,
+   "n": 4,
+   "roadworks": false,
+   "seg": "30.496,-97.774"
+  },
+  {
    "from": "Metric Blvd",
    "hour_of_week": 94,
    "n": 4,
@@ -126,11 +133,11 @@
    "seg": "30.372,-97.724"
   },
   {
-   "from": "N Interstate 35",
+   "from": "E 11th St (I-35)",
    "hour_of_week": 94,
    "n": 4,
    "roadworks": false,
-   "seg": "30.265,-97.735"
+   "seg": "30.268,-97.734"
   },
   {
    "from": "N Interstate 35",
@@ -168,13 +175,6 @@
    "seg": "30.203,-97.669"
   },
   {
-   "from": "FM-620 (W Parmer Ln/FM-734)",
-   "hour_of_week": 91,
-   "n": 3,
-   "roadworks": false,
-   "seg": "30.496,-97.774"
-  },
-  {
    "from": "Atlanta St",
    "hour_of_week": 93,
    "n": 3,
@@ -196,30 +196,30 @@
    "seg": "30.408,-97.678"
   },
   {
+   "from": "N Interstate 35",
+   "hour_of_week": 94,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.265,-97.735"
+  },
+  {
+   "from": "S Interstate 35",
+   "hour_of_week": 94,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.195,-97.767"
+  },
+  {
    "from": "Berardi Pl",
    "hour_of_week": 94,
    "n": 3,
    "roadworks": false,
    "seg": "30.466,-97.845"
-  },
-  {
-   "from": "Mopac Expy N",
-   "hour_of_week": 94,
-   "n": 3,
-   "roadworks": false,
-   "seg": "30.264,-97.787"
-  },
-  {
-   "from": "Mopac Expy S",
-   "hour_of_week": 94,
-   "n": 3,
-   "roadworks": false,
-   "seg": "30.301,-97.759"
   }
  ],
  "unmatched_pct": {
   "dispatch": 63.6,
-  "tomtom": 96.9
+  "tomtom": 97.0
  },
  "witnesses": {
   "both": 0,
