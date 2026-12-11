@@ -10,12 +10,12 @@
  ],
  "counts": {
   "dispatch": 27,
-  "dispatch_only": 14,
+  "dispatch_only": 12,
   "here": 0,
   "here_matched": 0,
-  "matched": 13,
-  "tomtom": 485,
-  "tomtom_only": 473
+  "matched": 17,
+  "tomtom": 579,
+  "tomtom_only": 563
  },
  "date": "2026-12-11",
  "dispatch_life_capped": false,
@@ -32,9 +32,9 @@
  },
  "match_rate": {
   "dispatch_highway": {
-   "matched": 3,
+   "matched": 5,
    "n": 7,
-   "pct": 42.9
+   "pct": 71.4
   },
   "dispatch_surface": {
    "matched": 10,
@@ -42,14 +42,14 @@
    "pct": 50.0
   },
   "tomtom_highway": {
-   "matched": 10,
-   "n": 265,
-   "pct": 3.8
+   "matched": 14,
+   "n": 317,
+   "pct": 4.4
   },
   "tomtom_surface": {
    "matched": 2,
-   "n": 220,
-   "pct": 0.9
+   "n": 262,
+   "pct": 0.8
   }
  },
  "matcher": {
@@ -59,15 +59,20 @@
   "tolerance_min": 20.0
  },
  "onset_offset_min": {
-  "max": 62.1,
-  "median": -4.8,
+  "max": 68.4,
+  "median": -4.7,
   "min": -64.7,
-  "n": 13,
+  "n": 17,
   "q1": -31.9,
-  "q3": 25.8
+  "q3": 40.1
  },
  "persistence_min": {
-  "n": 0
+  "max": -5.2,
+  "median": -20.5,
+  "min": -35.9,
+  "n": 2,
+  "q1": -35.9,
+  "q3": -5.2
  },
  "poll_interval_min": 5.0,
  "probe_agreement": {
@@ -84,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 444,
+  "hotspot_buckets": 533,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 453
+  "unreported_congestion": 543
  },
  "sampling": {
-  "flow_spent_this_month": 2412,
+  "flow_spent_this_month": 2421,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 398,
+  "incidents_spent_this_month": 399,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -118,6 +123,13 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.292,-97.798"
+  },
+  {
+   "from": "E Riverside Dr (S Pleasant Valley Rd)",
+   "hour_of_week": 94,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.249,-97.714"
   },
   {
    "from": "Adage Dr / Epiphany Ln",
@@ -183,43 +195,36 @@
    "seg": "30.465,-97.845"
   },
   {
-   "from": "Ridgeline Blvd (S Lakeline Blvd)",
+   "from": "Willie Way",
    "hour_of_week": 95,
    "n": 1,
    "roadworks": false,
-   "seg": "30.480,-97.823"
+   "seg": "30.316,-97.951"
   },
   {
-   "from": "FM-1431/Whitestone Blvd (N Bell Blvd/US-183)",
+   "from": "TX-71 (FM-620)",
    "hour_of_week": 94,
    "n": 1,
    "roadworks": false,
-   "seg": "30.506,-97.821"
+   "seg": "30.317,-97.950"
   },
   {
-   "from": "Avery Ranch Blvd (TX-183A)",
+   "from": "Murfin Rd (FM-620)",
    "hour_of_week": 94,
    "n": 1,
    "roadworks": false,
-   "seg": "30.501,-97.807"
-  },
-  {
-   "from": "Lakeline Blvd (S Bell Blvd/US-183)",
-   "hour_of_week": 95,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.499,-97.815"
+   "seg": "30.388,-97.892"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 51.9,
-  "tomtom": 97.5
+  "dispatch": 44.4,
+  "tomtom": 97.2
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
   "n": 27,
-  "neither": 14,
-  "tomtom_only": 13
+  "neither": 12,
+  "tomtom_only": 15
  }
 }
