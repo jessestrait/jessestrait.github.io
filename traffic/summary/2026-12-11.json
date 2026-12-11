@@ -14,8 +14,8 @@
   "here": 0,
   "here_matched": 0,
   "matched": 35,
-  "tomtom": 1028,
-  "tomtom_only": 995
+  "tomtom": 1064,
+  "tomtom_only": 1030
  },
  "date": "2026-12-11",
  "dispatch_life_capped": true,
@@ -42,14 +42,14 @@
    "pct": 26.4
   },
   "tomtom_highway": {
-   "matched": 27,
-   "n": 570,
-   "pct": 4.7
+   "matched": 28,
+   "n": 583,
+   "pct": 4.8
   },
   "tomtom_surface": {
    "matched": 6,
-   "n": 458,
-   "pct": 1.3
+   "n": 481,
+   "pct": 1.2
   }
  },
  "matcher": {
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 956,
+  "hotspot_buckets": 988,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 973
+  "unreported_congestion": 1008
  },
  "sampling": {
-  "flow_spent_this_month": 2565,
+  "flow_spent_this_month": 2574,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 411,
+  "incidents_spent_this_month": 412,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -175,6 +175,13 @@
    "seg": "30.301,-97.661"
   },
   {
+   "from": "S Interstate 35",
+   "hour_of_week": 116,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.502,-97.682"
+  },
+  {
    "from": "N Mo Pac Expy",
    "hour_of_week": 117,
    "n": 2,
@@ -189,32 +196,25 @@
    "seg": "30.265,-97.909"
   },
   {
+   "from": "W Ben White Blvd",
+   "hour_of_week": 117,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.225,-97.767"
+  },
+  {
+   "from": "Metric Blvd",
+   "hour_of_week": 117,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.372,-97.724"
+  },
+  {
    "from": "Adage Dr / Epiphany Ln",
    "hour_of_week": 60,
    "n": 2,
    "roadworks": false,
    "seg": "30.448,-97.631"
-  },
-  {
-   "from": "N Interstate 35",
-   "hour_of_week": 18,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.320,-97.706"
-  },
-  {
-   "from": "Eastside Dr (Woodland Ave)",
-   "hour_of_week": 17,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.245,-97.744"
-  },
-  {
-   "from": "E 13th St",
-   "hour_of_week": 94,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.274,-97.721"
   }
  ],
  "unmatched_pct": {
