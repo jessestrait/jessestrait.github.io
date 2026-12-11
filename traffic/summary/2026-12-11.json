@@ -1,7 +1,7 @@
 {
  "caveats": [
   "Dispatch published_date is when APD published, not when it happened.",
-  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 105, q3 118 min over 73 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
+  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 107, q3 118 min over 75 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
   "Clearance resolution equals the poll interval; shorter incidents are invisible.",
   "Incident Details is sampled every 5 minutes during weekday rush hours and every 45 minutes otherwise, to stay inside TomTom's 2,500/month allowance. The onset figure is therefore weighted toward rush hour: it is closer to 'how long a rush-hour incident takes to become a jam' than to a figure for all hours equally. Off-peak episodes shorter than 45 minutes can be missed entirely.",
   "Statistics from matched pairs are subject to the matcher's own tolerances; the unmatched rate is reported beside them for that reason.",
@@ -10,12 +10,12 @@
  ],
  "counts": {
   "dispatch": 89,
-  "dispatch_only": 60,
+  "dispatch_only": 58,
   "here": 0,
   "here_matched": 0,
-  "matched": 35,
-  "tomtom": 1168,
-  "tomtom_only": 1134
+  "matched": 37,
+  "tomtom": 1217,
+  "tomtom_only": 1181
  },
  "date": "2026-12-11",
  "dispatch_life_capped": true,
@@ -23,9 +23,9 @@
   "max": 120.0,
   "median": 116.5,
   "min": 14.3,
-  "n": 73,
-  "q1": 105.1,
-  "q3": 118.2
+  "n": 75,
+  "q1": 107.2,
+  "q3": 118.1
  },
  "here_onset_offset_min": {
   "n": 0
@@ -37,19 +37,19 @@
    "pct": 62.5
   },
   "dispatch_surface": {
-   "matched": 19,
+   "matched": 21,
    "n": 73,
-   "pct": 26.0
+   "pct": 28.8
   },
   "tomtom_highway": {
-   "matched": 28,
-   "n": 638,
+   "matched": 29,
+   "n": 664,
    "pct": 4.4
   },
   "tomtom_surface": {
-   "matched": 6,
-   "n": 530,
-   "pct": 1.1
+   "matched": 7,
+   "n": 553,
+   "pct": 1.3
   }
  },
  "matcher": {
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 85.2,
-  "median": 9.2,
+  "median": 13.5,
   "min": -64.7,
-  "n": 35,
-  "q1": -20.0,
-  "q3": 42.3
+  "n": 37,
+  "q1": -17.6,
+  "q3": 52.6
  },
  "persistence_min": {
   "max": 51.1,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 1072,
+  "hotspot_buckets": 1118,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 1112
+  "unreported_congestion": 1159
  },
  "sampling": {
-  "flow_spent_this_month": 2574,
+  "flow_spent_this_month": 2583,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 415,
+  "incidents_spent_this_month": 416,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -182,11 +182,25 @@
    "seg": "30.469,-97.788"
   },
   {
+   "from": "US-290/Exit 238 (I-35)",
+   "hour_of_week": 116,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.347,-97.695"
+  },
+  {
    "from": "N Mo Pac Expy",
    "hour_of_week": 117,
    "n": 2,
    "roadworks": false,
    "seg": "30.406,-97.722"
+  },
+  {
+   "from": "Old Lockhart Hwy (Slaughter Ln)",
+   "hour_of_week": 117,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.167,-97.783"
   },
   {
    "from": "Southwest Pkwy (TX-71)",
@@ -201,31 +215,17 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.153,-97.669"
-  },
-  {
-   "from": "TX-1 Loop/N Mo Pac Expy (TX-360 Loop)",
-   "hour_of_week": 116,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.391,-97.742"
-  },
-  {
-   "from": "Tur Weg Ln",
-   "hour_of_week": 117,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.348,-97.562"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 67.4,
-  "tomtom": 97.1
+  "dispatch": 65.2,
+  "tomtom": 97.0
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
   "n": 89,
-  "neither": 60,
-  "tomtom_only": 29
+  "neither": 58,
+  "tomtom_only": 31
  }
 }
