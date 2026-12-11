@@ -1,7 +1,7 @@
 {
  "caveats": [
   "Dispatch published_date is when APD published, not when it happened.",
-  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 114, q3 118 min over 79 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
+  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 114, q3 118 min over 80 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
   "Clearance resolution equals the poll interval; shorter incidents are invisible.",
   "Incident Details is sampled every 5 minutes during weekday rush hours and every 45 minutes otherwise, to stay inside TomTom's 2,500/month allowance. The onset figure is therefore weighted toward rush hour: it is closer to 'how long a rush-hour incident takes to become a jam' than to a figure for all hours equally. Off-peak episodes shorter than 45 minutes can be missed entirely.",
   "Statistics from matched pairs are subject to the matcher's own tolerances; the unmatched rate is reported beside them for that reason.",
@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 92,
-  "dispatch_only": 60,
+  "dispatch": 93,
+  "dispatch_only": 61,
   "here": 0,
   "here_matched": 0,
   "matched": 39,
-  "tomtom": 1488,
-  "tomtom_only": 1446
+  "tomtom": 1531,
+  "tomtom_only": 1488
  },
  "date": "2026-12-11",
  "dispatch_life_capped": true,
@@ -23,8 +23,8 @@
   "max": 120.0,
   "median": 116.5,
   "min": 14.3,
-  "n": 79,
-  "q1": 113.7,
+  "n": 80,
+  "q1": 113.9,
   "q3": 118.1
  },
  "here_onset_offset_min": {
@@ -38,17 +38,17 @@
   },
   "dispatch_surface": {
    "matched": 22,
-   "n": 76,
-   "pct": 28.9
+   "n": 77,
+   "pct": 28.6
   },
   "tomtom_highway": {
-   "matched": 31,
-   "n": 812,
+   "matched": 32,
+   "n": 832,
    "pct": 3.8
   },
   "tomtom_surface": {
    "matched": 11,
-   "n": 676,
+   "n": 699,
    "pct": 1.6
   }
  },
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 1357,
+  "hotspot_buckets": 1397,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 1422
+  "unreported_congestion": 1464
  },
  "sampling": {
   "flow_spent_this_month": 2592,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 422,
+  "incidents_spent_this_month": 423,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -131,6 +131,13 @@
    "n": 3,
    "roadworks": false,
    "seg": "30.276,-97.771"
+  },
+  {
+   "from": "Thomas Springs Rd (Circle Dr)",
+   "hour_of_week": 116,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.225,-97.952"
   },
   {
    "from": "S Interstate 35",
@@ -208,24 +215,17 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.276,-97.699"
-  },
-  {
-   "from": "Southwest Pkwy (TX-71)",
-   "hour_of_week": 116,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.265,-97.909"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 65.2,
+  "dispatch": 65.6,
   "tomtom": 97.2
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 92,
-  "neither": 60,
+  "n": 93,
+  "neither": 61,
   "tomtom_only": 32
  }
 }
