@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 100,
-  "dispatch_only": 65,
+  "dispatch": 101,
+  "dispatch_only": 66,
   "here": 0,
   "here_matched": 0,
   "matched": 45,
-  "tomtom": 1837,
-  "tomtom_only": 1781
+  "tomtom": 1903,
+  "tomtom_only": 1847
  },
  "date": "2026-12-11",
  "dispatch_life_capped": true,
@@ -38,18 +38,18 @@
   },
   "dispatch_surface": {
    "matched": 24,
-   "n": 83,
-   "pct": 28.9
+   "n": 84,
+   "pct": 28.6
   },
   "tomtom_highway": {
    "matched": 39,
-   "n": 998,
-   "pct": 3.9
+   "n": 1031,
+   "pct": 3.8
   },
   "tomtom_surface": {
    "matched": 17,
-   "n": 839,
-   "pct": 2.0
+   "n": 872,
+   "pct": 1.9
   }
  },
  "matcher": {
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 1632,
+  "hotspot_buckets": 1688,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 1757
+  "unreported_congestion": 1823
  },
  "sampling": {
   "flow_spent_this_month": 2610,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 429,
+  "incidents_spent_this_month": 430,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -114,9 +114,16 @@
   {
    "from": "S Interstate 35",
    "hour_of_week": 118,
-   "n": 4,
+   "n": 5,
    "roadworks": false,
    "seg": "30.195,-97.767"
+  },
+  {
+   "from": "W Ben White Blvd",
+   "hour_of_week": 118,
+   "n": 4,
+   "roadworks": false,
+   "seg": "30.223,-97.764"
   },
   {
    "from": "N Mo Pac Expy",
@@ -154,6 +161,13 @@
    "seg": "30.372,-97.724"
   },
   {
+   "from": "E Ben White Blvd",
+   "hour_of_week": 118,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.221,-97.684"
+  },
+  {
    "from": "US-290/Exit 238 (I-35)",
    "hour_of_week": 118,
    "n": 3,
@@ -161,25 +175,11 @@
    "seg": "30.302,-97.715"
   },
   {
-   "from": "Camino Vaquero Pkwy",
+   "from": "Genome Dr",
    "hour_of_week": 118,
    "n": 3,
    "roadworks": false,
-   "seg": "30.119,-97.805"
-  },
-  {
-   "from": "W Ben White Blvd",
-   "hour_of_week": 118,
-   "n": 3,
-   "roadworks": false,
-   "seg": "30.223,-97.764"
-  },
-  {
-   "from": "Ed Bluestein Blvd / Zia Dr",
-   "hour_of_week": 118,
-   "n": 3,
-   "roadworks": false,
-   "seg": "30.303,-97.662"
+   "seg": "30.349,-97.563"
   },
   {
    "from": "Austin",
@@ -218,14 +218,14 @@
   }
  ],
  "unmatched_pct": {
-  "dispatch": 65.0,
-  "tomtom": 97.0
+  "dispatch": 65.3,
+  "tomtom": 97.1
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 100,
-  "neither": 65,
+  "n": 101,
+  "neither": 66,
   "tomtom_only": 35
  }
 }
