@@ -1,7 +1,7 @@
 {
  "caveats": [
   "Dispatch published_date is when APD published, not when it happened.",
-  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 103, q3 118 min over 71 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
+  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 104, q3 118 min over 72 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
   "Clearance resolution equals the poll interval; shorter incidents are invisible.",
   "Incident Details is sampled every 5 minutes during weekday rush hours and every 45 minutes otherwise, to stay inside TomTom's 2,500/month allowance. The onset figure is therefore weighted toward rush hour: it is closer to 'how long a rush-hour incident takes to become a jam' than to a figure for all hours equally. Off-peak episodes shorter than 45 minutes can be missed entirely.",
   "Statistics from matched pairs are subject to the matcher's own tolerances; the unmatched rate is reported beside them for that reason.",
@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 88,
-  "dispatch_only": 59,
+  "dispatch": 89,
+  "dispatch_only": 60,
   "here": 0,
   "here_matched": 0,
   "matched": 35,
-  "tomtom": 1064,
-  "tomtom_only": 1030
+  "tomtom": 1096,
+  "tomtom_only": 1062
  },
  "date": "2026-12-11",
  "dispatch_life_capped": true,
@@ -23,9 +23,9 @@
   "max": 120.0,
   "median": 116.5,
   "min": 14.3,
-  "n": 71,
-  "q1": 103.0,
-  "q3": 118.3
+  "n": 72,
+  "q1": 104.0,
+  "q3": 118.2
  },
  "here_onset_offset_min": {
   "n": 0
@@ -38,17 +38,17 @@
   },
   "dispatch_surface": {
    "matched": 19,
-   "n": 72,
-   "pct": 26.4
+   "n": 73,
+   "pct": 26.0
   },
   "tomtom_highway": {
    "matched": 28,
-   "n": 583,
-   "pct": 4.8
+   "n": 597,
+   "pct": 4.7
   },
   "tomtom_surface": {
    "matched": 6,
-   "n": 481,
+   "n": 499,
    "pct": 1.2
   }
  },
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 988,
+  "hotspot_buckets": 1013,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 1008
+  "unreported_congestion": 1040
  },
  "sampling": {
   "flow_spent_this_month": 2574,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 412,
+  "incidents_spent_this_month": 413,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -203,29 +203,29 @@
    "seg": "30.225,-97.767"
   },
   {
-   "from": "Metric Blvd",
+   "from": "Tur Weg Ln",
    "hour_of_week": 117,
    "n": 2,
    "roadworks": false,
-   "seg": "30.372,-97.724"
+   "seg": "30.348,-97.562"
   },
   {
-   "from": "Adage Dr / Epiphany Ln",
-   "hour_of_week": 60,
+   "from": "Palm Way",
+   "hour_of_week": 117,
    "n": 2,
    "roadworks": false,
-   "seg": "30.448,-97.631"
+   "seg": "30.405,-97.723"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 67.0,
-  "tomtom": 96.8
+  "dispatch": 67.4,
+  "tomtom": 96.9
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 88,
-  "neither": 59,
+  "n": 89,
+  "neither": 60,
   "tomtom_only": 29
  }
 }
