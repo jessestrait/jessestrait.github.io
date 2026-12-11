@@ -1,7 +1,7 @@
 {
  "caveats": [
   "Dispatch published_date is when APD published, not when it happened.",
-  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 114, q3 118 min over 84 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
+  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 115, q3 118 min over 87 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
   "Clearance resolution equals the poll interval; shorter incidents are invisible.",
   "Incident Details is sampled every 5 minutes during weekday rush hours and every 45 minutes otherwise, to stay inside TomTom's 2,500/month allowance. The onset figure is therefore weighted toward rush hour: it is closer to 'how long a rush-hour incident takes to become a jam' than to a figure for all hours equally. Off-peak episodes shorter than 45 minutes can be missed entirely.",
   "Statistics from matched pairs are subject to the matcher's own tolerances; the unmatched rate is reported beside them for that reason.",
@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 99,
-  "dispatch_only": 64,
+  "dispatch": 100,
+  "dispatch_only": 65,
   "here": 0,
   "here_matched": 0,
-  "matched": 44,
-  "tomtom": 1786,
-  "tomtom_only": 1733
+  "matched": 45,
+  "tomtom": 1837,
+  "tomtom_only": 1781
  },
  "date": "2026-12-11",
  "dispatch_life_capped": true,
@@ -23,9 +23,9 @@
   "max": 120.0,
   "median": 116.6,
   "min": 14.3,
-  "n": 84,
-  "q1": 114.5,
-  "q3": 118.1
+  "n": 87,
+  "q1": 114.6,
+  "q3": 118.3
  },
  "here_onset_offset_min": {
   "n": 0
@@ -38,18 +38,18 @@
   },
   "dispatch_surface": {
    "matched": 24,
-   "n": 82,
-   "pct": 29.3
+   "n": 83,
+   "pct": 28.9
   },
   "tomtom_highway": {
-   "matched": 36,
-   "n": 967,
-   "pct": 3.7
+   "matched": 39,
+   "n": 998,
+   "pct": 3.9
   },
   "tomtom_surface": {
    "matched": 17,
-   "n": 819,
-   "pct": 2.1
+   "n": 839,
+   "pct": 2.0
   }
  },
  "matcher": {
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 85.2,
-  "median": 15.2,
+  "median": 16.9,
   "min": -64.7,
-  "n": 44,
-  "q1": -15.0,
-  "q3": 48.8
+  "n": 45,
+  "q1": -14.8,
+  "q3": 46.8
  },
  "persistence_min": {
   "max": 246.2,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 1593,
+  "hotspot_buckets": 1632,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 1709
+  "unreported_congestion": 1757
  },
  "sampling": {
   "flow_spent_this_month": 2610,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 428,
+  "incidents_spent_this_month": 429,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -147,11 +147,11 @@
    "seg": "30.225,-97.952"
   },
   {
-   "from": "TX-45 Toll (FM-620)",
-   "hour_of_week": 118,
+   "from": "Metric Blvd",
+   "hour_of_week": 117,
    "n": 3,
    "roadworks": false,
-   "seg": "30.511,-97.689"
+   "seg": "30.372,-97.724"
   },
   {
    "from": "US-290/Exit 238 (I-35)",
@@ -189,43 +189,43 @@
    "seg": "30.336,-97.807"
   },
   {
+   "from": "N Mo Pac Expy",
+   "hour_of_week": 118,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.406,-97.722"
+  },
+  {
+   "from": "N Lamar Blvd",
+   "hour_of_week": 118,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.408,-97.678"
+  },
+  {
+   "from": "Guadalupe St",
+   "hour_of_week": 118,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.282,-97.742"
+  },
+  {
    "from": "Buenos Aires Pkwy",
    "hour_of_week": 15,
    "n": 3,
    "roadworks": false,
    "seg": "30.169,-97.623"
-  },
-  {
-   "from": "Westlake Dr",
-   "hour_of_week": 95,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.292,-97.798"
-  },
-  {
-   "from": "E Riverside Dr (S Pleasant Valley Rd)",
-   "hour_of_week": 94,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.249,-97.714"
-  },
-  {
-   "from": "Bluebonnet Ln",
-   "hour_of_week": 95,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.261,-97.769"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 64.6,
+  "dispatch": 65.0,
   "tomtom": 97.0
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 99,
-  "neither": 64,
+  "n": 100,
+  "neither": 65,
   "tomtom_only": 35
  }
 }
