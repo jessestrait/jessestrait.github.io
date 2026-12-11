@@ -1,7 +1,7 @@
 {
  "caveats": [
   "Dispatch published_date is when APD published, not when it happened.",
-  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 102, q3 118 min over 64 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
+  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 102, q3 118 min over 65 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
   "Clearance resolution equals the poll interval; shorter incidents are invisible.",
   "Incident Details is sampled every 5 minutes during weekday rush hours and every 45 minutes otherwise, to stay inside TomTom's 2,500/month allowance. The onset figure is therefore weighted toward rush hour: it is closer to 'how long a rush-hour incident takes to become a jam' than to a figure for all hours equally. Off-peak episodes shorter than 45 minutes can be missed entirely.",
   "Statistics from matched pairs are subject to the matcher's own tolerances; the unmatched rate is reported beside them for that reason.",
@@ -14,8 +14,8 @@
   "here": 0,
   "here_matched": 0,
   "matched": 34,
-  "tomtom": 805,
-  "tomtom_only": 774
+  "tomtom": 869,
+  "tomtom_only": 838
  },
  "date": "2026-12-11",
  "dispatch_life_capped": true,
@@ -23,8 +23,8 @@
   "max": 120.0,
   "median": 116.4,
   "min": 14.3,
-  "n": 64,
-  "q1": 102.4,
+  "n": 65,
+  "q1": 102.5,
   "q3": 118.2
  },
  "here_onset_offset_min": {
@@ -43,13 +43,13 @@
   },
   "tomtom_highway": {
    "matched": 26,
-   "n": 456,
-   "pct": 5.7
+   "n": 496,
+   "pct": 5.2
   },
   "tomtom_surface": {
    "matched": 5,
-   "n": 349,
-   "pct": 1.4
+   "n": 373,
+   "pct": 1.3
   }
  },
  "matcher": {
@@ -67,12 +67,12 @@
   "q3": 39.1
  },
  "persistence_min": {
-  "max": 30.5,
+  "max": 31.4,
   "median": -46.0,
   "min": -1198.7,
-  "n": 24,
-  "q1": -46.7,
-  "q3": -10.3,
+  "n": 26,
+  "q1": -57.0,
+  "q3": -3.9,
   "unreliable": "dispatch records are capped, so their end is administrative rather than a clearance"
  },
  "poll_interval_min": 5.0,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 737,
+  "hotspot_buckets": 802,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 752
+  "unreported_congestion": 816
  },
  "sampling": {
   "flow_spent_this_month": 2556,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 406,
+  "incidents_spent_this_month": 407,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -108,7 +108,7 @@
    18
   ],
   "rush_min": 5,
-  "this_poll": "off-peak"
+  "this_poll": "rush"
  },
  "structural_hotspots": [
   {
@@ -168,13 +168,6 @@
    "seg": "30.469,-97.788"
   },
   {
-   "from": "E 38 1/2 St/Exit 236 (I-35)",
-   "hour_of_week": 114,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.284,-97.727"
-  },
-  {
    "from": "Adage Dr / Epiphany Ln",
    "hour_of_week": 60,
    "n": 2,
@@ -215,11 +208,18 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.514,-97.853"
+  },
+  {
+   "from": "Murfin Rd (FM-620)",
+   "hour_of_week": 95,
+   "n": 1,
+   "roadworks": false,
+   "seg": "30.367,-97.951"
   }
  ],
  "unmatched_pct": {
   "dispatch": 67.8,
-  "tomtom": 96.1
+  "tomtom": 96.4
  },
  "witnesses": {
   "both": 0,
