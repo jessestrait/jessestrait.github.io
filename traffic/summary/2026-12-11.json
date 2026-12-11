@@ -1,7 +1,7 @@
 {
  "caveats": [
   "Dispatch published_date is when APD published, not when it happened.",
-  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 115, q3 118 min over 88 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
+  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 115, q3 118 min over 89 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
   "Clearance resolution equals the poll interval; shorter incidents are invisible.",
   "Incident Details is sampled every 5 minutes during weekday rush hours and every 45 minutes otherwise, to stay inside TomTom's 2,500/month allowance. The onset figure is therefore weighted toward rush hour: it is closer to 'how long a rush-hour incident takes to become a jam' than to a figure for all hours equally. Off-peak episodes shorter than 45 minutes can be missed entirely.",
   "Statistics from matched pairs are subject to the matcher's own tolerances; the unmatched rate is reported beside them for that reason.",
@@ -14,8 +14,8 @@
   "here": 0,
   "here_matched": 0,
   "matched": 48,
-  "tomtom": 2073,
-  "tomtom_only": 2008
+  "tomtom": 2111,
+  "tomtom_only": 2046
  },
  "date": "2026-12-11",
  "dispatch_life_capped": true,
@@ -23,7 +23,7 @@
   "max": 120.0,
   "median": 116.7,
   "min": 14.3,
-  "n": 88,
+  "n": 89,
   "q1": 114.7,
   "q3": 118.2
  },
@@ -43,12 +43,12 @@
   },
   "tomtom_highway": {
    "matched": 41,
-   "n": 1127,
+   "n": 1149,
    "pct": 3.6
   },
   "tomtom_surface": {
    "matched": 24,
-   "n": 946,
+   "n": 962,
    "pct": 2.5
   }
  },
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 1845,
+  "hotspot_buckets": 1878,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 1983
+  "unreported_congestion": 2021
  },
  "sampling": {
-  "flow_spent_this_month": 2619,
+  "flow_spent_this_month": 2628,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 434,
+  "incidents_spent_this_month": 435,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
