@@ -1,7 +1,7 @@
 {
  "caveats": [
   "Dispatch published_date is when APD published, not when it happened.",
-  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 95, q3 118 min over 58 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
+  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 97, q3 118 min over 59 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
   "Clearance resolution equals the poll interval; shorter incidents are invisible.",
   "Incident Details is sampled every 5 minutes during weekday rush hours and every 45 minutes otherwise, to stay inside TomTom's 2,500/month allowance. The onset figure is therefore weighted toward rush hour: it is closer to 'how long a rush-hour incident takes to become a jam' than to a figure for all hours equally. Off-peak episodes shorter than 45 minutes can be missed entirely.",
   "Statistics from matched pairs are subject to the matcher's own tolerances; the unmatched rate is reported beside them for that reason.",
@@ -9,22 +9,22 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 81,
+  "dispatch": 82,
   "dispatch_only": 55,
   "here": 0,
   "here_matched": 0,
-  "matched": 32,
-  "tomtom": 754,
-  "tomtom_only": 725
+  "matched": 33,
+  "tomtom": 805,
+  "tomtom_only": 775
  },
  "date": "2026-12-11",
  "dispatch_life_capped": true,
  "dispatch_record_life_min": {
   "max": 120.0,
-  "median": 116.2,
+  "median": 116.0,
   "min": 14.3,
-  "n": 58,
-  "q1": 95.0,
+  "n": 59,
+  "q1": 97.2,
   "q3": 118.3
  },
  "here_onset_offset_min": {
@@ -32,24 +32,24 @@
  },
  "match_rate": {
   "dispatch_highway": {
-   "matched": 9,
+   "matched": 10,
    "n": 15,
-   "pct": 60.0
+   "pct": 66.7
   },
   "dispatch_surface": {
    "matched": 17,
-   "n": 66,
-   "pct": 25.8
+   "n": 67,
+   "pct": 25.4
   },
   "tomtom_highway": {
-   "matched": 25,
-   "n": 420,
-   "pct": 6.0
+   "matched": 26,
+   "n": 456,
+   "pct": 5.7
   },
   "tomtom_surface": {
    "matched": 4,
-   "n": 334,
-   "pct": 1.2
+   "n": 349,
+   "pct": 1.1
   }
  },
  "matcher": {
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 85.2,
-  "median": 11.3,
+  "median": 9.2,
   "min": -64.7,
-  "n": 32,
-  "q1": -15.0,
-  "q3": 37.8
+  "n": 33,
+  "q1": -17.6,
+  "q3": 40.1
  },
  "persistence_min": {
   "max": 30.5,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 689,
+  "hotspot_buckets": 738,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 704
+  "unreported_congestion": 753
  },
  "sampling": {
   "flow_spent_this_month": 2547,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 405,
+  "incidents_spent_this_month": 406,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -168,11 +168,11 @@
    "seg": "30.469,-97.788"
   },
   {
-   "from": "N Mo Pac Expy",
-   "hour_of_week": 115,
+   "from": "E 38 1/2 St/Exit 236 (I-35)",
+   "hour_of_week": 114,
    "n": 2,
    "roadworks": false,
-   "seg": "30.406,-97.722"
+   "seg": "30.284,-97.727"
   },
   {
    "from": "Adage Dr / Epiphany Ln",
@@ -218,14 +218,14 @@
   }
  ],
  "unmatched_pct": {
-  "dispatch": 67.9,
-  "tomtom": 96.2
+  "dispatch": 67.1,
+  "tomtom": 96.3
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 81,
+  "n": 82,
   "neither": 55,
-  "tomtom_only": 26
+  "tomtom_only": 27
  }
 }
