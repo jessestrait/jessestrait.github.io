@@ -1,7 +1,7 @@
 {
  "caveats": [
   "Dispatch published_date is when APD published, not when it happened.",
-  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 114, q3 118 min over 83 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
+  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 114, q3 118 min over 84 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
   "Clearance resolution equals the poll interval; shorter incidents are invisible.",
   "Incident Details is sampled every 5 minutes during weekday rush hours and every 45 minutes otherwise, to stay inside TomTom's 2,500/month allowance. The onset figure is therefore weighted toward rush hour: it is closer to 'how long a rush-hour incident takes to become a jam' than to a figure for all hours equally. Off-peak episodes shorter than 45 minutes can be missed entirely.",
   "Statistics from matched pairs are subject to the matcher's own tolerances; the unmatched rate is reported beside them for that reason.",
@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 98,
-  "dispatch_only": 63,
+  "dispatch": 99,
+  "dispatch_only": 64,
   "here": 0,
   "here_matched": 0,
-  "matched": 43,
-  "tomtom": 1737,
-  "tomtom_only": 1686
+  "matched": 44,
+  "tomtom": 1786,
+  "tomtom_only": 1733
  },
  "date": "2026-12-11",
  "dispatch_life_capped": true,
@@ -23,8 +23,8 @@
   "max": 120.0,
   "median": 116.6,
   "min": 14.3,
-  "n": 83,
-  "q1": 114.4,
+  "n": 84,
+  "q1": 114.5,
   "q3": 118.1
  },
  "here_onset_offset_min": {
@@ -38,18 +38,18 @@
   },
   "dispatch_surface": {
    "matched": 24,
-   "n": 81,
-   "pct": 29.6
+   "n": 82,
+   "pct": 29.3
   },
   "tomtom_highway": {
    "matched": 36,
-   "n": 946,
-   "pct": 3.8
+   "n": 967,
+   "pct": 3.7
   },
   "tomtom_surface": {
-   "matched": 15,
-   "n": 791,
-   "pct": 1.9
+   "matched": 17,
+   "n": 819,
+   "pct": 2.1
   }
  },
  "matcher": {
@@ -60,18 +60,18 @@
  },
  "onset_offset_min": {
   "max": 85.2,
-  "median": 13.5,
+  "median": 15.2,
   "min": -64.7,
-  "n": 43,
-  "q1": -15.3,
-  "q3": 50.8
+  "n": 44,
+  "q1": -15.0,
+  "q3": 48.8
  },
  "persistence_min": {
   "max": 246.2,
   "median": -46.0,
   "min": -1198.7,
-  "n": 35,
-  "q1": -46.0,
+  "n": 36,
+  "q1": -46.7,
   "q3": 0.0,
   "unreliable": "dispatch records are capped, so their end is administrative rather than a clearance"
  },
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 1561,
+  "hotspot_buckets": 1593,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 1662
+  "unreported_congestion": 1709
  },
  "sampling": {
-  "flow_spent_this_month": 2601,
+  "flow_spent_this_month": 2610,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 427,
+  "incidents_spent_this_month": 428,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -161,6 +161,34 @@
    "seg": "30.302,-97.715"
   },
   {
+   "from": "Camino Vaquero Pkwy",
+   "hour_of_week": 118,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.119,-97.805"
+  },
+  {
+   "from": "W Ben White Blvd",
+   "hour_of_week": 118,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.223,-97.764"
+  },
+  {
+   "from": "Ed Bluestein Blvd / Zia Dr",
+   "hour_of_week": 118,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.303,-97.662"
+  },
+  {
+   "from": "Austin",
+   "hour_of_week": 118,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.336,-97.807"
+  },
+  {
    "from": "Buenos Aires Pkwy",
    "hour_of_week": 15,
    "n": 3,
@@ -187,45 +215,17 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.261,-97.769"
-  },
-  {
-   "from": "Wistful Cv",
-   "hour_of_week": 91,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.449,-97.777"
-  },
-  {
-   "from": "W Ben White Blvd",
-   "hour_of_week": 114,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.225,-97.767"
-  },
-  {
-   "from": "S Interstate 35",
-   "hour_of_week": 114,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.186,-97.773"
-  },
-  {
-   "from": "Lake Creek Pkwy",
-   "hour_of_week": 115,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.469,-97.788"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 64.3,
-  "tomtom": 97.1
+  "dispatch": 64.6,
+  "tomtom": 97.0
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 98,
-  "neither": 63,
+  "n": 99,
+  "neither": 64,
   "tomtom_only": 35
  }
 }
