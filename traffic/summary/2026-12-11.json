@@ -9,8 +9,8 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 73,
-  "dispatch_only": 47,
+  "dispatch": 75,
+  "dispatch_only": 49,
   "here": 0,
   "here_matched": 0,
   "matched": 32,
@@ -23,8 +23,8 @@
   "max": 120.0,
   "median": 115.8,
   "min": 14.3,
-  "n": 49,
-  "q1": 81.8,
+  "n": 50,
+  "q1": 83.2,
   "q3": 118.3
  },
  "here_onset_offset_min": {
@@ -38,8 +38,8 @@
   },
   "dispatch_surface": {
    "matched": 17,
-   "n": 59,
-   "pct": 28.8
+   "n": 61,
+   "pct": 27.9
   },
   "tomtom_highway": {
    "matched": 25,
@@ -160,6 +160,13 @@
    "seg": "30.186,-97.773"
   },
   {
+   "from": "Lake Creek Pkwy",
+   "hour_of_week": 115,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.469,-97.788"
+  },
+  {
    "from": "N Mo Pac Expy",
    "hour_of_week": 115,
    "n": 2,
@@ -202,13 +209,6 @@
    "seg": "30.148,-97.704"
   },
   {
-   "from": "Round Rock-Georgetown",
-   "hour_of_week": 115,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.469,-97.788"
-  },
-  {
    "from": "New Hope Dr (Whitestone Blvd)",
    "hour_of_week": 95,
    "n": 1,
@@ -217,14 +217,14 @@
   }
  ],
  "unmatched_pct": {
-  "dispatch": 64.4,
+  "dispatch": 65.3,
   "tomtom": 96.2
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 73,
-  "neither": 47,
+  "n": 75,
+  "neither": 49,
   "tomtom_only": 26
  }
 }
