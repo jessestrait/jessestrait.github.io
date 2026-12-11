@@ -9,23 +9,23 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 27,
-  "dispatch_only": 12,
+  "dispatch": 40,
+  "dispatch_only": 24,
   "here": 0,
   "here_matched": 0,
-  "matched": 17,
-  "tomtom": 579,
-  "tomtom_only": 563
+  "matched": 18,
+  "tomtom": 599,
+  "tomtom_only": 582
  },
  "date": "2026-12-11",
  "dispatch_life_capped": false,
  "dispatch_record_life_min": {
   "max": 119.5,
-  "median": 118.5,
-  "min": 116.8,
-  "n": 6,
-  "q1": 117.4,
-  "q3": 119.0
+  "median": 88.2,
+  "min": 14.3,
+  "n": 27,
+  "q1": 56.3,
+  "q3": 114.6
  },
  "here_onset_offset_min": {
   "n": 0
@@ -33,23 +33,23 @@
  "match_rate": {
   "dispatch_highway": {
    "matched": 5,
-   "n": 7,
-   "pct": 71.4
+   "n": 8,
+   "pct": 62.5
   },
   "dispatch_surface": {
-   "matched": 10,
-   "n": 20,
-   "pct": 50.0
+   "matched": 11,
+   "n": 32,
+   "pct": 34.4
   },
   "tomtom_highway": {
-   "matched": 14,
-   "n": 317,
-   "pct": 4.4
+   "matched": 15,
+   "n": 329,
+   "pct": 4.6
   },
   "tomtom_surface": {
    "matched": 2,
-   "n": 262,
-   "pct": 0.8
+   "n": 270,
+   "pct": 0.7
   }
  },
  "matcher": {
@@ -60,19 +60,19 @@
  },
  "onset_offset_min": {
   "max": 68.4,
-  "median": -4.7,
+  "median": -4.5,
   "min": -64.7,
-  "n": 17,
-  "q1": -31.9,
-  "q3": 40.1
+  "n": 18,
+  "q1": -30.5,
+  "q3": 39.1
  },
  "persistence_min": {
-  "max": -5.2,
-  "median": -20.5,
-  "min": -35.9,
-  "n": 2,
-  "q1": -35.9,
-  "q3": -5.2
+  "max": 30.5,
+  "median": -46.0,
+  "min": -46.0,
+  "n": 17,
+  "q1": -46.0,
+  "q3": 0.0
  },
  "poll_interval_min": 5.0,
  "probe_agreement": {
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 533,
+  "hotspot_buckets": 551,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 543
+  "unreported_congestion": 561
  },
  "sampling": {
-  "flow_spent_this_month": 2421,
+  "flow_spent_this_month": 2430,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 399,
+  "incidents_spent_this_month": 400,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -132,18 +132,18 @@
    "seg": "30.249,-97.714"
   },
   {
-   "from": "Adage Dr / Epiphany Ln",
-   "hour_of_week": 60,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.448,-97.631"
-  },
-  {
    "from": "Bluebonnet Ln",
    "hour_of_week": 95,
    "n": 2,
    "roadworks": false,
    "seg": "30.261,-97.769"
+  },
+  {
+   "from": "Adage Dr / Epiphany Ln",
+   "hour_of_week": 60,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.448,-97.631"
   },
   {
    "from": "N Interstate 35",
@@ -217,14 +217,14 @@
   }
  ],
  "unmatched_pct": {
-  "dispatch": 44.4,
+  "dispatch": 60.0,
   "tomtom": 97.2
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 27,
-  "neither": 12,
-  "tomtom_only": 15
+  "n": 40,
+  "neither": 24,
+  "tomtom_only": 16
  }
 }
