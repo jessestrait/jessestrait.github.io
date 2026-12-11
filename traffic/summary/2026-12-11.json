@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 104,
-  "dispatch_only": 68,
+  "dispatch": 105,
+  "dispatch_only": 69,
   "here": 0,
   "here_matched": 0,
   "matched": 48,
-  "tomtom": 2178,
-  "tomtom_only": 2111
+  "tomtom": 2219,
+  "tomtom_only": 2152
  },
  "date": "2026-12-11",
  "dispatch_life_capped": true,
@@ -38,17 +38,17 @@
   },
   "dispatch_surface": {
    "matched": 25,
-   "n": 87,
-   "pct": 28.7
+   "n": 88,
+   "pct": 28.4
   },
   "tomtom_highway": {
    "matched": 41,
-   "n": 1193,
+   "n": 1217,
    "pct": 3.4
   },
   "tomtom_surface": {
    "matched": 26,
-   "n": 985,
+   "n": 1002,
    "pct": 2.6
   }
  },
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 1931,
+  "hotspot_buckets": 1969,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 2086
+  "unreported_congestion": 2127
  },
  "sampling": {
   "flow_spent_this_month": 2628,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 437,
+  "incidents_spent_this_month": 438,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -114,7 +114,7 @@
   {
    "from": "S Interstate 35",
    "hour_of_week": 118,
-   "n": 5,
+   "n": 4,
    "roadworks": false,
    "seg": "30.195,-97.767"
   },
@@ -168,6 +168,13 @@
    "seg": "30.221,-97.684"
   },
   {
+   "from": "US-290/Exit 238 (I-35)",
+   "hour_of_week": 118,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.302,-97.715"
+  },
+  {
    "from": "Camino Vaquero Pkwy",
    "hour_of_week": 118,
    "n": 3,
@@ -208,24 +215,17 @@
    "n": 3,
    "roadworks": false,
    "seg": "30.282,-97.742"
-  },
-  {
-   "from": "Steck Ave (Burnet Rd)",
-   "hour_of_week": 118,
-   "n": 3,
-   "roadworks": false,
-   "seg": "30.373,-97.726"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 65.4,
-  "tomtom": 96.9
+  "dispatch": 65.7,
+  "tomtom": 97.0
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 104,
-  "neither": 68,
+  "n": 105,
+  "neither": 69,
   "tomtom_only": 36
  }
 }
