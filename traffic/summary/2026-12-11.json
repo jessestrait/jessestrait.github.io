@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 101,
+  "dispatch": 102,
   "dispatch_only": 66,
   "here": 0,
   "here_matched": 0,
-  "matched": 45,
-  "tomtom": 1903,
-  "tomtom_only": 1847
+  "matched": 46,
+  "tomtom": 1938,
+  "tomtom_only": 1881
  },
  "date": "2026-12-11",
  "dispatch_life_capped": true,
@@ -37,18 +37,18 @@
    "pct": 64.7
   },
   "dispatch_surface": {
-   "matched": 24,
-   "n": 84,
-   "pct": 28.6
+   "matched": 25,
+   "n": 85,
+   "pct": 29.4
   },
   "tomtom_highway": {
-   "matched": 39,
-   "n": 1031,
+   "matched": 40,
+   "n": 1048,
    "pct": 3.8
   },
   "tomtom_surface": {
    "matched": 17,
-   "n": 872,
+   "n": 890,
    "pct": 1.9
   }
  },
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 85.2,
-  "median": 16.9,
+  "median": 15.2,
   "min": -64.7,
-  "n": 45,
-  "q1": -14.8,
-  "q3": 46.8
+  "n": 46,
+  "q1": -14.5,
+  "q3": 44.9
  },
  "persistence_min": {
   "max": 246.2,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 1688,
+  "hotspot_buckets": 1722,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 1823
+  "unreported_congestion": 1856
  },
  "sampling": {
-  "flow_spent_this_month": 2610,
+  "flow_spent_this_month": 2619,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 430,
+  "incidents_spent_this_month": 431,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -114,7 +114,7 @@
   {
    "from": "S Interstate 35",
    "hour_of_week": 118,
-   "n": 5,
+   "n": 4,
    "roadworks": false,
    "seg": "30.195,-97.767"
   },
@@ -175,13 +175,6 @@
    "seg": "30.302,-97.715"
   },
   {
-   "from": "Genome Dr",
-   "hour_of_week": 118,
-   "n": 3,
-   "roadworks": false,
-   "seg": "30.349,-97.563"
-  },
-  {
    "from": "Austin",
    "hour_of_week": 118,
    "n": 3,
@@ -215,17 +208,24 @@
    "n": 3,
    "roadworks": false,
    "seg": "30.169,-97.623"
+  },
+  {
+   "from": "Westlake Dr",
+   "hour_of_week": 95,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.292,-97.798"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 65.3,
+  "dispatch": 64.7,
   "tomtom": 97.1
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 101,
+  "n": 102,
   "neither": 66,
-  "tomtom_only": 35
+  "tomtom_only": 36
  }
 }
