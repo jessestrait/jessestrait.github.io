@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 39,
-  "dispatch_only": 31,
+  "dispatch": 40,
+  "dispatch_only": 29,
   "here": 0,
   "here_matched": 0,
-  "matched": 8,
-  "tomtom": 396,
-  "tomtom_only": 388
+  "matched": 11,
+  "tomtom": 456,
+  "tomtom_only": 445
  },
  "date": "2026-12-12",
  "dispatch_life_capped": false,
@@ -32,24 +32,24 @@
  },
  "match_rate": {
   "dispatch_highway": {
-   "matched": 2,
+   "matched": 3,
    "n": 6,
-   "pct": 33.3
+   "pct": 50.0
   },
   "dispatch_surface": {
-   "matched": 6,
-   "n": 33,
-   "pct": 18.2
+   "matched": 8,
+   "n": 34,
+   "pct": 23.5
   },
   "tomtom_highway": {
-   "matched": 4,
-   "n": 205,
-   "pct": 2.0
+   "matched": 6,
+   "n": 235,
+   "pct": 2.6
   },
   "tomtom_surface": {
-   "matched": 4,
-   "n": 191,
-   "pct": 2.1
+   "matched": 5,
+   "n": 221,
+   "pct": 2.3
   }
  },
  "matcher": {
@@ -60,19 +60,19 @@
  },
  "onset_offset_min": {
   "max": 85.8,
-  "median": 4.6,
+  "median": 6.0,
   "min": -24.7,
-  "n": 8,
-  "q1": -20.6,
-  "q3": 64.7
+  "n": 11,
+  "q1": -10.0,
+  "q3": 29.8
  },
  "persistence_min": {
-  "max": -20.5,
-  "median": -35.8,
+  "max": 10.1,
+  "median": -28.1,
   "min": -61.4,
-  "n": 3,
-  "q1": -61.4,
-  "q3": -20.5
+  "n": 4,
+  "q1": -55.0,
+  "q3": 2.4
  },
  "poll_interval_min": 5.0,
  "probe_agreement": {
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 359,
+  "hotspot_buckets": 413,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 367
+  "unreported_congestion": 422
  },
  "sampling": {
   "flow_spent_this_month": 2664,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 441,
+  "incidents_spent_this_month": 442,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -160,6 +160,13 @@
    "seg": "30.148,-97.704"
   },
   {
+   "from": "S Interstate 35",
+   "hour_of_week": 121,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.195,-97.767"
+  },
+  {
    "from": "New Hope Dr (Whitestone Blvd)",
    "hour_of_week": 118,
    "n": 1,
@@ -207,24 +214,17 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.508,-97.685"
-  },
-  {
-   "from": "TX-45 (RM-1826)",
-   "hour_of_week": 117,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.164,-97.950"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 79.5,
-  "tomtom": 98.0
+  "dispatch": 72.5,
+  "tomtom": 97.6
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 39,
-  "neither": 31,
-  "tomtom_only": 8
+  "n": 40,
+  "neither": 29,
+  "tomtom_only": 11
  }
 }
