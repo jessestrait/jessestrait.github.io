@@ -1,7 +1,7 @@
 {
  "caveats": [
   "Dispatch published_date is when APD published, not when it happened.",
-  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 116, q3 119 min over 42 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
+  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 116, q3 118 min over 43 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
   "Clearance resolution equals the poll interval; shorter incidents are invisible.",
   "Incident Details is sampled every 5 minutes during weekday rush hours and every 45 minutes otherwise, to stay inside TomTom's 2,500/month allowance. The onset figure is therefore weighted toward rush hour: it is closer to 'how long a rush-hour incident takes to become a jam' than to a figure for all hours equally. Off-peak episodes shorter than 45 minutes can be missed entirely.",
   "Statistics from matched pairs are subject to the matcher's own tolerances; the unmatched rate is reported beside them for that reason.",
@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 60,
-  "dispatch_only": 49,
+  "dispatch": 61,
+  "dispatch_only": 48,
   "here": 0,
   "here_matched": 0,
-  "matched": 11,
-  "tomtom": 498,
-  "tomtom_only": 487
+  "matched": 13,
+  "tomtom": 508,
+  "tomtom_only": 495
  },
  "date": "2026-12-12",
  "dispatch_life_capped": true,
@@ -23,9 +23,9 @@
   "max": 119.8,
   "median": 117.5,
   "min": 114.8,
-  "n": 42,
+  "n": 43,
   "q1": 116.5,
-  "q3": 118.6
+  "q3": 118.5
  },
  "here_onset_offset_min": {
   "n": 0
@@ -33,23 +33,23 @@
  "match_rate": {
   "dispatch_highway": {
    "matched": 3,
-   "n": 12,
-   "pct": 25.0
+   "n": 13,
+   "pct": 23.1
   },
   "dispatch_surface": {
-   "matched": 8,
+   "matched": 10,
    "n": 48,
-   "pct": 16.7
+   "pct": 20.8
   },
   "tomtom_highway": {
    "matched": 6,
-   "n": 250,
-   "pct": 2.4
+   "n": 256,
+   "pct": 2.3
   },
   "tomtom_surface": {
-   "matched": 5,
-   "n": 248,
-   "pct": 2.0
+   "matched": 7,
+   "n": 252,
+   "pct": 2.8
   }
  },
  "matcher": {
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 85.8,
-  "median": 6.0,
+  "median": 6.7,
   "min": -24.7,
-  "n": 11,
-  "q1": -10.0,
-  "q3": 29.8
+  "n": 13,
+  "q1": -3.8,
+  "q3": 37.7
  },
  "persistence_min": {
   "max": 10.1,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 451,
+  "hotspot_buckets": 459,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 464
+  "unreported_congestion": 472
  },
  "sampling": {
   "flow_spent_this_month": 2682,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 444,
+  "incidents_spent_this_month": 445,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -218,14 +218,14 @@
   }
  ],
  "unmatched_pct": {
-  "dispatch": 81.7,
-  "tomtom": 97.8
+  "dispatch": 78.7,
+  "tomtom": 97.4
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 60,
-  "neither": 49,
-  "tomtom_only": 11
+  "n": 61,
+  "neither": 48,
+  "tomtom_only": 13
  }
 }
