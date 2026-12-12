@@ -1,7 +1,7 @@
 {
  "caveats": [
   "Dispatch published_date is when APD published, not when it happened.",
-  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 116, q3 118 min over 30 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
+  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 116, q3 118 min over 32 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
   "Clearance resolution equals the poll interval; shorter incidents are invisible.",
   "Incident Details is sampled every 5 minutes during weekday rush hours and every 45 minutes otherwise, to stay inside TomTom's 2,500/month allowance. The onset figure is therefore weighted toward rush hour: it is closer to 'how long a rush-hour incident takes to become a jam' than to a figure for all hours equally. Off-peak episodes shorter than 45 minutes can be missed entirely.",
   "Statistics from matched pairs are subject to the matcher's own tolerances; the unmatched rate is reported beside them for that reason.",
@@ -14,8 +14,8 @@
   "here": 0,
   "here_matched": 0,
   "matched": 11,
-  "tomtom": 487,
-  "tomtom_only": 476
+  "tomtom": 498,
+  "tomtom_only": 487
  },
  "date": "2026-12-12",
  "dispatch_life_capped": true,
@@ -23,9 +23,9 @@
   "max": 119.4,
   "median": 117.1,
   "min": 114.8,
-  "n": 30,
+  "n": 32,
   "q1": 116.2,
-  "q3": 118.5
+  "q3": 118.4
  },
  "here_onset_offset_min": {
   "n": 0
@@ -43,13 +43,13 @@
   },
   "tomtom_highway": {
    "matched": 6,
-   "n": 246,
+   "n": 250,
    "pct": 2.4
   },
   "tomtom_surface": {
    "matched": 5,
-   "n": 241,
-   "pct": 2.1
+   "n": 248,
+   "pct": 2.0
   }
  },
  "matcher": {
@@ -68,11 +68,11 @@
  },
  "persistence_min": {
   "max": 10.1,
-  "median": -53.9,
+  "median": -61.4,
   "min": -132.7,
-  "n": 8,
-  "q1": -78.0,
-  "q3": -24.3,
+  "n": 9,
+  "q1": -84.5,
+  "q3": -28.1,
   "unreliable": "dispatch records are capped, so their end is administrative rather than a clearance"
  },
  "poll_interval_min": 5.0,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 441,
+  "hotspot_buckets": 451,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 453
+  "unreported_congestion": 464
  },
  "sampling": {
   "flow_spent_this_month": 2682,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 443,
+  "incidents_spent_this_month": 444,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -138,6 +138,13 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.295,-97.784"
+  },
+  {
+   "from": "TX-1 Loop/S Mopac Expy (S Mopac Expy Frontage)",
+   "hour_of_week": 122,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.266,-97.782"
   },
   {
    "from": "Nature Center Dr",
@@ -208,18 +215,11 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.461,-97.820"
-  },
-  {
-   "from": "Round Rock-Georgetown",
-   "hour_of_week": 119,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.487,-97.771"
   }
  ],
  "unmatched_pct": {
   "dispatch": 80.0,
-  "tomtom": 97.7
+  "tomtom": 97.8
  },
  "witnesses": {
   "both": 0,
