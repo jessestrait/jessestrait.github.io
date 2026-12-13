@@ -1,7 +1,7 @@
 {
  "caveats": [
   "Dispatch published_date is when APD published, not when it happened.",
-  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 116, q3 119 min over 36 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
+  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 116, q3 119 min over 37 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
   "Clearance resolution equals the poll interval; shorter incidents are invisible.",
   "Incident Details is sampled every 5 minutes during weekday rush hours and every 45 minutes otherwise, to stay inside TomTom's 2,500/month allowance. The onset figure is therefore weighted toward rush hour: it is closer to 'how long a rush-hour incident takes to become a jam' than to a figure for all hours equally. Off-peak episodes shorter than 45 minutes can be missed entirely.",
   "Statistics from matched pairs are subject to the matcher's own tolerances; the unmatched rate is reported beside them for that reason.",
@@ -14,18 +14,18 @@
   "here": 0,
   "here_matched": 0,
   "matched": 4,
-  "tomtom": 306,
-  "tomtom_only": 302
+  "tomtom": 319,
+  "tomtom_only": 315
  },
  "date": "2026-12-13",
  "dispatch_life_capped": true,
  "dispatch_record_life_min": {
   "max": 120.0,
-  "median": 117.7,
+  "median": 117.9,
   "min": 12.2,
-  "n": 36,
+  "n": 37,
   "q1": 115.7,
-  "q3": 119.2
+  "q3": 119.1
  },
  "here_onset_offset_min": {
   "n": 0
@@ -43,13 +43,13 @@
   },
   "tomtom_highway": {
    "matched": 2,
-   "n": 136,
-   "pct": 1.5
+   "n": 144,
+   "pct": 1.4
   },
   "tomtom_surface": {
    "matched": 2,
-   "n": 170,
-   "pct": 1.2
+   "n": 175,
+   "pct": 1.1
   }
  },
  "matcher": {
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 262,
+  "hotspot_buckets": 274,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 278
+  "unreported_congestion": 291
  },
  "sampling": {
   "flow_spent_this_month": 2772,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 455,
+  "incidents_spent_this_month": 456,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -168,6 +168,13 @@
    "seg": "30.404,-97.722"
   },
   {
+   "from": "Lavaca St/S 1st St/Guadalupe St (State Spur 343/W Cesar Chavez St/W 1st St)",
+   "hour_of_week": 147,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.263,-97.742"
+  },
+  {
    "from": "Nature Center Dr",
    "hour_of_week": 143,
    "n": 2,
@@ -208,13 +215,6 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.148,-97.704"
-  },
-  {
-   "from": "US-183/Exit 239-240 (I-35)",
-   "hour_of_week": 126,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.332,-97.705"
   }
  ],
  "unmatched_pct": {
