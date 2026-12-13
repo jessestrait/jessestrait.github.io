@@ -10,12 +10,12 @@
  ],
  "counts": {
   "dispatch": 27,
-  "dispatch_only": 27,
+  "dispatch_only": 26,
   "here": 0,
   "here_matched": 0,
-  "matched": 0,
-  "tomtom": 214,
-  "tomtom_only": 214
+  "matched": 1,
+  "tomtom": 252,
+  "tomtom_only": 251
  },
  "date": "2026-12-13",
  "dispatch_life_capped": false,
@@ -37,19 +37,19 @@
    "pct": 0.0
   },
   "dispatch_surface": {
-   "matched": 0,
+   "matched": 1,
    "n": 24,
-   "pct": 0.0
+   "pct": 4.2
   },
   "tomtom_highway": {
    "matched": 0,
-   "n": 96,
+   "n": 112,
    "pct": 0.0
   },
   "tomtom_surface": {
-   "matched": 0,
-   "n": 118,
-   "pct": 0.0
+   "matched": 1,
+   "n": 140,
+   "pct": 0.7
   }
  },
  "matcher": {
@@ -59,7 +59,12 @@
   "tolerance_min": 20.0
  },
  "onset_offset_min": {
-  "n": 0
+  "max": 21.8,
+  "median": 21.8,
+  "min": 21.8,
+  "n": 1,
+  "q1": 21.8,
+  "q3": 21.8
  },
  "persistence_min": {
   "n": 0
@@ -79,15 +84,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 186,
+  "hotspot_buckets": 219,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 193
+  "unreported_congestion": 230
  },
  "sampling": {
   "flow_spent_this_month": 2745,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 451,
+  "incidents_spent_this_month": 452,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -106,6 +111,34 @@
    "n": 3,
    "roadworks": false,
    "seg": "30.169,-97.623"
+  },
+  {
+   "from": "Palm Way",
+   "hour_of_week": 144,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.402,-97.726"
+  },
+  {
+   "from": "Wells Branch Pkwy/Exit 248 (I-35)",
+   "hour_of_week": 144,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.428,-97.671"
+  },
+  {
+   "from": "TX-1 (W Cesar Chavez St/W 1st St)",
+   "hour_of_week": 144,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.270,-97.762"
+  },
+  {
+   "from": "W Ben White Blvd",
+   "hour_of_week": 144,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.216,-97.752"
   },
   {
    "from": "Adage Dr / Epiphany Ln",
@@ -176,45 +209,17 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.195,-97.767"
-  },
-  {
-   "from": "Woodward St (I-35)",
-   "hour_of_week": 124,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.201,-97.762"
-  },
-  {
-   "from": "Burleson Rd",
-   "hour_of_week": 127,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.181,-97.686"
-  },
-  {
-   "from": "CR-174/Brushy Creek Rd (TX-183A)",
-   "hour_of_week": 125,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.492,-97.803"
-  },
-  {
-   "from": "Woodward St (I-35)",
-   "hour_of_week": 125,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.204,-97.759"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 100.0,
-  "tomtom": 100.0
+  "dispatch": 96.3,
+  "tomtom": 99.6
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
   "n": 27,
-  "neither": 27,
-  "tomtom_only": 0
+  "neither": 26,
+  "tomtom_only": 1
  }
 }
