@@ -13,9 +13,9 @@
   "dispatch_only": 55,
   "here": 0,
   "here_matched": 0,
-  "matched": 5,
-  "tomtom": 330,
-  "tomtom_only": 325
+  "matched": 6,
+  "tomtom": 337,
+  "tomtom_only": 331
  },
  "date": "2026-12-13",
  "dispatch_life_capped": true,
@@ -43,13 +43,13 @@
   },
   "tomtom_highway": {
    "matched": 2,
-   "n": 149,
+   "n": 152,
    "pct": 1.3
   },
   "tomtom_surface": {
-   "matched": 3,
-   "n": 181,
-   "pct": 1.7
+   "matched": 4,
+   "n": 185,
+   "pct": 2.2
   }
  },
  "matcher": {
@@ -59,12 +59,12 @@
   "tolerance_min": 20.0
  },
  "onset_offset_min": {
-  "max": 45.8,
-  "median": 21.8,
+  "max": 60.4,
+  "median": 23.1,
   "min": -20.6,
-  "n": 5,
-  "q1": -16.4,
-  "q3": 35.1
+  "n": 6,
+  "q1": -14.2,
+  "q3": 49.4
  },
  "persistence_min": {
   "max": -25.4,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 283,
+  "hotspot_buckets": 289,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 301
+  "unreported_congestion": 307
  },
  "sampling": {
   "flow_spent_this_month": 2781,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 457,
+  "incidents_spent_this_month": 458,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -117,13 +117,6 @@
    "n": 3,
    "roadworks": false,
    "seg": "30.258,-97.739"
-  },
-  {
-   "from": "Lavaca St/S 1st St/Guadalupe St (State Spur 343/W Cesar Chavez St/W 1st St)",
-   "hour_of_week": 147,
-   "n": 3,
-   "roadworks": false,
-   "seg": "30.263,-97.742"
   },
   {
    "from": "Buenos Aires Pkwy",
@@ -175,6 +168,20 @@
    "seg": "30.404,-97.722"
   },
   {
+   "from": "Lavaca St/S 1st St/Guadalupe St (State Spur 343/W Cesar Chavez St/W 1st St)",
+   "hour_of_week": 147,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.263,-97.742"
+  },
+  {
+   "from": "River St",
+   "hour_of_week": 148,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.258,-97.739"
+  },
+  {
    "from": "Nature Center Dr",
    "hour_of_week": 143,
    "n": 2,
@@ -208,18 +215,11 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.274,-97.721"
-  },
-  {
-   "from": "Ellas Inlet Dr / Felix Sparke Dr",
-   "hour_of_week": 68,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.148,-97.704"
   }
  ],
  "unmatched_pct": {
   "dispatch": 93.2,
-  "tomtom": 98.5
+  "tomtom": 98.2
  },
  "witnesses": {
   "both": 0,
