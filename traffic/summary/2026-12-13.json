@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 63,
+  "dispatch": 64,
   "dispatch_only": 59,
   "here": 0,
   "here_matched": 0,
-  "matched": 6,
+  "matched": 7,
   "tomtom": 355,
-  "tomtom_only": 349
+  "tomtom_only": 348
  },
  "date": "2026-12-13",
  "dispatch_life_capped": true,
@@ -37,9 +37,9 @@
    "pct": 12.5
   },
   "dispatch_surface": {
-   "matched": 3,
-   "n": 55,
-   "pct": 5.5
+   "matched": 4,
+   "n": 56,
+   "pct": 7.1
   },
   "tomtom_highway": {
    "matched": 2,
@@ -47,9 +47,9 @@
    "pct": 1.2
   },
   "tomtom_surface": {
-   "matched": 4,
+   "matched": 5,
    "n": 194,
-   "pct": 2.1
+   "pct": 2.6
   }
  },
  "matcher": {
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 60.4,
-  "median": 23.1,
+  "median": 21.8,
   "min": -20.6,
-  "n": 6,
-  "q1": -14.2,
-  "q3": 49.4
+  "n": 7,
+  "q1": -12.1,
+  "q3": 45.8
  },
  "persistence_min": {
   "max": 15.4,
@@ -90,10 +90,10 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 302,
+  "hotspot_buckets": 301,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 324
+  "unreported_congestion": 323
  },
  "sampling": {
   "flow_spent_this_month": 2799,
@@ -210,22 +210,22 @@
    "seg": "30.263,-97.727"
   },
   {
-   "from": "Adage Dr / Epiphany Ln",
-   "hour_of_week": 60,
+   "from": "Comsouth Dr",
+   "hour_of_week": 150,
    "n": 2,
    "roadworks": false,
-   "seg": "30.448,-97.631"
+   "seg": "30.209,-97.717"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 93.7,
-  "tomtom": 98.3
+  "dispatch": 92.2,
+  "tomtom": 98.0
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 63,
+  "n": 64,
   "neither": 59,
-  "tomtom_only": 4
+  "tomtom_only": 5
  }
 }
