@@ -10,12 +10,12 @@
  ],
  "counts": {
   "dispatch": 29,
-  "dispatch_only": 25,
+  "dispatch_only": 24,
   "here": 0,
   "here_matched": 0,
-  "matched": 6,
-  "tomtom": 389,
-  "tomtom_only": 383
+  "matched": 8,
+  "tomtom": 426,
+  "tomtom_only": 418
  },
  "date": "2026-12-14",
  "dispatch_life_capped": false,
@@ -32,9 +32,9 @@
  },
  "match_rate": {
   "dispatch_highway": {
-   "matched": 1,
+   "matched": 2,
    "n": 5,
-   "pct": 20.0
+   "pct": 40.0
   },
   "dispatch_surface": {
    "matched": 3,
@@ -42,14 +42,14 @@
    "pct": 12.5
   },
   "tomtom_highway": {
-   "matched": 1,
-   "n": 169,
-   "pct": 0.6
+   "matched": 3,
+   "n": 185,
+   "pct": 1.6
   },
   "tomtom_surface": {
    "matched": 5,
-   "n": 220,
-   "pct": 2.3
+   "n": 241,
+   "pct": 2.1
   }
  },
  "matcher": {
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 31.5,
-  "median": 0.3,
+  "median": 2.7,
   "min": -14.1,
-  "n": 6,
-  "q1": -7.7,
-  "q3": 10.9
+  "n": 8,
+  "q1": -4.3,
+  "q3": 9.4
  },
  "persistence_min": {
   "max": -107.2,
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 277,
+  "hotspot_buckets": 309,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 359
+  "unreported_congestion": 394
  },
  "sampling": {
   "flow_spent_this_month": 3042,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 498,
+  "incidents_spent_this_month": 499,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -137,6 +137,13 @@
    "n": 3,
    "roadworks": false,
    "seg": "30.200,-97.633"
+  },
+  {
+   "from": "Cameron Rd (E Anderson Ln/US-183)",
+   "hour_of_week": 13,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.339,-97.700"
   },
   {
    "from": "Aldrich St",
@@ -207,24 +214,17 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.383,-97.767"
-  },
-  {
-   "from": "Burnet Rd",
-   "hour_of_week": 70,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.406,-97.718"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 86.2,
-  "tomtom": 98.5
+  "dispatch": 82.8,
+  "tomtom": 98.1
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
   "n": 29,
-  "neither": 25,
-  "tomtom_only": 4
+  "neither": 24,
+  "tomtom_only": 5
  }
 }
