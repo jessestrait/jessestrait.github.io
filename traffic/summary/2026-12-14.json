@@ -1,7 +1,7 @@
 {
  "caveats": [
   "Dispatch published_date is when APD published, not when it happened.",
-  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 115, q3 119 min over 38 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
+  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 115, q3 119 min over 40 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
   "Clearance resolution equals the poll interval; shorter incidents are invisible.",
   "Incident Details is sampled every 5 minutes during weekday rush hours and every 45 minutes otherwise, to stay inside TomTom's 2,500/month allowance. The onset figure is therefore weighted toward rush hour: it is closer to 'how long a rush-hour incident takes to become a jam' than to a figure for all hours equally. Off-peak episodes shorter than 45 minutes can be missed entirely.",
   "Statistics from matched pairs are subject to the matcher's own tolerances; the unmatched rate is reported beside them for that reason.",
@@ -9,8 +9,8 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 51,
-  "dispatch_only": 42,
+  "dispatch": 55,
+  "dispatch_only": 46,
   "here": 0,
   "here_matched": 0,
   "matched": 14,
@@ -21,11 +21,11 @@
  "dispatch_life_capped": true,
  "dispatch_record_life_min": {
   "max": 120.0,
-  "median": 116.8,
+  "median": 116.5,
   "min": 23.3,
-  "n": 38,
-  "q1": 115.2,
-  "q3": 118.8
+  "n": 40,
+  "q1": 115.3,
+  "q3": 118.7
  },
  "here_onset_offset_min": {
   "n": 0
@@ -38,8 +38,8 @@
   },
   "dispatch_surface": {
    "matched": 7,
-   "n": 43,
-   "pct": 16.3
+   "n": 47,
+   "pct": 14.9
   },
   "tomtom_highway": {
    "matched": 7,
@@ -67,12 +67,12 @@
   "q3": 8.4
  },
  "persistence_min": {
-  "max": -56.7,
-  "median": -95.6,
+  "max": -51.3,
+  "median": -92.9,
   "min": -112.7,
-  "n": 10,
-  "q1": -107.4,
-  "q3": -85.3,
+  "n": 12,
+  "q1": -106.2,
+  "q3": -79.9,
   "unreliable": "dispatch records are capped, so their end is administrative rather than a clearance"
  },
  "poll_interval_min": 5.0,
@@ -218,14 +218,14 @@
   }
  ],
  "unmatched_pct": {
-  "dispatch": 82.4,
+  "dispatch": 83.6,
   "tomtom": 97.8
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 51,
-  "neither": 42,
+  "n": 55,
+  "neither": 46,
   "tomtom_only": 9
  }
 }
