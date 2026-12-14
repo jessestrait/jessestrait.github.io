@@ -13,9 +13,9 @@
   "dispatch_only": 89,
   "here": 0,
   "here_matched": 0,
-  "matched": 24,
-  "tomtom": 1024,
-  "tomtom_only": 1001
+  "matched": 25,
+  "tomtom": 1058,
+  "tomtom_only": 1034
  },
  "date": "2026-12-14",
  "dispatch_life_capped": true,
@@ -42,14 +42,14 @@
    "pct": 15.2
   },
   "tomtom_highway": {
-   "matched": 13,
-   "n": 514,
-   "pct": 2.5
+   "matched": 14,
+   "n": 541,
+   "pct": 2.6
   },
   "tomtom_surface": {
    "matched": 10,
-   "n": 510,
-   "pct": 2.0
+   "n": 517,
+   "pct": 1.9
   }
  },
  "matcher": {
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 84.0,
-  "median": 8.4,
+  "median": 8.9,
   "min": -85.3,
-  "n": 24,
-  "q1": -9.6,
-  "q3": 29.2
+  "n": 25,
+  "q1": -8.2,
+  "q3": 28.4
  },
  "persistence_min": {
   "max": -30.9,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 839,
+  "hotspot_buckets": 873,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 975
+  "unreported_congestion": 1008
  },
  "sampling": {
   "flow_spent_this_month": 3267,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 522,
+  "incidents_spent_this_month": 523,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -175,6 +175,13 @@
    "seg": "30.299,-97.717"
   },
   {
+   "from": "US-290 (W William Cannon Dr)",
+   "hour_of_week": 21,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.221,-97.838"
+  },
+  {
    "from": "Aldrich St",
    "hour_of_week": 157,
    "n": 2,
@@ -208,18 +215,11 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.195,-97.767"
-  },
-  {
-   "from": "TX-4 Loop/221 Dr/Exit 221 (I-35)",
-   "hour_of_week": 11,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.167,-97.786"
   }
  ],
  "unmatched_pct": {
   "dispatch": 84.0,
-  "tomtom": 97.8
+  "tomtom": 97.7
  },
  "witnesses": {
   "both": 0,
