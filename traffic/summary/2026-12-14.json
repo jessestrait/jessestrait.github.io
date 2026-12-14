@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 103,
-  "dispatch_only": 88,
+  "dispatch": 104,
+  "dispatch_only": 89,
   "here": 0,
   "here_matched": 0,
   "matched": 21,
-  "tomtom": 769,
-  "tomtom_only": 750
+  "tomtom": 795,
+  "tomtom_only": 776
  },
  "date": "2026-12-14",
  "dispatch_life_capped": true,
@@ -38,18 +38,18 @@
   },
   "dispatch_surface": {
    "matched": 12,
-   "n": 89,
-   "pct": 13.5
+   "n": 90,
+   "pct": 13.3
   },
   "tomtom_highway": {
    "matched": 10,
-   "n": 376,
-   "pct": 2.7
+   "n": 389,
+   "pct": 2.6
   },
   "tomtom_surface": {
    "matched": 9,
-   "n": 393,
-   "pct": 2.3
+   "n": 406,
+   "pct": 2.2
   }
  },
  "matcher": {
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 627,
+  "hotspot_buckets": 653,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 724
+  "unreported_congestion": 750
  },
  "sampling": {
-  "flow_spent_this_month": 3240,
+  "flow_spent_this_month": 3249,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 514,
+  "incidents_spent_this_month": 515,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -210,22 +210,22 @@
    "seg": "30.405,-97.759"
   },
   {
-   "from": "Rising Hills Dr",
-   "hour_of_week": 86,
+   "from": "N Capital of Texas Highway South Bound / N Capital of Texas Hwy",
+   "hour_of_week": 14,
    "n": 2,
    "roadworks": false,
-   "seg": "30.405,-97.759"
+   "seg": "30.383,-97.767"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 85.4,
-  "tomtom": 97.5
+  "dispatch": 85.6,
+  "tomtom": 97.6
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 103,
-  "neither": 88,
+  "n": 104,
+  "neither": 89,
   "tomtom_only": 15
  }
 }
