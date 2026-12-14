@@ -14,8 +14,8 @@
   "here": 0,
   "here_matched": 0,
   "matched": 22,
-  "tomtom": 949,
-  "tomtom_only": 928
+  "tomtom": 978,
+  "tomtom_only": 957
  },
  "date": "2026-12-14",
  "dispatch_life_capped": true,
@@ -43,13 +43,13 @@
   },
   "tomtom_highway": {
    "matched": 11,
-   "n": 472,
+   "n": 487,
    "pct": 2.3
   },
   "tomtom_surface": {
    "matched": 10,
-   "n": 477,
-   "pct": 2.1
+   "n": 491,
+   "pct": 2.0
   }
  },
  "matcher": {
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 766,
+  "hotspot_buckets": 796,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 902
+  "unreported_congestion": 931
  },
  "sampling": {
   "flow_spent_this_month": 3258,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 520,
+  "incidents_spent_this_month": 521,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -175,13 +175,6 @@
    "seg": "30.299,-97.717"
   },
   {
-   "from": "S Interstate 35",
-   "hour_of_week": 21,
-   "n": 3,
-   "roadworks": false,
-   "seg": "30.502,-97.682"
-  },
-  {
    "from": "Aldrich St",
    "hour_of_week": 157,
    "n": 2,
@@ -215,11 +208,18 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.195,-97.767"
+  },
+  {
+   "from": "TX-4 Loop/221 Dr/Exit 221 (I-35)",
+   "hour_of_week": 11,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.167,-97.786"
   }
  ],
  "unmatched_pct": {
   "dispatch": 84.9,
-  "tomtom": 97.8
+  "tomtom": 97.9
  },
  "witnesses": {
   "both": 0,
