@@ -9,22 +9,22 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 29,
-  "dispatch_only": 24,
+  "dispatch": 30,
+  "dispatch_only": 25,
   "here": 0,
   "here_matched": 0,
   "matched": 8,
-  "tomtom": 426,
-  "tomtom_only": 418
+  "tomtom": 457,
+  "tomtom_only": 449
  },
  "date": "2026-12-14",
  "dispatch_life_capped": false,
  "dispatch_record_life_min": {
   "max": 119.9,
-  "median": 116.8,
+  "median": 117.1,
   "min": 23.3,
-  "n": 20,
-  "q1": 72.1,
+  "n": 21,
+  "q1": 86.4,
   "q3": 118.4
  },
  "here_onset_offset_min": {
@@ -38,18 +38,18 @@
   },
   "dispatch_surface": {
    "matched": 3,
-   "n": 24,
-   "pct": 12.5
+   "n": 25,
+   "pct": 12.0
   },
   "tomtom_highway": {
    "matched": 3,
-   "n": 185,
-   "pct": 1.6
+   "n": 200,
+   "pct": 1.5
   },
   "tomtom_surface": {
    "matched": 5,
-   "n": 241,
-   "pct": 2.1
+   "n": 257,
+   "pct": 1.9
   }
  },
  "matcher": {
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 309,
+  "hotspot_buckets": 336,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 394
+  "unreported_congestion": 425
  },
  "sampling": {
   "flow_spent_this_month": 3042,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 499,
+  "incidents_spent_this_month": 500,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -139,13 +139,6 @@
    "seg": "30.200,-97.633"
   },
   {
-   "from": "Cameron Rd (E Anderson Ln/US-183)",
-   "hour_of_week": 13,
-   "n": 3,
-   "roadworks": false,
-   "seg": "30.339,-97.700"
-  },
-  {
    "from": "Aldrich St",
    "hour_of_week": 157,
    "n": 2,
@@ -179,6 +172,13 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.195,-97.767"
+  },
+  {
+   "from": "TX-4 Loop/221 Dr/Exit 221 (I-35)",
+   "hour_of_week": 11,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.167,-97.786"
   },
   {
    "from": "E Riverside Dr (E Ben White Blvd/TX-71)",
@@ -217,14 +217,14 @@
   }
  ],
  "unmatched_pct": {
-  "dispatch": 82.8,
-  "tomtom": 98.1
+  "dispatch": 83.3,
+  "tomtom": 98.2
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 29,
-  "neither": 24,
+  "n": 30,
+  "neither": 25,
   "tomtom_only": 5
  }
 }
