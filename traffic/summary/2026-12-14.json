@@ -1,7 +1,7 @@
 {
  "caveats": [
   "Dispatch published_date is when APD published, not when it happened.",
-  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 116, q3 119 min over 85 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
+  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 116, q3 119 min over 86 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
   "Clearance resolution equals the poll interval; shorter incidents are invisible.",
   "Incident Details is sampled every 5 minutes during weekday rush hours and every 45 minutes otherwise, to stay inside TomTom's 2,500/month allowance. The onset figure is therefore weighted toward rush hour: it is closer to 'how long a rush-hour incident takes to become a jam' than to a figure for all hours equally. Off-peak episodes shorter than 45 minutes can be missed entirely.",
   "Statistics from matched pairs are subject to the matcher's own tolerances; the unmatched rate is reported beside them for that reason.",
@@ -14,16 +14,16 @@
   "here": 0,
   "here_matched": 0,
   "matched": 21,
-  "tomtom": 896,
-  "tomtom_only": 876
+  "tomtom": 923,
+  "tomtom_only": 903
  },
  "date": "2026-12-14",
  "dispatch_life_capped": true,
  "dispatch_record_life_min": {
   "max": 120.0,
-  "median": 117.0,
+  "median": 116.9,
   "min": 23.3,
-  "n": 85,
+  "n": 86,
   "q1": 115.6,
   "q3": 118.8
  },
@@ -43,13 +43,13 @@
   },
   "tomtom_highway": {
    "matched": 10,
-   "n": 443,
-   "pct": 2.3
+   "n": 455,
+   "pct": 2.2
   },
   "tomtom_surface": {
    "matched": 10,
-   "n": 453,
-   "pct": 2.2
+   "n": 468,
+   "pct": 2.1
   }
  },
  "matcher": {
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 733,
+  "hotspot_buckets": 751,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 850
+  "unreported_congestion": 877
  },
  "sampling": {
   "flow_spent_this_month": 3258,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 518,
+  "incidents_spent_this_month": 519,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -152,6 +152,13 @@
    "n": 3,
    "roadworks": false,
    "seg": "30.424,-97.625"
+  },
+  {
+   "from": "Airport Blvd/Exit 237 (I-35)",
+   "hour_of_week": 21,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.299,-97.717"
   },
   {
    "from": "Aldrich St",
@@ -208,13 +215,6 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.405,-97.759"
-  },
-  {
-   "from": "N Capital of Texas Highway South Bound / N Capital of Texas Hwy",
-   "hour_of_week": 14,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.383,-97.767"
   }
  ],
  "unmatched_pct": {
