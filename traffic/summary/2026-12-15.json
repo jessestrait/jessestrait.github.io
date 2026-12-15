@@ -1,7 +1,7 @@
 {
  "caveats": [
   "Dispatch published_date is when APD published, not when it happened.",
-  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 115, q3 119 min over 67 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
+  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 115, q3 119 min over 68 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
   "Clearance resolution equals the poll interval; shorter incidents are invisible.",
   "Incident Details is sampled every 5 minutes during weekday rush hours and every 45 minutes otherwise, to stay inside TomTom's 2,500/month allowance. The onset figure is therefore weighted toward rush hour: it is closer to 'how long a rush-hour incident takes to become a jam' than to a figure for all hours equally. Off-peak episodes shorter than 45 minutes can be missed entirely.",
   "Statistics from matched pairs are subject to the matcher's own tolerances; the unmatched rate is reported beside them for that reason.",
@@ -14,8 +14,8 @@
   "here": 0,
   "here_matched": 0,
   "matched": 21,
-  "tomtom": 566,
-  "tomtom_only": 547
+  "tomtom": 598,
+  "tomtom_only": 579
  },
  "date": "2026-12-15",
  "dispatch_life_capped": true,
@@ -23,9 +23,9 @@
   "max": 119.9,
   "median": 117.3,
   "min": 14.2,
-  "n": 67,
-  "q1": 114.7,
-  "q3": 118.8
+  "n": 68,
+  "q1": 114.8,
+  "q3": 118.7
  },
  "here_onset_offset_min": {
   "n": 0
@@ -43,13 +43,13 @@
   },
   "tomtom_highway": {
    "matched": 15,
-   "n": 327,
-   "pct": 4.6
+   "n": 341,
+   "pct": 4.4
   },
   "tomtom_surface": {
    "matched": 4,
-   "n": 239,
-   "pct": 1.7
+   "n": 257,
+   "pct": 1.6
   }
  },
  "matcher": {
@@ -68,10 +68,10 @@
  },
  "persistence_min": {
   "max": 35.6,
-  "median": -5.2,
-  "min": -101.8,
-  "n": 12,
-  "q1": -58.6,
+  "median": -10.3,
+  "min": -137.1,
+  "n": 13,
+  "q1": -73.8,
   "q3": 0.0,
   "unreliable": "dispatch records are capped, so their end is administrative rather than a clearance"
  },
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 513,
+  "hotspot_buckets": 544,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 528
+  "unreported_congestion": 560
  },
  "sampling": {
-  "flow_spent_this_month": 3411,
+  "flow_spent_this_month": 3420,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 536,
+  "incidents_spent_this_month": 537,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -182,6 +182,13 @@
    "seg": "30.289,-97.762"
   },
   {
+   "from": "N Lamar Blvd",
+   "hour_of_week": 45,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.267,-97.755"
+  },
+  {
    "from": "Adage Dr / Epiphany Ln",
    "hour_of_week": 59,
    "n": 2,
@@ -208,18 +215,11 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.148,-97.704"
-  },
-  {
-   "from": "Woodall Dr",
-   "hour_of_week": 22,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.516,-97.872"
   }
  ],
  "unmatched_pct": {
   "dispatch": 79.5,
-  "tomtom": 96.6
+  "tomtom": 96.8
  },
  "witnesses": {
   "both": 0,
