@@ -10,12 +10,12 @@
  ],
  "counts": {
   "dispatch": 83,
-  "dispatch_only": 69,
+  "dispatch_only": 68,
   "here": 0,
   "here_matched": 0,
-  "matched": 17,
-  "tomtom": 458,
-  "tomtom_only": 443
+  "matched": 18,
+  "tomtom": 501,
+  "tomtom_only": 485
  },
  "date": "2026-12-15",
  "dispatch_life_capped": true,
@@ -37,19 +37,19 @@
    "pct": 35.7
   },
   "dispatch_surface": {
-   "matched": 9,
+   "matched": 10,
    "n": 69,
-   "pct": 13.0
+   "pct": 14.5
   },
   "tomtom_highway": {
    "matched": 12,
-   "n": 268,
-   "pct": 4.5
+   "n": 295,
+   "pct": 4.1
   },
   "tomtom_surface": {
-   "matched": 3,
-   "n": 190,
-   "pct": 1.6
+   "matched": 4,
+   "n": 206,
+   "pct": 1.9
   }
  },
  "matcher": {
@@ -60,18 +60,18 @@
  },
  "onset_offset_min": {
   "max": 80.5,
-  "median": 12.2,
+  "median": 12.1,
   "min": -38.5,
-  "n": 17,
-  "q1": -8.7,
-  "q3": 42.8
+  "n": 18,
+  "q1": -4.2,
+  "q3": 42.3
  },
  "persistence_min": {
   "max": 35.6,
-  "median": 0.0,
+  "median": -5.2,
   "min": -101.8,
-  "n": 11,
-  "q1": -66.2,
+  "n": 12,
+  "q1": -58.6,
   "q3": 0.0,
   "unreliable": "dispatch records are capped, so their end is administrative rather than a clearance"
  },
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 411,
+  "hotspot_buckets": 452,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 425
+  "unreported_congestion": 466
  },
  "sampling": {
-  "flow_spent_this_month": 3402,
+  "flow_spent_this_month": 3411,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 532,
+  "incidents_spent_this_month": 533,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -108,7 +108,7 @@
    18
   ],
   "rush_min": 5,
-  "this_poll": "off-peak"
+  "this_poll": "rush"
  },
  "structural_hotspots": [
   {
@@ -154,13 +154,6 @@
    "seg": "30.183,-97.688"
   },
   {
-   "from": "W Slaughter Ln (I-35)",
-   "hour_of_week": 41,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.188,-97.772"
-  },
-  {
    "from": "Houston St",
    "hour_of_week": 43,
    "n": 2,
@@ -173,6 +166,13 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.234,-97.871"
+  },
+  {
+   "from": "William Cannon Dr/Exit 228 (I-35)",
+   "hour_of_week": 44,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.173,-97.782"
   },
   {
    "from": "Adage Dr / Epiphany Ln",
@@ -218,14 +218,14 @@
   }
  ],
  "unmatched_pct": {
-  "dispatch": 83.1,
-  "tomtom": 96.7
+  "dispatch": 81.9,
+  "tomtom": 96.8
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
   "n": 83,
-  "neither": 69,
-  "tomtom_only": 14
+  "neither": 68,
+  "tomtom_only": 15
  }
 }
