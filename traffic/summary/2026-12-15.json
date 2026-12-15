@@ -1,7 +1,7 @@
 {
  "caveats": [
   "Dispatch published_date is when APD published, not when it happened.",
-  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 115, q3 119 min over 78 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
+  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 115, q3 119 min over 79 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
   "Clearance resolution equals the poll interval; shorter incidents are invisible.",
   "Incident Details is sampled every 5 minutes during weekday rush hours and every 45 minutes otherwise, to stay inside TomTom's 2,500/month allowance. The onset figure is therefore weighted toward rush hour: it is closer to 'how long a rush-hour incident takes to become a jam' than to a figure for all hours equally. Off-peak episodes shorter than 45 minutes can be missed entirely.",
   "Statistics from matched pairs are subject to the matcher's own tolerances; the unmatched rate is reported beside them for that reason.",
@@ -9,21 +9,21 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 97,
-  "dispatch_only": 76,
+  "dispatch": 99,
+  "dispatch_only": 77,
   "here": 0,
   "here_matched": 0,
-  "matched": 27,
-  "tomtom": 997,
-  "tomtom_only": 964
+  "matched": 28,
+  "tomtom": 1052,
+  "tomtom_only": 1017
  },
  "date": "2026-12-15",
  "dispatch_life_capped": true,
  "dispatch_record_life_min": {
   "max": 119.9,
-  "median": 117.1,
+  "median": 117.0,
   "min": 14.2,
-  "n": 78,
+  "n": 79,
   "q1": 114.7,
   "q3": 118.6
  },
@@ -37,19 +37,19 @@
    "pct": 40.0
   },
   "dispatch_surface": {
-   "matched": 15,
-   "n": 82,
-   "pct": 18.3
+   "matched": 16,
+   "n": 84,
+   "pct": 19.0
   },
   "tomtom_highway": {
-   "matched": 24,
-   "n": 573,
-   "pct": 4.2
+   "matched": 26,
+   "n": 604,
+   "pct": 4.3
   },
   "tomtom_surface": {
    "matched": 9,
-   "n": 424,
-   "pct": 2.1
+   "n": 448,
+   "pct": 2.0
   }
  },
  "matcher": {
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 80.5,
-  "median": 3.7,
+  "median": 7.8,
   "min": -60.0,
-  "n": 27,
-  "q1": -22.1,
-  "q3": 41.8
+  "n": 28,
+  "q1": -21.3,
+  "q3": 40.7
  },
  "persistence_min": {
   "max": 87.3,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 909,
+  "hotspot_buckets": 960,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 945
+  "unreported_congestion": 998
  },
  "sampling": {
-  "flow_spent_this_month": 3438,
+  "flow_spent_this_month": 3447,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 545,
+  "incidents_spent_this_month": 546,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -196,13 +196,6 @@
    "seg": "30.289,-97.762"
   },
   {
-   "from": "Anderson Mill Rd (Research Blvd)",
-   "hour_of_week": 45,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.435,-97.772"
-  },
-  {
    "from": "Mopac Expy S",
    "hour_of_week": 45,
    "n": 2,
@@ -215,17 +208,24 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.291,-97.828"
+  },
+  {
+   "from": "W Ben White Blvd",
+   "hour_of_week": 45,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.225,-97.767"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 78.4,
+  "dispatch": 77.8,
   "tomtom": 96.7
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 97,
-  "neither": 76,
-  "tomtom_only": 21
+  "n": 99,
+  "neither": 77,
+  "tomtom_only": 22
  }
 }
