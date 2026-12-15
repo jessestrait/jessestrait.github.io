@@ -1,7 +1,7 @@
 {
  "caveats": [
   "Dispatch published_date is when APD published, not when it happened.",
-  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 115, q3 119 min over 81 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
+  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 115, q3 119 min over 83 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
   "Clearance resolution equals the poll interval; shorter incidents are invisible.",
   "Incident Details is sampled every 5 minutes during weekday rush hours and every 45 minutes otherwise, to stay inside TomTom's 2,500/month allowance. The onset figure is therefore weighted toward rush hour: it is closer to 'how long a rush-hour incident takes to become a jam' than to a figure for all hours equally. Off-peak episodes shorter than 45 minutes can be missed entirely.",
   "Statistics from matched pairs are subject to the matcher's own tolerances; the unmatched rate is reported beside them for that reason.",
@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 106,
+  "dispatch": 107,
   "dispatch_only": 79,
   "here": 0,
   "here_matched": 0,
-  "matched": 36,
-  "tomtom": 1274,
-  "tomtom_only": 1228
+  "matched": 37,
+  "tomtom": 1341,
+  "tomtom_only": 1294
  },
  "date": "2026-12-15",
  "dispatch_life_capped": true,
@@ -23,9 +23,9 @@
   "max": 119.9,
   "median": 117.2,
   "min": 14.2,
-  "n": 81,
-  "q1": 114.9,
-  "q3": 118.7
+  "n": 83,
+  "q1": 115.0,
+  "q3": 118.6
  },
  "here_onset_offset_min": {
   "n": 0
@@ -37,19 +37,19 @@
    "pct": 40.0
   },
   "dispatch_surface": {
-   "matched": 21,
-   "n": 91,
-   "pct": 23.1
+   "matched": 22,
+   "n": 92,
+   "pct": 23.9
   },
   "tomtom_highway": {
-   "matched": 34,
-   "n": 714,
-   "pct": 4.8
+   "matched": 35,
+   "n": 755,
+   "pct": 4.6
   },
   "tomtom_surface": {
    "matched": 12,
-   "n": 560,
-   "pct": 2.1
+   "n": 586,
+   "pct": 2.0
   }
  },
  "matcher": {
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 89.2,
-  "median": 7.2,
+  "median": 3.7,
   "min": -60.0,
-  "n": 36,
-  "q1": -15.8,
-  "q3": 40.7
+  "n": 37,
+  "q1": -13.3,
+  "q3": 39.5
  },
  "persistence_min": {
   "max": 87.3,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 1131,
+  "hotspot_buckets": 1180,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 1207
+  "unreported_congestion": 1273
  },
  "sampling": {
   "flow_spent_this_month": 3456,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 549,
+  "incidents_spent_this_month": 550,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -126,6 +126,20 @@
    "seg": "30.279,-97.730"
   },
   {
+   "from": "W Slaughter Ln (I-35)",
+   "hour_of_week": 46,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.189,-97.771"
+  },
+  {
+   "from": "Gattis School Rd (A W Grimes Blvd)",
+   "hour_of_week": 46,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.517,-97.655"
+  },
+  {
    "from": "S Interstate 35",
    "hour_of_week": 46,
    "n": 3,
@@ -133,11 +147,18 @@
    "seg": "30.502,-97.682"
   },
   {
-   "from": "W 6th St (N Lamar Blvd)",
+   "from": "N Interstate 35",
    "hour_of_week": 46,
    "n": 3,
    "roadworks": false,
-   "seg": "30.275,-97.752"
+   "seg": "30.353,-97.691"
+  },
+  {
+   "from": "N Interstate 35",
+   "hour_of_week": 46,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.265,-97.735"
   },
   {
    "from": "Buenos Aires Pkwy",
@@ -194,38 +215,17 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.234,-97.871"
-  },
-  {
-   "from": "William Cannon Dr/Exit 228 (I-35)",
-   "hour_of_week": 44,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.173,-97.782"
-  },
-  {
-   "from": "45th St (TX-1)",
-   "hour_of_week": 44,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.289,-97.762"
-  },
-  {
-   "from": "Mopac Expy S",
-   "hour_of_week": 45,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.225,-97.833"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 74.5,
-  "tomtom": 96.4
+  "dispatch": 73.8,
+  "tomtom": 96.5
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 106,
+  "n": 107,
   "neither": 79,
-  "tomtom_only": 27
+  "tomtom_only": 28
  }
 }
