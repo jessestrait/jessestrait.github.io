@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 85,
+  "dispatch": 87,
   "dispatch_only": 70,
   "here": 0,
   "here_matched": 0,
-  "matched": 18,
-  "tomtom": 528,
-  "tomtom_only": 512
+  "matched": 20,
+  "tomtom": 549,
+  "tomtom_only": 531
  },
  "date": "2026-12-15",
  "dispatch_life_capped": true,
@@ -37,19 +37,19 @@
    "pct": 35.7
   },
   "dispatch_surface": {
-   "matched": 10,
-   "n": 71,
-   "pct": 14.1
+   "matched": 12,
+   "n": 73,
+   "pct": 16.4
   },
   "tomtom_highway": {
-   "matched": 12,
-   "n": 310,
-   "pct": 3.9
+   "matched": 14,
+   "n": 318,
+   "pct": 4.4
   },
   "tomtom_surface": {
    "matched": 4,
-   "n": 218,
-   "pct": 1.8
+   "n": 231,
+   "pct": 1.7
   }
  },
  "matcher": {
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 80.5,
-  "median": 12.1,
+  "median": 7.1,
   "min": -38.5,
-  "n": 18,
-  "q1": -4.2,
-  "q3": 42.3
+  "n": 20,
+  "q1": -16.1,
+  "q3": 40.7
  },
  "persistence_min": {
   "max": 35.6,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 477,
+  "hotspot_buckets": 497,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 493
+  "unreported_congestion": 512
  },
  "sampling": {
   "flow_spent_this_month": 3411,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 534,
+  "incidents_spent_this_month": 535,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -175,13 +175,6 @@
    "seg": "30.173,-97.782"
   },
   {
-   "from": "Slaughter Ln/Exit 226 (I-35)",
-   "hour_of_week": 44,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.150,-97.793"
-  },
-  {
    "from": "45th St (TX-1)",
    "hour_of_week": 44,
    "n": 2,
@@ -215,17 +208,24 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.148,-97.704"
+  },
+  {
+   "from": "Woodall Dr",
+   "hour_of_week": 22,
+   "n": 1,
+   "roadworks": false,
+   "seg": "30.516,-97.872"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 82.4,
-  "tomtom": 97.0
+  "dispatch": 80.5,
+  "tomtom": 96.7
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 85,
+  "n": 87,
   "neither": 70,
-  "tomtom_only": 15
+  "tomtom_only": 17
  }
 }
