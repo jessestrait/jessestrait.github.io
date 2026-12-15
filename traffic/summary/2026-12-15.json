@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 90,
-  "dispatch_only": 71,
+  "dispatch": 92,
+  "dispatch_only": 73,
   "here": 0,
   "here_matched": 0,
   "matched": 23,
-  "tomtom": 784,
-  "tomtom_only": 760
+  "tomtom": 817,
+  "tomtom_only": 793
  },
  "date": "2026-12-15",
  "dispatch_life_capped": true,
@@ -38,18 +38,18 @@
   },
   "dispatch_surface": {
    "matched": 14,
-   "n": 76,
-   "pct": 18.4
+   "n": 78,
+   "pct": 17.9
   },
   "tomtom_highway": {
    "matched": 17,
-   "n": 443,
-   "pct": 3.8
+   "n": 461,
+   "pct": 3.7
   },
   "tomtom_surface": {
    "matched": 7,
-   "n": 341,
-   "pct": 2.1
+   "n": 356,
+   "pct": 2.0
   }
  },
  "matcher": {
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 710,
+  "hotspot_buckets": 738,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 741
+  "unreported_congestion": 774
  },
  "sampling": {
   "flow_spent_this_month": 3429,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 540,
+  "incidents_spent_this_month": 541,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -119,11 +119,25 @@
    "seg": "30.173,-97.782"
   },
   {
+   "from": "45th St (TX-1)",
+   "hour_of_week": 44,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.289,-97.762"
+  },
+  {
    "from": "N Lamar Blvd",
    "hour_of_week": 45,
    "n": 3,
    "roadworks": false,
    "seg": "30.267,-97.755"
+  },
+  {
+   "from": "Airport Blvd exit [237A]",
+   "hour_of_week": 45,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.279,-97.730"
   },
   {
    "from": "Buenos Aires Pkwy",
@@ -182,13 +196,6 @@
    "seg": "30.234,-97.871"
   },
   {
-   "from": "45th St (TX-1)",
-   "hour_of_week": 44,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.289,-97.762"
-  },
-  {
    "from": "Mopac Expy S",
    "hour_of_week": 45,
    "n": 2,
@@ -208,24 +215,17 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.225,-97.767"
-  },
-  {
-   "from": "Directors Blvd",
-   "hour_of_week": 45,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.215,-97.752"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 78.9,
-  "tomtom": 96.9
+  "dispatch": 79.3,
+  "tomtom": 97.1
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 90,
-  "neither": 71,
+  "n": 92,
+  "neither": 73,
   "tomtom_only": 19
  }
 }
