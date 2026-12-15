@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 112,
-  "dispatch_only": 82,
+  "dispatch": 114,
+  "dispatch_only": 83,
   "here": 0,
   "here_matched": 0,
-  "matched": 45,
-  "tomtom": 1966,
-  "tomtom_only": 1904
+  "matched": 46,
+  "tomtom": 2032,
+  "tomtom_only": 1969
  },
  "date": "2026-12-15",
  "dispatch_life_capped": true,
@@ -37,19 +37,19 @@
    "pct": 40.0
   },
   "dispatch_surface": {
-   "matched": 24,
-   "n": 97,
-   "pct": 24.7
+   "matched": 25,
+   "n": 99,
+   "pct": 25.3
   },
   "tomtom_highway": {
-   "matched": 45,
-   "n": 1112,
+   "matched": 46,
+   "n": 1146,
    "pct": 4.0
   },
   "tomtom_surface": {
    "matched": 17,
-   "n": 854,
-   "pct": 2.0
+   "n": 886,
+   "pct": 1.9
   }
  },
  "matcher": {
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 89.2,
-  "median": 10.2,
-  "min": -60.0,
-  "n": 45,
-  "q1": -5.6,
-  "q3": 38.8
+  "median": 9.2,
+  "min": -69.6,
+  "n": 46,
+  "q1": -8.4,
+  "q3": 38.0
  },
  "persistence_min": {
   "max": 87.3,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 1709,
+  "hotspot_buckets": 1763,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 1882
+  "unreported_congestion": 1947
  },
  "sampling": {
   "flow_spent_this_month": 3474,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 559,
+  "incidents_spent_this_month": 560,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -196,36 +196,36 @@
    "seg": "30.265,-97.735"
   },
   {
+   "from": "Airport Blvd/Exit 237 (I-35)",
+   "hour_of_week": 46,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.296,-97.719"
+  },
+  {
+   "from": "TX-71 (FM-620)",
+   "hour_of_week": 46,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.321,-97.954"
+  },
+  {
    "from": "Far West Blvd (TX-1)",
    "hour_of_week": 47,
    "n": 3,
    "roadworks": false,
    "seg": "30.345,-97.752"
-  },
-  {
-   "from": "Buenos Aires Pkwy",
-   "hour_of_week": 15,
-   "n": 3,
-   "roadworks": false,
-   "seg": "30.169,-97.623"
-  },
-  {
-   "from": "N Lamar Blvd",
-   "hour_of_week": 22,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.408,-97.678"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 73.2,
-  "tomtom": 96.8
+  "dispatch": 72.8,
+  "tomtom": 96.9
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 112,
-  "neither": 82,
-  "tomtom_only": 30
+  "n": 114,
+  "neither": 83,
+  "tomtom_only": 31
  }
 }
