@@ -10,12 +10,12 @@
  ],
  "counts": {
   "dispatch": 106,
-  "dispatch_only": 80,
+  "dispatch_only": 79,
   "here": 0,
   "here_matched": 0,
-  "matched": 33,
-  "tomtom": 1202,
-  "tomtom_only": 1161
+  "matched": 36,
+  "tomtom": 1274,
+  "tomtom_only": 1228
  },
  "date": "2026-12-15",
  "dispatch_life_capped": true,
@@ -37,18 +37,18 @@
    "pct": 40.0
   },
   "dispatch_surface": {
-   "matched": 20,
+   "matched": 21,
    "n": 91,
-   "pct": 22.0
+   "pct": 23.1
   },
   "tomtom_highway": {
-   "matched": 30,
-   "n": 677,
-   "pct": 4.4
+   "matched": 34,
+   "n": 714,
+   "pct": 4.8
   },
   "tomtom_surface": {
-   "matched": 11,
-   "n": 525,
+   "matched": 12,
+   "n": 560,
    "pct": 2.1
   }
  },
@@ -59,12 +59,12 @@
   "tolerance_min": 20.0
  },
  "onset_offset_min": {
-  "max": 80.5,
-  "median": 3.7,
+  "max": 89.2,
+  "median": 7.2,
   "min": -60.0,
-  "n": 33,
-  "q1": -18.4,
-  "q3": 39.5
+  "n": 36,
+  "q1": -15.8,
+  "q3": 40.7
  },
  "persistence_min": {
   "max": 87.3,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 1077,
+  "hotspot_buckets": 1131,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 1140
+  "unreported_congestion": 1207
  },
  "sampling": {
-  "flow_spent_this_month": 3447,
+  "flow_spent_this_month": 3456,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 548,
+  "incidents_spent_this_month": 549,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -124,6 +124,13 @@
    "n": 3,
    "roadworks": false,
    "seg": "30.279,-97.730"
+  },
+  {
+   "from": "S Interstate 35",
+   "hour_of_week": 46,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.502,-97.682"
   },
   {
    "from": "W 6th St (N Lamar Blvd)",
@@ -208,24 +215,17 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.225,-97.833"
-  },
-  {
-   "from": "Westlake Dr (TX-360 Loop/N Capital of Texas Hwy)",
-   "hour_of_week": 45,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.291,-97.828"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 75.5,
-  "tomtom": 96.6
+  "dispatch": 74.5,
+  "tomtom": 96.4
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
   "n": 106,
-  "neither": 80,
-  "tomtom_only": 26
+  "neither": 79,
+  "tomtom_only": 27
  }
 }
