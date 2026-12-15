@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 108,
-  "dispatch_only": 80,
+  "dispatch": 110,
+  "dispatch_only": 81,
   "here": 0,
   "here_matched": 0,
-  "matched": 39,
-  "tomtom": 1391,
-  "tomtom_only": 1342
+  "matched": 40,
+  "tomtom": 1440,
+  "tomtom_only": 1390
  },
  "date": "2026-12-15",
  "dispatch_life_capped": true,
@@ -37,19 +37,19 @@
    "pct": 40.0
   },
   "dispatch_surface": {
-   "matched": 22,
-   "n": 93,
-   "pct": 23.7
+   "matched": 23,
+   "n": 95,
+   "pct": 24.2
   },
   "tomtom_highway": {
    "matched": 36,
-   "n": 781,
-   "pct": 4.6
+   "n": 809,
+   "pct": 4.4
   },
   "tomtom_surface": {
-   "matched": 13,
-   "n": 610,
-   "pct": 2.1
+   "matched": 14,
+   "n": 631,
+   "pct": 2.2
   }
  },
  "matcher": {
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 89.2,
-  "median": 10.2,
+  "median": 6.9,
   "min": -60.0,
-  "n": 39,
-  "q1": -8.5,
-  "q3": 37.3
+  "n": 40,
+  "q1": -8.4,
+  "q3": 35.2
  },
  "persistence_min": {
   "max": 87.3,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 1213,
+  "hotspot_buckets": 1244,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 1321
+  "unreported_congestion": 1369
  },
  "sampling": {
   "flow_spent_this_month": 3456,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 551,
+  "incidents_spent_this_month": 552,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -133,6 +133,13 @@
    "seg": "30.189,-97.771"
   },
   {
+   "from": "Manor Rd",
+   "hour_of_week": 46,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.304,-97.661"
+  },
+  {
    "from": "Gattis School Rd (A W Grimes Blvd)",
    "hour_of_week": 46,
    "n": 3,
@@ -147,11 +154,25 @@
    "seg": "30.502,-97.682"
   },
   {
+   "from": "Thermal Dr/Metric Blvd (E Howard Ln)",
+   "hour_of_week": 46,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.425,-97.672"
+  },
+  {
    "from": "N Interstate 35",
    "hour_of_week": 46,
    "n": 3,
    "roadworks": false,
    "seg": "30.353,-97.691"
+  },
+  {
+   "from": "W Ben White Blvd",
+   "hour_of_week": 46,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.223,-97.764"
   },
   {
    "from": "Forest Creek Dr (Red Bud Ln)",
@@ -161,6 +182,13 @@
    "seg": "30.498,-97.613"
   },
   {
+   "from": "S Mo Pac Expy",
+   "hour_of_week": 46,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.247,-97.804"
+  },
+  {
    "from": "N Interstate 35",
    "hour_of_week": 46,
    "n": 3,
@@ -168,11 +196,11 @@
    "seg": "30.265,-97.735"
   },
   {
-   "from": "N Interstate 35",
+   "from": "Levander Loop (E Cesar Chavez St/E 1st St)",
    "hour_of_week": 46,
    "n": 3,
    "roadworks": false,
-   "seg": "30.280,-97.729"
+   "seg": "30.253,-97.712"
   },
   {
    "from": "Buenos Aires Pkwy",
@@ -187,45 +215,17 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.408,-97.678"
-  },
-  {
-   "from": "E Braker Ln (I-35)",
-   "hour_of_week": 22,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.362,-97.686"
-  },
-  {
-   "from": "E Longspur Blvd",
-   "hour_of_week": 22,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.365,-97.687"
-  },
-  {
-   "from": "TX-130 Toll (TX-290 Toll)",
-   "hour_of_week": 21,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.345,-97.576"
-  },
-  {
-   "from": "McKinney Falls Pkwy (Burleson Rd)",
-   "hour_of_week": 22,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.183,-97.688"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 74.1,
+  "dispatch": 73.6,
   "tomtom": 96.5
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 108,
-  "neither": 80,
-  "tomtom_only": 28
+  "n": 110,
+  "neither": 81,
+  "tomtom_only": 29
  }
 }
