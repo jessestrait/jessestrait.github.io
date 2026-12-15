@@ -1,7 +1,7 @@
 {
  "caveats": [
   "Dispatch published_date is when APD published, not when it happened.",
-  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 115, q3 119 min over 88 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
+  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 115, q3 119 min over 89 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
   "Clearance resolution equals the poll interval; shorter incidents are invisible.",
   "Incident Details is sampled every 5 minutes during weekday rush hours and every 45 minutes otherwise, to stay inside TomTom's 2,500/month allowance. The onset figure is therefore weighted toward rush hour: it is closer to 'how long a rush-hour incident takes to become a jam' than to a figure for all hours equally. Off-peak episodes shorter than 45 minutes can be missed entirely.",
   "Statistics from matched pairs are subject to the matcher's own tolerances; the unmatched rate is reported beside them for that reason.",
@@ -14,8 +14,8 @@
   "here": 0,
   "here_matched": 0,
   "matched": 43,
-  "tomtom": 1733,
-  "tomtom_only": 1677
+  "tomtom": 1836,
+  "tomtom_only": 1777
  },
  "date": "2026-12-15",
  "dispatch_life_capped": true,
@@ -23,9 +23,9 @@
   "max": 119.9,
   "median": 117.2,
   "min": 14.2,
-  "n": 88,
+  "n": 89,
   "q1": 115.2,
-  "q3": 118.7
+  "q3": 118.8
  },
  "here_onset_offset_min": {
   "n": 0
@@ -42,13 +42,13 @@
    "pct": 23.7
   },
   "tomtom_highway": {
-   "matched": 41,
-   "n": 974,
-   "pct": 4.2
+   "matched": 43,
+   "n": 1038,
+   "pct": 4.1
   },
   "tomtom_surface": {
-   "matched": 15,
-   "n": 759,
+   "matched": 16,
+   "n": 798,
    "pct": 2.0
   }
  },
@@ -68,10 +68,10 @@
  },
  "persistence_min": {
   "max": 87.3,
-  "median": -46.3,
-  "min": -137.1,
-  "n": 22,
-  "q1": -96.6,
+  "median": -50.9,
+  "min": -1497.1,
+  "n": 25,
+  "q1": -98.1,
   "q3": 0.0,
   "unreliable": "dispatch records are capped, so their end is administrative rather than a clearance"
  },
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 1529,
+  "hotspot_buckets": 1610,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 1656
+  "unreported_congestion": 1756
  },
  "sampling": {
-  "flow_spent_this_month": 3465,
+  "flow_spent_this_month": 3474,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 556,
+  "incidents_spent_this_month": 557,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
