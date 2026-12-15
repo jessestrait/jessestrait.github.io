@@ -1,7 +1,7 @@
 {
  "caveats": [
   "Dispatch published_date is when APD published, not when it happened.",
-  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 115, q3 119 min over 83 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
+  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 115, q3 119 min over 84 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
   "Clearance resolution equals the poll interval; shorter incidents are invisible.",
   "Incident Details is sampled every 5 minutes during weekday rush hours and every 45 minutes otherwise, to stay inside TomTom's 2,500/month allowance. The onset figure is therefore weighted toward rush hour: it is closer to 'how long a rush-hour incident takes to become a jam' than to a figure for all hours equally. Off-peak episodes shorter than 45 minutes can be missed entirely.",
   "Statistics from matched pairs are subject to the matcher's own tolerances; the unmatched rate is reported beside them for that reason.",
@@ -9,22 +9,22 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 107,
-  "dispatch_only": 79,
+  "dispatch": 108,
+  "dispatch_only": 80,
   "here": 0,
   "here_matched": 0,
-  "matched": 37,
-  "tomtom": 1341,
-  "tomtom_only": 1294
+  "matched": 39,
+  "tomtom": 1391,
+  "tomtom_only": 1342
  },
  "date": "2026-12-15",
  "dispatch_life_capped": true,
  "dispatch_record_life_min": {
   "max": 119.9,
-  "median": 117.2,
+  "median": 117.1,
   "min": 14.2,
-  "n": 83,
-  "q1": 115.0,
+  "n": 84,
+  "q1": 115.1,
   "q3": 118.6
  },
  "here_onset_offset_min": {
@@ -38,18 +38,18 @@
   },
   "dispatch_surface": {
    "matched": 22,
-   "n": 92,
-   "pct": 23.9
+   "n": 93,
+   "pct": 23.7
   },
   "tomtom_highway": {
-   "matched": 35,
-   "n": 755,
+   "matched": 36,
+   "n": 781,
    "pct": 4.6
   },
   "tomtom_surface": {
-   "matched": 12,
-   "n": 586,
-   "pct": 2.0
+   "matched": 13,
+   "n": 610,
+   "pct": 2.1
   }
  },
  "matcher": {
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 89.2,
-  "median": 3.7,
+  "median": 10.2,
   "min": -60.0,
-  "n": 37,
-  "q1": -13.3,
-  "q3": 39.5
+  "n": 39,
+  "q1": -8.5,
+  "q3": 37.3
  },
  "persistence_min": {
   "max": 87.3,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 1180,
+  "hotspot_buckets": 1213,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 1273
+  "unreported_congestion": 1321
  },
  "sampling": {
   "flow_spent_this_month": 3456,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 550,
+  "incidents_spent_this_month": 551,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -154,11 +154,25 @@
    "seg": "30.353,-97.691"
   },
   {
+   "from": "Forest Creek Dr (Red Bud Ln)",
+   "hour_of_week": 46,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.498,-97.613"
+  },
+  {
    "from": "N Interstate 35",
    "hour_of_week": 46,
    "n": 3,
    "roadworks": false,
    "seg": "30.265,-97.735"
+  },
+  {
+   "from": "N Interstate 35",
+   "hour_of_week": 46,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.280,-97.729"
   },
   {
    "from": "Buenos Aires Pkwy",
@@ -201,31 +215,17 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.183,-97.688"
-  },
-  {
-   "from": "Houston St",
-   "hour_of_week": 43,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.326,-97.729"
-  },
-  {
-   "from": "FM-1826 (US-290)",
-   "hour_of_week": 44,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.234,-97.871"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 73.8,
+  "dispatch": 74.1,
   "tomtom": 96.5
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 107,
-  "neither": 79,
+  "n": 108,
+  "neither": 80,
   "tomtom_only": 28
  }
 }
