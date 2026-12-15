@@ -10,12 +10,12 @@
  ],
  "counts": {
   "dispatch": 78,
-  "dispatch_only": 65,
+  "dispatch_only": 64,
   "here": 0,
   "here_matched": 0,
-  "matched": 15,
-  "tomtom": 415,
-  "tomtom_only": 402
+  "matched": 17,
+  "tomtom": 458,
+  "tomtom_only": 443
  },
  "date": "2026-12-15",
  "dispatch_life_capped": true,
@@ -37,19 +37,19 @@
    "pct": 35.7
   },
   "dispatch_surface": {
-   "matched": 8,
+   "matched": 9,
    "n": 64,
-   "pct": 12.5
+   "pct": 14.1
   },
   "tomtom_highway": {
    "matched": 12,
-   "n": 240,
-   "pct": 5.0
+   "n": 268,
+   "pct": 4.5
   },
   "tomtom_surface": {
-   "matched": 1,
-   "n": 175,
-   "pct": 0.6
+   "matched": 3,
+   "n": 190,
+   "pct": 1.6
   }
  },
  "matcher": {
@@ -60,18 +60,18 @@
  },
  "onset_offset_min": {
   "max": 80.5,
-  "median": 11.9,
+  "median": 12.2,
   "min": -38.5,
-  "n": 15,
-  "q1": -18.7,
-  "q3": 37.3
+  "n": 17,
+  "q1": -8.7,
+  "q3": 42.8
  },
  "persistence_min": {
   "max": 35.6,
   "median": 0.0,
   "min": -81.4,
-  "n": 9,
-  "q1": -45.8,
+  "n": 10,
+  "q1": -43.3,
   "q3": 0.0,
   "unreliable": "dispatch records are capped, so their end is administrative rather than a clearance"
  },
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 372,
+  "hotspot_buckets": 411,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 384
+  "unreported_congestion": 425
  },
  "sampling": {
   "flow_spent_this_month": 3393,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 531,
+  "incidents_spent_this_month": 532,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -154,6 +154,13 @@
    "seg": "30.183,-97.688"
   },
   {
+   "from": "W Slaughter Ln (I-35)",
+   "hour_of_week": 41,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.188,-97.772"
+  },
+  {
    "from": "Houston St",
    "hour_of_week": 43,
    "n": 2,
@@ -189,6 +196,13 @@
    "seg": "30.148,-97.704"
   },
   {
+   "from": "FM-1826 (US-290)",
+   "hour_of_week": 44,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.234,-97.871"
+  },
+  {
    "from": "Woodall Dr",
    "hour_of_week": 22,
    "n": 1,
@@ -201,31 +215,17 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.514,-97.852"
-  },
-  {
-   "from": "US-183/N Bell Blvd (Whitestone Blvd)",
-   "hour_of_week": 22,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.515,-97.849"
-  },
-  {
-   "from": "N Lakeline Blvd",
-   "hour_of_week": 22,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.504,-97.850"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 83.3,
-  "tomtom": 96.9
+  "dispatch": 82.1,
+  "tomtom": 96.7
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
   "n": 78,
-  "neither": 65,
-  "tomtom_only": 13
+  "neither": 64,
+  "tomtom_only": 14
  }
 }
