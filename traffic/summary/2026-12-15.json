@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 111,
-  "dispatch_only": 82,
+  "dispatch": 112,
+  "dispatch_only": 83,
   "here": 0,
   "here_matched": 0,
-  "matched": 42,
-  "tomtom": 1555,
-  "tomtom_only": 1501
+  "matched": 43,
+  "tomtom": 1643,
+  "tomtom_only": 1587
  },
  "date": "2026-12-15",
  "dispatch_life_capped": true,
@@ -38,17 +38,17 @@
   },
   "dispatch_surface": {
    "matched": 23,
-   "n": 96,
-   "pct": 24.0
+   "n": 97,
+   "pct": 23.7
   },
   "tomtom_highway": {
-   "matched": 40,
-   "n": 877,
-   "pct": 4.6
+   "matched": 41,
+   "n": 927,
+   "pct": 4.4
   },
   "tomtom_surface": {
-   "matched": 14,
-   "n": 678,
+   "matched": 15,
+   "n": 716,
    "pct": 2.1
   }
  },
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 89.2,
-  "median": 5.9,
+  "median": 8.2,
   "min": -60.0,
-  "n": 42,
-  "q1": -8.4,
-  "q3": 30.9
+  "n": 43,
+  "q1": -8.3,
+  "q3": 37.3
  },
  "persistence_min": {
   "max": 87.3,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 1357,
+  "hotspot_buckets": 1441,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 1480
+  "unreported_congestion": 1566
  },
  "sampling": {
   "flow_spent_this_month": 3465,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 554,
+  "incidents_spent_this_month": 555,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -196,13 +196,6 @@
    "seg": "30.265,-97.735"
   },
   {
-   "from": "Levander Loop (E Cesar Chavez St/E 1st St)",
-   "hour_of_week": 46,
-   "n": 3,
-   "roadworks": false,
-   "seg": "30.253,-97.712"
-  },
-  {
    "from": "Buenos Aires Pkwy",
    "hour_of_week": 15,
    "n": 3,
@@ -215,17 +208,24 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.408,-97.678"
+  },
+  {
+   "from": "E Braker Ln (I-35)",
+   "hour_of_week": 22,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.362,-97.686"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 73.9,
-  "tomtom": 96.5
+  "dispatch": 74.1,
+  "tomtom": 96.6
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 111,
-  "neither": 82,
+  "n": 112,
+  "neither": 83,
   "tomtom_only": 29
  }
 }
