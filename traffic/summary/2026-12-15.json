@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 92,
-  "dispatch_only": 73,
+  "dispatch": 94,
+  "dispatch_only": 75,
   "here": 0,
   "here_matched": 0,
-  "matched": 23,
-  "tomtom": 817,
-  "tomtom_only": 793
+  "matched": 24,
+  "tomtom": 859,
+  "tomtom_only": 832
  },
  "date": "2026-12-15",
  "dispatch_life_capped": true,
@@ -38,18 +38,18 @@
   },
   "dispatch_surface": {
    "matched": 14,
-   "n": 78,
-   "pct": 17.9
+   "n": 80,
+   "pct": 17.5
   },
   "tomtom_highway": {
-   "matched": 17,
-   "n": 461,
-   "pct": 3.7
+   "matched": 20,
+   "n": 489,
+   "pct": 4.1
   },
   "tomtom_surface": {
    "matched": 7,
-   "n": 356,
-   "pct": 2.0
+   "n": 370,
+   "pct": 1.9
   }
  },
  "matcher": {
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 80.5,
-  "median": 2.3,
+  "median": 7.1,
   "min": -60.0,
-  "n": 23,
-  "q1": -22.1,
-  "q3": 37.3
+  "n": 24,
+  "q1": -21.3,
+  "q3": 40.7
  },
  "persistence_min": {
   "max": 87.3,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 738,
+  "hotspot_buckets": 777,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 774
+  "unreported_congestion": 813
  },
  "sampling": {
-  "flow_spent_this_month": 3429,
+  "flow_spent_this_month": 3438,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 541,
+  "incidents_spent_this_month": 542,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -111,20 +111,6 @@
   "this_poll": "rush"
  },
  "structural_hotspots": [
-  {
-   "from": "William Cannon Dr/Exit 228 (I-35)",
-   "hour_of_week": 44,
-   "n": 3,
-   "roadworks": false,
-   "seg": "30.173,-97.782"
-  },
-  {
-   "from": "45th St (TX-1)",
-   "hour_of_week": 44,
-   "n": 3,
-   "roadworks": false,
-   "seg": "30.289,-97.762"
-  },
   {
    "from": "N Lamar Blvd",
    "hour_of_week": 45,
@@ -196,6 +182,27 @@
    "seg": "30.234,-97.871"
   },
   {
+   "from": "William Cannon Dr/Exit 228 (I-35)",
+   "hour_of_week": 44,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.173,-97.782"
+  },
+  {
+   "from": "45th St (TX-1)",
+   "hour_of_week": 44,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.289,-97.762"
+  },
+  {
+   "from": "Anderson Mill Rd (Research Blvd)",
+   "hour_of_week": 45,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.435,-97.772"
+  },
+  {
    "from": "Mopac Expy S",
    "hour_of_week": 45,
    "n": 2,
@@ -208,24 +215,17 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.291,-97.828"
-  },
-  {
-   "from": "W Ben White Blvd",
-   "hour_of_week": 45,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.225,-97.767"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 79.3,
-  "tomtom": 97.1
+  "dispatch": 79.8,
+  "tomtom": 96.9
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 92,
-  "neither": 73,
+  "n": 94,
+  "neither": 75,
   "tomtom_only": 19
  }
 }
