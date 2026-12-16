@@ -10,12 +10,12 @@
  ],
  "counts": {
   "dispatch": 36,
-  "dispatch_only": 27,
+  "dispatch_only": 26,
   "here": 0,
   "here_matched": 0,
-  "matched": 11,
-  "tomtom": 515,
-  "tomtom_only": 506
+  "matched": 13,
+  "tomtom": 535,
+  "tomtom_only": 524
  },
  "date": "2026-12-16",
  "dispatch_life_capped": false,
@@ -37,19 +37,19 @@
    "pct": 50.0
   },
   "dispatch_surface": {
-   "matched": 7,
+   "matched": 8,
    "n": 32,
-   "pct": 21.9
+   "pct": 25.0
   },
   "tomtom_highway": {
-   "matched": 5,
-   "n": 292,
-   "pct": 1.7
+   "matched": 6,
+   "n": 306,
+   "pct": 2.0
   },
   "tomtom_surface": {
-   "matched": 4,
-   "n": 223,
-   "pct": 1.8
+   "matched": 5,
+   "n": 229,
+   "pct": 2.2
   }
  },
  "matcher": {
@@ -62,17 +62,17 @@
   "max": 86.7,
   "median": -11.3,
   "min": -84.6,
-  "n": 11,
-  "q1": -64.6,
-  "q3": 4.2
+  "n": 13,
+  "q1": -47.3,
+  "q3": 8.2
  },
  "persistence_min": {
-  "max": 0.0,
-  "median": 0.0,
+  "max": 10.1,
+  "median": 5.0,
   "min": 0.0,
-  "n": 1,
+  "n": 2,
   "q1": 0.0,
-  "q3": 0.0
+  "q3": 10.1
  },
  "poll_interval_min": 5.0,
  "probe_agreement": {
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 478,
+  "hotspot_buckets": 495,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 489
+  "unreported_congestion": 507
  },
  "sampling": {
   "flow_spent_this_month": 3510,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 564,
+  "incidents_spent_this_month": 565,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -181,6 +181,13 @@
    "seg": "30.148,-97.704"
   },
   {
+   "from": "Stassney Lane exit [229]",
+   "hour_of_week": 49,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.213,-97.754"
+  },
+  {
    "from": "New Hope Dr (Whitestone Blvd)",
    "hour_of_week": 47,
    "n": 1,
@@ -207,24 +214,17 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.437,-97.873"
-  },
-  {
-   "from": "Lakeline Blvd (S Bell Blvd/US-183)",
-   "hour_of_week": 46,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.500,-97.815"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 75.0,
-  "tomtom": 98.3
+  "dispatch": 72.2,
+  "tomtom": 97.9
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
   "n": 36,
-  "neither": 27,
-  "tomtom_only": 9
+  "neither": 26,
+  "tomtom_only": 10
  }
 }
