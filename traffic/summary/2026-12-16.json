@@ -14,8 +14,8 @@
   "here": 0,
   "here_matched": 0,
   "matched": 13,
-  "tomtom": 541,
-  "tomtom_only": 530
+  "tomtom": 548,
+  "tomtom_only": 537
  },
  "date": "2026-12-16",
  "dispatch_life_capped": true,
@@ -43,13 +43,13 @@
   },
   "tomtom_highway": {
    "matched": 6,
-   "n": 309,
+   "n": 313,
    "pct": 1.9
   },
   "tomtom_surface": {
    "matched": 5,
-   "n": 232,
-   "pct": 2.2
+   "n": 235,
+   "pct": 2.1
   }
  },
  "matcher": {
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 500,
+  "hotspot_buckets": 505,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 513
+  "unreported_congestion": 519
  },
  "sampling": {
   "flow_spent_this_month": 3528,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 566,
+  "incidents_spent_this_month": 567,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -147,11 +147,25 @@
    "seg": "30.213,-97.754"
   },
   {
+   "from": "Hunters Bend Rd (FM-969)",
+   "hour_of_week": 47,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.251,-97.559"
+  },
+  {
    "from": "Balcones Dr (Hancock Dr)",
    "hour_of_week": 45,
    "n": 2,
    "roadworks": false,
    "seg": "30.332,-97.757"
+  },
+  {
+   "from": "Nature Center Dr",
+   "hour_of_week": 47,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.269,-97.770"
   },
   {
    "from": "Adage Dr / Epiphany Ln",
@@ -189,13 +203,6 @@
    "seg": "30.148,-97.704"
   },
   {
-   "from": "Hunters Bend Rd (FM-969)",
-   "hour_of_week": 47,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.251,-97.559"
-  },
-  {
    "from": "New Hope Dr (Whitestone Blvd)",
    "hour_of_week": 47,
    "n": 1,
@@ -208,13 +215,6 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.370,-97.949"
-  },
-  {
-   "from": "Lakeline Blvd (S Bell Blvd/US-183)",
-   "hour_of_week": 47,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.517,-97.828"
   }
  ],
  "unmatched_pct": {
