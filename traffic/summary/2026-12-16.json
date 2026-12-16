@@ -9,11 +9,11 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 33,
+  "dispatch": 34,
   "dispatch_only": 25,
   "here": 0,
   "here_matched": 0,
-  "matched": 10,
+  "matched": 11,
   "tomtom": 515,
   "tomtom_only": 506
  },
@@ -21,11 +21,11 @@
  "dispatch_life_capped": false,
  "dispatch_record_life_min": {
   "max": 120.0,
-  "median": 117.0,
+  "median": 117.1,
   "min": 115.5,
-  "n": 12,
-  "q1": 116.1,
-  "q3": 117.8
+  "n": 13,
+  "q1": 116.2,
+  "q3": 118.3
  },
  "here_onset_offset_min": {
   "n": 0
@@ -37,9 +37,9 @@
    "pct": 66.7
   },
   "dispatch_surface": {
-   "matched": 6,
-   "n": 30,
-   "pct": 20.0
+   "matched": 7,
+   "n": 31,
+   "pct": 22.6
   },
   "tomtom_highway": {
    "matched": 5,
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 86.7,
-  "median": -14.4,
+  "median": -11.3,
   "min": -84.6,
-  "n": 10,
-  "q1": -65.8,
-  "q3": 6.2
+  "n": 11,
+  "q1": -64.6,
+  "q3": 4.2
  },
  "persistence_min": {
   "max": 0.0,
@@ -95,7 +95,7 @@
   "unreported_congestion": 489
  },
  "sampling": {
-  "flow_spent_this_month": 3501,
+  "flow_spent_this_month": 3510,
   "incident_budget": 2500,
   "incidents_spent_this_month": 564,
   "off_peak_min": 45,
@@ -123,6 +123,20 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.407,-97.719"
+  },
+  {
+   "from": "E Martin Luther King Jr Blvd / Trinity St",
+   "hour_of_week": 48,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.281,-97.733"
+  },
+  {
+   "from": "Robert Dedman Dr",
+   "hour_of_week": 48,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.288,-97.729"
   },
   {
    "from": "Balcones Dr (Hancock Dr)",
@@ -167,20 +181,6 @@
    "seg": "30.148,-97.704"
   },
   {
-   "from": "Deloss Dodds Way / E 23rd St",
-   "hour_of_week": 48,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.281,-97.733"
-  },
-  {
-   "from": "Robert Dedman Dr",
-   "hour_of_week": 48,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.288,-97.729"
-  },
-  {
    "from": "New Hope Dr (Whitestone Blvd)",
    "hour_of_week": 47,
    "n": 1,
@@ -217,14 +217,14 @@
   }
  ],
  "unmatched_pct": {
-  "dispatch": 75.8,
+  "dispatch": 73.5,
   "tomtom": 98.3
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 33,
+  "n": 34,
   "neither": 25,
-  "tomtom_only": 8
+  "tomtom_only": 9
  }
 }
