@@ -1,7 +1,7 @@
 {
  "caveats": [
   "Dispatch published_date is when APD published, not when it happened.",
-  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 116, q3 118 min over 44 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
+  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 116, q3 118 min over 45 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
   "Clearance resolution equals the poll interval; shorter incidents are invisible.",
   "Incident Details is sampled every 5 minutes during weekday rush hours and every 45 minutes otherwise, to stay inside TomTom's 2,500/month allowance. The onset figure is therefore weighted toward rush hour: it is closer to 'how long a rush-hour incident takes to become a jam' than to a figure for all hours equally. Off-peak episodes shorter than 45 minutes can be missed entirely.",
   "Statistics from matched pairs are subject to the matcher's own tolerances; the unmatched rate is reported beside them for that reason.",
@@ -14,8 +14,8 @@
   "here": 0,
   "here_matched": 0,
   "matched": 13,
-  "tomtom": 570,
-  "tomtom_only": 559
+  "tomtom": 572,
+  "tomtom_only": 561
  },
  "date": "2026-12-16",
  "dispatch_life_capped": true,
@@ -23,7 +23,7 @@
   "max": 120.0,
   "median": 117.3,
   "min": 110.3,
-  "n": 44,
+  "n": 45,
   "q1": 116.0,
   "q3": 118.4
  },
@@ -43,12 +43,12 @@
   },
   "tomtom_highway": {
    "matched": 6,
-   "n": 333,
+   "n": 334,
    "pct": 1.8
   },
   "tomtom_surface": {
    "matched": 5,
-   "n": 237,
+   "n": 238,
    "pct": 2.1
   }
  },
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 526,
+  "hotspot_buckets": 528,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 541
+  "unreported_congestion": 543
  },
  "sampling": {
   "flow_spent_this_month": 3546,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 569,
+  "incidents_spent_this_month": 570,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -161,13 +161,6 @@
    "seg": "30.429,-97.671"
   },
   {
-   "from": "Balcones Dr (Hancock Dr)",
-   "hour_of_week": 45,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.332,-97.757"
-  },
-  {
    "from": "Nature Center Dr",
    "hour_of_week": 47,
    "n": 2,
@@ -175,18 +168,25 @@
    "seg": "30.269,-97.770"
   },
   {
-   "from": "Adage Dr / Epiphany Ln",
-   "hour_of_week": 59,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.448,-97.631"
-  },
-  {
    "from": "Bluebonnet Ln",
    "hour_of_week": 47,
    "n": 2,
    "roadworks": false,
    "seg": "30.261,-97.769"
+  },
+  {
+   "from": "Balcones Dr (Hancock Dr)",
+   "hour_of_week": 45,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.332,-97.757"
+  },
+  {
+   "from": "Adage Dr / Epiphany Ln",
+   "hour_of_week": 59,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.448,-97.631"
   },
   {
    "from": "N Interstate 35",
