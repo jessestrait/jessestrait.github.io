@@ -10,12 +10,12 @@
  ],
  "counts": {
   "dispatch": 33,
-  "dispatch_only": 27,
+  "dispatch_only": 25,
   "here": 0,
   "here_matched": 0,
-  "matched": 6,
-  "tomtom": 429,
-  "tomtom_only": 423
+  "matched": 10,
+  "tomtom": 515,
+  "tomtom_only": 506
  },
  "date": "2026-12-16",
  "dispatch_life_capped": false,
@@ -37,19 +37,19 @@
    "pct": 66.7
   },
   "dispatch_surface": {
-   "matched": 4,
+   "matched": 6,
    "n": 30,
-   "pct": 13.3
+   "pct": 20.0
   },
   "tomtom_highway": {
-   "matched": 4,
-   "n": 246,
-   "pct": 1.6
+   "matched": 5,
+   "n": 292,
+   "pct": 1.7
   },
   "tomtom_surface": {
-   "matched": 2,
-   "n": 183,
-   "pct": 1.1
+   "matched": 4,
+   "n": 223,
+   "pct": 1.8
   }
  },
  "matcher": {
@@ -60,14 +60,19 @@
  },
  "onset_offset_min": {
   "max": 86.7,
-  "median": -24.9,
+  "median": -14.4,
   "min": -84.6,
-  "n": 6,
-  "q1": -69.6,
-  "q3": 15.3
+  "n": 10,
+  "q1": -65.8,
+  "q3": 6.2
  },
  "persistence_min": {
-  "n": 0
+  "max": 0.0,
+  "median": 0.0,
+  "min": 0.0,
+  "n": 1,
+  "q1": 0.0,
+  "q3": 0.0
  },
  "poll_interval_min": 5.0,
  "probe_agreement": {
@@ -84,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 396,
+  "hotspot_buckets": 478,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 406
+  "unreported_congestion": 489
  },
  "sampling": {
   "flow_spent_this_month": 3501,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 563,
+  "incidents_spent_this_month": 564,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -118,13 +123,6 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.407,-97.719"
-  },
-  {
-   "from": "RM-2244/Bee Cave Rd (S Mopac Expy Frontage)",
-   "hour_of_week": 47,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.267,-97.780"
   },
   {
    "from": "Balcones Dr (Hancock Dr)",
@@ -169,6 +167,20 @@
    "seg": "30.148,-97.704"
   },
   {
+   "from": "Deloss Dodds Way / E 23rd St",
+   "hour_of_week": 48,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.281,-97.733"
+  },
+  {
+   "from": "Robert Dedman Dr",
+   "hour_of_week": 48,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.288,-97.729"
+  },
+  {
    "from": "New Hope Dr (Whitestone Blvd)",
    "hour_of_week": 47,
    "n": 1,
@@ -202,24 +214,17 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.500,-97.815"
-  },
-  {
-   "from": "US-183 (TX-183A)",
-   "hour_of_week": 47,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.481,-97.803"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 81.8,
-  "tomtom": 98.6
+  "dispatch": 75.8,
+  "tomtom": 98.3
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
   "n": 33,
-  "neither": 27,
-  "tomtom_only": 6
+  "neither": 25,
+  "tomtom_only": 8
  }
 }
