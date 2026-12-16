@@ -14,8 +14,8 @@
   "here": 0,
   "here_matched": 0,
   "matched": 30,
-  "tomtom": 1106,
-  "tomtom_only": 1080
+  "tomtom": 1142,
+  "tomtom_only": 1116
  },
  "date": "2026-12-16",
  "dispatch_life_capped": true,
@@ -43,13 +43,13 @@
   },
   "tomtom_highway": {
    "matched": 17,
-   "n": 614,
-   "pct": 2.8
+   "n": 627,
+   "pct": 2.7
   },
   "tomtom_surface": {
    "matched": 9,
-   "n": 492,
-   "pct": 1.8
+   "n": 515,
+   "pct": 1.7
   }
  },
  "matcher": {
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 943,
+  "hotspot_buckets": 969,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 1037
+  "unreported_congestion": 1073
  },
  "sampling": {
   "flow_spent_this_month": 3663,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 587,
+  "incidents_spent_this_month": 588,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -145,6 +145,20 @@
    "n": 3,
    "roadworks": false,
    "seg": "30.263,-97.735"
+  },
+  {
+   "from": "FM-2222 (TX-360 Loop/N Capital of Texas Hwy)",
+   "hour_of_week": 69,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.376,-97.780"
+  },
+  {
+   "from": "Rental Car Ln",
+   "hour_of_week": 69,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.203,-97.669"
   },
   {
    "from": "Austin",
@@ -201,25 +215,11 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.261,-97.769"
-  },
-  {
-   "from": "Raindrop Cv",
-   "hour_of_week": 88,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.405,-97.759"
-  },
-  {
-   "from": "Rising Hills Dr",
-   "hour_of_week": 86,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.405,-97.759"
   }
  ],
  "unmatched_pct": {
   "dispatch": 80.2,
-  "tomtom": 97.6
+  "tomtom": 97.7
  },
  "witnesses": {
   "both": 0,
