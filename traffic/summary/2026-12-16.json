@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 95,
-  "dispatch_only": 78,
+  "dispatch": 96,
+  "dispatch_only": 77,
   "here": 0,
   "here_matched": 0,
-  "matched": 27,
-  "tomtom": 1077,
-  "tomtom_only": 1054
+  "matched": 30,
+  "tomtom": 1106,
+  "tomtom_only": 1080
  },
  "date": "2026-12-16",
  "dispatch_life_capped": true,
@@ -37,19 +37,19 @@
    "pct": 42.9
   },
   "dispatch_surface": {
-   "matched": 11,
-   "n": 81,
-   "pct": 13.6
+   "matched": 13,
+   "n": 82,
+   "pct": 15.9
   },
   "tomtom_highway": {
-   "matched": 16,
-   "n": 598,
-   "pct": 2.7
+   "matched": 17,
+   "n": 614,
+   "pct": 2.8
   },
   "tomtom_surface": {
-   "matched": 7,
-   "n": 479,
-   "pct": 1.5
+   "matched": 9,
+   "n": 492,
+   "pct": 1.8
   }
  },
  "matcher": {
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 86.7,
-  "median": 4.2,
+  "median": 9.2,
   "min": -84.6,
-  "n": 27,
-  "q1": -24.6,
-  "q3": 29.4
+  "n": 30,
+  "q1": -23.5,
+  "q3": 44.0
  },
  "persistence_min": {
   "max": 10.1,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 919,
+  "hotspot_buckets": 943,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 1011
+  "unreported_congestion": 1037
  },
  "sampling": {
   "flow_spent_this_month": 3663,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 586,
+  "incidents_spent_this_month": 587,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -114,7 +114,7 @@
   {
    "from": "Buenos Aires Pkwy",
    "hour_of_week": 15,
-   "n": 6,
+   "n": 5,
    "roadworks": false,
    "seg": "30.169,-97.623"
   },
@@ -135,9 +135,16 @@
   {
    "from": "TX-45 Toll/TX-130 Toll (Pearce Ln)",
    "hour_of_week": 15,
-   "n": 3,
+   "n": 4,
    "roadworks": false,
    "seg": "30.169,-97.622"
+  },
+  {
+   "from": "N Interstate 35",
+   "hour_of_week": 69,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.263,-97.735"
   },
   {
    "from": "Austin",
@@ -208,24 +215,17 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.405,-97.759"
-  },
-  {
-   "from": "N Capital of Texas Highway South Bound / N Capital of Texas Hwy",
-   "hour_of_week": 14,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.383,-97.767"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 82.1,
-  "tomtom": 97.9
+  "dispatch": 80.2,
+  "tomtom": 97.6
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 95,
-  "neither": 78,
-  "tomtom_only": 17
+  "n": 96,
+  "neither": 77,
+  "tomtom_only": 19
  }
 }
