@@ -13,9 +13,9 @@
   "dispatch_only": 82,
   "here": 0,
   "here_matched": 0,
-  "matched": 42,
-  "tomtom": 1526,
-  "tomtom_only": 1489
+  "matched": 43,
+  "tomtom": 1598,
+  "tomtom_only": 1560
  },
  "date": "2026-12-16",
  "dispatch_life_capped": true,
@@ -42,14 +42,14 @@
    "pct": 17.0
   },
   "tomtom_highway": {
-   "matched": 27,
-   "n": 848,
+   "matched": 28,
+   "n": 882,
    "pct": 3.2
   },
   "tomtom_surface": {
    "matched": 10,
-   "n": 678,
-   "pct": 1.5
+   "n": 716,
+   "pct": 1.4
   }
  },
  "matcher": {
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 86.7,
-  "median": 15.8,
+  "median": 16.4,
   "min": -84.6,
-  "n": 42,
-  "q1": -18.9,
-  "q3": 46.4
+  "n": 43,
+  "q1": -18.4,
+  "q3": 46.6
  },
  "persistence_min": {
   "max": 10.1,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 1311,
+  "hotspot_buckets": 1370,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 1444
+  "unreported_congestion": 1515
  },
  "sampling": {
   "flow_spent_this_month": 3681,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 596,
+  "incidents_spent_this_month": 597,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -147,6 +147,13 @@
    "seg": "30.263,-97.735"
   },
   {
+   "from": "Barton Springs Rd (S Congress Ave)",
+   "hour_of_week": 69,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.263,-97.745"
+  },
+  {
    "from": "S Interstate 35",
    "hour_of_week": 69,
    "n": 3,
@@ -159,6 +166,34 @@
    "n": 3,
    "roadworks": false,
    "seg": "30.203,-97.669"
+  },
+  {
+   "from": "W Braker Ln (Burnet Rd)",
+   "hour_of_week": 70,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.375,-97.726"
+  },
+  {
+   "from": "TX-45 Toll (FM-620)",
+   "hour_of_week": 70,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.511,-97.689"
+  },
+  {
+   "from": "Metric Blvd (W Parmer Ln/FM-734)",
+   "hour_of_week": 70,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.408,-97.678"
+  },
+  {
+   "from": "McKinney Falls Pkwy (Burleson Rd)",
+   "hour_of_week": 70,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.183,-97.688"
   },
   {
    "from": "Austin",
@@ -180,41 +215,6 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.288,-97.729"
-  },
-  {
-   "from": "E Oltorf St (I-35)",
-   "hour_of_week": 49,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.213,-97.754"
-  },
-  {
-   "from": "Hunters Bend Rd (FM-969)",
-   "hour_of_week": 47,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.251,-97.559"
-  },
-  {
-   "from": "Wells Branch Pkwy/Exit 248 (I-35)",
-   "hour_of_week": 52,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.429,-97.671"
-  },
-  {
-   "from": "Nature Center Dr",
-   "hour_of_week": 47,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.269,-97.770"
-  },
-  {
-   "from": "Bluebonnet Ln",
-   "hour_of_week": 47,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.261,-97.769"
   }
  ],
  "unmatched_pct": {
