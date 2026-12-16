@@ -13,9 +13,9 @@
   "dispatch_only": 78,
   "here": 0,
   "here_matched": 0,
-  "matched": 26,
-  "tomtom": 1048,
-  "tomtom_only": 1026
+  "matched": 27,
+  "tomtom": 1077,
+  "tomtom_only": 1054
  },
  "date": "2026-12-16",
  "dispatch_life_capped": true,
@@ -42,13 +42,13 @@
    "pct": 13.6
   },
   "tomtom_highway": {
-   "matched": 15,
-   "n": 580,
-   "pct": 2.6
+   "matched": 16,
+   "n": 598,
+   "pct": 2.7
   },
   "tomtom_surface": {
    "matched": 7,
-   "n": 468,
+   "n": 479,
    "pct": 1.5
   }
  },
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 86.7,
-  "median": -0.0,
+  "median": 4.2,
   "min": -84.6,
-  "n": 26,
-  "q1": -25.8,
-  "q3": 24.3
+  "n": 27,
+  "q1": -24.6,
+  "q3": 29.4
  },
  "persistence_min": {
   "max": 10.1,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 897,
+  "hotspot_buckets": 919,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 983
+  "unreported_congestion": 1011
  },
  "sampling": {
-  "flow_spent_this_month": 3654,
+  "flow_spent_this_month": 3663,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 585,
+  "incidents_spent_this_month": 586,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -114,7 +114,7 @@
   {
    "from": "Buenos Aires Pkwy",
    "hour_of_week": 15,
-   "n": 7,
+   "n": 6,
    "roadworks": false,
    "seg": "30.169,-97.623"
   },
@@ -131,6 +131,13 @@
    "n": 4,
    "roadworks": false,
    "seg": "30.148,-97.704"
+  },
+  {
+   "from": "TX-45 Toll/TX-130 Toll (Pearce Ln)",
+   "hour_of_week": 15,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.169,-97.622"
   },
   {
    "from": "Austin",
@@ -205,13 +212,6 @@
   {
    "from": "N Capital of Texas Highway South Bound / N Capital of Texas Hwy",
    "hour_of_week": 14,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.383,-97.767"
-  },
-  {
-   "from": "Spicewood Springs Rd / Adirondack Trl",
-   "hour_of_week": 12,
    "n": 2,
    "roadworks": false,
    "seg": "30.383,-97.767"
