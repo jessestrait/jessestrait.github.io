@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 114,
-  "dispatch_only": 87,
+  "dispatch": 117,
+  "dispatch_only": 89,
   "here": 0,
   "here_matched": 0,
-  "matched": 43,
-  "tomtom": 1692,
-  "tomtom_only": 1643
+  "matched": 44,
+  "tomtom": 1734,
+  "tomtom_only": 1684
  },
  "date": "2026-12-17",
  "dispatch_life_capped": false,
@@ -23,32 +23,32 @@
   "max": 119.8,
   "median": 115.6,
   "min": 7.8,
-  "n": 93,
-  "q1": 75.6,
-  "q3": 117.3
+  "n": 95,
+  "q1": 75.8,
+  "q3": 117.4
  },
  "here_onset_offset_min": {
   "n": 0
  },
  "match_rate": {
   "dispatch_highway": {
-   "matched": 10,
-   "n": 28,
-   "pct": 35.7
+   "matched": 11,
+   "n": 29,
+   "pct": 37.9
   },
   "dispatch_surface": {
    "matched": 17,
-   "n": 86,
-   "pct": 19.8
+   "n": 88,
+   "pct": 19.3
   },
   "tomtom_highway": {
-   "matched": 40,
-   "n": 959,
+   "matched": 41,
+   "n": 981,
    "pct": 4.2
   },
   "tomtom_surface": {
    "matched": 9,
-   "n": 733,
+   "n": 753,
    "pct": 1.2
   }
  },
@@ -62,17 +62,17 @@
   "max": 86.4,
   "median": 22.1,
   "min": -87.7,
-  "n": 43,
-  "q1": -12.2,
+  "n": 44,
+  "q1": -14.8,
   "q3": 40.8
  },
  "persistence_min": {
-  "max": 35.6,
+  "max": 51.0,
   "median": -25.3,
   "min": -127.1,
-  "n": 24,
-  "q1": -45.6,
-  "q3": -10.2
+  "n": 25,
+  "q1": -44.2,
+  "q3": -7.6
  },
  "poll_interval_min": 5.0,
  "probe_agreement": {
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 1503,
+  "hotspot_buckets": 1534,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 1607
+  "unreported_congestion": 1648
  },
  "sampling": {
-  "flow_spent_this_month": 3960,
+  "flow_spent_this_month": 3969,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 665,
+  "incidents_spent_this_month": 666,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -139,6 +139,13 @@
    "seg": "30.146,-97.794"
   },
   {
+   "from": "S Interstate 35",
+   "hour_of_week": 85,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.191,-97.770"
+  },
+  {
    "from": "FM-2244/Bee Cave Rd (TX-360 Loop/S Capital of Texas Hwy)",
    "hour_of_week": 93,
    "n": 3,
@@ -174,6 +181,13 @@
    "seg": "30.195,-97.767"
   },
   {
+   "from": "N Lamar Blvd",
+   "hour_of_week": 94,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.408,-97.678"
+  },
+  {
    "from": "US-290 (West) (TX-290 Toll)",
    "hour_of_week": 69,
    "n": 2,
@@ -200,31 +214,17 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.169,-97.622"
-  },
-  {
-   "from": "FM-969 (FM-973)",
-   "hour_of_week": 84,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.233,-97.627"
-  },
-  {
-   "from": "TX-71 exit [449]",
-   "hour_of_week": 84,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.193,-97.624"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 76.3,
+  "dispatch": 76.1,
   "tomtom": 97.1
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 114,
-  "neither": 87,
-  "tomtom_only": 27
+  "n": 117,
+  "neither": 89,
+  "tomtom_only": 28
  }
 }
