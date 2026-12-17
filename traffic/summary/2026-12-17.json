@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 119,
-  "dispatch_only": 90,
+  "dispatch": 120,
+  "dispatch_only": 91,
   "here": 0,
   "here_matched": 0,
   "matched": 47,
-  "tomtom": 1804,
-  "tomtom_only": 1751
+  "tomtom": 1859,
+  "tomtom_only": 1805
  },
  "date": "2026-12-17",
  "dispatch_life_capped": false,
@@ -23,8 +23,8 @@
   "max": 119.8,
   "median": 115.6,
   "min": 7.8,
-  "n": 98,
-  "q1": 76.1,
+  "n": 100,
+  "q1": 76.3,
   "q3": 117.4
  },
  "here_onset_offset_min": {
@@ -38,18 +38,18 @@
   },
   "dispatch_surface": {
    "matched": 18,
-   "n": 90,
-   "pct": 20.0
+   "n": 91,
+   "pct": 19.8
   },
   "tomtom_highway": {
    "matched": 43,
-   "n": 1019,
-   "pct": 4.2
+   "n": 1047,
+   "pct": 4.1
   },
   "tomtom_surface": {
-   "matched": 10,
-   "n": 785,
-   "pct": 1.3
+   "matched": 11,
+   "n": 812,
+   "pct": 1.4
   }
  },
  "matcher": {
@@ -68,11 +68,11 @@
  },
  "persistence_min": {
   "max": 51.0,
-  "median": -30.4,
+  "median": -35.5,
   "min": -520.1,
-  "n": 29,
+  "n": 33,
   "q1": -71.9,
-  "q3": -10.2
+  "q3": -12.8
  },
  "poll_interval_min": 5.0,
  "probe_agreement": {
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 1594,
+  "hotspot_buckets": 1636,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 1715
+  "unreported_congestion": 1769
  },
  "sampling": {
   "flow_spent_this_month": 3969,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 667,
+  "incidents_spent_this_month": 668,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -137,6 +137,13 @@
    "n": 3,
    "roadworks": false,
    "seg": "30.146,-97.794"
+  },
+  {
+   "from": "S Interstate 35",
+   "hour_of_week": 85,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.191,-97.770"
   },
   {
    "from": "FM-2244/Bee Cave Rd (TX-360 Loop/S Capital of Texas Hwy)",
@@ -207,24 +214,17 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.344,-97.580"
-  },
-  {
-   "from": "Bluebonnet Ln",
-   "hour_of_week": 71,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.261,-97.769"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 75.6,
+  "dispatch": 75.8,
   "tomtom": 97.1
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 119,
-  "neither": 90,
+  "n": 120,
+  "neither": 91,
   "tomtom_only": 29
  }
 }
