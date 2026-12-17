@@ -13,19 +13,19 @@
   "dispatch_only": 82,
   "here": 0,
   "here_matched": 0,
-  "matched": 32,
-  "tomtom": 1189,
-  "tomtom_only": 1156
+  "matched": 33,
+  "tomtom": 1212,
+  "tomtom_only": 1178
  },
  "date": "2026-12-17",
  "dispatch_life_capped": false,
  "dispatch_record_life_min": {
-  "max": 119.6,
-  "median": 115.4,
+  "max": 119.8,
+  "median": 115.5,
   "min": 7.8,
-  "n": 83,
-  "q1": 72.6,
-  "q3": 117.0
+  "n": 85,
+  "q1": 73.1,
+  "q3": 117.1
  },
  "here_onset_offset_min": {
   "n": 0
@@ -42,14 +42,14 @@
    "pct": 18.2
   },
   "tomtom_highway": {
-   "matched": 25,
-   "n": 678,
+   "matched": 26,
+   "n": 694,
    "pct": 3.7
   },
   "tomtom_surface": {
    "matched": 8,
-   "n": 511,
-   "pct": 1.6
+   "n": 518,
+   "pct": 1.5
   }
  },
  "matcher": {
@@ -60,19 +60,19 @@
  },
  "onset_offset_min": {
   "max": 83.3,
-  "median": 13.5,
+  "median": 19.0,
   "min": -87.7,
-  "n": 32,
-  "q1": -18.8,
-  "q3": 35.2
+  "n": 33,
+  "q1": -17.7,
+  "q3": 35.0
  },
  "persistence_min": {
   "max": 5.3,
   "median": -25.3,
   "min": -127.1,
-  "n": 21,
-  "q1": -44.2,
-  "q3": -12.8
+  "n": 22,
+  "q1": -42.8,
+  "q3": -10.3
  },
  "poll_interval_min": 5.0,
  "probe_agreement": {
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 1069,
+  "hotspot_buckets": 1085,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 1121
+  "unreported_congestion": 1143
  },
  "sampling": {
-  "flow_spent_this_month": 3933,
+  "flow_spent_this_month": 3942,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 653,
+  "incidents_spent_this_month": 654,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -137,6 +137,20 @@
    "n": 3,
    "roadworks": false,
    "seg": "30.286,-97.826"
+  },
+  {
+   "from": "Rental Car Ln",
+   "hour_of_week": 93,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.203,-97.669"
+  },
+  {
+   "from": "Round Rock-Georgetown",
+   "hour_of_week": 93,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.469,-97.788"
   },
   {
    "from": "US-290 (West) (TX-290 Toll)",
@@ -200,20 +214,6 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.113,-97.695"
-  },
-  {
-   "from": "FM 685",
-   "hour_of_week": 85,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.500,-97.581"
-  },
-  {
-   "from": "TX-275 Loop/W Howard Ln/N Lamar Blvd (I-35)",
-   "hour_of_week": 84,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.379,-97.675"
   }
  ],
  "unmatched_pct": {
