@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 51,
-  "dispatch_only": 44,
+  "dispatch": 53,
+  "dispatch_only": 45,
   "here": 0,
   "here_matched": 0,
-  "matched": 8,
-  "tomtom": 508,
-  "tomtom_only": 500
+  "matched": 9,
+  "tomtom": 513,
+  "tomtom_only": 504
  },
  "date": "2026-12-17",
  "dispatch_life_capped": false,
@@ -37,18 +37,18 @@
    "pct": 28.6
   },
   "dispatch_surface": {
-   "matched": 3,
-   "n": 37,
-   "pct": 8.1
+   "matched": 4,
+   "n": 39,
+   "pct": 10.3
   },
   "tomtom_highway": {
-   "matched": 8,
-   "n": 296,
-   "pct": 2.7
+   "matched": 9,
+   "n": 298,
+   "pct": 3.0
   },
   "tomtom_surface": {
    "matched": 0,
-   "n": 212,
+   "n": 215,
    "pct": 0.0
   }
  },
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 78.7,
-  "median": -6.9,
+  "median": -8.2,
   "min": -87.7,
-  "n": 8,
-  "q1": -58.4,
-  "q3": 12.9
+  "n": 9,
+  "q1": -52.3,
+  "q3": 6.9
  },
  "persistence_min": {
   "max": -10.4,
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 457,
+  "hotspot_buckets": 460,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 471
+  "unreported_congestion": 474
  },
  "sampling": {
   "flow_spent_this_month": 3834,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 631,
+  "incidents_spent_this_month": 632,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -160,18 +160,18 @@
    "seg": "30.354,-97.690"
   },
   {
+   "from": "TX-71 (FM-973)",
+   "hour_of_week": 84,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.256,-97.612"
+  },
+  {
    "from": "FM-1327 (US-183)",
    "hour_of_week": 84,
    "n": 2,
    "roadworks": false,
    "seg": "30.113,-97.695"
-  },
-  {
-   "from": "TX-275 Loop/W Howard Ln/N Lamar Blvd (I-35)",
-   "hour_of_week": 84,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.378,-97.676"
   },
   {
    "from": "Adage Dr / Epiphany Ln",
@@ -217,14 +217,14 @@
   }
  ],
  "unmatched_pct": {
-  "dispatch": 86.3,
-  "tomtom": 98.4
+  "dispatch": 84.9,
+  "tomtom": 98.2
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 51,
-  "neither": 44,
-  "tomtom_only": 7
+  "n": 53,
+  "neither": 45,
+  "tomtom_only": 8
  }
 }
