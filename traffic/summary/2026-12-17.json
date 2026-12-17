@@ -13,9 +13,9 @@
   "dispatch_only": 45,
   "here": 0,
   "here_matched": 0,
-  "matched": 14,
-  "tomtom": 719,
-  "tomtom_only": 703
+  "matched": 16,
+  "tomtom": 749,
+  "tomtom_only": 731
  },
  "date": "2026-12-17",
  "dispatch_life_capped": false,
@@ -43,13 +43,13 @@
   },
   "tomtom_highway": {
    "matched": 11,
-   "n": 403,
-   "pct": 2.7
+   "n": 424,
+   "pct": 2.6
   },
   "tomtom_surface": {
-   "matched": 5,
-   "n": 316,
-   "pct": 1.6
+   "matched": 7,
+   "n": 325,
+   "pct": 2.2
   }
  },
  "matcher": {
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 78.7,
-  "median": -5.5,
+  "median": 0.5,
   "min": -87.7,
-  "n": 14,
-  "q1": -41.6,
-  "q3": 28.0
+  "n": 16,
+  "q1": -26.2,
+  "q3": 29.9
  },
  "persistence_min": {
   "max": 5.3,
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 646,
+  "hotspot_buckets": 674,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 673
+  "unreported_congestion": 701
  },
  "sampling": {
   "flow_spent_this_month": 3852,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 640,
+  "incidents_spent_this_month": 641,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -188,6 +188,13 @@
    "seg": "30.113,-97.695"
   },
   {
+   "from": "Blake Manor Rd (FM-969)",
+   "hour_of_week": 84,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.248,-97.579"
+  },
+  {
    "from": "FM 685",
    "hour_of_week": 85,
    "n": 2,
@@ -195,30 +202,23 @@
    "seg": "30.500,-97.581"
   },
   {
+   "from": "TX-275 Loop/W Howard Ln/N Lamar Blvd (I-35)",
+   "hour_of_week": 84,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.379,-97.675"
+  },
+  {
    "from": "Immanuel Rd",
    "hour_of_week": 85,
    "n": 2,
    "roadworks": false,
    "seg": "30.425,-97.626"
-  },
-  {
-   "from": "University Blvd/Chandler Rd (TX-130)",
-   "hour_of_week": 85,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.526,-97.576"
-  },
-  {
-   "from": "S Interstate 35",
-   "hour_of_week": 85,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.146,-97.794"
   }
  ],
  "unmatched_pct": {
   "dispatch": 78.9,
-  "tomtom": 97.8
+  "tomtom": 97.6
  },
  "witnesses": {
   "both": 0,
