@@ -14,18 +14,18 @@
   "here": 0,
   "here_matched": 0,
   "matched": 11,
-  "tomtom": 600,
-  "tomtom_only": 588
+  "tomtom": 641,
+  "tomtom_only": 629
  },
  "date": "2026-12-17",
  "dispatch_life_capped": false,
  "dispatch_record_life_min": {
   "max": 119.0,
-  "median": 114.7,
+  "median": 115.1,
   "min": 7.8,
-  "n": 38,
-  "q1": 49.3,
-  "q3": 116.5
+  "n": 40,
+  "q1": 53.5,
+  "q3": 116.9
  },
  "here_onset_offset_min": {
   "n": 0
@@ -43,13 +43,13 @@
   },
   "tomtom_highway": {
    "matched": 10,
-   "n": 342,
-   "pct": 2.9
+   "n": 363,
+   "pct": 2.8
   },
   "tomtom_surface": {
    "matched": 2,
-   "n": 258,
-   "pct": 0.8
+   "n": 278,
+   "pct": 0.7
   }
  },
  "matcher": {
@@ -69,10 +69,10 @@
  "persistence_min": {
   "max": -10.4,
   "median": -41.5,
-  "min": -122.2,
-  "n": 6,
-  "q1": -61.6,
-  "q3": -14.3
+  "min": -127.1,
+  "n": 7,
+  "q1": -122.2,
+  "q3": -15.6
  },
  "poll_interval_min": 5.0,
  "probe_agreement": {
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 539,
+  "hotspot_buckets": 576,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 558
+  "unreported_congestion": 599
  },
  "sampling": {
-  "flow_spent_this_month": 3843,
+  "flow_spent_this_month": 3852,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 637,
+  "incidents_spent_this_month": 638,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -110,6 +110,13 @@
   "this_poll": "rush"
  },
  "structural_hotspots": [
+  {
+   "from": "N Interstate 35",
+   "hour_of_week": 85,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.362,-97.686"
+  },
   {
    "from": "US-290 (West) (TX-290 Toll)",
    "hour_of_week": 69,
@@ -181,13 +188,6 @@
    "seg": "30.113,-97.695"
   },
   {
-   "from": "Blake Manor Rd (FM-969)",
-   "hour_of_week": 84,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.248,-97.579"
-  },
-  {
    "from": "FM 685",
    "hour_of_week": 85,
    "n": 2,
@@ -195,30 +195,30 @@
    "seg": "30.500,-97.581"
   },
   {
-   "from": "N Interstate 35",
+   "from": "S I-35 (FM-1626)",
    "hour_of_week": 85,
    "n": 2,
    "roadworks": false,
-   "seg": "30.362,-97.686"
+   "seg": "30.142,-97.800"
   },
   {
-   "from": "Anacua Loop",
+   "from": "University Blvd/Chandler Rd (TX-130)",
    "hour_of_week": 85,
    "n": 2,
    "roadworks": false,
-   "seg": "30.143,-97.802"
+   "seg": "30.526,-97.576"
   },
   {
-   "from": "Adage Dr / Epiphany Ln",
-   "hour_of_week": 60,
+   "from": "S Interstate 35",
+   "hour_of_week": 85,
    "n": 2,
    "roadworks": false,
-   "seg": "30.448,-97.631"
+   "seg": "30.146,-97.794"
   }
  ],
  "unmatched_pct": {
   "dispatch": 82.5,
-  "tomtom": 98.0
+  "tomtom": 98.1
  },
  "witnesses": {
   "both": 0,
