@@ -1,0 +1,220 @@
+{
+ "caveats": [
+  "Dispatch published_date is when APD published, not when it happened.",
+  "Dispatch record lifetimes look like real clearances this day, not a cap.",
+  "Clearance resolution equals the poll interval; shorter incidents are invisible.",
+  "Incident Details is sampled every 5 minutes during weekday rush hours and every 45 minutes otherwise, to stay inside TomTom's 2,500/month allowance. The onset figure is therefore weighted toward rush hour: it is closer to 'how long a rush-hour incident takes to become a jam' than to a figure for all hours equally. Off-peak episodes shorter than 45 minutes can be missed entirely.",
+  "Statistics from matched pairs are subject to the matcher's own tolerances; the unmatched rate is reported beside them for that reason.",
+  "A pair is only believed to be one event if the two start times fall within onset_window_min. Without that, all-day corridor jams swallow every nearby dispatch record and the onset offset becomes meaningless.",
+  "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
+ ],
+ "counts": {
+  "dispatch": 20,
+  "dispatch_only": 15,
+  "here": 0,
+  "here_matched": 0,
+  "matched": 5,
+  "tomtom": 415,
+  "tomtom_only": 410
+ },
+ "date": "2026-12-17",
+ "dispatch_life_capped": false,
+ "dispatch_record_life_min": {
+  "n": 0
+ },
+ "here_onset_offset_min": {
+  "n": 0
+ },
+ "match_rate": {
+  "dispatch_highway": {
+   "matched": 3,
+   "n": 7,
+   "pct": 42.9
+  },
+  "dispatch_surface": {
+   "matched": 2,
+   "n": 13,
+   "pct": 15.4
+  },
+  "tomtom_highway": {
+   "matched": 5,
+   "n": 228,
+   "pct": 2.2
+  },
+  "tomtom_surface": {
+   "matched": 0,
+   "n": 187,
+   "pct": 0.0
+  }
+ },
+ "matcher": {
+  "buffer_m": 200.0,
+  "highway_buffer_m": 130.0,
+  "onset_window_min": 90.0,
+  "tolerance_min": 20.0
+ },
+ "onset_offset_min": {
+  "max": 78.7,
+  "median": -5.7,
+  "min": -87.7,
+  "n": 5,
+  "q1": -80.8,
+  "q3": 48.9
+ },
+ "persistence_min": {
+  "n": 0
+ },
+ "poll_interval_min": 5.0,
+ "probe_agreement": {
+  "cover": {
+   "n": 0
+  },
+  "n": 0,
+  "onset_offset_min": {
+   "n": 0
+  },
+  "pct_of_here": 0.0,
+  "pct_of_tomtom": 0.0,
+  "type_agree": 0
+ },
+ "roadworks": {
+  "explained_by_roadworks": 0,
+  "hotspot_buckets": 382,
+  "hotspot_buckets_on_roadworks": 0,
+  "txdot_rows": 0,
+  "unreported_congestion": 391
+ },
+ "sampling": {
+  "flow_spent_this_month": 3717,
+  "incident_budget": 2500,
+  "incidents_spent_this_month": 612,
+  "off_peak_min": 45,
+  "rush_hours_local": [
+   7,
+   8,
+   16,
+   17,
+   18
+  ],
+  "rush_min": 5,
+  "this_poll": "off-peak"
+ },
+ "structural_hotspots": [
+  {
+   "from": "US-290 (West) (TX-290 Toll)",
+   "hour_of_week": 69,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.344,-97.580"
+  },
+  {
+   "from": "Adage Dr / Epiphany Ln",
+   "hour_of_week": 60,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.448,-97.631"
+  },
+  {
+   "from": "Bluebonnet Ln",
+   "hour_of_week": 71,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.261,-97.769"
+  },
+  {
+   "from": "N Interstate 35",
+   "hour_of_week": 18,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.320,-97.706"
+  },
+  {
+   "from": "Eastside Dr (Woodland Ave)",
+   "hour_of_week": 17,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.245,-97.744"
+  },
+  {
+   "from": "E 13th St",
+   "hour_of_week": 94,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.274,-97.721"
+  },
+  {
+   "from": "Ellas Inlet Dr / Felix Sparke Dr",
+   "hour_of_week": 68,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.148,-97.704"
+  },
+  {
+   "from": "Buenos Aires Pkwy",
+   "hour_of_week": 15,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.169,-97.623"
+  },
+  {
+   "from": "Ross Rd (Pearce Ln)",
+   "hour_of_week": 15,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.169,-97.622"
+  },
+  {
+   "from": "US-183/N Bell Blvd (Whitestone Blvd)",
+   "hour_of_week": 70,
+   "n": 1,
+   "roadworks": false,
+   "seg": "30.515,-97.849"
+  },
+  {
+   "from": "Murfin Rd (FM-620)",
+   "hour_of_week": 69,
+   "n": 1,
+   "roadworks": false,
+   "seg": "30.396,-97.933"
+  },
+  {
+   "from": "Oasis Bluff Dr",
+   "hour_of_week": 70,
+   "n": 1,
+   "roadworks": false,
+   "seg": "30.434,-97.872"
+  },
+  {
+   "from": "Lakeline Blvd (S Bell Blvd/US-183)",
+   "hour_of_week": 70,
+   "n": 1,
+   "roadworks": false,
+   "seg": "30.500,-97.815"
+  },
+  {
+   "from": "US-183 (TX-183A)",
+   "hour_of_week": 71,
+   "n": 1,
+   "roadworks": false,
+   "seg": "30.493,-97.802"
+  },
+  {
+   "from": "Willie Way",
+   "hour_of_week": 71,
+   "n": 1,
+   "roadworks": false,
+   "seg": "30.316,-97.951"
+  }
+ ],
+ "unmatched_pct": {
+  "dispatch": 75.0,
+  "tomtom": 98.8
+ },
+ "witnesses": {
+  "both": 0,
+  "here_only": 0,
+  "n": 20,
+  "neither": 15,
+  "tomtom_only": 5
+ }
+}
