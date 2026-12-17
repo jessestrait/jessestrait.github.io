@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 117,
-  "dispatch_only": 89,
+  "dispatch": 119,
+  "dispatch_only": 90,
   "here": 0,
   "here_matched": 0,
-  "matched": 44,
-  "tomtom": 1734,
-  "tomtom_only": 1684
+  "matched": 47,
+  "tomtom": 1804,
+  "tomtom_only": 1751
  },
  "date": "2026-12-17",
  "dispatch_life_capped": false,
@@ -23,8 +23,8 @@
   "max": 119.8,
   "median": 115.6,
   "min": 7.8,
-  "n": 95,
-  "q1": 75.8,
+  "n": 98,
+  "q1": 76.1,
   "q3": 117.4
  },
  "here_onset_offset_min": {
@@ -37,19 +37,19 @@
    "pct": 37.9
   },
   "dispatch_surface": {
-   "matched": 17,
-   "n": 88,
-   "pct": 19.3
+   "matched": 18,
+   "n": 90,
+   "pct": 20.0
   },
   "tomtom_highway": {
-   "matched": 41,
-   "n": 981,
+   "matched": 43,
+   "n": 1019,
    "pct": 4.2
   },
   "tomtom_surface": {
-   "matched": 9,
-   "n": 753,
-   "pct": 1.2
+   "matched": 10,
+   "n": 785,
+   "pct": 1.3
   }
  },
  "matcher": {
@@ -60,19 +60,19 @@
  },
  "onset_offset_min": {
   "max": 86.4,
-  "median": 22.1,
+  "median": 22.0,
   "min": -87.7,
-  "n": 44,
-  "q1": -14.8,
-  "q3": 40.8
+  "n": 47,
+  "q1": -12.2,
+  "q3": 40.6
  },
  "persistence_min": {
   "max": 51.0,
-  "median": -25.3,
-  "min": -127.1,
-  "n": 25,
-  "q1": -44.2,
-  "q3": -7.6
+  "median": -30.4,
+  "min": -520.1,
+  "n": 29,
+  "q1": -71.9,
+  "q3": -10.2
  },
  "poll_interval_min": 5.0,
  "probe_agreement": {
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 1534,
+  "hotspot_buckets": 1594,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 1648
+  "unreported_congestion": 1715
  },
  "sampling": {
   "flow_spent_this_month": 3969,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 666,
+  "incidents_spent_this_month": 667,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -137,13 +137,6 @@
    "n": 3,
    "roadworks": false,
    "seg": "30.146,-97.794"
-  },
-  {
-   "from": "S Interstate 35",
-   "hour_of_week": 85,
-   "n": 3,
-   "roadworks": false,
-   "seg": "30.191,-97.770"
   },
   {
    "from": "FM-2244/Bee Cave Rd (TX-360 Loop/S Capital of Texas Hwy)",
@@ -188,6 +181,27 @@
    "seg": "30.408,-97.678"
   },
   {
+   "from": "N Interstate 35",
+   "hour_of_week": 94,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.353,-97.691"
+  },
+  {
+   "from": "Harris Ridge Blvd (E Howard Ln)",
+   "hour_of_week": 94,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.404,-97.639"
+  },
+  {
+   "from": "Pflugerville Rd/Pecan St (Dessau Rd)",
+   "hour_of_week": 94,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.425,-97.626"
+  },
+  {
    "from": "US-290 (West) (TX-290 Toll)",
    "hour_of_week": 69,
    "n": 2,
@@ -200,31 +214,17 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.261,-97.769"
-  },
-  {
-   "from": "Buenos Aires Pkwy",
-   "hour_of_week": 15,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.169,-97.623"
-  },
-  {
-   "from": "Ross Rd (Pearce Ln)",
-   "hour_of_week": 15,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.169,-97.622"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 76.1,
+  "dispatch": 75.6,
   "tomtom": 97.1
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 117,
-  "neither": 89,
-  "tomtom_only": 28
+  "n": 119,
+  "neither": 90,
+  "tomtom_only": 29
  }
 }
