@@ -49,6 +49,10 @@
   .grid2 label{font-size:12px;color:var(--mut);display:block;margin-bottom:2px}
   .pin{width:28px;height:28px;border-radius:50%;color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 1px 4px #0006}
   #status{font-size:13px;color:var(--mut)}
+  .big{display:flex;align-items:center;justify-content:center;gap:10px;padding:22px 12px;border:2px dashed var(--pre);border-radius:14px;color:var(--pre);font-weight:700;font-size:18px;background:#f1f6ff;cursor:pointer;text-align:center}
+  .rv{padding:9px 0;border-top:1px solid var(--line)} .rv:first-child{border-top:0}
+  .rv .src{font-size:13px;color:var(--mut)}
+  .rv select{margin-top:6px}
 </style>
 </head>
 <body>
@@ -68,7 +72,16 @@
       <div><label>Airport drop time (min)</label><input type="number" id="sAirSvc" min="0" max="90"></div>
       <div><label>Drive-time padding (%)</label><input type="number" id="sPad" min="0" max="100"></div>
       <div><label>Pastry-first bonus (min)</label><input type="number" id="sBonus" min="0" max="30"></div>
+      <div style="grid-column:1/-1"><label>Photo reader URL</label><input type="text" id="sReader" placeholder="https://tfb-order-reader.….workers.dev"></div>
+      <div style="grid-column:1/-1"><label>Reader passphrase</label><input type="password" id="sKey" autocomplete="off"></div>
     </div>
+  </div>
+
+  <div class="card" id="upl">
+    <label class="big" for="files">📷 Add photos of today's orders</label>
+    <input type="file" id="files" accept="image/*" multiple hidden>
+    <div id="uplMsg" class="eta" style="margin-top:8px"></div>
+    <div id="review" style="display:none;margin-top:8px"></div>
   </div>
 
   <div class="card" id="summary">Add your stops below.</div>
@@ -109,7 +122,7 @@
 const KEY = 'tfb-route-v1';
 const DEF = { depart:120, aOpen:240, aClose:255, buffer:5, defSvc:10, airSvc:20, pad:10, pastryBonus:8 };
 let ACC = null;                       // accounts.json
-let S = { cfg:{...DEF}, stops:[], custom:[], manual:null, open:null };
+let S = { cfg:{...DEF}, stops:[], custom:[], manual:null, open:null, reader:{url:'',key:''} };
 try { const x = JSON.parse(localStorage.getItem(KEY)||'null'); if (x) S = { ...S, ...x, cfg:{...DEF, ...(x.cfg||{})} }; } catch(e){}
 const save = () => localStorage.setItem(KEY, JSON.stringify(S));
 const $ = id => document.getElementById(id);
@@ -156,10 +169,11 @@ async function geometry(latlngs){
 const allAccounts = () => [...ACC.accounts, ...S.custom];
 const stopById = id => S.stops.find(s=>s.id===id);
 function addStop(acct){
-  if (S.stops.some(s=>s.name===acct.name)) return false;
-  S.stops.push({ id:'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,5), name:acct.name, lat:acct.lat, lng:acct.lng, address:acct.address||'',
-    svc:null, nb:null, na:null, lock:null, pastry:false, side:'auto', skip:false });
-  S.manual = null; return true;
+  const ex = S.stops.find(s=>s.name===acct.name);
+  if (ex) { ex.skip = false; return ex; }
+  const ns = { id:'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,5), name:acct.name, lat:acct.lat, lng:acct.lng, address:acct.address||'',
+    svc:null, nb:null, na:null, lock:null, pastry:false, side:'auto', skip:false, note:'' };
+  S.stops.push(ns); S.manual = null; return ns;
 }
 
 // ---------- compute + render ----------
@@ -234,7 +248,7 @@ function render(nodes, order, ev){
       }
       if (wait>1) tags += `<span class="tag wait">wait ${Math.round(wait)} min</span>`;
       if (late) tags += `<span class="tag bad">${isAir?'after cutoff':'too late'}</span>`;
-      const sub = isAir ? `${fmt(arr)} · window ${fmt(cfg.aOpen)}–${fmt(cfg.aClose)} · ${esc(node.address||'')}` : `${fmt(arr)} · ${node.svc??cfg.defSvc} min · ${esc(node.address||'')}`;
+      const sub = isAir ? `${fmt(arr)} · window ${fmt(cfg.aOpen)}–${fmt(cfg.aClose)} · ${esc(node.address||'')}` : `${fmt(arr)} · ${node.svc??cfg.defSvc} min · ${esc(node.address||'')}${node.note?`<br>📦 ${esc(node.note)}`:''}`;
       const open = S.open===id && !isAir;
       let detail = '';
       if (open) {
@@ -375,6 +389,128 @@ for (const [id,[k,ty]] of Object.entries(SETMAP)) {
   const el = $(id); el.value = ty==='t' ? toHHMM(S.cfg[k]) : S.cfg[k];
   el.addEventListener('change', () => { const v = ty==='t' ? fromHHMM(el.value) : +el.value; if (v!=null && !isNaN(v)) { S.cfg[k]=v; recompute(); } });
 }
+
+
+// ---------- photo reader ----------
+const STOPW = new Set(['coffee','cafe','the','and','co','bar','shop','house','roasters','roasting','bakery','austin','tx','of','at','in']);
+const toks = s => (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/['’]/g,'').split(/[^a-z0-9]+/).filter(t=>t && !STOPW.has(t));
+function candidates(item){
+  const qn = toks(item.name), qh = toks(item.location_hint);
+  const num = (item.address||'').match(/^\s*(\d{1,6})\b/)?.[1];
+  const st = toks((item.address||'').replace(/^\s*\d+\s*/,''))[0];
+  if (num && st) {                      // printed street address: match on number + street
+    const hit = allAccounts().filter(a => { const ad=(a.address||'').toLowerCase(); return new RegExp('(^|[^0-9])'+num+'\\b').test(ad) && toks(ad).includes(st); });
+    if (hit.length) return hit.map(a=>({a, score:1}));
+  }
+  if (!qn.length) return [];
+  return allAccounts().map(a => {
+    const set = new Set(toks(a.name+' '+(a.chain||'')+' '+(a.address||'')));
+    const nameHit = qn.filter(t=>set.has(t)).length / qn.length;
+    const hintHit = qh.length ? qh.filter(t=>set.has(t)).length / qh.length : 0;
+    return { a, score: nameHit*0.8 + hintHit*0.2 };
+  }).filter(x=>x.score>=0.4).sort((x,y)=>y.score-x.score || x.a.name.localeCompare(y.a.name)).slice(0,8);
+}
+async function shrink(file){
+  const bmp = await createImageBitmap(file, { imageOrientation:'from-image' });
+  const k = Math.min(1, 1800/Math.max(bmp.width,bmp.height));
+  const c = document.createElement('canvas'); c.width = Math.round(bmp.width*k); c.height = Math.round(bmp.height*k);
+  c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+  const blob = await new Promise(r=>c.toBlob(r,'image/jpeg',0.85));
+  const data = await new Promise(r=>{ const fr=new FileReader(); fr.onload=()=>r(fr.result.split(',')[1]); fr.readAsDataURL(blob); });
+  return { media_type:'image/jpeg', data };
+}
+let READ = null;
+$('files').addEventListener('change', async e => {
+  const files = [...e.target.files]; e.target.value = '';
+  if (!files.length) return;
+  const msg = $('uplMsg');
+  if (!S.reader.url || !S.reader.key) { msg.textContent = 'The photo reader is not set up yet. Open Settings and enter the Reader URL and passphrase.'; return; }
+  if (files.length > 8) { msg.textContent = 'Pick 8 photos or fewer at a time.'; return; }
+  try {
+    msg.textContent = 'Preparing '+files.length+' photo'+(files.length>1?'s':'')+'…';
+    const images = await Promise.all(files.map(shrink));
+    msg.textContent = 'Reading the orders… this takes about 20–60 seconds.';
+    const r = await fetch(S.reader.url, { method:'POST', headers:{ 'content-type':'application/json', 'x-tfb-key':S.reader.key }, body:JSON.stringify({ images }) });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error || ('Error '+r.status));
+    READ = j; msg.textContent = 'Read '+j.stops.length+' stop'+(j.stops.length===1?'':'s')+'. Check the matches below, then add them.';
+    renderReview();
+  } catch (err) { msg.textContent = 'Could not read the photos: '+err.message; }
+});
+function renderReview(){
+  const box = $('review'); if (!READ) { box.style.display='none'; return; }
+  const air = READ.stops.filter(x=>x.is_airport), rest = READ.stops.filter(x=>!x.is_airport);
+  let h = '';
+  if (air.length) h += `<div class="rv"><b>✈ Airport</b> <span class="eta">${esc(air.map(a=>a.items).filter(Boolean).join(' · ')||'orders to the cargo drop')} — always on the route</span></div>`;
+  rest.forEach((it,i) => {
+    const c = candidates(it);
+    const top = c[0], tie = c[1] && Math.abs(c[1].score-top.score) < 0.01;
+    const pick = top && top.score>=0.8 && !tie ? top.a.name : '';
+    const tags = [it.position && (it.position==='first'?'go first':'go last'), it.not_before&&('not before '+it.not_before), it.be_there_by&&('by '+it.be_there_by), it.category!=='unknown'&&it.category, it.confidence==='low'&&'⚠ hard to read'].filter(Boolean).join(' · ');
+    h += `<div class="rv" data-i="${i}"><b>${esc(it.name)}</b>${it.location_hint?` <span class="eta">(${esc(it.location_hint)})</span>`:''}
+      <div class="src">${esc([it.address,it.items,it.instructions,tags].filter(Boolean).join(' · '))}</div>
+      <select data-i="${i}"><option value="">— skip —</option>${c.map(x=>`<option value="${esc(x.a.name)}"${x.a.name===pick?' selected':''}>${esc(x.a.name)}</option>`).join('')}</select>
+      ${c.length?'':'<div class="src" id="lk'+i+'">Not in the directory. Looking up its address…</div>'}
+      ${(c.length && !pick)?'<div class="src">Pick the right location.</div>':''}</div>`;
+  });
+  h += `<div style="margin-top:10px"><button class="btn primary" id="btnAddRead">Add these to today's list</button> <button class="btn small" id="btnClearRead">Dismiss</button></div>`;
+  if (READ.notes) h += `<div class="src" style="margin-top:6px">Notes from the page: ${esc(READ.notes)}</div>`;
+  box.innerHTML = h; box.style.display = 'block';
+  box._rest = rest;
+  rest.forEach((it,i) => { if (!candidates(it).length) lookupQueue(it, i); });
+}
+let lkChain = Promise.resolve();
+function lookupQueue(it, i){ lkChain = lkChain.then(() => lookupNew(it, i)).then(() => new Promise(r=>setTimeout(r,1100))); }
+async function lookupNew(it, i){
+  const note = document.getElementById('lk'+i); if (!note) return;
+  const q = it.address ? it.address+' Austin TX' : [it.name, it.location_hint].filter(Boolean).join(' ') + ' Austin TX';
+  try {
+    const url = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&addressdetails=1&bounded=1&viewbox=-98.1,30.7,-97.4,29.95&q='+encodeURIComponent(q);
+    const j = await (await fetch(url)).json();
+    if (!j.length) throw 0;
+    const a = j[0].address||{};
+    const street = [a.house_number, a.road].filter(Boolean).join(' ');
+    const addr = it.address ? it.address : (street ? street+', ' : '') + (a.city||a.town||'Austin') + ', TX';
+    it._found = { name: it.name + (it.location_hint?' – '+it.location_hint:''), address: addr, lat:+j[0].lat, lng:+j[0].lon, chain:'', source:'photo lookup' };
+    const sel = document.querySelector('#review select[data-i="'+i+'"]');
+    const opt = document.createElement('option'); opt.value = 'new:'+i; opt.textContent = '📍 New: '+it.name+' – '+addr; sel.appendChild(opt); sel.value = opt.value;
+    note.textContent = 'Not in the directory. Found: '+addr+' (will be saved to the list). Check it looks right.';
+  } catch(e){
+    note.innerHTML = 'Not in the directory and no address found. <a href="#" data-new="'+i+'">Add it by hand</a>';
+  }
+}
+$('review').addEventListener('click', e => {
+  const n = e.target.closest('[data-new]');
+  if (n) { e.preventDefault(); const it = $('review')._rest[+n.dataset.new]; $('cName').value = it.name; $('cAddr').value = (it.location_hint||'')+(it.location_hint?', ':'')+'Austin, TX'; $('cName').closest('details').open = true; $('cName').scrollIntoView({behavior:'smooth',block:'center'}); return; }
+  if (e.target.id==='btnClearRead') { READ=null; $('uplMsg').textContent=''; return renderReview(); }
+  if (e.target.id!=='btnAddRead') return;
+  const rest = $('review')._rest, sels = [...$('review').querySelectorAll('select')];
+  let added = 0;
+  sels.forEach(sel => {
+    if (!sel.value) return;
+    const it = rest[+sel.dataset.i];
+    let a;
+    if (sel.value.startsWith('new:')) {
+      if (!it._found) return;
+      a = allAccounts().find(x=>x.name===it._found.name);
+      if (!a) { a = it._found; S.custom.push(a); fillList(); }
+    } else a = allAccounts().find(x=>x.name===sel.value);
+    if (!a) return;
+    const st = addStop(a);
+    if (it.position) st.lock = it.position;
+    if (it.not_before) st.nb = fromHHMM(it.not_before);
+    if (it.be_there_by) st.na = fromHHMM(it.be_there_by);
+    if (it.category==='pastry' || it.category==='both') st.pastry = true;
+    const note = [it.items, it.instructions].filter(Boolean).join(' · ');
+    if (note && !st.note.includes(note)) st.note = st.note ? st.note+' | '+note : note;
+    added++;
+  });
+  S.manual = null; recompute(); if ($('dir').style.display!=='none') renderDir();
+  $('uplMsg').textContent = 'Added '+added+' stop'+(added===1?'':'s')+'. Anything you skipped is still listed above.';
+});
+$('sReader').value = S.reader.url||''; $('sKey').value = S.reader.key||'';
+$('sReader').addEventListener('change', () => { S.reader.url = $('sReader').value.trim(); save(); });
+$('sKey').addEventListener('change', () => { S.reader.key = $('sKey').value; save(); });
 
 // ---------- boot ----------
 fetch('accounts.json').then(r=>r.json()).then(j => { ACC = j; fillList(); recompute(); })
