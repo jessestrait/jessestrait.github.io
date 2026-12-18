@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 153,
-  "dispatch_only": 135,
+  "dispatch": 155,
+  "dispatch_only": 136,
   "here": 0,
   "here_matched": 0,
-  "matched": 21,
-  "tomtom": 989,
-  "tomtom_only": 969
+  "matched": 22,
+  "tomtom": 1031,
+  "tomtom_only": 1010
  },
  "date": "2026-12-18",
  "dispatch_life_capped": false,
@@ -32,23 +32,23 @@
  },
  "match_rate": {
   "dispatch_highway": {
-   "matched": 6,
+   "matched": 7,
    "n": 29,
-   "pct": 20.7
+   "pct": 24.1
   },
   "dispatch_surface": {
    "matched": 12,
-   "n": 124,
-   "pct": 9.7
+   "n": 126,
+   "pct": 9.5
   },
   "tomtom_highway": {
-   "matched": 13,
-   "n": 563,
-   "pct": 2.3
+   "matched": 14,
+   "n": 587,
+   "pct": 2.4
   },
   "tomtom_surface": {
    "matched": 7,
-   "n": 426,
+   "n": 444,
    "pct": 1.6
   }
  },
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 76.1,
-  "median": 9.7,
+  "median": 8.6,
   "min": -69.2,
-  "n": 21,
-  "q1": -16.9,
-  "q3": 31.9
+  "n": 22,
+  "q1": -19.7,
+  "q3": 31.2
  },
  "persistence_min": {
   "max": 91.3,
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 919,
+  "hotspot_buckets": 956,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 936
+  "unreported_congestion": 977
  },
  "sampling": {
   "flow_spent_this_month": 4176,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 688,
+  "incidents_spent_this_month": 689,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -188,6 +188,13 @@
    "seg": "30.503,-97.563"
   },
   {
+   "from": "W Cesar Chavez St (S 1st St)",
+   "hour_of_week": 118,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.260,-97.749"
+  },
+  {
    "from": "N Mo Pac Expy",
    "hour_of_week": 117,
    "n": 2,
@@ -195,36 +202,29 @@
    "seg": "30.405,-97.721"
   },
   {
-   "from": "Adage Dr / Epiphany Ln",
-   "hour_of_week": 60,
+   "from": "Thermal Dr (Wells Branch Pkwy)",
+   "hour_of_week": 119,
    "n": 2,
    "roadworks": false,
-   "seg": "30.448,-97.631"
+   "seg": "30.440,-97.671"
   },
   {
-   "from": "N Interstate 35",
-   "hour_of_week": 18,
+   "from": "Rental Car Ln",
+   "hour_of_week": 119,
    "n": 2,
    "roadworks": false,
-   "seg": "30.320,-97.706"
-  },
-  {
-   "from": "Eastside Dr (Woodland Ave)",
-   "hour_of_week": 17,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.245,-97.744"
+   "seg": "30.203,-97.669"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 88.2,
+  "dispatch": 87.7,
   "tomtom": 98.0
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 153,
-  "neither": 135,
-  "tomtom_only": 18
+  "n": 155,
+  "neither": 136,
+  "tomtom_only": 19
  }
 }
