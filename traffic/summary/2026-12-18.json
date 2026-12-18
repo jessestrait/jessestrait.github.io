@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 151,
-  "dispatch_only": 135,
+  "dispatch": 153,
+  "dispatch_only": 136,
   "here": 0,
   "here_matched": 0,
-  "matched": 19,
-  "tomtom": 923,
-  "tomtom_only": 905
+  "matched": 20,
+  "tomtom": 949,
+  "tomtom_only": 930
  },
  "date": "2026-12-18",
  "dispatch_life_capped": false,
@@ -37,18 +37,18 @@
    "pct": 20.7
   },
   "dispatch_surface": {
-   "matched": 10,
-   "n": 122,
-   "pct": 8.2
+   "matched": 11,
+   "n": 124,
+   "pct": 8.9
   },
   "tomtom_highway": {
-   "matched": 12,
-   "n": 525,
-   "pct": 2.3
+   "matched": 13,
+   "n": 539,
+   "pct": 2.4
   },
   "tomtom_surface": {
    "matched": 6,
-   "n": 398,
+   "n": 410,
    "pct": 1.5
   }
  },
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 76.1,
-  "median": 9.7,
+  "median": 8.6,
   "min": -69.2,
-  "n": 19,
-  "q1": -15.6,
-  "q3": 33.4
+  "n": 20,
+  "q1": -17.5,
+  "q3": 32.7
  },
  "persistence_min": {
   "max": 91.3,
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 857,
+  "hotspot_buckets": 882,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 873
+  "unreported_congestion": 898
  },
  "sampling": {
   "flow_spent_this_month": 4176,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 686,
+  "incidents_spent_this_month": 687,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -181,11 +181,18 @@
    "seg": "30.427,-97.671"
   },
   {
-   "from": "TX-45 Toll/TX-130 Toll (FM-685)",
+   "from": "W Braker Ln",
    "hour_of_week": 118,
    "n": 2,
    "roadworks": false,
-   "seg": "30.456,-97.602"
+   "seg": "30.397,-97.726"
+  },
+  {
+   "from": "N Mo Pac Expy",
+   "hour_of_week": 117,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.405,-97.721"
   },
   {
    "from": "Adage Dr / Epiphany Ln",
@@ -207,24 +214,17 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.245,-97.744"
-  },
-  {
-   "from": "Ellas Inlet Dr / Felix Sparke Dr",
-   "hour_of_week": 68,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.148,-97.704"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 89.4,
+  "dispatch": 88.9,
   "tomtom": 98.0
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 151,
-  "neither": 135,
-  "tomtom_only": 16
+  "n": 153,
+  "neither": 136,
+  "tomtom_only": 17
  }
 }
