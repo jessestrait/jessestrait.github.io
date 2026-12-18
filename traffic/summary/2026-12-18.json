@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 54,
-  "dispatch_only": 47,
+  "dispatch": 55,
+  "dispatch_only": 48,
   "here": 0,
   "here_matched": 0,
   "matched": 8,
-  "tomtom": 410,
-  "tomtom_only": 403
+  "tomtom": 415,
+  "tomtom_only": 408
  },
  "date": "2026-12-18",
  "dispatch_life_capped": false,
@@ -23,8 +23,8 @@
   "max": 120.0,
   "median": 115.3,
   "min": 7.9,
-  "n": 44,
-  "q1": 49.5,
+  "n": 45,
+  "q1": 51.2,
   "q3": 117.8
  },
  "here_onset_offset_min": {
@@ -38,17 +38,17 @@
   },
   "dispatch_surface": {
    "matched": 5,
-   "n": 46,
-   "pct": 10.9
+   "n": 47,
+   "pct": 10.6
   },
   "tomtom_highway": {
    "matched": 5,
-   "n": 227,
+   "n": 228,
    "pct": 2.2
   },
   "tomtom_surface": {
    "matched": 2,
-   "n": 183,
+   "n": 187,
    "pct": 1.1
   }
  },
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 371,
+  "hotspot_buckets": 376,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 381
+  "unreported_congestion": 385
  },
  "sampling": {
   "flow_spent_this_month": 3987,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 671,
+  "incidents_spent_this_month": 672,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -123,13 +123,6 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.464,-97.598"
-  },
-  {
-   "from": "TX-1 Loop/Mopac Expy (Barton Springs Rd)",
-   "hour_of_week": 97,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.262,-97.761"
   },
   {
    "from": "Nature Center Dr",
@@ -214,17 +207,24 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.477,-97.836"
+  },
+  {
+   "from": "Murfin Rd (FM-620)",
+   "hour_of_week": 92,
+   "n": 1,
+   "roadworks": false,
+   "seg": "30.398,-97.929"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 87.0,
+  "dispatch": 87.3,
   "tomtom": 98.3
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 54,
-  "neither": 47,
+  "n": 55,
+  "neither": 48,
   "tomtom_only": 7
  }
 }
