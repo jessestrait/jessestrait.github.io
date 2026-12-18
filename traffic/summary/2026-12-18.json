@@ -10,22 +10,22 @@
  ],
  "counts": {
   "dispatch": 159,
-  "dispatch_only": 136,
+  "dispatch_only": 135,
   "here": 0,
   "here_matched": 0,
-  "matched": 27,
-  "tomtom": 1165,
-  "tomtom_only": 1139
+  "matched": 28,
+  "tomtom": 1199,
+  "tomtom_only": 1172
  },
  "date": "2026-12-18",
  "dispatch_life_capped": false,
  "dispatch_record_life_min": {
   "max": 120.0,
-  "median": 115.8,
+  "median": 115.7,
   "min": 7.9,
-  "n": 133,
-  "q1": 70.6,
-  "q3": 118.0
+  "n": 134,
+  "q1": 71.5,
+  "q3": 117.9
  },
  "here_onset_offset_min": {
   "n": 0
@@ -37,19 +37,19 @@
    "pct": 33.3
   },
   "dispatch_surface": {
-   "matched": 13,
+   "matched": 14,
    "n": 129,
-   "pct": 10.1
+   "pct": 10.9
   },
   "tomtom_highway": {
    "matched": 19,
-   "n": 675,
-   "pct": 2.8
+   "n": 692,
+   "pct": 2.7
   },
   "tomtom_surface": {
-   "matched": 7,
-   "n": 490,
-   "pct": 1.4
+   "matched": 8,
+   "n": 507,
+   "pct": 1.6
   }
  },
  "matcher": {
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 76.1,
-  "median": 7.4,
+  "median": 8.6,
   "min": -69.2,
-  "n": 27,
-  "q1": -18.1,
-  "q3": 33.4
+  "n": 28,
+  "q1": -17.5,
+  "q3": 32.7
  },
  "persistence_min": {
   "max": 91.3,
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 1066,
+  "hotspot_buckets": 1090,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 1106
+  "unreported_congestion": 1139
  },
  "sampling": {
   "flow_spent_this_month": 4185,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 692,
+  "incidents_spent_this_month": 693,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -113,9 +113,23 @@
   {
    "from": "Rental Car Ln",
    "hour_of_week": 119,
-   "n": 3,
+   "n": 4,
    "roadworks": false,
    "seg": "30.203,-97.669"
+  },
+  {
+   "from": "S Congress Ave (W William Cannon Dr)",
+   "hour_of_week": 119,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.191,-97.771"
+  },
+  {
+   "from": "US Highway 183",
+   "hour_of_week": 119,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.470,-97.797"
   },
   {
    "from": "S Mo Pac Expy",
@@ -181,11 +195,11 @@
    "seg": "30.404,-97.722"
   },
   {
-   "from": "TX-212 Loop/Gregg Manor Rd/Murray Ave (US-290)",
-   "hour_of_week": 117,
+   "from": "Congress Ave (TX-71)",
+   "hour_of_week": 116,
    "n": 2,
    "roadworks": false,
-   "seg": "30.349,-97.541"
+   "seg": "30.216,-97.744"
   },
   {
    "from": "W Braker Ln",
@@ -200,31 +214,17 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.503,-97.563"
-  },
-  {
-   "from": "W Cesar Chavez St (S 1st St)",
-   "hour_of_week": 118,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.260,-97.749"
-  },
-  {
-   "from": "S Congress Ave (W William Cannon Dr)",
-   "hour_of_week": 119,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.191,-97.771"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 85.5,
-  "tomtom": 97.8
+  "dispatch": 84.9,
+  "tomtom": 97.7
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
   "n": 159,
-  "neither": 136,
-  "tomtom_only": 23
+  "neither": 135,
+  "tomtom_only": 24
  }
 }
