@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 161,
-  "dispatch_only": 136,
+  "dispatch": 163,
+  "dispatch_only": 138,
   "here": 0,
   "here_matched": 0,
-  "matched": 30,
-  "tomtom": 1297,
-  "tomtom_only": 1267
+  "matched": 31,
+  "tomtom": 1339,
+  "tomtom_only": 1308
  },
  "date": "2026-12-18",
  "dispatch_life_capped": false,
@@ -38,17 +38,17 @@
   },
   "dispatch_surface": {
    "matched": 15,
-   "n": 131,
-   "pct": 11.5
+   "n": 133,
+   "pct": 11.3
   },
   "tomtom_highway": {
-   "matched": 21,
-   "n": 743,
-   "pct": 2.8
+   "matched": 22,
+   "n": 761,
+   "pct": 2.9
   },
   "tomtom_surface": {
    "matched": 9,
-   "n": 554,
+   "n": 578,
    "pct": 1.6
   }
  },
@@ -60,18 +60,18 @@
  },
  "onset_offset_min": {
   "max": 77.2,
-  "median": 8.6,
-  "min": -69.2,
-  "n": 30,
-  "q1": -18.3,
-  "q3": 36.2
+  "median": 7.4,
+  "min": -82.2,
+  "n": 31,
+  "q1": -18.8,
+  "q3": 33.4
  },
  "persistence_min": {
   "max": 91.3,
   "median": 0.0,
   "min": -112.3,
-  "n": 15,
-  "q1": -45.6,
+  "n": 16,
+  "q1": -40.5,
   "q3": 0.0
  },
  "poll_interval_min": 5.0,
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 1159,
+  "hotspot_buckets": 1187,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 1234
+  "unreported_congestion": 1275
  },
  "sampling": {
   "flow_spent_this_month": 4194,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 695,
+  "incidents_spent_this_month": 696,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -113,9 +113,16 @@
   {
    "from": "Rental Car Ln",
    "hour_of_week": 119,
-   "n": 5,
+   "n": 6,
    "roadworks": false,
    "seg": "30.203,-97.669"
+  },
+  {
+   "from": "Forest Creek Dr (Red Bud Ln)",
+   "hour_of_week": 119,
+   "n": 4,
+   "roadworks": false,
+   "seg": "30.498,-97.613"
   },
   {
    "from": "W Saint Elmo Rd (S Congress Ave)",
@@ -139,13 +146,6 @@
    "seg": "30.470,-97.797"
   },
   {
-   "from": "Forest Creek Dr (Red Bud Ln)",
-   "hour_of_week": 119,
-   "n": 3,
-   "roadworks": false,
-   "seg": "30.498,-97.613"
-  },
-  {
    "from": "Harris Ridge Blvd (E Howard Ln)",
    "hour_of_week": 119,
    "n": 3,
@@ -153,11 +153,32 @@
    "seg": "30.404,-97.639"
   },
   {
+   "from": "Dittmar Rd (S Congress Ave)",
+   "hour_of_week": 119,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.168,-97.788"
+  },
+  {
    "from": "Pflugerville Rd/Pecan St (Dessau Rd)",
    "hour_of_week": 119,
    "n": 3,
    "roadworks": false,
    "seg": "30.426,-97.626"
+  },
+  {
+   "from": "S Interstate 35",
+   "hour_of_week": 119,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.195,-97.767"
+  },
+  {
+   "from": "Highway 71 E",
+   "hour_of_week": 119,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.213,-97.659"
   },
   {
    "from": "S Mo Pac Expy",
@@ -193,38 +214,17 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.261,-97.769"
-  },
-  {
-   "from": "N Lakeline Blvd / S Lakeline Blvd",
-   "hour_of_week": 114,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.504,-97.850"
-  },
-  {
-   "from": "S Interstate 35",
-   "hour_of_week": 114,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.186,-97.773"
-  },
-  {
-   "from": "N Mo Pac Expy",
-   "hour_of_week": 115,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.406,-97.722"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 84.5,
+  "dispatch": 84.7,
   "tomtom": 97.7
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 161,
-  "neither": 136,
+  "n": 163,
+  "neither": 138,
   "tomtom_only": 25
  }
 }
