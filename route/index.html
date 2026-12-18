@@ -10,11 +10,29 @@
   :root{--bg:#f6f4ef;--card:#fff;--ink:#1d1b18;--mut:#6f6a60;--line:#e3ded3;--pre:#1f6feb;--post:#d9822b;--air:#111;--bad:#c0392b;--ok:#2e7d32}
   *{box-sizing:border-box}
   body{margin:0;font:16px/1.35 -apple-system,system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:env(safe-area-inset-bottom)}
-  header{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#2b2118;color:#fff}
+  header{display:flex;align-items:center;justify-content:space-between;padding:0 14px;height:48px;background:#2b2118;color:#fff;position:fixed;top:0;left:0;right:0;z-index:1200}
   header h1{font-size:17px;margin:0}
   header button{background:none;border:1px solid #ffffff55;color:#fff;border-radius:8px;padding:6px 10px;font-size:14px}
-  #map{height:42vh;min-height:240px;background:#ddd}
-  main{padding:10px 12px 40px;max-width:760px;margin:0 auto}
+  #shell{position:fixed;top:48px;left:0;right:0;bottom:0}
+  #map{position:absolute;inset:0;background:#ddd}
+  #panel{position:absolute;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);padding:0 12px 40px;z-index:1000}
+  #grab,#sheetbtn{display:none}
+  #panel.dragging{transition:none}
+  @media (min-width:821px){
+    #map{right:440px}
+    #panel{top:0;right:0;bottom:0;width:440px;border-left:1px solid var(--line)}
+  }
+  @media (max-width:820px){
+    #panel{left:0;right:0;bottom:0;top:auto;height:74vh;border-top:1px solid var(--line);border-radius:16px 16px 0 0;
+      transform:translateY(100%);transition:transform .28s ease;box-shadow:0 -14px 40px rgba(0,0,0,.35)}
+    #panel.open{transform:translateY(0)}
+    #grab{display:flex;align-items:center;position:sticky;top:0;z-index:6;touch-action:none;padding:10px 4px 8px;margin:0 -12px;padding-left:16px;padding-right:16px;background:var(--bg);border-radius:16px 16px 0 0;cursor:grab}
+    #grab .bar{flex:1 1 auto;height:4px;max-width:40px;margin:0 auto;border-radius:2px;background:#c9c3b6}
+    #grab .sheetclose{flex:0 0 auto;background:none;border:0;color:var(--mut);font-weight:600;font-size:13px;padding:4px 6px;min-width:52px;text-align:right}
+    #grab .sheetspacer{flex:0 0 auto;min-width:52px}
+    #sheetbtn{display:block;position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:1150;background:var(--pre);color:#fff;border:0;border-radius:24px;padding:14px 22px;font-weight:700;font-size:15px;box-shadow:0 6px 22px rgba(0,0,0,.4)}
+    #panel.open ~ #sheetbtn{display:none}
+  }
   .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0}
   #summary{font-size:15px}
   #summary b{font-size:17px}
@@ -60,8 +78,10 @@
   <h1>Morning Run</h1>
   <div><button id="btnSettings">Settings</button> <button id="btnNew">New day</button></div>
 </header>
+<div id="shell">
 <div id="map"></div>
-<main>
+<main id="panel">
+  <div id="grab"><span class="sheetspacer" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span><button class="sheetclose" id="sheetclose" aria-label="Lower the panel">Map</button></div>
   <div class="card" id="settings">
     <div class="grid2">
       <div><label>Leave bakery</label><input type="time" id="sDepart"></div>
@@ -115,6 +135,8 @@
   <div id="status"></div>
   <p class="note">Everything here is stored on this device only. The only things sent out are map and drive-time lookups (coordinates) and address lookups for businesses you add. No orders, codes or customer data.</p>
 </main>
+<button id="sheetbtn">Route &amp; stops</button>
+</div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="planner.js"></script>
@@ -175,6 +197,47 @@ function addStop(acct){
     svc:null, nb:null, na:null, lock:null, pastry:false, side:'auto', skip:false, note:'' };
   S.stops.push(ns); S.manual = null; return ns;
 }
+
+// ---------- bottom sheet (same behaviour as ATX Layers) ----------
+let lastPts = [];
+const isSheet = () => getComputedStyle($('grab')).display !== 'none';
+const SHEET = { open:true };
+function fitRoute(){
+  if (lastPts.length < 2) return;
+  const bottom = isSheet() && SHEET.open ? Math.round($('shell').clientHeight*0.74)+44 : 30;
+  map.invalidateSize();
+  map.fitBounds(L.latLngBounds(lastPts), { paddingTopLeft:[30,30], paddingBottomRight:[30,bottom] });
+}
+function applySheet(){
+  $('panel').classList.toggle('open', SHEET.open);
+  $('panel').style.transform = '';
+  setTimeout(fitRoute, 300);
+}
+function setPanel(open){ SHEET.open = open; applySheet(); }
+$('sheetbtn').onclick = () => setPanel(!SHEET.open);
+$('sheetclose').onclick = () => setPanel(false);
+addEventListener('resize', applySheet);
+(function swipeToClose(){
+  const p = $('panel'), handle = $('grab');
+  let y0=0, t0=0, dy=0, live=false, armed=false;
+  const release = () => { live = armed = false; p.classList.remove('dragging'); p.style.transform = ''; };
+  p.addEventListener('touchstart', e => {
+    if (!isSheet() || !SHEET.open || e.touches.length!==1) return;
+    armed = handle.contains(e.target) || p.scrollTop <= 0; live = false; dy = 0; y0 = e.touches[0].clientY; t0 = e.timeStamp;
+  }, { passive:true });
+  p.addEventListener('touchmove', e => {
+    if (!armed || e.touches.length!==1) return;
+    const d = e.touches[0].clientY - y0;
+    if (!live) { if (d < -6) { armed = false; return; } if (d < 6) return; live = true; p.classList.add('dragging'); }
+    dy = Math.max(0, d); e.preventDefault(); p.style.transform = 'translateY('+dy+'px)';
+  }, { passive:false });
+  p.addEventListener('touchend', e => {
+    if (!live) { armed = false; return; }
+    const flung = dy / Math.max(1, e.timeStamp - t0) > 0.45, far = dy > p.clientHeight*0.25;
+    release(); if (flung || far) setPanel(false);
+  });
+  p.addEventListener('touchcancel', release);
+})();
 
 // ---------- compute + render ----------
 let seq = 0;
@@ -278,8 +341,9 @@ function render(nodes, order, ev){
   ol.innerHTML = h;
   const rb = $('btnReopt'); if (rb) rb.onclick = () => { S.manual = null; recompute(); };
   // map
+  lastPts = layerPts;
   if (layerPts.length > 1) {
-    map.fitBounds(L.latLngBounds(layerPts), { padding:[30,30] });
+    fitRoute();
     geometry(layerPts).then(g => { if (seq) L.polyline(g, { color:'#1f6feb', weight:4, opacity:.7 }).addTo(layer); });
   }
 }
@@ -513,6 +577,7 @@ $('sReader').addEventListener('change', () => { S.reader.url = $('sReader').valu
 $('sKey').addEventListener('change', () => { S.reader.key = $('sKey').value; save(); });
 
 // ---------- boot ----------
+applySheet();
 fetch('accounts.json').then(r=>r.json()).then(j => { ACC = j; fillList(); recompute(); })
   .catch(() => { $('summary').textContent = 'Could not load accounts.json'; });
 </script>
