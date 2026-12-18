@@ -200,6 +200,81 @@
     "type": "zip"
    },
    "source": "austin-energy/kubra"
+  },
+  {
+   "customers_served": 11456,
+   "duration_min": 91,
+   "ended": true,
+   "ended_at": "2026-12-18T16:46:06Z",
+   "etr_last": "2026-12-18T16:56:46Z",
+   "first_seen": "2026-12-18T15:00:20Z",
+   "id": "zip-78703-20261218T150020Z",
+   "kind": "power_outage",
+   "last_seen": "2026-12-18T16:31:05Z",
+   "peak_customers_affected": 1,
+   "peak_outages": 1,
+   "polls": 7,
+   "scope": {
+    "bbox": [
+     -97.78624200012251,
+     30.26489999921934,
+     -97.74700099962965,
+     30.314560999264415
+    ],
+    "id": "78703",
+    "type": "zip"
+   },
+   "source": "austin-energy/kubra"
+  },
+  {
+   "customers_served": 30288,
+   "duration_min": 60,
+   "ended": true,
+   "ended_at": "2026-12-18T16:46:06Z",
+   "etr_last": "2026-12-18T17:28:03Z",
+   "first_seen": "2026-12-18T15:30:40Z",
+   "id": "zip-78753-20261218T153040Z",
+   "kind": "power_outage",
+   "last_seen": "2026-12-18T16:31:05Z",
+   "peak_customers_affected": 6,
+   "peak_outages": 1,
+   "polls": 5,
+   "scope": {
+    "bbox": [
+     -97.71246600044464,
+     30.33285459976164,
+     -97.63785100035277,
+     30.42659959970959
+    ],
+    "id": "78753",
+    "type": "zip"
+   },
+   "source": "austin-energy/kubra"
+  },
+  {
+   "customers_served": 30001,
+   "duration_min": 0,
+   "ended": true,
+   "ended_at": "2026-12-18T16:46:06Z",
+   "etr_last": "2026-12-18T18:36:35Z",
+   "first_seen": "2026-12-18T16:31:05Z",
+   "id": "zip-78741-20261218T163105Z",
+   "kind": "power_outage",
+   "last_seen": "2026-12-18T16:31:05Z",
+   "peak_customers_affected": 1,
+   "peak_outages": 1,
+   "polls": 1,
+   "scope": {
+    "bbox": [
+     -97.75198400028799,
+     30.211896999053565,
+     -97.67641500000612,
+     30.250549098528012
+    ],
+    "id": "78741",
+    "type": "zip"
+   },
+   "source": "austin-energy/kubra"
   }
  ],
  "polls": [
@@ -496,6 +571,13 @@
    "customers_served": 592929,
    "outages": 7,
    "source_at": "2026-12-18T16:26:09Z"
+  },
+  {
+   "at": "2026-12-18T16:46:06Z",
+   "customers_affected": 330,
+   "customers_served": 592929,
+   "outages": 3,
+   "source_at": "2026-12-18T16:44:19Z"
   }
  ],
  "timezone": "America/Chicago"
