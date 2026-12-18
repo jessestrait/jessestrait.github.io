@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 159,
-  "dispatch_only": 135,
+  "dispatch": 161,
+  "dispatch_only": 136,
   "here": 0,
   "here_matched": 0,
-  "matched": 29,
-  "tomtom": 1248,
-  "tomtom_only": 1219
+  "matched": 30,
+  "tomtom": 1297,
+  "tomtom_only": 1267
  },
  "date": "2026-12-18",
  "dispatch_life_capped": false,
@@ -23,9 +23,9 @@
   "max": 120.0,
   "median": 115.8,
   "min": 7.9,
-  "n": 138,
-  "q1": 72.9,
-  "q3": 118.1
+  "n": 140,
+  "q1": 73.8,
+  "q3": 118.0
  },
  "here_onset_offset_min": {
   "n": 0
@@ -37,19 +37,19 @@
    "pct": 33.3
   },
   "dispatch_surface": {
-   "matched": 14,
-   "n": 129,
-   "pct": 10.9
+   "matched": 15,
+   "n": 131,
+   "pct": 11.5
   },
   "tomtom_highway": {
-   "matched": 20,
-   "n": 721,
+   "matched": 21,
+   "n": 743,
    "pct": 2.8
   },
   "tomtom_surface": {
    "matched": 9,
-   "n": 527,
-   "pct": 1.7
+   "n": 554,
+   "pct": 1.6
   }
  },
  "matcher": {
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 77.2,
-  "median": 9.7,
+  "median": 8.6,
   "min": -69.2,
-  "n": 29,
-  "q1": -16.9,
-  "q3": 39.1
+  "n": 30,
+  "q1": -18.3,
+  "q3": 36.2
  },
  "persistence_min": {
   "max": 91.3,
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 1131,
+  "hotspot_buckets": 1159,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 1186
+  "unreported_congestion": 1234
  },
  "sampling": {
   "flow_spent_this_month": 4194,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 694,
+  "incidents_spent_this_month": 695,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -113,9 +113,16 @@
   {
    "from": "Rental Car Ln",
    "hour_of_week": 119,
-   "n": 4,
+   "n": 5,
    "roadworks": false,
    "seg": "30.203,-97.669"
+  },
+  {
+   "from": "W Saint Elmo Rd (S Congress Ave)",
+   "hour_of_week": 119,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.205,-97.775"
   },
   {
    "from": "S Congress Ave (W William Cannon Dr)",
@@ -137,6 +144,20 @@
    "n": 3,
    "roadworks": false,
    "seg": "30.498,-97.613"
+  },
+  {
+   "from": "Harris Ridge Blvd (E Howard Ln)",
+   "hour_of_week": 119,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.404,-97.639"
+  },
+  {
+   "from": "Pflugerville Rd/Pecan St (Dessau Rd)",
+   "hour_of_week": 119,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.426,-97.626"
   },
   {
    "from": "S Mo Pac Expy",
@@ -193,38 +214,17 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.406,-97.722"
-  },
-  {
-   "from": "Domain Blvd",
-   "hour_of_week": 115,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.404,-97.722"
-  },
-  {
-   "from": "W Braker Ln",
-   "hour_of_week": 118,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.397,-97.726"
-  },
-  {
-   "from": "County Road 137",
-   "hour_of_week": 118,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.503,-97.563"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 84.9,
+  "dispatch": 84.5,
   "tomtom": 97.7
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 159,
-  "neither": 135,
-  "tomtom_only": 24
+  "n": 161,
+  "neither": 136,
+  "tomtom_only": 25
  }
 }
