@@ -1,0 +1,133 @@
+/* Route planner for the morning run: bakery -> stops -> AIRPORT (hard window) -> stops -> bakery.
+ * Pure functions, no DOM, so it can be tested in node (see tools/test_planner.js).
+ *
+ * Nodes: index 0 = depot, index 1 = airport, 2.. = stops.
+ * Stop fields: svc (min or null), nb (not before, min-of-day or null), na (not after),
+ *              pastry (bool), side ('auto'|'pre'|'post'), lock ('first'|'last'|null).
+ * M[i][j] = drive minutes (unpadded). cfg.pad = % padding added to every leg.
+ */
+(function (root) {
+  const svcOf = (b, nodes, cfg) => (b === 0 ? 0 : b === 1 ? cfg.airSvc : (nodes[b].svc ?? cfg.defSvc));
+
+  function sim(path, t0, nodes, M, cfg) {
+    const k = 1 + cfg.pad / 100;
+    let t = t0;
+    const arr = [t0], start = [t0], dep = [t0], wait = [0], late = [false];
+    for (let i = 1; i < path.length; i++) {
+      const a = path[i - 1], b = path[i];
+      t += M[a][b] * k;
+      arr[i] = t;
+      let lo = null, hi = null;
+      if (b === 1) { lo = cfg.aOpen; hi = cfg.aClose; }
+      else if (b > 1) { lo = nodes[b].nb; hi = nodes[b].na; }
+      let w = 0;
+      if (lo != null && t < lo) { w = lo - t; t = lo; }
+      wait[i] = w;
+      late[i] = hi != null && t > hi + 1e-9;
+      start[i] = t;
+      t += svcOf(b, nodes, cfg);
+      dep[i] = t;
+    }
+    return { arr, start, dep, wait, late, end: t };
+  }
+
+  const travel = (path, M) => { let s = 0; for (let i = 1; i < path.length; i++) s += M[path[i - 1]][path[i]]; return s; };
+  const lateCount = (r) => r.late.reduce((n, x) => n + (x ? 1 : 0), 0);
+
+  function twoOpt(seq, fixedPrefix, wrap, M, okFn, scoreFn) {
+    let best = seq.slice(), improved = true, guard = 0;
+    while (improved && guard++ < 50) {
+      improved = false;
+      for (let i = fixedPrefix; i < best.length - 1; i++) {
+        for (let j = i + 1; j < best.length; j++) {
+          const cand = best.slice(0, i).concat(best.slice(i, j + 1).reverse(), best.slice(j + 1));
+          if (okFn(cand) && scoreFn(cand) < scoreFn(best) - 1e-6) { best = cand; improved = true; }
+        }
+      }
+    }
+    return best;
+  }
+
+  /** Returns order: array of node indices, with 1 (airport) in it. */
+  function plan(M, nodes, cfg) {
+    const limit = cfg.aClose - cfg.buffer;
+    const idx = []; for (let i = 2; i < nodes.length; i++) idx.push(i);
+    const firstL = idx.filter(i => nodes[i].lock === 'first' && nodes[i].side !== 'post');
+    const lastL = idx.filter(i => nodes[i].lock === 'last');
+    const taken = new Set([...firstL, ...lastL]);
+    const cand = idx.filter(i => !taken.has(i) && nodes[i].side !== 'post' &&
+      !(nodes[i].nb != null && nodes[i].nb > cfg.aClose));
+
+    // ---- pre-airport leg: cheapest insertion, keep the airport arrival <= limit
+    const preWrap = p => [0, ...p, 1];
+    const feasPre = p => {
+      const r = sim(preWrap(p), cfg.depart, nodes, M, cfg);
+      return lateCount(r) === 0 && r.arr[r.arr.length - 1] <= limit + 1e-9;
+    };
+    let pre = firstL.slice();
+    let base = travel(preWrap(pre), M);
+    for (;;) {
+      let best = null;
+      for (const c of cand) {
+        if (pre.includes(c)) continue;
+        for (let pos = firstL.length; pos <= pre.length; pos++) {
+          const p = pre.slice(0, pos).concat(c, pre.slice(pos));
+          if (!feasPre(p)) continue;
+          const cost = travel(preWrap(p), M) - base - (nodes[c].pastry ? (cfg.pastryBonus ?? 8) : 0);
+          if (!best || cost < best.cost) best = { p, cost };
+        }
+      }
+      if (!best) break;
+      pre = best.p; base = travel(preWrap(pre), M);
+    }
+    pre = twoOpt(pre, firstL.length, preWrap, M, feasPre, p => travel(preWrap(p), M));
+
+    const rPre = sim(preWrap(pre), cfg.depart, nodes, M, cfg);
+    const airDep = rPre.dep[rPre.dep.length - 1];
+
+    // ---- post-airport leg: cheapest insertion, pastry nudged earlier
+    const postWrap = p => [1, ...p, ...lastL, 0];
+    const rem = idx.filter(i => !pre.includes(i) && !lastL.includes(i));
+    let post = [];
+    while (rem.length) {
+      let best = null;
+      const baseT = travel(postWrap(post), M);
+      for (const c of rem) {
+        for (let pos = 0; pos <= post.length; pos++) {
+          const p = post.slice(0, pos).concat(c, post.slice(pos));
+          const r = sim(postWrap(p), airDep, nodes, M, cfg);
+          let cost = travel(postWrap(p), M) - baseT + 1000 * lateCount(r);
+          if (nodes[c].pastry) cost += 0.2 * (r.arr[pos + 1] - airDep);
+          if (!best || cost < best.cost) best = { c, p, cost };
+        }
+      }
+      post = best.p; rem.splice(rem.indexOf(best.c), 1);
+    }
+    const postLate = p => lateCount(sim(postWrap(p), airDep, nodes, M, cfg));
+    const lc0 = postLate(post);
+    post = twoOpt(post, 0, postWrap, M, p => postLate(p) <= lc0, p => travel(postWrap(p), M));
+
+    return [...pre, 1, ...post, ...lastL];
+  }
+
+  /** Full-day timing for a given order (node indices incl. 1). */
+  function evaluate(order, M, nodes, cfg) {
+    const path = [0, ...order, 0];
+    const r = sim(path, cfg.depart, nodes, M, cfg);
+    const ai = path.indexOf(1);
+    return {
+      path, r,
+      airportIndex: ai,
+      airportArrive: r.arr[ai],
+      airportSlack: cfg.aClose - r.arr[ai],
+      preCount: ai - 1,
+      postCount: path.length - 2 - ai,
+      finish: r.end,
+      driveMin: travel(path, M) * (1 + cfg.pad / 100),
+      lateCount: lateCount(r),
+    };
+  }
+
+  const api = { plan, evaluate, sim, travel };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Planner = api;
+})(typeof window !== 'undefined' ? window : globalThis);

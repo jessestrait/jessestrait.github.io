@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Morning Run</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  :root{--bg:#f6f4ef;--card:#fff;--ink:#1d1b18;--mut:#6f6a60;--line:#e3ded3;--pre:#1f6feb;--post:#d9822b;--air:#111;--bad:#c0392b;--ok:#2e7d32}
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.35 -apple-system,system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:env(safe-area-inset-bottom)}
+  header{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#2b2118;color:#fff}
+  header h1{font-size:17px;margin:0}
+  header button{background:none;border:1px solid #ffffff55;color:#fff;border-radius:8px;padding:6px 10px;font-size:14px}
+  #map{height:42vh;min-height:240px;background:#ddd}
+  main{padding:10px 12px 40px;max-width:760px;margin:0 auto}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0}
+  #summary{font-size:15px}
+  #summary b{font-size:17px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .chip{font-size:13px;padding:2px 8px;border-radius:999px;background:#eee;color:#333}
+  .chip.good{background:#e3f3e4;color:var(--ok)} .chip.bad{background:#fbe4e1;color:var(--bad)}
+  .add{display:flex;gap:8px}
+  input,select,button{font:inherit}
+  input[type=text],input[type=number],input[type=time],select{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:#fff}
+  .btn{padding:9px 14px;border-radius:8px;border:1px solid var(--line);background:#fff}
+  .btn.primary{background:var(--pre);border-color:var(--pre);color:#fff}
+  .btn.small{padding:5px 9px;font-size:14px}
+  ol{list-style:none;margin:0;padding:0}
+  .row{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+  .row:first-child{border-top:0}
+  .num{flex:none;width:32px;height:32px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+  .num.pre{background:var(--pre)} .num.post{background:var(--post)} .num.air{background:var(--air)} .num.dep{background:#6d4c2f}
+  .grow{flex:1;min-width:0}
+  .name{font-weight:600}
+  .eta{color:var(--mut);font-size:14px}
+  .tag{font-size:12px;padding:1px 6px;border-radius:6px;background:#eee;margin-left:4px;vertical-align:1px}
+  .tag.bad{background:#fbe4e1;color:var(--bad)} .tag.wait{background:#fff3d6;color:#8a5a00}
+  .moves{display:flex;flex-direction:column;gap:4px}
+  .moves button{padding:2px 9px;border:1px solid var(--line);background:#fff;border-radius:6px;font-size:14px}
+  .detail{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;font-size:14px}
+  .detail label{display:block;color:var(--mut);font-size:12px;margin-bottom:2px}
+  .detail .full{grid-column:1/-1}
+  .skipped{opacity:.6}
+  .note{color:var(--mut);font-size:13px;margin:14px 2px}
+  #settings{display:none} #settings.open{display:block}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .grid2 label{font-size:12px;color:var(--mut);display:block;margin-bottom:2px}
+  .pin{width:28px;height:28px;border-radius:50%;color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 1px 4px #0006}
+  #status{font-size:13px;color:var(--mut)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Morning Run</h1>
+  <div><button id="btnSettings">Settings</button> <button id="btnNew">New day</button></div>
+</header>
+<div id="map"></div>
+<main>
+  <div class="card" id="settings">
+    <div class="grid2">
+      <div><label>Leave bakery</label><input type="time" id="sDepart"></div>
+      <div><label>Airport buffer (min)</label><input type="number" id="sBuffer" min="0" max="30"></div>
+      <div><label>Airport opens</label><input type="time" id="sOpen"></div>
+      <div><label>Airport cutoff</label><input type="time" id="sClose"></div>
+      <div><label>Default stop time (min)</label><input type="number" id="sSvc" min="1" max="60"></div>
+      <div><label>Airport drop time (min)</label><input type="number" id="sAirSvc" min="0" max="90"></div>
+      <div><label>Drive-time padding (%)</label><input type="number" id="sPad" min="0" max="100"></div>
+      <div><label>Pastry-first bonus (min)</label><input type="number" id="sBonus" min="0" max="30"></div>
+    </div>
+  </div>
+
+  <div class="card" id="summary">Add your stops below.</div>
+
+  <div class="card">
+    <div class="add">
+      <input type="text" id="pick" list="accts" placeholder="Business name…" autocomplete="off">
+      <button class="btn primary" id="btnAdd">Add</button>
+    </div>
+    <datalist id="accts"></datalist>
+    <details style="margin-top:8px"><summary style="color:var(--mut);font-size:14px">Not in the list? Add a business</summary>
+      <div class="grid2" style="margin-top:8px">
+        <div><label style="font-size:12px;color:var(--mut)">Name</label><input type="text" id="cName"></div>
+        <div><label style="font-size:12px;color:var(--mut)">Street address</label><input type="text" id="cAddr" placeholder="123 Main St, Austin, TX"></div>
+      </div>
+      <button class="btn small" id="btnCustom" style="margin-top:8px">Look up &amp; save</button> <span id="cMsg" class="eta"></span>
+    </details>
+  </div>
+
+  <div class="card"><ol id="route"></ol></div>
+  <div id="status"></div>
+  <p class="note">Everything here is stored on this device only. The only things sent out are map and drive-time lookups (coordinates) and address lookups for businesses you add. No orders, codes or customer data.</p>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="planner.js"></script>
+<script>
+const KEY = 'tfb-route-v1';
+const DEF = { depart:120, aOpen:240, aClose:255, buffer:5, defSvc:10, airSvc:20, pad:10, pastryBonus:8 };
+let ACC = null;                       // accounts.json
+let S = { cfg:{...DEF}, stops:[], custom:[], manual:null, open:null };
+try { const x = JSON.parse(localStorage.getItem(KEY)||'null'); if (x) S = { ...S, ...x, cfg:{...DEF, ...(x.cfg||{})} }; } catch(e){}
+const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = m => { if (m==null||isNaN(m)) return '–'; m=Math.round(m); const h=Math.floor(m/60)%24, mm=m%60; return ((h%12)||12)+':'+String(mm).padStart(2,'0')+(h<12?' AM':' PM'); };
+const toHHMM = m => String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const fromHHMM = v => { if(!v) return null; const [h,m]=v.split(':').map(Number); return h*60+m; };
+
+// ---------- map ----------
+const map = L.map('map', { zoomControl:true }).setView([30.2672,-97.7431], 11);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom:19, attribution:'&copy; OpenStreetMap' }).addTo(map);
+const layer = L.layerGroup().addTo(map);
+const pin = (cls, txt, ll) => L.marker(ll, { icon:L.divIcon({ className:'', html:`<div class="pin" style="background:${cls}">${txt}</div>`, iconSize:[28,28], iconAnchor:[14,14] }) });
+
+// ---------- drive times ----------
+const mcache = new Map();
+let estimated = false;
+function haversineMin(a,b){ const R=6371,d=Math.PI/180,dl=(b.lat-a.lat)*d,dn=(b.lng-a.lng)*d;
+  const x=Math.sin(dl/2)**2+Math.cos(a.lat*d)*Math.cos(b.lat*d)*Math.sin(dn/2)**2;
+  return 2*R*Math.asin(Math.sqrt(x))*1.35/45*60; }
+async function matrix(nodes){
+  const key = nodes.map(n=>n.lat.toFixed(5)+','+n.lng.toFixed(5)).join('|');
+  if (mcache.has(key)) return mcache.get(key);
+  let M;
+  try {
+    const coords = nodes.map(n=>n.lng+','+n.lat).join(';');
+    const r = await fetch('https://router.project-osrm.org/table/v1/driving/'+coords+'?annotations=duration');
+    const j = await r.json();
+    if (j.code!=='Ok') throw new Error(j.code);
+    M = j.durations.map(row=>row.map(s=>s/60)); estimated = false;
+  } catch(e){ M = nodes.map(a=>nodes.map(b=>haversineMin(a,b))); estimated = true; }
+  mcache.set(key, M); return M;
+}
+async function geometry(latlngs){
+  try {
+    const coords = latlngs.map(p=>p[1]+','+p[0]).join(';');
+    const r = await fetch('https://router.project-osrm.org/route/v1/driving/'+coords+'?overview=full&geometries=geojson');
+    const j = await r.json(); if (j.code!=='Ok') throw 0;
+    return j.routes[0].geometry.coordinates.map(c=>[c[1],c[0]]);
+  } catch(e){ return latlngs; }
+}
+
+// ---------- state helpers ----------
+const allAccounts = () => [...ACC.accounts, ...S.custom];
+const stopById = id => S.stops.find(s=>s.id===id);
+function addStop(acct){
+  if (S.stops.some(s=>s.name===acct.name)) return false;
+  S.stops.push({ id:'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,5), name:acct.name, lat:acct.lat, lng:acct.lng, address:acct.address||'',
+    svc:null, nb:null, na:null, lock:null, pastry:false, side:'auto', skip:false });
+  S.manual = null; return true;
+}
+
+// ---------- compute + render ----------
+let seq = 0;
+async function recompute(){
+  const mine = ++seq;
+  save();
+  const active = S.stops.filter(s=>!s.skip);
+  const fixed = ACC.fixed;
+  const nodes = [ {...fixed.depot}, {...fixed.airport}, ...active.map(s=>({ ...s })) ];
+  let order = null, ev = null, M = null;
+  if (active.length) {
+    $('status').textContent = 'Working out the route…';
+    M = await matrix(nodes);
+    if (mine !== seq) return;
+    const cfg = S.cfg;
+    const idOf = i => i===1 ? 'airport' : nodes[i].id;
+    if (S.manual) {
+      const ids = S.manual.filter(id => id==='airport' || active.some(s=>s.id===id));
+      active.forEach(s => { if (!ids.includes(s.id)) ids.push(s.id); });
+      if (!ids.includes('airport')) ids.push('airport');
+      order = ids.map(id => id==='airport' ? 1 : nodes.findIndex(n=>n.id===id));
+    } else {
+      order = Planner.plan(M, nodes, cfg);
+    }
+    ev = Planner.evaluate(order, M, nodes, cfg);
+    S.lastOrder = order.map(idOf);
+    $('status').textContent = estimated ? 'Drive times are estimates (road lookup unavailable).' : (S.manual ? 'Manual order. Tap Re-optimize to let the planner redo it.' : '');
+  } else { $('status').textContent=''; }
+  render(nodes, order, ev);
+}
+
+function render(nodes, order, ev){
+  const cfg = S.cfg, fixed = ACC.fixed;
+  // summary
+  const sum = $('summary');
+  if (!ev) { sum.innerHTML = 'Add your stops below. Pick a name from the list, then tap Add.'; }
+  else {
+    const slack = ev.airportSlack, early = Math.max(0, cfg.aOpen - ev.airportArrive);
+    const chips = [];
+    chips.push(`<span class="chip ${ev.airportArrive<=cfg.aClose?'good':'bad'}">Airport ${fmt(ev.airportArrive)}${ev.airportArrive<=cfg.aClose?` · ${Math.round(slack)} min before cutoff`:' · LATE'}</span>`);
+    if (early>0) chips.push(`<span class="chip">wait ${Math.round(early)} min for ${fmt(cfg.aOpen)}</span>`);
+    chips.push(`<span class="chip">${Math.round(ev.driveMin)} min driving</span>`);
+    if (ev.lateCount) chips.push(`<span class="chip bad">${ev.lateCount} stop${ev.lateCount>1?'s':''} past a time limit</span>`);
+    sum.innerHTML = `<b>${ev.preCount} stop${ev.preCount===1?'':'s'} before the airport</b>, ${ev.postCount} after · back at the bakery <b>${fmt(ev.finish)}</b><div class="chips">${chips.join('')}</div>`;
+  }
+  // list
+  const ol = $('route'); let h = '';
+  h += `<li class="row"><div class="num dep">🏠</div><div class="grow"><div class="name">${esc(fixed.depot.name)}</div><div class="eta">Leave ${fmt(cfg.depart)} · ${esc(fixed.depot.address)}</div></div></li>`;
+  const layerPts = [[fixed.depot.lat, fixed.depot.lng]];
+  layer.clearLayers();
+  layer.addLayer(pin('#6d4c2f','🏠',[fixed.depot.lat,fixed.depot.lng]));
+  if (ev) {
+    const ai = ev.airportIndex; let n = 0;
+    for (let k = 1; k < ev.path.length-1; k++) {
+      const ni = ev.path[k], node = nodes[ni], isAir = ni===1, side = k<ai?'pre':'post';
+      const id = isAir ? 'airport' : node.id;
+      const arr = ev.r.arr[k], wait = ev.r.wait[k], late = ev.r.late[k];
+      if (!isAir) n++;
+      const label = isAir ? '✈' : n;
+      const cls = isAir ? 'air' : side;
+      const col = isAir ? '#111' : (side==='pre' ? '#1f6feb' : '#d9822b');
+      layer.addLayer(pin(col, label, [node.lat,node.lng]).bindTooltip((isAir?'':n+'. ')+node.name));
+      layerPts.push([node.lat,node.lng]);
+      let tags = '';
+      if (!isAir) {
+        if (node.pastry) tags += '<span class="tag">pastry</span>';
+        if (node.lock) tags += `<span class="tag">${node.lock==='first'?'first':'last'}</span>`;
+        if (node.side==='pre') tags += '<span class="tag">before ✈</span>'; if (node.side==='post') tags += '<span class="tag">after ✈</span>';
+        if (node.nb!=null) tags += `<span class="tag">not before ${fmt(node.nb)}</span>`;
+        if (node.na!=null) tags += `<span class="tag">by ${fmt(node.na)}</span>`;
+      }
+      if (wait>1) tags += `<span class="tag wait">wait ${Math.round(wait)} min</span>`;
+      if (late) tags += `<span class="tag bad">${isAir?'after cutoff':'too late'}</span>`;
+      const sub = isAir ? `${fmt(arr)} · window ${fmt(cfg.aOpen)}–${fmt(cfg.aClose)} · ${esc(node.address||'')}` : `${fmt(arr)} · ${node.svc??cfg.defSvc} min · ${esc(node.address||'')}`;
+      const open = S.open===id && !isAir;
+      let detail = '';
+      if (open) {
+        const sv = stopById(id);
+        detail = `<div class="detail">
+          <div><label>Stop time (min)</label><input type="number" min="1" max="90" value="${sv.svc??''}" placeholder="${cfg.defSvc}" data-f="svc"></div>
+          <div><label>Which side of ✈</label><select data-f="side"><option value="auto">Planner decides</option><option value="pre"${sv.side==='pre'?' selected':''}>Before airport</option><option value="post"${sv.side==='post'?' selected':''}>After airport</option></select></div>
+          <div><label>Not before</label><input type="time" value="${sv.nb!=null?toHHMM(sv.nb):''}" data-f="nb"></div>
+          <div><label>Be there by</label><input type="time" value="${sv.na!=null?toHHMM(sv.na):''}" data-f="na"></div>
+          <div><label>Position</label><select data-f="lock"><option value="">Anywhere</option><option value="first"${sv.lock==='first'?' selected':''}>Go here first</option><option value="last"${sv.lock==='last'?' selected':''}>Go here last</option></select></div>
+          <div><label>Pastry order?</label><select data-f="pastry"><option value="0">No / bread only</option><option value="1"${sv.pastry?' selected':''}>Yes, deliver early</option></select></div>
+          <div class="full"><button class="btn small" data-act="skip">Skip today</button> <button class="btn small" data-act="remove">Remove</button></div>
+        </div>`;
+      }
+      h += `<li class="row" data-id="${id}"><div class="num ${cls}">${label}</div>
+        <div class="grow" ${isAir?'':'data-act="toggle" style="cursor:pointer"'}><div class="name">${esc(node.name)}${tags}</div><div class="eta">${sub}</div>${detail}</div>
+        <div class="moves"><button data-act="up">▲</button><button data-act="down">▼</button></div></li>`;
+    }
+    layerPts.push([fixed.depot.lat, fixed.depot.lng]);
+    h += `<li class="row"><div class="num dep">🏠</div><div class="grow"><div class="name">Back at the bakery</div><div class="eta">${fmt(ev.finish)}</div></div></li>`;
+    h += '';
+  }
+  // skipped
+  const skipped = S.stops.filter(s=>s.skip);
+  skipped.forEach(s => { h += `<li class="row skipped" data-id="${s.id}"><div class="num" style="background:#999">–</div><div class="grow"><div class="name">${esc(s.name)}</div><div class="eta">Skipped today</div></div><button class="btn small" data-act="unskip">Add back</button></li>`; });
+  if (ev) h += `<li class="row" style="border-top:0"><button class="btn small" id="btnReopt">Re-optimize</button></li>`;
+  ol.innerHTML = h;
+  const rb = $('btnReopt'); if (rb) rb.onclick = () => { S.manual = null; recompute(); };
+  // map
+  if (layerPts.length > 1) {
+    map.fitBounds(L.latLngBounds(layerPts), { padding:[30,30] });
+    geometry(layerPts).then(g => { if (seq) L.polyline(g, { color:'#1f6feb', weight:4, opacity:.7 }).addTo(layer); });
+  }
+}
+
+// ---------- events ----------
+$('route').addEventListener('click', e => {
+  const t = e.target.closest('[data-act]'); if (!t) return;
+  const li = t.closest('[data-id]'); const id = li && li.dataset.id; const act = t.dataset.act;
+  if (act==='toggle') { S.open = S.open===id ? null : id; return recompute(); }
+  if (act==='up' || act==='down') {
+    const ord = (S.manual || S.lastOrder || []).slice(); const i = ord.indexOf(id); const j = act==='up'?i-1:i+1;
+    if (i<0 || j<0 || j>=ord.length) return; [ord[i],ord[j]] = [ord[j],ord[i]]; S.manual = ord; return recompute();
+  }
+  const sv = stopById(id); if (!sv) return;
+  if (act==='skip') { sv.skip = true; S.manual = null; S.open = null; }
+  if (act==='unskip') { sv.skip = false; S.manual = null; }
+  if (act==='remove') { S.stops = S.stops.filter(s=>s.id!==id); S.manual = null; S.open = null; }
+  recompute();
+});
+$('route').addEventListener('change', e => {
+  const f = e.target.dataset.f; if (!f) return;
+  const id = e.target.closest('[data-id]').dataset.id; const sv = stopById(id); if (!sv) return;
+  const v = e.target.value;
+  if (f==='svc') sv.svc = v ? Math.max(1, +v) : null;
+  else if (f==='nb' || f==='na') sv[f] = fromHHMM(v);
+  else if (f==='lock') sv.lock = v || null;
+  else if (f==='pastry') sv.pastry = v==='1';
+  else if (f==='side') sv.side = v;
+  S.manual = null; recompute();
+});
+function doAdd(){
+  const v = $('pick').value.trim().toLowerCase(); if (!v) return;
+  const list = allAccounts();
+  let m = list.filter(a => a.name.toLowerCase()===v);
+  if (!m.length) m = list.filter(a => a.name.toLowerCase().includes(v));
+  if (!m.length) { $('status').textContent = 'No match. Use "Add a business" below to add it.'; return; }
+  if (m.length>1) { $('status').textContent = m.length+' matches: pick one from the list.'; return; }
+  addStop(m[0]); $('pick').value = ''; recompute();
+}
+$('btnAdd').onclick = doAdd;
+$('pick').addEventListener('keydown', e => { if (e.key==='Enter') doAdd(); });
+$('btnCustom').onclick = async () => {
+  const name = $('cName').value.trim(), addr = $('cAddr').value.trim();
+  if (!name || !addr) { $('cMsg').textContent = 'Need both a name and an address.'; return; }
+  $('cMsg').textContent = 'Looking up…';
+  try {
+    const r = await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent(addr));
+    const j = await r.json(); if (!j.length) throw 0;
+    S.custom.push({ name, address:addr, lat:+j[0].lat, lng:+j[0].lon, chain:'' });
+    $('cMsg').textContent = 'Saved on this device.'; $('cName').value=''; $('cAddr').value=''; fillList(); save();
+  } catch(e){ $('cMsg').textContent = 'Could not find that address.'; }
+};
+function fillList(){ $('accts').innerHTML = allAccounts().map(a=>`<option value="${esc(a.name)}">`).join(''); }
+$('btnNew').onclick = () => { if (!S.stops.length || confirm('Clear today\'s stops?')) { S.stops=[]; S.manual=null; S.open=null; recompute(); } };
+$('btnSettings').onclick = () => $('settings').classList.toggle('open');
+const SETMAP = { sDepart:['depart','t'], sOpen:['aOpen','t'], sClose:['aClose','t'], sBuffer:['buffer','n'], sSvc:['defSvc','n'], sAirSvc:['airSvc','n'], sPad:['pad','n'], sBonus:['pastryBonus','n'] };
+for (const [id,[k,ty]] of Object.entries(SETMAP)) {
+  const el = $(id); el.value = ty==='t' ? toHHMM(S.cfg[k]) : S.cfg[k];
+  el.addEventListener('change', () => { const v = ty==='t' ? fromHHMM(el.value) : +el.value; if (v!=null && !isNaN(v)) { S.cfg[k]=v; recompute(); } });
+}
+
+// ---------- boot ----------
+fetch('accounts.json').then(r=>r.json()).then(j => { ACC = j; fillList(); recompute(); })
+  .catch(() => { $('summary').textContent = 'Could not load accounts.json'; });
+</script>
+<script data-goatcounter="https://jesserstrait.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
