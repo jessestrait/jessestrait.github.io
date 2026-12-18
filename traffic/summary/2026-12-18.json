@@ -1,7 +1,7 @@
 {
  "caveats": [
   "Dispatch published_date is when APD published, not when it happened.",
-  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 114, q3 118 min over 106 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
+  "Dispatch record lifetimes look like real clearances this day, not a cap.",
   "Clearance resolution equals the poll interval; shorter incidents are invisible.",
   "Incident Details is sampled every 5 minutes during weekday rush hours and every 45 minutes otherwise, to stay inside TomTom's 2,500/month allowance. The onset figure is therefore weighted toward rush hour: it is closer to 'how long a rush-hour incident takes to become a jam' than to a figure for all hours equally. Off-peak episodes shorter than 45 minutes can be missed entirely.",
   "Statistics from matched pairs are subject to the matcher's own tolerances; the unmatched rate is reported beside them for that reason.",
@@ -9,47 +9,47 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 129,
-  "dispatch_only": 116,
+  "dispatch": 151,
+  "dispatch_only": 135,
   "here": 0,
   "here_matched": 0,
-  "matched": 15,
-  "tomtom": 755,
-  "tomtom_only": 741
+  "matched": 19,
+  "tomtom": 923,
+  "tomtom_only": 905
  },
  "date": "2026-12-18",
- "dispatch_life_capped": true,
+ "dispatch_life_capped": false,
  "dispatch_record_life_min": {
   "max": 120.0,
-  "median": 116.6,
+  "median": 115.6,
   "min": 7.9,
-  "n": 106,
-  "q1": 114.1,
-  "q3": 118.4
+  "n": 129,
+  "q1": 66.8,
+  "q3": 117.9
  },
  "here_onset_offset_min": {
   "n": 0
  },
  "match_rate": {
   "dispatch_highway": {
-   "matched": 5,
-   "n": 24,
-   "pct": 20.8
+   "matched": 6,
+   "n": 29,
+   "pct": 20.7
   },
   "dispatch_surface": {
-   "matched": 8,
-   "n": 105,
-   "pct": 7.6
+   "matched": 10,
+   "n": 122,
+   "pct": 8.2
   },
   "tomtom_highway": {
-   "matched": 10,
-   "n": 424,
-   "pct": 2.4
+   "matched": 12,
+   "n": 525,
+   "pct": 2.3
   },
   "tomtom_surface": {
-   "matched": 4,
-   "n": 331,
-   "pct": 1.2
+   "matched": 6,
+   "n": 398,
+   "pct": 1.5
   }
  },
  "matcher": {
@@ -61,8 +61,8 @@
  "onset_offset_min": {
   "max": 76.1,
   "median": 9.7,
-  "min": -31.2,
-  "n": 15,
+  "min": -69.2,
+  "n": 19,
   "q1": -15.6,
   "q3": 33.4
  },
@@ -70,10 +70,9 @@
   "max": 91.3,
   "median": 0.0,
   "min": -112.3,
-  "n": 11,
+  "n": 15,
   "q1": -45.6,
-  "q3": 0.0,
-  "unreliable": "dispatch records are capped, so their end is administrative rather than a clearance"
+  "q3": 0.0
  },
  "poll_interval_min": 5.0,
  "probe_agreement": {
@@ -90,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 699,
+  "hotspot_buckets": 857,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 711
+  "unreported_congestion": 873
  },
  "sampling": {
-  "flow_spent_this_month": 4167,
+  "flow_spent_this_month": 4176,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 685,
+  "incidents_spent_this_month": 686,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -108,7 +107,7 @@
    18
   ],
   "rush_min": 5,
-  "this_poll": "off-peak"
+  "this_poll": "rush"
  },
  "structural_hotspots": [
   {
@@ -124,6 +123,13 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.464,-97.598"
+  },
+  {
+   "from": "Shady Ln",
+   "hour_of_week": 112,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.252,-97.698"
   },
   {
    "from": "Nature Center Dr",
@@ -154,6 +160,34 @@
    "seg": "30.186,-97.773"
   },
   {
+   "from": "N Mo Pac Expy",
+   "hour_of_week": 115,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.406,-97.722"
+  },
+  {
+   "from": "Domain Blvd",
+   "hour_of_week": 115,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.404,-97.722"
+  },
+  {
+   "from": "Wells Branch Pkwy (I-35)",
+   "hour_of_week": 114,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.427,-97.671"
+  },
+  {
+   "from": "TX-45 Toll/TX-130 Toll (FM-685)",
+   "hour_of_week": 118,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.456,-97.602"
+  },
+  {
    "from": "Adage Dr / Epiphany Ln",
    "hour_of_week": 60,
    "n": 2,
@@ -180,52 +214,17 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.148,-97.704"
-  },
-  {
-   "from": "Domain Dr",
-   "hour_of_week": 115,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.406,-97.722"
-  },
-  {
-   "from": "Domain Blvd",
-   "hour_of_week": 115,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.404,-97.722"
-  },
-  {
-   "from": "New Hope Dr (Whitestone Blvd)",
-   "hour_of_week": 94,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.514,-97.852"
-  },
-  {
-   "from": "US-183/N Bell Blvd (Whitestone Blvd)",
-   "hour_of_week": 94,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.515,-97.849"
-  },
-  {
-   "from": "Cedar Park-Liberty Hill",
-   "hour_of_week": 94,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.518,-97.838"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 89.9,
-  "tomtom": 98.1
+  "dispatch": 89.4,
+  "tomtom": 98.0
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 129,
-  "neither": 116,
-  "tomtom_only": 13
+  "n": 151,
+  "neither": 135,
+  "tomtom_only": 16
  }
 }
