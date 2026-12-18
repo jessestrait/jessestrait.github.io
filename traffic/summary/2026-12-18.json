@@ -13,19 +13,19 @@
   "dispatch_only": 45,
   "here": 0,
   "here_matched": 0,
-  "matched": 7,
-  "tomtom": 397,
-  "tomtom_only": 391
+  "matched": 8,
+  "tomtom": 410,
+  "tomtom_only": 403
  },
  "date": "2026-12-18",
  "dispatch_life_capped": false,
  "dispatch_record_life_min": {
-  "max": 119.2,
-  "median": 85.2,
+  "max": 120.0,
+  "median": 90.3,
   "min": 7.9,
-  "n": 35,
-  "q1": 38.7,
-  "q3": 117.0
+  "n": 36,
+  "q1": 40.5,
+  "q3": 117.1
  },
  "here_onset_offset_min": {
   "n": 0
@@ -42,13 +42,13 @@
    "pct": 11.4
   },
   "tomtom_highway": {
-   "matched": 4,
-   "n": 222,
-   "pct": 1.8
+   "matched": 5,
+   "n": 227,
+   "pct": 2.2
   },
   "tomtom_surface": {
    "matched": 2,
-   "n": 175,
+   "n": 183,
    "pct": 1.1
   }
  },
@@ -60,18 +60,18 @@
  },
  "onset_offset_min": {
   "max": 76.1,
-  "median": 30.5,
+  "median": 31.9,
   "min": -24.4,
-  "n": 7,
-  "q1": -18.1,
-  "q3": 63.8
+  "n": 8,
+  "q1": -16.4,
+  "q3": 59.5
  },
  "persistence_min": {
   "max": 0.0,
   "median": 0.0,
-  "min": 0.0,
-  "n": 5,
-  "q1": 0.0,
+  "min": -25.2,
+  "n": 6,
+  "q1": -6.3,
   "q3": 0.0
  },
  "poll_interval_min": 5.0,
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 363,
+  "hotspot_buckets": 371,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 370
+  "unreported_congestion": 381
  },
  "sampling": {
   "flow_spent_this_month": 3978,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 670,
+  "incidents_spent_this_month": 671,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -125,6 +125,20 @@
    "seg": "30.464,-97.598"
   },
   {
+   "from": "TX-1 Loop/Mopac Expy (Barton Springs Rd)",
+   "hour_of_week": 97,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.262,-97.761"
+  },
+  {
+   "from": "Nature Center Dr",
+   "hour_of_week": 95,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.269,-97.770"
+  },
+  {
    "from": "Adage Dr / Epiphany Ln",
    "hour_of_week": 60,
    "n": 2,
@@ -137,6 +151,13 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.261,-97.769"
+  },
+  {
+   "from": "TX-1 Loop/Mopac Expy (Barton Springs Rd)",
+   "hour_of_week": 95,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.266,-97.769"
   },
   {
    "from": "N Interstate 35",
@@ -193,32 +214,11 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.477,-97.836"
-  },
-  {
-   "from": "Murfin Rd (FM-620)",
-   "hour_of_week": 92,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.398,-97.929"
-  },
-  {
-   "from": "Oasis Bluff Dr",
-   "hour_of_week": 94,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.438,-97.873"
-  },
-  {
-   "from": "Berardi Pl",
-   "hour_of_week": 94,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.466,-97.845"
   }
  ],
  "unmatched_pct": {
   "dispatch": 86.5,
-  "tomtom": 98.5
+  "tomtom": 98.3
  },
  "witnesses": {
   "both": 0,
