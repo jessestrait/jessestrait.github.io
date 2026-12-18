@@ -96,7 +96,7 @@
 <main id="panel">
   <div id="grab"><span class="sheetspacer" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span><button class="sheetclose" id="sheetclose" aria-label="Lower the panel">Map</button></div>
   <div class="card" id="settings">
-    <div class="eta" style="margin-bottom:8px">App version v3</div>
+    <div class="eta" style="margin-bottom:8px">App version v4</div>
     <div class="grid2">
       <div><label>Leave bakery</label><input type="time" id="sDepart"></div>
       <div><label>Airport buffer (min)</label><input type="number" id="sBuffer" min="0" max="30"></div>
@@ -112,6 +112,12 @@
   </div>
 
   <div class="card" id="upl">
+    <div id="setup" style="display:none;margin-bottom:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fffaf0">
+      <div style="font-weight:700;margin-bottom:4px">One-time setup for photo reading</div>
+      <div class="eta" style="margin-bottom:8px">Type the passphrase you chose for the reader, then tap Save. It stays on this phone only.</div>
+      <input type="password" id="setupKey" placeholder="Reader passphrase" autocomplete="off" autocapitalize="none" autocorrect="off">
+      <div style="margin-top:8px"><button class="btn primary" id="setupSave">Save &amp; check</button> <span id="setupMsg" class="eta"></span></div>
+    </div>
     <label class="big" for="files">📷 Add photos of today's orders</label>
     <input type="file" id="files" class="vh" accept="image/*" multiple>
     <div id="uplMsg" class="eta" style="margin-top:8px"></div>
@@ -498,6 +504,23 @@ async function shrink(file){
   return { media_type:'image/jpeg', data };
 }
 let READ = null;
+const DEFAULT_READER = 'https://tfb-order-reader.jessestrait.workers.dev';
+const readerUrl = () => S.reader.url || DEFAULT_READER;
+function showSetup(){ const need = !S.reader.key; $('setup').style.display = need ? 'block' : 'none'; return need; }
+$('setupSave').onclick = async () => {
+  const key = $('setupKey').value.trim(), msg = $('setupMsg');
+  if (!key) { msg.textContent = 'Type the passphrase first.'; return; }
+  msg.textContent = 'Checking…';
+  try {
+    // An empty request: a right passphrase gets "send 1 to 8 photos" (400), a wrong one gets 401.
+    const r = await fetch(readerUrl(), { method:'POST', headers:{ 'content-type':'application/json', 'x-tfb-key':key }, body:JSON.stringify({ images:[] }) });
+    if (r.status === 401) { msg.textContent = 'That passphrase was not accepted. Check it and try again.'; return; }
+    if (r.status !== 400) { msg.textContent = 'Unexpected answer from the reader ('+r.status+').'; return; }
+    S.reader.key = key; S.reader.url = readerUrl(); save();
+    $('sKey').value = key; $('sReader').value = S.reader.url;
+    $('setupKey').value = ''; showSetup(); say('Photo reader is ready ✓. Tap the big camera button to add photos.');
+  } catch (e) { msg.textContent = 'Could not reach the reader. Check your signal and try again.'; }
+};
 let toastT = null;
 function say(text, err){
   const t = $('toast'); t.textContent = text; t.className = err ? 'err' : ''; t.style.display = 'block';
@@ -516,13 +539,14 @@ $('files').addEventListener('change', async e => {
     const files = [...e.target.files]; e.target.value = '';
     if (!files.length) { say('No photo was selected.', true); return; }
     say('Got '+files.length+' photo'+(files.length>1?'s':'')+'…');
-    if (!S.reader.url || !S.reader.key) { say('The photo reader is not set up yet. Open Settings and enter the Reader URL and passphrase.', true); return; }
+    if (!S.reader.key) { showSetup(); say('Enter the reader passphrase in the setup box above, then add your photos again.', true); return; }
     if (files.length > 8) { say('Pick 8 photos or fewer at a time.', true); return; }
     say('Preparing '+files.length+' photo'+(files.length>1?'s':'')+'…');
     const images = await Promise.all(files.map(shrink));
     say('Reading the orders… this takes about 20–60 seconds.');
-    const r = await fetch(S.reader.url, { method:'POST', headers:{ 'content-type':'application/json', 'x-tfb-key':S.reader.key }, body:JSON.stringify({ images }) });
+    const r = await fetch(readerUrl(), { method:'POST', headers:{ 'content-type':'application/json', 'x-tfb-key':S.reader.key }, body:JSON.stringify({ images }) });
     let j = null; try { j = await r.json(); } catch(_) {}
+    if (r.status === 401) { S.reader.key = ''; save(); showSetup(); throw new Error('The passphrase was not accepted. Enter it again in the setup box above.'); }
     if (!r.ok) throw new Error((j && j.error) || ('Error '+r.status));
     READ = j; say('Read '+j.stops.length+' stop'+(j.stops.length===1?'':'s')+'. Check the matches in the list, then add them.');
     setPanel(true); renderReview(); $('upl').scrollIntoView({ block:'start' });
@@ -599,7 +623,7 @@ $('review').addEventListener('click', e => {
   S.manual = null; recompute(); if ($('dir').style.display!=='none') renderDir();
   $('uplMsg').textContent = 'Added '+added+' stop'+(added===1?'':'s')+'. Anything you skipped is still listed above.';
 });
-$('sReader').value = S.reader.url||''; $('sKey').value = S.reader.key||'';
+$('sReader').value = S.reader.url||''; $('sKey').value = S.reader.key||''; showSetup();
 $('sReader').addEventListener('change', () => { S.reader.url = $('sReader').value.trim(); save(); });
 $('sKey').addEventListener('change', () => { S.reader.key = $('sKey').value; save(); });
 
