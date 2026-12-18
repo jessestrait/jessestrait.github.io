@@ -5,17 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>Morning Run</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2b2118">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Morning Run">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
   :root{--bg:#f6f4ef;--card:#fff;--ink:#1d1b18;--mut:#6f6a60;--line:#e3ded3;--pre:#1f6feb;--post:#d9822b;--air:#111;--bad:#c0392b;--ok:#2e7d32}
   *{box-sizing:border-box}
+  html,body{height:100%;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
   body{margin:0;font:16px/1.35 -apple-system,system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:env(safe-area-inset-bottom)}
-  header{display:flex;align-items:center;justify-content:space-between;padding:0 14px;height:48px;background:#2b2118;color:#fff;position:fixed;top:0;left:0;right:0;z-index:1200}
+  header{display:flex;align-items:center;justify-content:space-between;padding:env(safe-area-inset-top) 14px 0;height:calc(48px + env(safe-area-inset-top));background:#2b2118;color:#fff;position:fixed;top:0;left:0;right:0;z-index:1200}
   header h1{font-size:17px;margin:0}
   header button{background:none;border:1px solid #ffffff55;color:#fff;border-radius:8px;padding:6px 10px;font-size:14px}
-  #shell{position:fixed;top:48px;left:0;right:0;bottom:0}
+  #shell{position:fixed;top:calc(48px + env(safe-area-inset-top));left:0;right:0;bottom:0}
   #map{position:absolute;inset:0;background:#ddd}
-  #panel{position:absolute;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);padding:0 12px 40px;z-index:1000}
+  #panel{position:absolute;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);padding:0 12px calc(40px + env(safe-area-inset-bottom));z-index:1000}
   #grab,#sheetbtn{display:none}
   #panel.dragging{transition:none}
   @media (min-width:821px){
@@ -30,7 +39,7 @@
     #grab .bar{flex:1 1 auto;height:4px;max-width:40px;margin:0 auto;border-radius:2px;background:#c9c3b6}
     #grab .sheetclose{flex:0 0 auto;background:none;border:0;color:var(--mut);font-weight:600;font-size:13px;padding:4px 6px;min-width:52px;text-align:right}
     #grab .sheetspacer{flex:0 0 auto;min-width:52px}
-    #sheetbtn{display:block;position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:1150;background:var(--pre);color:#fff;border:0;border-radius:24px;padding:14px 22px;font-weight:700;font-size:15px;box-shadow:0 6px 22px rgba(0,0,0,.4)}
+    #sheetbtn{display:block;position:absolute;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:1150;background:var(--pre);color:#fff;border:0;border-radius:24px;padding:14px 22px;font-weight:700;font-size:15px;box-shadow:0 6px 22px rgba(0,0,0,.4)}
     #panel.open ~ #sheetbtn{display:none}
   }
   .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0}
@@ -577,6 +586,7 @@ $('sReader').addEventListener('change', () => { S.reader.url = $('sReader').valu
 $('sKey').addEventListener('change', () => { S.reader.key = $('sKey').value; save(); });
 
 // ---------- boot ----------
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 applySheet();
 fetch('accounts.json').then(r=>r.json()).then(j => { ACC = j; fillList(); recompute(); })
   .catch(() => { $('summary').textContent = 'Could not load accounts.json'; });
