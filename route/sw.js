@@ -5,8 +5,8 @@
  * - Leaflet from unpkg: cache first (versioned URLs never change).
  * - Everything else (tiles, OSRM, Nominatim, the reader Worker): untouched, straight to network.
  * Bump VERSION to drop old caches. */
-const VERSION = 'route-v5';
-const OWN = ['./', 'index.html', 'planner.js', 'accounts.json', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
+const VERSION = 'route-v7';
+const OWN = ['./', 'index.html', 'planner.js', 'accounts.json', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/logo-header.png'];
 const LEAFLET = ['https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'];
 
 self.addEventListener('install', e => {

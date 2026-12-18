@@ -20,7 +20,8 @@
   html,body{height:100%;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
   body{margin:0;font:16px/1.35 -apple-system,system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:env(safe-area-inset-bottom)}
   header{display:flex;align-items:center;justify-content:space-between;padding:env(safe-area-inset-top) 14px 0;height:calc(48px + env(safe-area-inset-top));background:#2b2118;color:#fff;position:fixed;top:0;left:0;right:0;z-index:1200}
-  header h1{font-size:17px;margin:0}
+  header h1{font-size:17px;margin:0;display:flex;align-items:center;gap:9px}
+  header h1 img{height:30px;width:auto;display:block;border-radius:3px}
   header button{background:none;border:1px solid #ffffff55;color:#fff;border-radius:8px;padding:6px 10px;font-size:14px}
   #shell{position:fixed;top:calc(48px + env(safe-area-inset-top));left:0;right:0;bottom:0}
   #map{position:absolute;inset:0;background:#ddd}
@@ -87,7 +88,7 @@
 </head>
 <body>
 <header>
-  <h1>Morning Run</h1>
+  <h1><img src="icons/logo-header.png" alt="Texas French Bread" width="57" height="30"> <span>Morning Run</span></h1>
   <div><button id="btnSettings">Settings</button> <button id="btnNew">New day</button></div>
 </header>
 <div id="toast" role="status"></div>
@@ -96,7 +97,8 @@
 <main id="panel">
   <div id="grab"><span class="sheetspacer" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span><button class="sheetclose" id="sheetclose" aria-label="Lower the panel">Map</button></div>
   <div class="card" id="settings">
-    <div class="eta" style="margin-bottom:8px">App version v5</div>
+    <div class="eta" style="margin-bottom:8px">App version v7</div>
+    <div style="margin-bottom:8px"><button class="btn small" id="btnCopyLog">Copy debug log</button> <span class="eta" id="logMsg"></span></div>
     <div class="grid2">
       <div><label>Leave bakery</label><input type="time" id="sDepart"></div>
       <div><label>Airport buffer (min)</label><input type="number" id="sBuffer" min="0" max="30"></div>
@@ -371,6 +373,7 @@ $('route').addEventListener('click', e => {
     if (i<0 || j<0 || j>=ord.length) return; [ord[i],ord[j]] = [ord[j],ord[i]]; S.manual = ord; return recompute();
   }
   const sv = stopById(id); if (!sv) return;
+  if (act==='skip' || act==='remove') tlog('edit-'+act, { name:sv && sv.name });
   if (act==='skip') { sv.skip = true; S.manual = null; S.open = null; }
   if (act==='unskip') { sv.skip = false; S.manual = null; }
   if (act==='remove') { S.stops = S.stops.filter(s=>s.id!==id); S.manual = null; S.open = null; }
@@ -496,9 +499,19 @@ async function shrink(file){
   const data = await new Promise(r=>{ const fr=new FileReader(); fr.onload=()=>r(fr.result.split(',')[1]); fr.readAsDataURL(blob); });
   return { media_type:'image/jpeg', data };
 }
-let READ = null;
+let READ = null, READ_ID = '', READ_T0 = 0;
 const DEFAULT_READER = 'https://tfb-order-reader.jessestrait.workers.dev';
 const readerUrl = () => S.reader.url || DEFAULT_READER;
+// ---- debug log: kept on this phone (last 80 entries) and sent to the reader's log so problems can be diagnosed later. Never includes photos.
+const SESSION = Math.random().toString(36).slice(2,8);
+function tlog(kind, data, id){
+  const e = { t:new Date().toISOString(), kind, session:SESSION, id:id||'', data:data||{} };
+  try { const a = JSON.parse(localStorage.getItem('tfb-log-v1')||'[]'); a.push(e); localStorage.setItem('tfb-log-v1', JSON.stringify(a.slice(-80))); } catch(_){}
+  try { fetch(readerUrl().replace(/\/$/,'')+'/log', { method:'POST', keepalive:true, headers:{'content-type':'application/json'}, body:JSON.stringify({ kind, id:id||'', session:SESSION, data }) }).catch(()=>{}); } catch(_){}
+}
+addEventListener('error', ev => tlog('js-error', { msg:String(ev.message||'').slice(0,200), at:(ev.filename||'').split('/').pop()+':'+ev.lineno }));
+addEventListener('unhandledrejection', ev => tlog('js-rejection', { msg:String(ev.reason && ev.reason.message || ev.reason).slice(0,200) }));
+$('btnCopyLog').onclick = async () => { const t = localStorage.getItem('tfb-log-v1')||'[]'; try { await navigator.clipboard.writeText(t); $('logMsg').textContent = 'Copied ('+JSON.parse(t).length+' entries)'; } catch(e){ $('logMsg').textContent = 'Could not copy'; } };
 let toastT = null;
 function say(text, err){
   const t = $('toast'); t.textContent = text; t.className = err ? 'err' : ''; t.style.display = 'block';
@@ -510,23 +523,27 @@ $('upl').querySelector('label').addEventListener('click', () => { try { localSto
 $('files').addEventListener('change', () => { try { localStorage.removeItem('tfb-pick'); } catch(e){} });
 try {
   const t0 = +localStorage.getItem('tfb-pick'); localStorage.removeItem('tfb-pick');
-  if (t0 && Date.now() - t0 < 5*60*1000) setTimeout(() => say('The app restarted while you were picking the photo (iPhone does this sometimes), so the photo was lost. Try again, or take the photo with the camera.', true), 600);
+  if (t0 && Date.now() - t0 < 5*60*1000) setTimeout(() => { tlog('app-restarted-during-pick', { ms:Date.now()-t0 }); say('The app restarted while you were picking the photo (iPhone does this sometimes), so the photo was lost. Try again, or take the photo with the camera.', true); }, 600);
 } catch(e){}
 $('files').addEventListener('change', async e => {
   try {
     const files = [...e.target.files]; e.target.value = '';
     if (!files.length) { say('No photo was selected.', true); return; }
+    const T0 = Date.now();
+    tlog('pick', { files: files.map(f=>({ name:f.name, kb:Math.round(f.size/1024), type:f.type, modified:f.lastModified?new Date(f.lastModified).toISOString():null })) });
     say('Got '+files.length+' photo'+(files.length>1?'s':'')+'…');
     if (files.length > 8) { say('Pick 8 photos or fewer at a time.', true); return; }
     say('Preparing '+files.length+' photo'+(files.length>1?'s':'')+'…');
     const images = await Promise.all(files.map(shrink));
+    tlog('prepared', { ms:Date.now()-T0, kb:images.map(im=>Math.round(im.data.length*0.75/1024)) });
     say('Reading the orders… this takes about 20–60 seconds.');
     const r = await fetch(readerUrl(), { method:'POST', headers:{ 'content-type':'application/json' }, body:JSON.stringify({ images }) });
     let j = null; try { j = await r.json(); } catch(_) {}
-    if (!r.ok) throw new Error((j && j.error) || ('Error '+r.status));
-    READ = j; say('Read '+j.stops.length+' stop'+(j.stops.length===1?'':'s')+'. Check the matches in the list, then add them.');
+    if (!r.ok) { const er = new Error((j && j.error) || ('Error '+r.status)); er.rid = j && j.id; er.status = r.status; throw er; }
+    READ = j; READ_ID = j.meta && j.meta.id; tlog('read-received', { ms:Date.now()-T0, stops:j.stops.length, notes:j.notes||null }, READ_ID);
+    READ_T0 = Date.now();  say('Read '+j.stops.length+' stop'+(j.stops.length===1?'':'s')+'. Check the matches in the list, then add them.');
     setPanel(true); renderReview(); $('upl').scrollIntoView({ block:'start' });
-  } catch (err) { say('Could not read the photos: '+(err && err.message ? err.message : err), true); }
+  } catch (err) { tlog('read-failed', { message:String(err && err.message || err).slice(0,200), status:err && err.status || null }, err && err.rid); say('Could not read the photos: '+(err && err.message ? err.message : err), true); }
 });
 function renderReview(){
   const box = $('review'); if (!READ) { box.style.display='none'; return; }
@@ -548,6 +565,9 @@ function renderReview(){
   if (READ.notes) h += `<div class="src" style="margin-top:6px">Notes from the page: ${esc(READ.notes)}</div>`;
   box.innerHTML = h; box.style.display = 'block';
   box._rest = rest;
+  box._auto = rest.map(it => { const c = candidates(it); const top = c[0], tie = c[1] && Math.abs(c[1].score-top.score) < 0.01; return top && top.score>=0.8 && !tie ? top.a.name : ''; });
+  if (rest._logged !== READ) { rest._logged = READ;
+    tlog('review-shown', { stops: rest.map((it,i) => ({ read:it.name, hint:it.location_hint||null, addr:it.address||null, low:it.confidence==='low', auto:box._auto[i]||null, top3:candidates(it).slice(0,3).map(x=>[x.a.name, +x.score.toFixed(2)]) })), airport:air.length }, READ_ID); }
   rest.forEach((it,i) => { if (!candidates(it).length) lookupQueue(it, i); });
 }
 let lkChain = Promise.resolve();
@@ -565,19 +585,23 @@ async function lookupNew(it, i){
     it._found = { name: it.name + (it.location_hint?' – '+it.location_hint:''), address: addr, lat:+j[0].lat, lng:+j[0].lon, chain:'', source:'photo lookup' };
     const sel = document.querySelector('#review select[data-i="'+i+'"]');
     const opt = document.createElement('option'); opt.value = 'new:'+i; opt.textContent = '📍 New: '+it.name+' – '+addr; sel.appendChild(opt); sel.value = opt.value;
+    tlog('lookup-found', { read:it.name, query:q, found:addr, osm:j[0].display_name && j[0].display_name.slice(0,120) }, READ_ID);
     note.textContent = 'Not in the directory. Found: '+addr+' (will be saved to the list). Check it looks right.';
   } catch(e){
+    tlog('lookup-failed', { read:it.name, query:q }, READ_ID);
     note.innerHTML = 'Not in the directory and no address found. <a href="#" data-new="'+i+'">Add it by hand</a>';
   }
 }
 $('review').addEventListener('click', e => {
   const n = e.target.closest('[data-new]');
   if (n) { e.preventDefault(); const it = $('review')._rest[+n.dataset.new]; $('cName').value = it.name; $('cAddr').value = (it.location_hint||'')+(it.location_hint?', ':'')+'Austin, TX'; $('cName').closest('details').open = true; $('cName').scrollIntoView({behavior:'smooth',block:'center'}); return; }
-  if (e.target.id==='btnClearRead') { READ=null; $('uplMsg').textContent=''; return renderReview(); }
+  if (e.target.id==='btnClearRead') { tlog('review-dismissed', {}, READ_ID); READ=null; $('uplMsg').textContent=''; return renderReview(); }
   if (e.target.id!=='btnAddRead') return;
   const rest = $('review')._rest, sels = [...$('review').querySelectorAll('select')];
-  let added = 0;
+  let added = 0; const decisions = [];
   sels.forEach(sel => {
+    const di = rest[+sel.dataset.i];
+    decisions.push({ read:di.name, chose:sel.value||'(skipped)', auto:$('review')._auto[+sel.dataset.i]||null, changed:(sel.value||'')!==($('review')._auto[+sel.dataset.i]||'') });
     if (!sel.value) return;
     const it = rest[+sel.dataset.i];
     let a;
@@ -596,7 +620,7 @@ $('review').addEventListener('click', e => {
     if (note && !st.note.includes(note)) st.note = st.note ? st.note+' | '+note : note;
     added++;
   });
-  S.manual = null; recompute(); if ($('dir').style.display!=='none') renderDir();
+  S.manual = null; tlog('review-added', { added, seconds:Math.round((Date.now()-READ_T0)/1000), decisions }, READ_ID); recompute().then(()=>tlog('route-built', { summary:$('summary').innerText.replace(/\n/g,' | ') }, READ_ID)); if ($('dir').style.display!=='none') renderDir();
   $('uplMsg').textContent = 'Added '+added+' stop'+(added===1?'':'s')+'. Anything you skipped is still listed above.';
 });
 $('sReader').value = S.reader.url||'';
