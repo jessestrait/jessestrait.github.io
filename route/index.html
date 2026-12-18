@@ -78,6 +78,7 @@
       <input type="text" id="pick" list="accts" placeholder="Business name…" autocomplete="off">
       <button class="btn primary" id="btnAdd">Add</button>
     </div>
+    <button class="btn small" id="btnBrowse" style="margin-top:8px">Browse all places</button>
     <datalist id="accts"></datalist>
     <details style="margin-top:8px"><summary style="color:var(--mut);font-size:14px">Not in the list? Add a business</summary>
       <div class="grid2" style="margin-top:8px">
@@ -86,6 +87,15 @@
       </div>
       <button class="btn small" id="btnCustom" style="margin-top:8px">Look up &amp; save</button> <span id="cMsg" class="eta"></span>
     </details>
+  </div>
+
+  <div class="card" id="dir" style="display:none">
+    <div class="grid2" style="margin-bottom:8px">
+      <input type="text" id="dq" placeholder="Search name or street…">
+      <select id="dk"><option value="all">All places</option><option value="coffee">Coffee shops</option><option value="pubs">Pubs, bars &amp; breweries</option></select>
+    </div>
+    <div id="dcount" class="eta" style="margin-bottom:6px"></div>
+    <div id="dlist" style="max-height:60vh;overflow:auto"></div>
   </div>
 
   <div class="card"><ol id="route"></ol></div>
@@ -293,7 +303,7 @@ function doAdd(){
   if (!m.length) m = list.filter(a => a.name.toLowerCase().includes(v));
   if (!m.length) { $('status').textContent = 'No match. Use "Add a business" below to add it.'; return; }
   if (m.length>1) { $('status').textContent = m.length+' matches: pick one from the list.'; return; }
-  addStop(m[0]); $('pick').value = ''; recompute();
+  addStop(m[0]); $('pick').value = ''; recompute(); if ($('dir').style.display!=='none') renderDir();
 }
 $('btnAdd').onclick = doAdd;
 $('pick').addEventListener('keydown', e => { if (e.key==='Enter') doAdd(); });
@@ -308,6 +318,55 @@ $('btnCustom').onclick = async () => {
     $('cMsg').textContent = 'Saved on this device.'; $('cName').value=''; $('cAddr').value=''; fillList(); save();
   } catch(e){ $('cMsg').textContent = 'Could not find that address.'; }
 };
+// ---------- directory browser ----------
+function renderDir(){
+  const q = $('dq').value.trim().toLowerCase(), k = $('dk').value;
+  const all = allAccounts();
+  const list = all.filter(a => {
+    const kind = a.kind || 'cafe';
+    if (k==='coffee' && kind!=='cafe') return false;
+    if (k==='pubs' && kind==='cafe') return false;
+    return !q || (a.name+' '+(a.address||'')+' '+(a.chain||'')).toLowerCase().includes(q);
+  });
+  const groups = new Map();
+  list.forEach(a => { const g = a.chain || a.name; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(a); });
+  const keys = [...groups.keys()].sort((a,b)=>a.localeCompare(b));
+  const added = new Set(S.stops.map(s=>s.name));
+  let h = '';
+  for (const g of keys) {
+    const items = groups.get(g).sort((a,b)=>a.name.localeCompare(b.name));
+    if (items.length > 1) {
+      const n = items.filter(a=>added.has(a.name)).length;
+      h += `<div class="row" style="background:#faf8f3;padding:8px 6px"><div class="grow"><b>${esc(g)}</b> <span class="eta">${items.length} locations${n?` · ${n} added`:''}</span></div><button class="btn small" data-act="dchain" data-chain="${esc(g)}">${n===items.length?'Remove all':'Add all'}</button></div>`;
+    }
+    for (const a of items) {
+      const on = added.has(a.name);
+      h += `<div class="row" style="padding:7px 6px 7px ${items.length>1?'18px':'6px'}"><div class="grow"><div class="name" style="font-size:15px">${esc(a.name)}</div><div class="eta">${esc(a.address||'')}</div></div><button class="btn small" data-act="dtoggle" data-name="${esc(a.name)}" style="${on?'background:#e3f3e4;border-color:#2e7d32;color:#2e7d32':''}">${on?'Added ✓':'Add'}</button></div>`;
+    }
+  }
+  const keep = $('dlist').scrollTop;
+  $('dlist').innerHTML = h || '<div class="eta">Nothing matches.</div>';
+  $('dlist').scrollTop = keep;
+  $('dcount').textContent = `${list.length} of ${all.length} places · ${S.stops.length} on today's list`;
+}
+$('btnBrowse').onclick = () => { const d = $('dir'); const open = d.style.display==='none'; d.style.display = open?'block':'none'; $('btnBrowse').textContent = open?'Hide places':'Browse all places'; if (open) renderDir(); };
+$('dq').addEventListener('input', renderDir);
+$('dk').addEventListener('change', renderDir);
+$('dlist').addEventListener('click', e => {
+  const t = e.target.closest('[data-act]'); if (!t) return;
+  const all = allAccounts();
+  if (t.dataset.act==='dtoggle') {
+    const a = all.find(x=>x.name===t.dataset.name); if (!a) return;
+    const ex = S.stops.find(s=>s.name===a.name);
+    if (ex) S.stops = S.stops.filter(s=>s!==ex); else addStop(a);
+  } else if (t.dataset.act==='dchain') {
+    const members = all.filter(a => (a.chain||a.name)===t.dataset.chain);
+    const everyOn = members.every(a=>S.stops.some(s=>s.name===a.name));
+    if (everyOn) S.stops = S.stops.filter(s=>!members.some(a=>a.name===s.name)); else members.forEach(addStop);
+  }
+  S.manual = null; recompute(); renderDir();
+});
+
 function fillList(){ $('accts').innerHTML = allAccounts().map(a=>`<option value="${esc(a.name)}">`).join(''); }
 $('btnNew').onclick = () => { if (!S.stops.length || confirm('Clear today\'s stops?')) { S.stops=[]; S.manual=null; S.open=null; recompute(); } };
 $('btnSettings').onclick = () => $('settings').classList.toggle('open');
