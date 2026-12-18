@@ -10,12 +10,12 @@
  ],
  "counts": {
   "dispatch": 57,
-  "dispatch_only": 50,
+  "dispatch_only": 49,
   "here": 0,
   "here_matched": 0,
-  "matched": 8,
-  "tomtom": 415,
-  "tomtom_only": 408
+  "matched": 9,
+  "tomtom": 429,
+  "tomtom_only": 421
  },
  "date": "2026-12-18",
  "dispatch_life_capped": false,
@@ -32,9 +32,9 @@
  },
  "match_rate": {
   "dispatch_highway": {
-   "matched": 2,
+   "matched": 3,
    "n": 9,
-   "pct": 22.2
+   "pct": 33.3
   },
   "dispatch_surface": {
    "matched": 5,
@@ -42,14 +42,14 @@
    "pct": 10.4
   },
   "tomtom_highway": {
-   "matched": 5,
-   "n": 228,
-   "pct": 2.2
+   "matched": 6,
+   "n": 237,
+   "pct": 2.5
   },
   "tomtom_surface": {
    "matched": 2,
-   "n": 187,
-   "pct": 1.1
+   "n": 192,
+   "pct": 1.0
   }
  },
  "matcher": {
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 76.1,
-  "median": 31.9,
+  "median": 30.5,
   "min": -24.4,
-  "n": 8,
-  "q1": -16.4,
-  "q3": 59.5
+  "n": 9,
+  "q1": -14.7,
+  "q3": 55.2
  },
  "persistence_min": {
   "max": 0.0,
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 376,
+  "hotspot_buckets": 390,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 385
+  "unreported_congestion": 398
  },
  "sampling": {
   "flow_spent_this_month": 3996,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 672,
+  "incidents_spent_this_month": 673,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -144,13 +144,6 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.261,-97.769"
-  },
-  {
-   "from": "TX-1 Loop/Mopac Expy (Barton Springs Rd)",
-   "hour_of_week": 95,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.266,-97.769"
   },
   {
    "from": "N Interstate 35",
@@ -214,17 +207,24 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.398,-97.929"
+  },
+  {
+   "from": "Oasis Bluff Dr",
+   "hour_of_week": 94,
+   "n": 1,
+   "roadworks": false,
+   "seg": "30.438,-97.873"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 87.7,
-  "tomtom": 98.3
+  "dispatch": 86.0,
+  "tomtom": 98.1
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
   "n": 57,
-  "neither": 50,
-  "tomtom_only": 7
+  "neither": 49,
+  "tomtom_only": 8
  }
 }
