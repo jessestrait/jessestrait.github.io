@@ -1,0 +1,230 @@
+{
+ "caveats": [
+  "Dispatch published_date is when APD published, not when it happened.",
+  "Dispatch record lifetimes look like real clearances this day, not a cap.",
+  "Clearance resolution equals the poll interval; shorter incidents are invisible.",
+  "Incident Details is sampled every 5 minutes during weekday rush hours and every 45 minutes otherwise, to stay inside TomTom's 2,500/month allowance. The onset figure is therefore weighted toward rush hour: it is closer to 'how long a rush-hour incident takes to become a jam' than to a figure for all hours equally. Off-peak episodes shorter than 45 minutes can be missed entirely.",
+  "Statistics from matched pairs are subject to the matcher's own tolerances; the unmatched rate is reported beside them for that reason.",
+  "A pair is only believed to be one event if the two start times fall within onset_window_min. Without that, all-day corridor jams swallow every nearby dispatch record and the onset offset becomes meaningless.",
+  "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
+ ],
+ "counts": {
+  "dispatch": 50,
+  "dispatch_only": 43,
+  "here": 0,
+  "here_matched": 0,
+  "matched": 7,
+  "tomtom": 397,
+  "tomtom_only": 391
+ },
+ "date": "2026-12-18",
+ "dispatch_life_capped": false,
+ "dispatch_record_life_min": {
+  "max": 106.5,
+  "median": 47.7,
+  "min": 7.9,
+  "n": 21,
+  "q1": 23.3,
+  "q3": 74.4
+ },
+ "here_onset_offset_min": {
+  "n": 0
+ },
+ "match_rate": {
+  "dispatch_highway": {
+   "matched": 2,
+   "n": 8,
+   "pct": 25.0
+  },
+  "dispatch_surface": {
+   "matched": 5,
+   "n": 42,
+   "pct": 11.9
+  },
+  "tomtom_highway": {
+   "matched": 4,
+   "n": 222,
+   "pct": 1.8
+  },
+  "tomtom_surface": {
+   "matched": 2,
+   "n": 175,
+   "pct": 1.1
+  }
+ },
+ "matcher": {
+  "buffer_m": 200.0,
+  "highway_buffer_m": 130.0,
+  "onset_window_min": 90.0,
+  "tolerance_min": 20.0
+ },
+ "onset_offset_min": {
+  "max": 76.1,
+  "median": 30.5,
+  "min": -24.4,
+  "n": 7,
+  "q1": -18.1,
+  "q3": 63.8
+ },
+ "persistence_min": {
+  "max": 0.0,
+  "median": 0.0,
+  "min": 0.0,
+  "n": 5,
+  "q1": 0.0,
+  "q3": 0.0
+ },
+ "poll_interval_min": 5.0,
+ "probe_agreement": {
+  "cover": {
+   "n": 0
+  },
+  "n": 0,
+  "onset_offset_min": {
+   "n": 0
+  },
+  "pct_of_here": 0.0,
+  "pct_of_tomtom": 0.0,
+  "type_agree": 0
+ },
+ "roadworks": {
+  "explained_by_roadworks": 0,
+  "hotspot_buckets": 363,
+  "hotspot_buckets_on_roadworks": 0,
+  "txdot_rows": 0,
+  "unreported_congestion": 370
+ },
+ "sampling": {
+  "flow_spent_this_month": 3978,
+  "incident_budget": 2500,
+  "incidents_spent_this_month": 670,
+  "off_peak_min": 45,
+  "rush_hours_local": [
+   7,
+   8,
+   16,
+   17,
+   18
+  ],
+  "rush_min": 5,
+  "this_poll": "off-peak"
+ },
+ "structural_hotspots": [
+  {
+   "from": "S Mo Pac Expy",
+   "hour_of_week": 94,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.265,-97.784"
+  },
+  {
+   "from": "Hilltop Commercial Dr",
+   "hour_of_week": 94,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.464,-97.598"
+  },
+  {
+   "from": "Adage Dr / Epiphany Ln",
+   "hour_of_week": 60,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.448,-97.631"
+  },
+  {
+   "from": "N Interstate 35",
+   "hour_of_week": 18,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.320,-97.706"
+  },
+  {
+   "from": "Eastside Dr (Woodland Ave)",
+   "hour_of_week": 17,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.245,-97.744"
+  },
+  {
+   "from": "Ellas Inlet Dr / Felix Sparke Dr",
+   "hour_of_week": 68,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.148,-97.704"
+  },
+  {
+   "from": "Bluebonnet Ln",
+   "hour_of_week": 95,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.261,-97.769"
+  },
+  {
+   "from": "New Hope Dr (Whitestone Blvd)",
+   "hour_of_week": 94,
+   "n": 1,
+   "roadworks": false,
+   "seg": "30.514,-97.852"
+  },
+  {
+   "from": "US-183/N Bell Blvd (Whitestone Blvd)",
+   "hour_of_week": 94,
+   "n": 1,
+   "roadworks": false,
+   "seg": "30.515,-97.849"
+  },
+  {
+   "from": "Cedar Park-Liberty Hill",
+   "hour_of_week": 94,
+   "n": 1,
+   "roadworks": false,
+   "seg": "30.518,-97.838"
+  },
+  {
+   "from": "Murfin Rd (FM-620)",
+   "hour_of_week": 94,
+   "n": 1,
+   "roadworks": false,
+   "seg": "30.389,-97.941"
+  },
+  {
+   "from": "S Lakeline Blvd",
+   "hour_of_week": 94,
+   "n": 1,
+   "roadworks": false,
+   "seg": "30.477,-97.836"
+  },
+  {
+   "from": "Murfin Rd (FM-620)",
+   "hour_of_week": 92,
+   "n": 1,
+   "roadworks": false,
+   "seg": "30.398,-97.929"
+  },
+  {
+   "from": "Oasis Bluff Dr",
+   "hour_of_week": 94,
+   "n": 1,
+   "roadworks": false,
+   "seg": "30.438,-97.873"
+  },
+  {
+   "from": "Berardi Pl",
+   "hour_of_week": 94,
+   "n": 1,
+   "roadworks": false,
+   "seg": "30.466,-97.845"
+  }
+ ],
+ "unmatched_pct": {
+  "dispatch": 86.0,
+  "tomtom": 98.5
+ },
+ "witnesses": {
+  "both": 0,
+  "here_only": 0,
+  "n": 50,
+  "neither": 43,
+  "tomtom_only": 7
+ }
+}
