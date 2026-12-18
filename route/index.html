@@ -77,6 +77,9 @@
   .pin{width:28px;height:28px;border-radius:50%;color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 1px 4px #0006}
   #status{font-size:13px;color:var(--mut)}
   .big{display:flex;align-items:center;justify-content:center;gap:10px;padding:22px 12px;border:2px dashed var(--pre);border-radius:14px;color:var(--pre);font-weight:700;font-size:18px;background:#f1f6ff;cursor:pointer;text-align:center}
+  .vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0);pointer-events:none}
+  #toast{position:fixed;left:10px;right:10px;top:calc(56px + env(safe-area-inset-top));z-index:1300;background:#1d1b18;color:#fff;border-radius:12px;padding:12px 14px;font-size:15px;box-shadow:0 8px 28px rgba(0,0,0,.4);display:none}
+  #toast.err{background:#b3261e}
   .rv{padding:9px 0;border-top:1px solid var(--line)} .rv:first-child{border-top:0}
   .rv .src{font-size:13px;color:var(--mut)}
   .rv select{margin-top:6px}
@@ -87,11 +90,13 @@
   <h1>Morning Run</h1>
   <div><button id="btnSettings">Settings</button> <button id="btnNew">New day</button></div>
 </header>
+<div id="toast" role="status"></div>
 <div id="shell">
 <div id="map"></div>
 <main id="panel">
   <div id="grab"><span class="sheetspacer" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span><button class="sheetclose" id="sheetclose" aria-label="Lower the panel">Map</button></div>
   <div class="card" id="settings">
+    <div class="eta" style="margin-bottom:8px">App version v3</div>
     <div class="grid2">
       <div><label>Leave bakery</label><input type="time" id="sDepart"></div>
       <div><label>Airport buffer (min)</label><input type="number" id="sBuffer" min="0" max="30"></div>
@@ -108,7 +113,7 @@
 
   <div class="card" id="upl">
     <label class="big" for="files">📷 Add photos of today's orders</label>
-    <input type="file" id="files" accept="image/*" multiple hidden>
+    <input type="file" id="files" class="vh" accept="image/*" multiple>
     <div id="uplMsg" class="eta" style="margin-top:8px"></div>
     <div id="review" style="display:none;margin-top:8px"></div>
   </div>
@@ -484,7 +489,7 @@ function candidates(item){
   }).filter(x=>x.score>=0.4).sort((x,y)=>y.score-x.score || x.a.name.localeCompare(y.a.name)).slice(0,8);
 }
 async function shrink(file){
-  const bmp = await createImageBitmap(file, { imageOrientation:'from-image' });
+  let bmp; try { bmp = await createImageBitmap(file, { imageOrientation:'from-image' }); } catch(e) { bmp = await createImageBitmap(file); }
   const k = Math.min(1, 1800/Math.max(bmp.width,bmp.height));
   const c = document.createElement('canvas'); c.width = Math.round(bmp.width*k); c.height = Math.round(bmp.height*k);
   c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
@@ -493,22 +498,35 @@ async function shrink(file){
   return { media_type:'image/jpeg', data };
 }
 let READ = null;
+let toastT = null;
+function say(text, err){
+  const t = $('toast'); t.textContent = text; t.className = err ? 'err' : ''; t.style.display = 'block';
+  $('uplMsg').textContent = text;
+  clearTimeout(toastT); if (!/^Reading|^Preparing|^Got/.test(text)) toastT = setTimeout(()=>{ t.style.display='none'; }, err ? 15000 : 6000);
+}
+// iPhone sometimes restarts a home-screen app while the photo picker is open. Note when it happens.
+$('upl').querySelector('label').addEventListener('click', () => { try { localStorage.setItem('tfb-pick', String(Date.now())); } catch(e){} });
+$('files').addEventListener('change', () => { try { localStorage.removeItem('tfb-pick'); } catch(e){} });
+try {
+  const t0 = +localStorage.getItem('tfb-pick'); localStorage.removeItem('tfb-pick');
+  if (t0 && Date.now() - t0 < 5*60*1000) setTimeout(() => say('The app restarted while you were picking the photo (iPhone does this sometimes), so the photo was lost. Try again, or take the photo with the camera.', true), 600);
+} catch(e){}
 $('files').addEventListener('change', async e => {
-  const files = [...e.target.files]; e.target.value = '';
-  if (!files.length) return;
-  const msg = $('uplMsg');
-  if (!S.reader.url || !S.reader.key) { msg.textContent = 'The photo reader is not set up yet. Open Settings and enter the Reader URL and passphrase.'; return; }
-  if (files.length > 8) { msg.textContent = 'Pick 8 photos or fewer at a time.'; return; }
   try {
-    msg.textContent = 'Preparing '+files.length+' photo'+(files.length>1?'s':'')+'…';
+    const files = [...e.target.files]; e.target.value = '';
+    if (!files.length) { say('No photo was selected.', true); return; }
+    say('Got '+files.length+' photo'+(files.length>1?'s':'')+'…');
+    if (!S.reader.url || !S.reader.key) { say('The photo reader is not set up yet. Open Settings and enter the Reader URL and passphrase.', true); return; }
+    if (files.length > 8) { say('Pick 8 photos or fewer at a time.', true); return; }
+    say('Preparing '+files.length+' photo'+(files.length>1?'s':'')+'…');
     const images = await Promise.all(files.map(shrink));
-    msg.textContent = 'Reading the orders… this takes about 20–60 seconds.';
+    say('Reading the orders… this takes about 20–60 seconds.');
     const r = await fetch(S.reader.url, { method:'POST', headers:{ 'content-type':'application/json', 'x-tfb-key':S.reader.key }, body:JSON.stringify({ images }) });
-    const j = await r.json();
-    if (!r.ok) throw new Error(j.error || ('Error '+r.status));
-    READ = j; msg.textContent = 'Read '+j.stops.length+' stop'+(j.stops.length===1?'':'s')+'. Check the matches below, then add them.';
-    renderReview();
-  } catch (err) { msg.textContent = 'Could not read the photos: '+err.message; }
+    let j = null; try { j = await r.json(); } catch(_) {}
+    if (!r.ok) throw new Error((j && j.error) || ('Error '+r.status));
+    READ = j; say('Read '+j.stops.length+' stop'+(j.stops.length===1?'':'s')+'. Check the matches in the list, then add them.');
+    setPanel(true); renderReview(); $('upl').scrollIntoView({ block:'start' });
+  } catch (err) { say('Could not read the photos: '+(err && err.message ? err.message : err), true); }
 });
 function renderReview(){
   const box = $('review'); if (!READ) { box.style.display='none'; return; }
