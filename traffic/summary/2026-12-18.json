@@ -9,47 +9,47 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 66,
-  "dispatch_only": 58,
+  "dispatch": 76,
+  "dispatch_only": 67,
   "here": 0,
   "here_matched": 0,
-  "matched": 10,
-  "tomtom": 445,
-  "tomtom_only": 436
+  "matched": 11,
+  "tomtom": 472,
+  "tomtom_only": 462
  },
  "date": "2026-12-18",
  "dispatch_life_capped": false,
  "dispatch_record_life_min": {
   "max": 120.0,
-  "median": 116.2,
+  "median": 115.5,
   "min": 7.9,
-  "n": 61,
-  "q1": 68.7,
-  "q3": 118.2
+  "n": 66,
+  "q1": 70.6,
+  "q3": 118.0
  },
  "here_onset_offset_min": {
   "n": 0
  },
  "match_rate": {
   "dispatch_highway": {
-   "matched": 3,
-   "n": 10,
-   "pct": 30.0
+   "matched": 4,
+   "n": 13,
+   "pct": 30.8
   },
   "dispatch_surface": {
    "matched": 5,
-   "n": 56,
-   "pct": 8.9
+   "n": 63,
+   "pct": 7.9
   },
   "tomtom_highway": {
-   "matched": 7,
-   "n": 245,
-   "pct": 2.9
+   "matched": 8,
+   "n": 258,
+   "pct": 3.1
   },
   "tomtom_surface": {
    "matched": 2,
-   "n": 200,
-   "pct": 1.0
+   "n": 214,
+   "pct": 0.9
   }
  },
  "matcher": {
@@ -60,18 +60,18 @@
  },
  "onset_offset_min": {
   "max": 76.1,
-  "median": 22.3,
+  "median": 14.1,
   "min": -24.4,
-  "n": 10,
-  "q1": -13.0,
-  "q3": 51.0
+  "n": 11,
+  "q1": -15.6,
+  "q3": 46.7
  },
  "persistence_min": {
-  "max": 0.0,
+  "max": 91.3,
   "median": 0.0,
   "min": -112.3,
-  "n": 9,
-  "q1": -56.1,
+  "n": 10,
+  "q1": -50.8,
   "q3": 0.0
  },
  "poll_interval_min": 5.0,
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 401,
+  "hotspot_buckets": 427,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 409
+  "unreported_congestion": 435
  },
  "sampling": {
-  "flow_spent_this_month": 4023,
+  "flow_spent_this_month": 4032,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 677,
+  "incidents_spent_this_month": 678,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -217,14 +217,14 @@
   }
  ],
  "unmatched_pct": {
-  "dispatch": 87.9,
-  "tomtom": 98.0
+  "dispatch": 88.2,
+  "tomtom": 97.9
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 66,
-  "neither": 58,
-  "tomtom_only": 8
+  "n": 76,
+  "neither": 67,
+  "tomtom_only": 9
  }
 }
