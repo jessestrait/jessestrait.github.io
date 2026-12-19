@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 108,
+  "dispatch": 109,
   "dispatch_only": 89,
   "here": 0,
   "here_matched": 0,
-  "matched": 21,
+  "matched": 22,
   "tomtom": 589,
-  "tomtom_only": 571
+  "tomtom_only": 569
  },
  "date": "2026-12-19",
  "dispatch_life_capped": true,
@@ -37,9 +37,9 @@
    "pct": 31.2
   },
   "dispatch_surface": {
-   "matched": 14,
-   "n": 92,
-   "pct": 15.2
+   "matched": 15,
+   "n": 93,
+   "pct": 16.1
   },
   "tomtom_highway": {
    "matched": 11,
@@ -47,9 +47,9 @@
    "pct": 3.6
   },
   "tomtom_surface": {
-   "matched": 7,
+   "matched": 9,
    "n": 285,
-   "pct": 2.5
+   "pct": 3.2
   }
  },
  "matcher": {
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 73.0,
-  "median": 11.9,
+  "median": 10.2,
   "min": -64.5,
-  "n": 21,
-  "q1": -6.9,
-  "q3": 37.7
+  "n": 22,
+  "q1": -15.4,
+  "q3": 33.9
  },
  "persistence_min": {
   "max": -25.5,
@@ -90,10 +90,10 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 531,
+  "hotspot_buckets": 529,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 547
+  "unreported_congestion": 545
  },
  "sampling": {
   "flow_spent_this_month": 4410,
@@ -182,6 +182,13 @@
    "seg": "30.287,-97.725"
   },
   {
+   "from": "E 38 1/2 St/Exit 236 (I-35)",
+   "hour_of_week": 140,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.289,-97.723"
+  },
+  {
    "from": "Adage Dr / Epiphany Ln",
    "hour_of_week": 60,
    "n": 2,
@@ -208,24 +215,17 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.245,-97.744"
-  },
-  {
-   "from": "Ellas Inlet Dr / Felix Sparke Dr",
-   "hour_of_week": 68,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.148,-97.704"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 82.4,
-  "tomtom": 96.9
+  "dispatch": 81.7,
+  "tomtom": 96.6
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 108,
+  "n": 109,
   "neither": 89,
-  "tomtom_only": 19
+  "tomtom_only": 20
  }
 }
