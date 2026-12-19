@@ -350,6 +350,56 @@
     "type": "zip"
    },
    "source": "austin-energy/kubra"
+  },
+  {
+   "customers_served": 8558,
+   "duration_min": 243,
+   "ended": true,
+   "ended_at": "2026-12-19T17:40:51Z",
+   "etr_last": "ETR-EXP",
+   "first_seen": "2026-12-19T13:23:09Z",
+   "id": "zip-78701-20261219T132309Z",
+   "kind": "power_outage",
+   "last_seen": "2026-12-19T17:25:49Z",
+   "peak_customers_affected": 2,
+   "peak_outages": 1,
+   "polls": 17,
+   "scope": {
+    "bbox": [
+     -97.75458799961775,
+     30.250470799042713,
+     -97.73003070034831,
+     30.283935998976627
+    ],
+    "id": "78701",
+    "type": "zip"
+   },
+   "source": "austin-energy/kubra"
+  },
+  {
+   "customers_served": 32333,
+   "duration_min": 76,
+   "ended": true,
+   "ended_at": "2026-12-19T17:40:51Z",
+   "etr_last": "2026-12-19T18:39:27Z",
+   "first_seen": "2026-12-19T16:09:54Z",
+   "id": "zip-78758-20261219T160954Z",
+   "kind": "power_outage",
+   "last_seen": "2026-12-19T17:25:49Z",
+   "peak_customers_affected": 6,
+   "peak_outages": 1,
+   "polls": 6,
+   "scope": {
+    "bbox": [
+     -97.73644100024994,
+     30.34760399905176,
+     -97.67825799972002,
+     30.42070799911449
+    ],
+    "id": "78758",
+    "type": "zip"
+   },
+   "source": "austin-energy/kubra"
   }
  ],
  "polls": [
@@ -674,6 +724,13 @@
    "customers_served": 592929,
    "outages": 2,
    "source_at": "2026-12-19T17:25:18Z"
+  },
+  {
+   "at": "2026-12-19T17:40:51Z",
+   "customers_affected": 1,
+   "customers_served": 592929,
+   "outages": 1,
+   "source_at": "2026-12-19T17:37:30Z"
   }
  ],
  "timezone": "America/Chicago"
