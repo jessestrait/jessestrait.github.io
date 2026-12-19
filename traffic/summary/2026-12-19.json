@@ -1,7 +1,7 @@
 {
  "caveats": [
   "Dispatch published_date is when APD published, not when it happened.",
-  "Dispatch record lifetimes look like real clearances this day, not a cap.",
+  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 116, q3 118 min over 23 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
   "Clearance resolution equals the poll interval; shorter incidents are invisible.",
   "Incident Details is sampled every 5 minutes during weekday rush hours and every 45 minutes otherwise, to stay inside TomTom's 2,500/month allowance. The onset figure is therefore weighted toward rush hour: it is closer to 'how long a rush-hour incident takes to become a jam' than to a figure for all hours equally. Off-peak episodes shorter than 45 minutes can be missed entirely.",
   "Statistics from matched pairs are subject to the matcher's own tolerances; the unmatched rate is reported beside them for that reason.",
@@ -9,8 +9,8 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 49,
-  "dispatch_only": 35,
+  "dispatch": 50,
+  "dispatch_only": 36,
   "here": 0,
   "here_matched": 0,
   "matched": 16,
@@ -18,13 +18,13 @@
   "tomtom_only": 366
  },
  "date": "2026-12-19",
- "dispatch_life_capped": false,
+ "dispatch_life_capped": true,
  "dispatch_record_life_min": {
-  "max": 118.9,
+  "max": 119.3,
   "median": 117.4,
   "min": 115.0,
-  "n": 19,
-  "q1": 116.2,
+  "n": 23,
+  "q1": 115.7,
   "q3": 118.2
  },
  "here_onset_offset_min": {
@@ -38,8 +38,8 @@
   },
   "dispatch_surface": {
    "matched": 11,
-   "n": 42,
-   "pct": 26.2
+   "n": 43,
+   "pct": 25.6
   },
   "tomtom_highway": {
    "matched": 8,
@@ -68,11 +68,12 @@
  },
  "persistence_min": {
   "max": -25.5,
-  "median": -50.7,
-  "min": -91.3,
-  "n": 9,
-  "q1": -73.7,
-  "q3": -35.6
+  "median": -58.4,
+  "min": -101.7,
+  "n": 10,
+  "q1": -80.0,
+  "q3": -38.1,
+  "unreliable": "dispatch records are capped, so their end is administrative rather than a clearance"
  },
  "poll_interval_min": 5.0,
  "probe_agreement": {
@@ -217,14 +218,14 @@
   }
  ],
  "unmatched_pct": {
-  "dispatch": 71.4,
+  "dispatch": 72.0,
   "tomtom": 96.3
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 49,
-  "neither": 35,
+  "n": 50,
+  "neither": 36,
   "tomtom_only": 14
  }
 }
