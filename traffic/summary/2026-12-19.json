@@ -9,8 +9,8 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 34,
-  "dispatch_only": 21,
+  "dispatch": 37,
+  "dispatch_only": 24,
   "here": 0,
   "here_matched": 0,
   "matched": 15,
@@ -20,12 +20,12 @@
  "date": "2026-12-19",
  "dispatch_life_capped": false,
  "dispatch_record_life_min": {
-  "max": 118.3,
+  "max": 118.9,
   "median": 116.2,
   "min": 115.0,
-  "n": 10,
+  "n": 11,
   "q1": 115.7,
-  "q3": 118.1
+  "q3": 118.2
  },
  "here_onset_offset_min": {
   "n": 0
@@ -33,13 +33,13 @@
  "match_rate": {
   "dispatch_highway": {
    "matched": 3,
-   "n": 6,
-   "pct": 50.0
+   "n": 7,
+   "pct": 42.9
   },
   "dispatch_surface": {
    "matched": 10,
-   "n": 28,
-   "pct": 35.7
+   "n": 30,
+   "pct": 33.3
   },
   "tomtom_highway": {
    "matched": 7,
@@ -217,14 +217,14 @@
   }
  ],
  "unmatched_pct": {
-  "dispatch": 61.8,
+  "dispatch": 64.9,
   "tomtom": 96.3
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 34,
-  "neither": 21,
+  "n": 37,
+  "neither": 24,
   "tomtom_only": 13
  }
 }
