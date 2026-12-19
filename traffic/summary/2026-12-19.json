@@ -9,8 +9,8 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 46,
-  "dispatch_only": 32,
+  "dispatch": 48,
+  "dispatch_only": 34,
   "here": 0,
   "here_matched": 0,
   "matched": 16,
@@ -21,11 +21,11 @@
  "dispatch_life_capped": false,
  "dispatch_record_life_min": {
   "max": 118.9,
-  "median": 117.0,
+  "median": 117.2,
   "min": 115.0,
-  "n": 17,
-  "q1": 116.0,
-  "q3": 118.3
+  "n": 18,
+  "q1": 116.1,
+  "q3": 118.2
  },
  "here_onset_offset_min": {
   "n": 0
@@ -38,8 +38,8 @@
   },
   "dispatch_surface": {
    "matched": 11,
-   "n": 39,
-   "pct": 28.2
+   "n": 41,
+   "pct": 26.8
   },
   "tomtom_highway": {
    "matched": 8,
@@ -69,10 +69,10 @@
  "persistence_min": {
   "max": -25.5,
   "median": -50.7,
-  "min": -76.2,
-  "n": 7,
-  "q1": -71.2,
-  "q3": -30.6
+  "min": -91.3,
+  "n": 9,
+  "q1": -73.7,
+  "q3": -35.6
  },
  "poll_interval_min": 5.0,
  "probe_agreement": {
@@ -132,7 +132,7 @@
    "seg": "30.203,-97.669"
   },
   {
-   "from": "Wm Cannon Dr exit [228]",
+   "from": "S Interstate 35",
    "hour_of_week": 121,
    "n": 2,
    "roadworks": false,
@@ -217,14 +217,14 @@
   }
  ],
  "unmatched_pct": {
-  "dispatch": 69.6,
+  "dispatch": 70.8,
   "tomtom": 96.3
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 46,
-  "neither": 32,
+  "n": 48,
+  "neither": 34,
   "tomtom_only": 14
  }
 }
