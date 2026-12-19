@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 43,
-  "dispatch_only": 30,
+  "dispatch": 46,
+  "dispatch_only": 32,
   "here": 0,
   "here_matched": 0,
-  "matched": 15,
-  "tomtom": 348,
-  "tomtom_only": 335
+  "matched": 16,
+  "tomtom": 380,
+  "tomtom_only": 366
  },
  "date": "2026-12-19",
  "dispatch_life_capped": false,
@@ -37,19 +37,19 @@
    "pct": 42.9
   },
   "dispatch_surface": {
-   "matched": 10,
-   "n": 36,
-   "pct": 27.8
+   "matched": 11,
+   "n": 39,
+   "pct": 28.2
   },
   "tomtom_highway": {
-   "matched": 7,
-   "n": 174,
-   "pct": 4.0
+   "matched": 8,
+   "n": 195,
+   "pct": 4.1
   },
   "tomtom_surface": {
    "matched": 6,
-   "n": 174,
-   "pct": 3.4
+   "n": 185,
+   "pct": 3.2
   }
  },
  "matcher": {
@@ -60,19 +60,19 @@
  },
  "onset_offset_min": {
   "max": 73.0,
-  "median": 8.6,
+  "median": 10.2,
   "min": -41.1,
-  "n": 15,
-  "q1": -14.3,
-  "q3": 45.3
+  "n": 16,
+  "q1": -10.6,
+  "q3": 40.9
  },
  "persistence_min": {
   "max": -25.5,
-  "median": -58.4,
+  "median": -50.7,
   "min": -76.2,
-  "n": 6,
-  "q1": -72.4,
-  "q3": -36.8
+  "n": 7,
+  "q1": -71.2,
+  "q3": -30.6
  },
  "poll_interval_min": 5.0,
  "probe_agreement": {
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 311,
+  "hotspot_buckets": 340,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 318
+  "unreported_congestion": 349
  },
  "sampling": {
   "flow_spent_this_month": 4221,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 699,
+  "incidents_spent_this_month": 700,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -111,11 +111,18 @@
  },
  "structural_hotspots": [
   {
-   "from": "S Interstate 35",
-   "hour_of_week": 120,
+   "from": "Greenlawn Blvd (I-35)",
+   "hour_of_week": 119,
    "n": 2,
    "roadworks": false,
-   "seg": "30.195,-97.767"
+   "seg": "30.458,-97.667"
+  },
+  {
+   "from": "S Mo Pac Expy",
+   "hour_of_week": 119,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.265,-97.784"
   },
   {
    "from": "Rental Car Ln",
@@ -123,6 +130,13 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.203,-97.669"
+  },
+  {
+   "from": "Wm Cannon Dr exit [228]",
+   "hour_of_week": 121,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.195,-97.767"
   },
   {
    "from": "Adage Dr / Epiphany Ln",
@@ -200,31 +214,17 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.456,-97.828"
-  },
-  {
-   "from": "N TX-183 (Anderson Mill Rd)",
-   "hour_of_week": 119,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.454,-97.824"
-  },
-  {
-   "from": "FM-1431/Whitestone Blvd (N Bell Blvd/US-183)",
-   "hour_of_week": 119,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.481,-97.805"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 69.8,
+  "dispatch": 69.6,
   "tomtom": 96.3
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 43,
-  "neither": 30,
-  "tomtom_only": 13
+  "n": 46,
+  "neither": 32,
+  "tomtom_only": 14
  }
 }
