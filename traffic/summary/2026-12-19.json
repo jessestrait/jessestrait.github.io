@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 30,
+  "dispatch": 31,
   "dispatch_only": 19,
   "here": 0,
   "here_matched": 0,
-  "matched": 11,
-  "tomtom": 286,
-  "tomtom_only": 276
+  "matched": 13,
+  "tomtom": 348,
+  "tomtom_only": 336
  },
  "date": "2026-12-19",
  "dispatch_life_capped": false,
@@ -23,9 +23,9 @@
   "max": 118.3,
   "median": 116.2,
   "min": 115.6,
-  "n": 8,
+  "n": 9,
   "q1": 115.7,
-  "q3": 117.8
+  "q3": 118.1
  },
  "here_onset_offset_min": {
   "n": 0
@@ -33,23 +33,23 @@
  "match_rate": {
   "dispatch_highway": {
    "matched": 3,
-   "n": 4,
-   "pct": 75.0
+   "n": 5,
+   "pct": 60.0
   },
   "dispatch_surface": {
-   "matched": 8,
+   "matched": 9,
    "n": 26,
-   "pct": 30.8
+   "pct": 34.6
   },
   "tomtom_highway": {
-   "matched": 5,
-   "n": 147,
+   "matched": 6,
+   "n": 174,
    "pct": 3.4
   },
   "tomtom_surface": {
-   "matched": 5,
-   "n": 139,
-   "pct": 3.6
+   "matched": 6,
+   "n": 174,
+   "pct": 3.4
   }
  },
  "matcher": {
@@ -60,14 +60,19 @@
  },
  "onset_offset_min": {
   "max": 73.0,
-  "median": 5.8,
+  "median": 8.6,
   "min": -41.1,
-  "n": 11,
-  "q1": -18.8,
-  "q3": 27.9
+  "n": 13,
+  "q1": -9.2,
+  "q3": 36.6
  },
  "persistence_min": {
-  "n": 0
+  "max": -25.5,
+  "median": -33.0,
+  "min": -40.6,
+  "n": 2,
+  "q1": -40.6,
+  "q3": -25.5
  },
  "poll_interval_min": 5.0,
  "probe_agreement": {
@@ -84,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 254,
+  "hotspot_buckets": 312,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 259
+  "unreported_congestion": 319
  },
  "sampling": {
   "flow_spent_this_month": 4221,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 698,
+  "incidents_spent_this_month": 699,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -105,6 +110,13 @@
   "this_poll": "off-peak"
  },
  "structural_hotspots": [
+  {
+   "from": "Rental Car Ln",
+   "hour_of_week": 120,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.203,-97.669"
+  },
   {
    "from": "Adage Dr / Epiphany Ln",
    "hour_of_week": 60,
@@ -139,6 +151,13 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.148,-97.704"
+  },
+  {
+   "from": "S Interstate 35",
+   "hour_of_week": 120,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.195,-97.767"
   },
   {
    "from": "New Hope Dr (Whitestone Blvd)",
@@ -195,31 +214,17 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.481,-97.805"
-  },
-  {
-   "from": "W Parmer Ln",
-   "hour_of_week": 119,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.478,-97.765"
-  },
-  {
-   "from": "Grand Avenue Pkwy (I-35)",
-   "hour_of_week": 118,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.502,-97.683"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 63.3,
-  "tomtom": 96.5
+  "dispatch": 61.3,
+  "tomtom": 96.6
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 30,
+  "n": 31,
   "neither": 19,
-  "tomtom_only": 11
+  "tomtom_only": 12
  }
 }
