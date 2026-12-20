@@ -147,7 +147,7 @@
     #panel{height:56%;transition:height .26s ease,transform .26s ease}
     #panel[data-s=peek]{height:calc(300px + env(safe-area-inset-bottom))}
     #panel[data-s=half]{height:56%}
-    #panel[data-s=full]{height:94%}
+    #panel[data-s=full]{height:calc(100% - 54px - env(safe-area-inset-top))}
     #panel.dragging{transition:none}
     #panel[data-s=peek]{overflow-y:hidden}
     #grab{border-radius:22px 22px 0 0}
@@ -174,6 +174,10 @@
     #panel[data-s=min]{height:calc(46px + env(safe-area-inset-bottom));overflow-y:hidden}
     #panel[data-s=min] .sheetclose{visibility:hidden}
   }
+  /* swipe-to-deliver: the row stays readable and a green trail follows it */
+  .row.swiping{position:relative;z-index:4;background:var(--card);border-radius:12px;box-shadow:-100vw 0 0 #2f7a4b;transition:box-shadow .12s}
+  .row.swiping.armed{box-shadow:-100vw 0 0 #1fa152}
+  .row.swiping .name,.row.swiping .sub,.row.swiping .eta{color:var(--ink)}
   /* map pins with name + arrival pills */
   .pin2{position:relative;width:30px;height:30px}
   .pin2 .n{width:30px;height:30px;border-radius:50%;color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;border:2.5px solid #fff;box-shadow:0 2px 6px #0007}
@@ -198,7 +202,7 @@
   <div id="grab"><span class="sheetspacer" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span><button class="sheetclose" id="sheetclose" aria-label="Lower the panel">Map</button></div>
   <div class="card" id="nextcard"></div>
   <div class="card" id="settings">
-    <div class="eta" style="margin-bottom:8px">App version v22</div>
+    <div class="eta" style="margin-bottom:8px">App version v23</div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnCopyLog">Copy debug log</button> <span class="eta" id="logMsg"></span></div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnNotes">Notes from the last scan</button></div>
     <div id="notesBox" class="eta" style="display:none;white-space:pre-wrap;margin:0 0 10px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff"></div>
@@ -347,7 +351,8 @@ const isSheet = () => getComputedStyle($('grab')).display !== 'none';
 const SHEET = { state:'half', get open(){ return this.state !== 'closed'; } };
 const probe = document.createElement('div'); probe.style.cssText = 'position:fixed;visibility:hidden;left:0;top:0;width:1px;height:calc(300px + env(safe-area-inset-bottom))'; document.body.appendChild(probe);
 const probeMin = document.createElement('div'); probeMin.style.cssText = 'position:fixed;visibility:hidden;left:0;top:0;width:1px;height:calc(46px + env(safe-area-inset-bottom))'; document.body.appendChild(probeMin);
-const snapPx = st => st === 'min' ? probeMin.offsetHeight : st === 'peek' ? probe.offsetHeight : st === 'half' ? Math.round($('shell').clientHeight * 0.56) : st === 'full' ? Math.round($('shell').clientHeight * 0.94) : 0;
+const hdrH = () => document.querySelector('header').offsetHeight;
+const snapPx = st => st === 'min' ? probeMin.offsetHeight : st === 'peek' ? probe.offsetHeight : st === 'half' ? Math.round($('shell').clientHeight * 0.56) : st === 'full' ? Math.round($('shell').clientHeight - hdrH() - 6) : 0;
 function fitRoute(){
   if (lastPts.length < 2) return;
   const bottom = isSheet() && SHEET.open ? $('panel').offsetHeight + 24 : 30;
@@ -359,6 +364,7 @@ $('mbHere').onclick = () => { if (!navigator.geolocation) return; navigator.geol
 function applySheet(){
   const p = $('panel'); p.dataset.s = SHEET.state === 'closed' ? 'half' : SHEET.state;
   p.classList.toggle('open', SHEET.open); p.style.transform = ''; p.style.height = '';
+  $('mapbtns').style.display = isSheet() && SHEET.state === 'full' ? 'none' : '';
   setTimeout(fitRoute, 320);
 }
 function setSheet(st){ SHEET.state = st; applySheet(); }
@@ -682,12 +688,12 @@ $('btnMore').onclick = () => { $('upl').style.display = ''; $('morebar').style.d
       if (Math.abs(my) > 10 && Math.abs(my) > Math.abs(mx)) { li = null; return; }
       if (mx > 10 && mx > Math.abs(my) * 1.5 && li.dataset.id !== 'airport') mode = 'swipe'; else return;
     }
-    dx = Math.max(0, mx); li.style.transform = 'translateX(' + dx + 'px)'; li.style.background = dx > 90 ? '#c9efd6' : '#eef7f0'; e.preventDefault();
+    dx = Math.max(0, mx); li.style.transform = 'translateX(' + dx + 'px)'; li.classList.add('swiping'); li.classList.toggle('armed', dx > 90); e.preventDefault();
   }, { passive:false });
   const finish = e => {
     clearTimeout(timer); if (!li) return; const el = li;
     if (mode === 'drag') { e.stopPropagation(); li = null; endDrag(el, e.type === 'touchend'); mode = ''; return; }
-    li = null; el.style.transform = ''; el.style.background = '';
+    li = null; el.style.transform = ''; el.style.background = ''; el.classList.remove('swiping','armed');
     if (mode === 'swipe' && dx > 90 && e.type === 'touchend') { const sv = stopById(el.dataset.id); if (sv) askConfirm(sv.id, !sv.done); }
     mode = '';
   };
@@ -880,10 +886,11 @@ $('files').addEventListener('change', async e => {
     const r = await fetch(readerUrl(), { method:'POST', headers:{ 'content-type':'application/json' }, body:JSON.stringify({ images }) });
     let j = null; try { j = await r.json(); } catch(_) {}
     if (!r.ok) { const er = new Error((j && j.error) || ('Error '+r.status)); er.rid = j && j.id; er.status = r.status; throw er; }
-    j.stops = SM.dedupeStops(j.stops.filter(x => x && x.name).map(x => ({ ...x, name: SM.cleanName(x.name) })));
+    const rawN = j.stops.filter(x => x && x.name).length;
+    j.stops = SM.dedupeStops(j.stops.filter(x => x && x.name).map(x => ({ ...x, name: SM.cleanName(x.name) }))); j.merged = rawN - j.stops.length;
     j.list = SM.listOf(j);
     READ = j; READ_ID = j.meta && j.meta.id; S.lastNotes = { at:new Date().toISOString(), text:String(j.notes||'') }; save(); tlog('read-received', { dir:(ACC&&ACC.accounts?ACC.accounts.length:0), ms:Date.now()-T0, stops:j.stops.length, notes:j.notes||null }, READ_ID);
-    READ_T0 = Date.now();  say('Read '+j.stops.length+' stop'+(j.stops.length===1?'':'s')+'. Check the matches in the list, then add them.');
+    READ_T0 = Date.now();  say('Read '+j.stops.length+' stop'+(j.stops.length===1?'':'s')+(j.merged>0?' ('+j.merged+' repeat'+(j.merged===1?'':'s')+' from overlapping photos merged)':'')+'. Check the matches in the list, then add them.');
     setPanel(true); renderReview(); $('upl').scrollIntoView({ block:'start' });
   } catch (err) { tlog('read-failed', { message:String(err && err.message || err).slice(0,200), status:err && err.status || null }, err && err.rid); say('Could not read the photos: '+(err && err.message ? err.message : err), true); }
 });
@@ -1018,7 +1025,7 @@ if ('serviceWorker' in navigator) addEventListener('load', () => navigator.servi
 SHEET.state = S.stops.some(x=>!x.skip && inRun(x) && !x.done) ? 'half' : 'full'; applySheet();
 // Left open in the background across noon? Start the new day when the app comes back.
 document.addEventListener('visibilitychange', () => { if (!document.hidden && S.day !== runDay()) { newDayIfStale(); save(); location.reload(); } });
-fetch('accounts.json?v=22', { cache:'no-cache' }).then(r=>r.json()).then(j => { ACC = j; fillList(); recompute(); })
+fetch('accounts.json?v=23', { cache:'no-cache' }).then(r=>r.json()).then(j => { ACC = j; fillList(); recompute(); })
   .catch(() => { $('summary').textContent = 'Could not load accounts.json'; });
 </script>
 <script data-goatcounter="https://jesserstrait.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

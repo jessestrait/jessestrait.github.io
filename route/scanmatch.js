@@ -210,16 +210,25 @@ const accAddr = (a) => { let p = parsedCache.get(a); if (!p) { p = parseAddress(
   function placeKey(a) { const p = parseAddress(a.address); return p.num ? [p.num, coreTokens(p.street).join('-'), a.zip || p.zip || ''].join('|') : 'n:' + norm(a.name); }
 
   /** One entry per business when top and bottom photos overlap (the same card read twice). */
+  // Overlapping photos of the same iPad page repeat cards. A repeat is the same address, or the same
+  // business name where the street numbers agree (or one photo cut the number off). Two branches of a
+  // chain have different numbers, so they stay separate.
   function dedupeStops(stops) {
-    const seen = new Map(), out = [];
+    const out = [], infos = [];
     for (const s of stops) {
-      const p = parseAddress(s.address);
-      const key = p.num ? [p.num, coreTokens(p.street).join('-'), p.zip].join('|') : 'n:' + norm(cleanName(s.name));
-      const prev = seen.get(key);
-      if (!prev) { seen.set(key, s); out.push(s); continue; }
-      ['address', 'items', 'instructions', 'location_hint', 'position', 'not_before', 'be_there_by'].forEach((f) => { if (!prev[f] && s[f]) prev[f] = s[f]; });
+      const p = parseAddress(s.address), nm = norm(cleanName(s.name)), key = p.num ? [p.num, coreTokens(p.street).join('-'), p.zip].join('|') : '';
+      let at = -1;
+      for (let i = 0; i < out.length && at < 0; i++) {
+        const q = infos[i];
+        if (key && q.key && key === q.key) at = i;
+        else if (nm && nm === q.nm && (!p.num || !q.p.num || p.num === q.p.num) && (!p.zip || !q.p.zip || p.zip === q.p.zip)) at = i;
+      }
+      if (at < 0) { infos.push({ key, nm, p }); out.push(s); continue; }
+      const prev = out[at];
+      ['address', 'items', 'instructions', 'location_hint', 'position', 'not_before', 'be_there_by', 'drop', 'list_code'].forEach((f) => { if ((prev[f] == null || prev[f] === '') && s[f] != null && s[f] !== '') prev[f] = s[f]; });
       if (s.items && prev.items && !prev.items.includes(s.items)) prev.items += ' · ' + s.items;
       if (prev.confidence === 'low' && s.confidence === 'high') prev.confidence = 'high';
+      if (!infos[at].p.num && p.num) { infos[at].p = p; infos[at].key = key; }
     }
     return out;
   }
