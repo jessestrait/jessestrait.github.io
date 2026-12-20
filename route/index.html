@@ -177,6 +177,7 @@
   /* swipe-to-deliver: the row stays readable and a green trail follows it */
   .row.swiping{position:relative;z-index:4;background:var(--card);border-radius:12px;box-shadow:-100vw 0 0 #2f7a4b;transition:box-shadow .12s}
   .row.swiping.armed{box-shadow:-100vw 0 0 #1fa152}
+  .row.swiping.left{box-shadow:100vw 0 0 #2f7a4b} .row.swiping.left.armed{box-shadow:100vw 0 0 #1fa152}
   .row.swiping .name,.row.swiping .sub,.row.swiping .eta{color:var(--ink)}
   /* map pins with name + arrival pills */
   .pin2{position:relative;width:30px;height:30px}
@@ -202,7 +203,7 @@
   <div id="grab"><span class="sheetspacer" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span><button class="sheetclose" id="sheetclose" aria-label="Lower the panel">Map</button></div>
   <div class="card" id="nextcard"></div>
   <div class="card" id="settings">
-    <div class="eta" style="margin-bottom:8px">App version v23</div>
+    <div class="eta" style="margin-bottom:8px">App version v24</div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnCopyLog">Copy debug log</button> <span class="eta" id="logMsg"></span></div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnNotes">Notes from the last scan</button></div>
     <div id="notesBox" class="eta" style="display:none;white-space:pre-wrap;margin:0 0 10px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff"></div>
@@ -534,8 +535,8 @@ function render(nodes, order, ev){
     chips.push(`<span class="chip">${Math.round(ev.driveMin)} min driving</span>`);
     if (ev.lateCount) chips.push(`<span class="chip bad">${ev.lateCount} stop${ev.lateCount>1?'s':''} past a time limit</span>`);
     sum.innerHTML = hasAir
-      ? `<div class="hl">${ev.preCount} before the airport</div><div class="sub">${ev.postCount} after · back at the bakery <b>${fmt(ev.finish)}</b></div><div class="chips">${chips.join('')}</div><div class="eta" style="margin-top:6px">Swipe a stop right (or tap ✓) when it is delivered.</div>`
-      : `<div class="hl">${ev.preCount} stop${ev.preCount===1?'':'s'}</div><div class="sub">back at the bakery <b>${fmt(ev.finish)}</b></div><div class="chips">${chips.join('')}</div><div class="eta" style="margin-top:6px">Swipe a stop right (or tap ✓) when it is delivered.</div>`;
+      ? `<div class="hl">${ev.preCount} before the airport</div><div class="sub">${ev.postCount} after · back at the bakery <b>${fmt(ev.finish)}</b></div><div class="chips">${chips.join('')}</div><div class="eta" style="margin-top:6px">Swipe a stop either way (or tap ✓) when it is delivered.</div>`
+      : `<div class="hl">${ev.preCount} stop${ev.preCount===1?'':'s'}</div><div class="sub">back at the bakery <b>${fmt(ev.finish)}</b></div><div class="chips">${chips.join('')}</div><div class="eta" style="margin-top:6px">Swipe a stop either way (or tap ✓) when it is delivered.</div>`;
   }
   // list
   const ol = $('route'); let h = '';
@@ -686,15 +687,15 @@ $('btnMore').onclick = () => { $('upl').style.display = ''; $('morebar').style.d
     if (!mode) {
       if (Math.abs(mx) > 8 || Math.abs(my) > 8) clearTimeout(timer);          // moved before the hold finished: not a press
       if (Math.abs(my) > 10 && Math.abs(my) > Math.abs(mx)) { li = null; return; }
-      if (mx > 10 && mx > Math.abs(my) * 1.5 && li.dataset.id !== 'airport') mode = 'swipe'; else return;
+      if (Math.abs(mx) > 10 && Math.abs(mx) > Math.abs(my) * 1.5 && li.dataset.id !== 'airport') mode = 'swipe'; else return;
     }
-    dx = Math.max(0, mx); li.style.transform = 'translateX(' + dx + 'px)'; li.classList.add('swiping'); li.classList.toggle('armed', dx > 90); e.preventDefault();
+    dx = mx; li.style.transform = 'translateX(' + dx + 'px)'; li.classList.add('swiping'); li.classList.toggle('left', dx < 0); li.classList.toggle('armed', Math.abs(dx) > 90); e.preventDefault();
   }, { passive:false });
   const finish = e => {
     clearTimeout(timer); if (!li) return; const el = li;
     if (mode === 'drag') { e.stopPropagation(); li = null; endDrag(el, e.type === 'touchend'); mode = ''; return; }
-    li = null; el.style.transform = ''; el.style.background = ''; el.classList.remove('swiping','armed');
-    if (mode === 'swipe' && dx > 90 && e.type === 'touchend') { const sv = stopById(el.dataset.id); if (sv) askConfirm(sv.id, !sv.done); }
+    li = null; el.style.transform = ''; el.style.background = ''; el.classList.remove('swiping','armed','left');
+    if (mode === 'swipe' && Math.abs(dx) > 90 && e.type === 'touchend') { const sv = stopById(el.dataset.id); if (sv) askConfirm(sv.id, !sv.done); }
     mode = '';
   };
   ol.addEventListener('touchend', finish); ol.addEventListener('touchcancel', finish);
@@ -1025,7 +1026,7 @@ if ('serviceWorker' in navigator) addEventListener('load', () => navigator.servi
 SHEET.state = S.stops.some(x=>!x.skip && inRun(x) && !x.done) ? 'half' : 'full'; applySheet();
 // Left open in the background across noon? Start the new day when the app comes back.
 document.addEventListener('visibilitychange', () => { if (!document.hidden && S.day !== runDay()) { newDayIfStale(); save(); location.reload(); } });
-fetch('accounts.json?v=23', { cache:'no-cache' }).then(r=>r.json()).then(j => { ACC = j; fillList(); recompute(); })
+fetch('accounts.json?v=24', { cache:'no-cache' }).then(r=>r.json()).then(j => { ACC = j; fillList(); recompute(); })
   .catch(() => { $('summary').textContent = 'Could not load accounts.json'; });
 </script>
 <script data-goatcounter="https://jesserstrait.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
