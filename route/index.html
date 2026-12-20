@@ -75,6 +75,13 @@
   #settings{display:none} #settings.open{display:block}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .grid2 label{font-size:12px;color:var(--mut);display:block;margin-bottom:2px}
+  .btn.routenow{display:block;width:100%;min-height:72px;margin-top:12px;font-size:26px;font-weight:800;letter-spacing:.2px;border-radius:14px;background:#1a9a4a;border-color:#1a9a4a;color:#fff}
+  .btn.routenow small{display:block;font-size:13px;font-weight:600;opacity:.9}
+  .row.doneRow .name{color:#4a7a5a} .row.doneRow{background:#f1faf3}
+  .moves .ok{border-color:#1a9a4a;color:#1a9a4a;font-weight:700}
+  #confirm{position:fixed;left:10px;right:10px;bottom:14px;z-index:2000;background:#222;color:#fff;border-radius:14px;padding:14px;display:none;box-shadow:0 4px 18px #0006}
+  #confirm b{display:block;font-size:17px;margin-bottom:10px}
+  #confirm .btn{min-height:48px;font-size:18px;margin-right:8px}
   .pin{width:28px;height:28px;border-radius:50%;color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 1px 4px #0006}
   #status{font-size:13px;color:var(--mut)}
   .big{display:flex;align-items:center;justify-content:center;gap:10px;padding:22px 12px;border:2px dashed var(--pre);border-radius:14px;color:var(--pre);font-weight:700;font-size:18px;background:#f1f6ff;cursor:pointer;text-align:center}
@@ -97,7 +104,7 @@
 <main id="panel">
   <div id="grab"><span class="sheetspacer" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span><button class="sheetclose" id="sheetclose" aria-label="Lower the panel">Map</button></div>
   <div class="card" id="settings">
-    <div class="eta" style="margin-bottom:8px">App version v11</div>
+    <div class="eta" style="margin-bottom:8px">App version v12</div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnCopyLog">Copy debug log</button> <span class="eta" id="logMsg"></span></div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnExport">Copy saved places</button> <span class="eta" id="expMsg"></span></div>
     <div class="grid2">
@@ -125,6 +132,7 @@
     <button class="btn" id="btnAir" aria-pressed="false" style="min-width:84px;font-weight:700"></button>
   </div>
   <div class="card" id="listbar" style="display:none"></div>
+  <div class="card" id="morebar" style="display:none"><button class="btn small" id="btnMore">📷 Add more photos</button></div>
   <div class="card" id="summary">Add your stops below.</div>
 
   <div class="card">
@@ -162,6 +170,7 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="planner.js"></script>
 <script src="scanmatch.js"></script>
+<div id="confirm"><b id="confirmTxt"></b><button class="btn primary" id="confirmOk">OK</button><button class="btn" id="confirmNo">Cancel</button></div>
 <script>
 const KEY = 'tfb-route-v1';
 const DEF = { airport:false, depart:120, aOpen:240, aClose:255, buffer:5, defSvc:10, airSvc:20, pad:10, pastryBonus:8 };
@@ -326,16 +335,19 @@ function render(nodes, order, ev){
       chips.push(`<span class="chip ${ev.airportArrive<=cfg.aClose?'good':'bad'}">Airport ${fmt(ev.airportArrive)}${ev.airportArrive<=cfg.aClose?` · ${Math.round(slack)} min before cutoff`:' · LATE'}</span>`);
       if (early>0) chips.push(`<span class="chip">wait ${Math.round(early)} min for ${fmt(cfg.aOpen)}</span>`);
     }
+    const totalStops = S.stops.filter(x=>!x.skip && inRun(x)).length, doneN = S.stops.filter(x=>!x.skip && inRun(x) && x.done).length;
+    if (doneN) chips.push(`<span class="chip good">${doneN} of ${totalStops} delivered</span>`);
     chips.push(`<span class="chip">${Math.round(ev.driveMin)} min driving</span>`);
     if (ev.lateCount) chips.push(`<span class="chip bad">${ev.lateCount} stop${ev.lateCount>1?'s':''} past a time limit</span>`);
     sum.innerHTML = hasAir
       ? `<b>${ev.preCount} stop${ev.preCount===1?'':'s'} before the airport</b>, ${ev.postCount} after · back at the bakery <b>${fmt(ev.finish)}</b><div class="chips">${chips.join('')}</div>`
-      : `<b>${ev.preCount} stop${ev.preCount===1?'':'s'}</b> · back at the bakery <b>${fmt(ev.finish)}</b><div class="chips">${chips.join('')}</div>`;
+      : `<b>${ev.preCount} stop${ev.preCount===1?'':'s'}</b> · back at the bakery <b>${fmt(ev.finish)}</b><div class="chips">${chips.join('')}</div><div class="eta" style="margin-top:6px">Swipe a stop right (or tap ✓) when it is delivered.</div>`;
   }
   // list
   const ol = $('route'); let h = '';
   h += `<li class="row"><div class="num dep">🏠</div><div class="grow"><div class="name">${esc(fixed.depot.name)}</div><div class="eta">Leave ${fmt(cfg.depart)} · ${esc(fixed.depot.address)}</div></div></li>`;
   const layerPts = [[fixed.depot.lat, fixed.depot.lng]];
+  const legDone = [], doneRows = [];   // legDone[k]: is the leg that ends at point k+1 delivered
   layer.clearLayers();
   layer.addLayer(pin('#6d4c2f','🏠',[fixed.depot.lat,fixed.depot.lng]));
   if (ev) {
@@ -347,9 +359,11 @@ function render(nodes, order, ev){
       if (!isAir) n++;
       const label = isAir ? '✈' : n;
       const cls = isAir ? 'air' : side;
-      const col = isAir ? '#111' : (side==='pre' ? '#1f6feb' : '#d9822b');
-      layer.addLayer(pin(col, label, [node.lat,node.lng]).bindTooltip((isAir?'':n+'. ')+node.name));
-      layerPts.push([node.lat,node.lng]);
+      const isDone = !isAir && !!node.done;
+      const col = isAir ? '#111' : isDone ? '#1a9a4a' : (side==='pre' ? '#1f6feb' : '#d9822b');
+      layer.addLayer(pin(col, isDone ? '✓' : label, [node.lat,node.lng]).bindTooltip((isAir?'':n+'. ')+node.name));
+      layerPts.push([node.lat,node.lng]); legDone.push(isDone);
+      if (isDone) { doneRows.push(`<li class="row doneRow" data-id="${id}"><div class="num" style="background:#1a9a4a">✓</div><div class="grow"><div class="name">${esc(node.name)}</div><div class="eta">Delivered · ${esc(node.address||'')}${node.unit?' · '+esc(node.unit):''}</div></div><button class="btn small" data-act="undone">Undo</button></li>`); continue; }
       let tags = '';
       if (!isAir) {
         const prods = node.products && node.products.length ? node.products : (node.pastry ? ['pastry'] : []);
@@ -379,11 +393,11 @@ function render(nodes, order, ev){
       }
       h += `<li class="row" data-id="${id}"><div class="num ${cls}">${label}</div>
         <div class="grow" ${isAir?'':'data-act="toggle" style="cursor:pointer"'}><div class="name">${esc(node.name)}${tags}</div><div class="eta">${sub}</div>${detail}</div>
-        <div class="moves"><button data-act="up">▲</button><button data-act="down">▼</button></div></li>`;
+        <div class="moves">${isAir?'':'<button class="ok" data-act="done" title="Delivered">✓</button>'}<button data-act="up">▲</button><button data-act="down">▼</button></div></li>`;
     }
-    layerPts.push([fixed.depot.lat, fixed.depot.lng]);
+    layerPts.push([fixed.depot.lat, fixed.depot.lng]); legDone.push(false);
     h += `<li class="row"><div class="num dep">🏠</div><div class="grow"><div class="name">Back at the bakery</div><div class="eta">${fmt(ev.finish)}</div></div></li>`;
-    h += '';
+    if (doneRows.length) h += `<li class="row" style="display:block;border-top:2px solid var(--line)"><b>Completed · ${doneRows.length}</b> <span class="eta">swipe right to send one back</span></li>` + doneRows.join('');
   }
   // skipped
   const skipped = S.stops.filter(s=>s.skip);
@@ -395,14 +409,57 @@ function render(nodes, order, ev){
   lastPts = layerPts;
   if (layerPts.length > 1) {
     fitRoute();
-    geometry(layerPts).then(g => { if (seq) L.polyline(g, { color:'#1f6feb', weight:4, opacity:.7 }).addTo(layer); });
+    const my = seq; let k = 0;
+    while (k < layerPts.length-1) {
+      let j = k; while (j+1 < layerPts.length-1 && legDone[j+1] === legDone[k]) j++;
+      const seg = layerPts.slice(k, j+2), dn = legDone[k]; k = j+1;
+      geometry(seg).then(g => { if (my === seq) L.polyline(g, { color: dn ? '#1a9a4a' : '#1f6feb', weight: dn ? 6 : 4, opacity: dn ? .95 : .7 }).addTo(layer); });
+    }
   }
 }
+
+// ---------- delivered: confirm, swipe ----------
+let CONF = null;
+function askConfirm(id, toDone){
+  const sv = stopById(id); if (!sv) return;
+  CONF = { id, toDone };
+  $('confirmTxt').textContent = toDone ? 'Delivered: ' + sv.name + '?' : 'Send ' + sv.name + ' back to the route?';
+  $('confirm').style.display = 'block';
+}
+$('confirmNo').onclick = () => { CONF = null; $('confirm').style.display = 'none'; };
+$('confirmOk').onclick = () => {
+  const c = CONF; CONF = null; $('confirm').style.display = 'none'; if (!c) return;
+  const sv = stopById(c.id); if (!sv) return;
+  sv.done = c.toDone; sv.doneAt = c.toDone ? Date.now() : null; S.open = null;
+  tlog(c.toDone ? 'delivered' : 'delivered-undone', { name:sv.name });
+  recompute();
+};
+$('btnMore').onclick = () => { $('upl').style.display = ''; $('morebar').style.display = 'none'; $('upl').scrollIntoView({ block:'start', behavior:'smooth' }); };
+(function swipeRows(){
+  const ol = $('route'); let li = null, x0 = 0, y0 = 0, dx = 0, mode = 0;
+  ol.addEventListener('touchstart', e => {
+    li = e.target.closest('li.row[data-id]');
+    if (!li || li.dataset.id === 'airport' || e.touches.length !== 1 || e.target.closest('input,select,button,.detail')) { li = null; return; }
+    x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; dx = 0; mode = 0;
+  }, { passive:true });
+  ol.addEventListener('touchmove', e => {
+    if (!li) return;
+    const mx = e.touches[0].clientX - x0, my = e.touches[0].clientY - y0;
+    if (!mode) { if (Math.abs(my) > 10 && Math.abs(my) > Math.abs(mx)) { li = null; return; } if (mx > 10 && mx > Math.abs(my) * 1.5) mode = 1; else return; }
+    dx = Math.max(0, mx); li.style.transform = 'translateX(' + dx + 'px)'; li.style.background = dx > 90 ? '#c9efd6' : '#eef7f0'; e.preventDefault();
+  }, { passive:false });
+  ol.addEventListener('touchend', () => {
+    if (!li) return; const el = li; li = null; el.style.transform = ''; el.style.background = '';
+    if (mode && dx > 90) { const sv = stopById(el.dataset.id); if (sv) askConfirm(sv.id, !sv.done); }
+    mode = 0;
+  });
+})();
 
 // ---------- events ----------
 $('route').addEventListener('click', e => {
   const t = e.target.closest('[data-act]'); if (!t) return;
   const li = t.closest('[data-id]'); const id = li && li.dataset.id; const act = t.dataset.act;
+  if (act==='done' || act==='undone') return askConfirm(id, act==='done');
   if (act==='toggle') { S.open = S.open===id ? null : id; return recompute(); }
   if (act==='up' || act==='down') {
     const ord = (S.manual || S.lastOrder || []).slice(); const i = ord.indexOf(id); const j = act==='up'?i-1:i+1;
@@ -606,7 +663,7 @@ function renderReview(){
       ${c.length?'':'<div class="src" id="lk'+i+'">Not in the directory. Looking up its address…</div>'}
       ${(c.length && !pick)?'<div class="src">More than one place could be this. Pick the right one.</div>':''}</div>`;
   });
-  h += `<div style="margin-top:10px"><button class="btn primary" id="btnAddRead">Add these to today's list</button> <button class="btn small" id="btnClearRead">Dismiss</button></div>`;
+  h += `<button class="btn routenow" id="btnAddRead">Route now!<small>${rest.length} stop${rest.length===1?'':'s'}${air.length?' + airport':''}</small></button><div style="margin-top:8px"><button class="btn small" id="btnClearRead">Dismiss</button></div>`;
   if (READ.notes) h += `<div class="src" style="margin-top:6px">Notes from the page: ${esc(READ.notes)}</div>`;
   box.innerHTML = h; box.style.display = 'block';
   box._rest = rest; paintBatch();
@@ -658,14 +715,17 @@ async function lookupNew(it, i){
     note.innerHTML = 'Not in the directory and no address found. <a href="#" data-new="'+i+'">Add it by hand</a>';
   }
 }
-$('review').addEventListener('click', e => {
+$('review').addEventListener('click', async e => {
   const n = e.target.closest('[data-new]');
   if (n) { e.preventDefault(); const it = $('review')._rest[+n.dataset.new]; $('cName').value = it.name; $('cAddr').value = it.address || ((it.location_hint||'')+(it.location_hint?', ':'')+'Texas'); $('cName').closest('details').open = true; $('cName').scrollIntoView({behavior:'smooth',block:'center'}); return; }
   if (e.target.id==='btnClearRead') { tlog('review-dismissed', {}, READ_ID); READ=null; $('uplMsg').textContent=''; return renderReview(); }
   if (e.target.id!=='btnAddRead') return;
-  const rest = $('review')._rest, sels = [...$('review').querySelectorAll('select[data-i]')];
+  const rest = $('review')._rest;
   const bk = batchKey();
+  const goBtn = $('btnAddRead'); if (goBtn.dataset.busy) return;
   if (!bk && !rest.some(x=>SM.parseListCode(x.list_code, S.regionMap))) { say('Choose which list these photos are from (for example North pastry) so the stops are tagged.', true); $('batchList').scrollIntoView({block:'center'}); return; }
+  goBtn.dataset.busy = '1'; goBtn.firstChild.textContent = 'Finding addresses…'; await lkChain;   // new places still being looked up
+  const sels = [...$('review').querySelectorAll('select[data-i]')];
   if (READ.list && !READ.list.region && bk) S.regionMap[READ.list.raw3] = SM.sectionsOf(bk).region;
   let added = 0; const decisions = [];
   sels.forEach(sel => {
@@ -699,6 +759,8 @@ $('review').addEventListener('click', e => {
   { const rg = bk ? SM.sectionsOf(bk).region : '';
     if (airportOk(rg) && (rg==='south' || READ.stops.some(x=>x.is_airport))) setAirportQuiet(); }
   S.manual = null; tlog('review-added', { added, seconds:Math.round((Date.now()-READ_T0)/1000), decisions }, READ_ID); recompute().then(()=>tlog('route-built', { summary:$('summary').innerText.replace(/\n/g,' | ') }, READ_ID)); if ($('dir').style.display!=='none') renderDir();
+  READ = null; renderReview(); $('upl').style.display = 'none'; $('morebar').style.display = 'block'; $('toast').style.display = 'none';
+  setTimeout(() => $('summary').scrollIntoView({ block:'start', behavior:'smooth' }), 400);
   $('uplMsg').textContent = 'Added '+added+' stop'+(added===1?'':'s')+(added<rest.length?'. '+(rest.length-added)+' could not be placed. Use the add-by-hand link on those.':'.');
 });
 $('sReader').value = S.reader.url||'';
@@ -707,7 +769,7 @@ $('sReader').addEventListener('change', () => { S.reader.url = $('sReader').valu
 // ---------- boot ----------
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 applySheet();
-fetch('accounts.json?v=11', { cache:'no-cache' }).then(r=>r.json()).then(j => { ACC = j; fillList(); recompute(); })
+fetch('accounts.json?v=12', { cache:'no-cache' }).then(r=>r.json()).then(j => { ACC = j; fillList(); recompute(); })
   .catch(() => { $('summary').textContent = 'Could not load accounts.json'; });
 </script>
 <script data-goatcounter="https://jesserstrait.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
