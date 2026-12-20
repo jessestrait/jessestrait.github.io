@@ -66,6 +66,11 @@
   .tag{font-size:12px;padding:1px 6px;border-radius:6px;background:#eee;margin-left:4px;vertical-align:1px}
   .tag.bad{background:#fbe4e1;color:var(--bad)} .tag.wait{background:#fff3d6;color:#8a5a00}
   .moves{display:flex;flex-direction:column;gap:4px}
+  .row{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  .row input,.row select{-webkit-user-select:text;user-select:text}
+  .moves .mv{display:none}
+  @media (hover:hover) and (pointer:fine){ .moves .mv{display:block} }
+  .row.lifted{position:relative;z-index:5;background:#fff;box-shadow:0 8px 22px #0004;transform-origin:center;border-radius:10px}
   .moves button{padding:2px 9px;border:1px solid var(--line);background:#fff;border-radius:6px;font-size:14px}
   .detail{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;font-size:14px}
   .detail label{display:block;color:var(--mut);font-size:12px;margin-bottom:2px}
@@ -104,8 +109,10 @@
 <main id="panel">
   <div id="grab"><span class="sheetspacer" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span><button class="sheetclose" id="sheetclose" aria-label="Lower the panel">Map</button></div>
   <div class="card" id="settings">
-    <div class="eta" style="margin-bottom:8px">App version v12</div>
+    <div class="eta" style="margin-bottom:8px">App version v13</div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnCopyLog">Copy debug log</button> <span class="eta" id="logMsg"></span></div>
+    <div style="margin-bottom:8px"><button class="btn small" id="btnNotes">Notes from the last scan</button></div>
+    <div id="notesBox" class="eta" style="display:none;white-space:pre-wrap;margin:0 0 10px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff"></div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnExport">Copy saved places</button> <span class="eta" id="expMsg"></span></div>
     <div class="grid2">
       <div><label>Leave bakery</label><input type="time" id="sDepart"></div>
@@ -393,7 +400,7 @@ function render(nodes, order, ev){
       }
       h += `<li class="row" data-id="${id}"><div class="num ${cls}">${label}</div>
         <div class="grow" ${isAir?'':'data-act="toggle" style="cursor:pointer"'}><div class="name">${esc(node.name)}${tags}</div><div class="eta">${sub}</div>${detail}</div>
-        <div class="moves">${isAir?'':'<button class="ok" data-act="done" title="Delivered">✓</button>'}<button data-act="up">▲</button><button data-act="down">▼</button></div></li>`;
+        <div class="moves">${isAir?'':'<button class="ok" data-act="done" title="Delivered">✓</button>'}<button class="mv" data-act="up">▲</button><button class="mv" data-act="down">▼</button></div></li>`;
     }
     layerPts.push([fixed.depot.lat, fixed.depot.lng]); legDone.push(false);
     h += `<li class="row"><div class="num dep">🏠</div><div class="grow"><div class="name">Back at the bakery</div><div class="eta">${fmt(ev.finish)}</div></div></li>`;
@@ -435,24 +442,66 @@ $('confirmOk').onclick = () => {
   recompute();
 };
 $('btnMore').onclick = () => { $('upl').style.display = ''; $('morebar').style.display = 'none'; $('upl').scrollIntoView({ block:'start', behavior:'smooth' }); };
-(function swipeRows(){
-  const ol = $('route'); let li = null, x0 = 0, y0 = 0, dx = 0, mode = 0;
+(function rowTouch(){
+  // One touch handler for the stop list. Quick horizontal drag = swipe (delivered). Press and hold = lift the row, then drag to reorder.
+  const ol = $('route'), panel = $('panel'); const HOLD = 380;
+  let li = null, x0 = 0, y0 = 0, dx = 0, mode = '', timer = null, grabY = 0, fingerY = 0, scroller = null;
+  const live = () => [...ol.querySelectorAll('li.row[data-id]:not(.doneRow)')];
+  const place = () => {                       // follow the finger; swap with a neighbour when we pass its middle
+    li.style.transform = ''; const r = li.getBoundingClientRect(), want = fingerY - grabY;
+    li.style.transform = 'translateY(' + (want - r.top) + 'px) scale(1.02)';
+    const c = want + r.height / 2, prev = li.previousElementSibling, next = li.nextElementSibling;
+    const mid = el => { const q = el.getBoundingClientRect(); return q.top + q.height / 2; };
+    if (prev && prev.dataset.id && !prev.classList.contains('doneRow') && c < mid(prev)) { ol.insertBefore(li, prev); place(); }
+    else if (next && next.dataset.id && !next.classList.contains('doneRow') && c > mid(next)) { ol.insertBefore(next, li); place(); }
+  };
+  const tick = () => {                         // scroll the sheet while the finger sits near its top or bottom edge
+    if (mode !== 'drag') return;
+    const q = panel.getBoundingClientRect(); let v = 0;
+    if (fingerY < q.top + 80) v = -Math.ceil((q.top + 80 - fingerY) / 6); else if (fingerY > q.bottom - 80) v = Math.ceil((fingerY - (q.bottom - 80)) / 6);
+    if (v) { panel.scrollTop += v; place(); }
+    scroller = requestAnimationFrame(tick);
+  };
+  const endDrag = (el, save_) => {
+    cancelAnimationFrame(scroller); el.classList.remove('lifted'); el.style.transform = '';
+    if (save_) {
+      const ids = live().map(x => x.dataset.id), cur = (S.manual || S.lastOrder || []).slice(), it = ids[Symbol.iterator]();
+      const pending = new Set(ids);                        // delivered stops keep their places in the order
+      S.manual = cur.map(id => pending.has(id) ? it.next().value : id);
+      tlog('reorder-drag', { name:(stopById(el.dataset.id)||{}).name });
+      recompute();
+    }
+  };
   ol.addEventListener('touchstart', e => {
-    li = e.target.closest('li.row[data-id]');
-    if (!li || li.dataset.id === 'airport' || e.touches.length !== 1 || e.target.closest('input,select,button,.detail')) { li = null; return; }
-    x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; dx = 0; mode = 0;
+    clearTimeout(timer); li = e.target.closest('li.row[data-id]');
+    if (!li || e.touches.length !== 1 || e.target.closest('input,select,button,.detail')) { li = null; return; }
+    x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; dx = 0; mode = '';
+    if (!li.classList.contains('doneRow')) timer = setTimeout(() => {
+      if (!li || mode) return; mode = 'drag'; const r = li.getBoundingClientRect(); grabY = y0 - r.top; fingerY = y0;
+      li.classList.add('lifted'); li.style.transform = 'scale(1.02)'; if (navigator.vibrate) navigator.vibrate(12);
+      scroller = requestAnimationFrame(tick);
+    }, HOLD);
   }, { passive:true });
   ol.addEventListener('touchmove', e => {
     if (!li) return;
-    const mx = e.touches[0].clientX - x0, my = e.touches[0].clientY - y0;
-    if (!mode) { if (Math.abs(my) > 10 && Math.abs(my) > Math.abs(mx)) { li = null; return; } if (mx > 10 && mx > Math.abs(my) * 1.5) mode = 1; else return; }
+    const t = e.touches[0], mx = t.clientX - x0, my = t.clientY - y0;
+    if (mode === 'drag') { e.preventDefault(); e.stopPropagation(); fingerY = t.clientY; place(); return; }
+    if (!mode) {
+      if (Math.abs(mx) > 8 || Math.abs(my) > 8) clearTimeout(timer);          // moved before the hold finished: not a press
+      if (Math.abs(my) > 10 && Math.abs(my) > Math.abs(mx)) { li = null; return; }
+      if (mx > 10 && mx > Math.abs(my) * 1.5 && li.dataset.id !== 'airport') mode = 'swipe'; else return;
+    }
     dx = Math.max(0, mx); li.style.transform = 'translateX(' + dx + 'px)'; li.style.background = dx > 90 ? '#c9efd6' : '#eef7f0'; e.preventDefault();
   }, { passive:false });
-  ol.addEventListener('touchend', () => {
-    if (!li) return; const el = li; li = null; el.style.transform = ''; el.style.background = '';
-    if (mode && dx > 90) { const sv = stopById(el.dataset.id); if (sv) askConfirm(sv.id, !sv.done); }
-    mode = 0;
-  });
+  const finish = e => {
+    clearTimeout(timer); if (!li) return; const el = li;
+    if (mode === 'drag') { e.stopPropagation(); li = null; endDrag(el, e.type === 'touchend'); mode = ''; return; }
+    li = null; el.style.transform = ''; el.style.background = '';
+    if (mode === 'swipe' && dx > 90 && e.type === 'touchend') { const sv = stopById(el.dataset.id); if (sv) askConfirm(sv.id, !sv.done); }
+    mode = '';
+  };
+  ol.addEventListener('touchend', finish); ol.addEventListener('touchcancel', finish);
+  ol.addEventListener('contextmenu', e => e.preventDefault());
 })();
 
 // ---------- events ----------
@@ -606,6 +655,8 @@ function tlog(kind, data, id){
 }
 addEventListener('error', ev => tlog('js-error', { msg:String(ev.message||'').slice(0,200), at:(ev.filename||'').split('/').pop()+':'+ev.lineno }));
 addEventListener('unhandledrejection', ev => tlog('js-rejection', { msg:String(ev.reason && ev.reason.message || ev.reason).slice(0,200) }));
+$('btnNotes').onclick = () => { const b = $('notesBox'), n = S.lastNotes; if (b.style.display === 'block') { b.style.display = 'none'; return; }
+  b.textContent = n && n.text ? new Date(n.at).toLocaleString() + '\n\n' + n.text : 'No scan notes yet. Read some photos first.'; b.style.display = 'block'; };
 $('btnExport').onclick = async () => { const t = JSON.stringify({ custom:S.custom, learned:S.learned, regionMap:S.regionMap }); try { await navigator.clipboard.writeText(t); $('expMsg').textContent = 'Copied ('+S.custom.length+' new places, '+Object.keys(S.learned).length+' with notes)'; } catch(e){ $('expMsg').textContent = 'Could not copy'; } };
 $('btnCopyLog').onclick = async () => { const t = localStorage.getItem('tfb-log-v1')||'[]'; try { await navigator.clipboard.writeText(t); $('logMsg').textContent = 'Copied ('+JSON.parse(t).length+' entries)'; } catch(e){ $('logMsg').textContent = 'Could not copy'; } };
 let toastT = null;
@@ -638,7 +689,7 @@ $('files').addEventListener('change', async e => {
     if (!r.ok) { const er = new Error((j && j.error) || ('Error '+r.status)); er.rid = j && j.id; er.status = r.status; throw er; }
     j.stops = SM.dedupeStops(j.stops.filter(x => x && x.name).map(x => ({ ...x, name: SM.cleanName(x.name) })));
     j.list = SM.listOf(j);
-    READ = j; READ_ID = j.meta && j.meta.id; tlog('read-received', { dir:(ACC&&ACC.accounts?ACC.accounts.length:0), ms:Date.now()-T0, stops:j.stops.length, notes:j.notes||null }, READ_ID);
+    READ = j; READ_ID = j.meta && j.meta.id; S.lastNotes = { at:new Date().toISOString(), text:String(j.notes||'') }; save(); tlog('read-received', { dir:(ACC&&ACC.accounts?ACC.accounts.length:0), ms:Date.now()-T0, stops:j.stops.length, notes:j.notes||null }, READ_ID);
     READ_T0 = Date.now();  say('Read '+j.stops.length+' stop'+(j.stops.length===1?'':'s')+'. Check the matches in the list, then add them.');
     setPanel(true); renderReview(); $('upl').scrollIntoView({ block:'start' });
   } catch (err) { tlog('read-failed', { message:String(err && err.message || err).slice(0,200), status:err && err.status || null }, err && err.rid); say('Could not read the photos: '+(err && err.message ? err.message : err), true); }
@@ -664,7 +715,6 @@ function renderReview(){
       ${(c.length && !pick)?'<div class="src">More than one place could be this. Pick the right one.</div>':''}</div>`;
   });
   h += `<button class="btn routenow" id="btnAddRead">Route now!<small>${rest.length} stop${rest.length===1?'':'s'}${air.length?' + airport':''}</small></button><div style="margin-top:8px"><button class="btn small" id="btnClearRead">Dismiss</button></div>`;
-  if (READ.notes) h += `<div class="src" style="margin-top:6px">Notes from the page: ${esc(READ.notes)}</div>`;
   box.innerHTML = h; box.style.display = 'block';
   box._rest = rest; paintBatch();
   box._auto = rest.map(it => (SM.autoPick(candidates(it))||{}).name || '');
@@ -769,7 +819,7 @@ $('sReader').addEventListener('change', () => { S.reader.url = $('sReader').valu
 // ---------- boot ----------
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 applySheet();
-fetch('accounts.json?v=12', { cache:'no-cache' }).then(r=>r.json()).then(j => { ACC = j; fillList(); recompute(); })
+fetch('accounts.json?v=13', { cache:'no-cache' }).then(r=>r.json()).then(j => { ACC = j; fillList(); recompute(); })
   .catch(() => { $('summary').textContent = 'Could not load accounts.json'; });
 </script>
 <script data-goatcounter="https://jesserstrait.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
