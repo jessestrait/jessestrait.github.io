@@ -97,7 +97,7 @@
 <main id="panel">
   <div id="grab"><span class="sheetspacer" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span><button class="sheetclose" id="sheetclose" aria-label="Lower the panel">Map</button></div>
   <div class="card" id="settings">
-    <div class="eta" style="margin-bottom:8px">App version v10</div>
+    <div class="eta" style="margin-bottom:8px">App version v11</div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnCopyLog">Copy debug log</button> <span class="eta" id="logMsg"></span></div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnExport">Copy saved places</button> <span class="eta" id="expMsg"></span></div>
     <div class="grid2">
@@ -581,7 +581,7 @@ $('files').addEventListener('change', async e => {
     if (!r.ok) { const er = new Error((j && j.error) || ('Error '+r.status)); er.rid = j && j.id; er.status = r.status; throw er; }
     j.stops = SM.dedupeStops(j.stops.filter(x => x && x.name).map(x => ({ ...x, name: SM.cleanName(x.name) })));
     j.list = SM.listOf(j);
-    READ = j; READ_ID = j.meta && j.meta.id; tlog('read-received', { ms:Date.now()-T0, stops:j.stops.length, notes:j.notes||null }, READ_ID);
+    READ = j; READ_ID = j.meta && j.meta.id; tlog('read-received', { dir:(ACC&&ACC.accounts?ACC.accounts.length:0), ms:Date.now()-T0, stops:j.stops.length, notes:j.notes||null }, READ_ID);
     READ_T0 = Date.now();  say('Read '+j.stops.length+' stop'+(j.stops.length===1?'':'s')+'. Check the matches in the list, then add them.');
     setPanel(true); renderReview(); $('upl').scrollIntoView({ block:'start' });
   } catch (err) { tlog('read-failed', { message:String(err && err.message || err).slice(0,200), status:err && err.status || null }, err && err.rid); say('Could not read the photos: '+(err && err.message ? err.message : err), true); }
@@ -601,9 +601,10 @@ function renderReview(){
     const tags = [dr!=null && ('drop '+dr), pa.unit && pa.unit, it.position && (it.position==='first'?'go first':'go last'), it.not_before&&('not before '+it.not_before), it.be_there_by&&('by '+it.be_there_by), it.category!=='unknown'&&it.category, it.confidence==='low'&&'⚠ hard to read'].filter(Boolean).join(' · ');
     h += `<div class="rv" data-i="${i}"><b>${esc(it.name)}</b>${it.location_hint?` <span class="eta">(${esc(it.location_hint)})</span>`:''}
       <div class="src">${esc([it.address,it.items,it.instructions,tags].filter(Boolean).join(' · '))}</div>
-      <select data-i="${i}"><option value="">— skip —</option>${c.map(x=>`<option value="${esc(x.a.name)}"${x.a.name===pick?' selected':''}>${esc(x.a.name)}</option>`).join('')}</select>
+      <select data-i="${i}" style="${(c.length && !pick) ? '' : 'display:none'}"><option value="">Which place is this?</option>${c.map(x=>`<option value="${esc(x.a.name)}"${x.a.name===pick?' selected':''}>${esc(x.a.name)}</option>`).join('')}</select>
+      ${pick ? '<div class="src">✓ '+esc(pick)+(pick!==SM.cleanName(it.name)?' (matched by address)':'')+'</div>' : ''}
       ${c.length?'':'<div class="src" id="lk'+i+'">Not in the directory. Looking up its address…</div>'}
-      ${(c.length && !pick)?'<div class="src">Pick the right location.</div>':''}</div>`;
+      ${(c.length && !pick)?'<div class="src">More than one place could be this. Pick the right one.</div>':''}</div>`;
   });
   h += `<div style="margin-top:10px"><button class="btn primary" id="btnAddRead">Add these to today's list</button> <button class="btn small" id="btnClearRead">Dismiss</button></div>`;
   if (READ.notes) h += `<div class="src" style="margin-top:6px">Notes from the page: ${esc(READ.notes)}</div>`;
@@ -649,9 +650,9 @@ async function lookupNew(it, i){
     const place = SM.placeFromScan(it, g, 'photo lookup'); if (approx) place.approx = true;
     it._found = place;
     const sel = document.querySelector('#review select[data-i="'+i+'"]');
-    const opt = document.createElement('option'); opt.value = 'new:'+i; opt.textContent = '📍 New: '+place.name+' – '+place.address; sel.appendChild(opt); sel.value = opt.value;
+    const opt = document.createElement('option'); opt.value = 'new:'+i; opt.textContent = '📍 New: '+place.name+' – '+place.address; sel.appendChild(opt); sel.value = opt.value; sel.style.display = 'none';
     tlog('lookup-found', { read:it.name, query:q, found:place.address, approx, osm:g.display_name && g.display_name.slice(0,120) }, READ_ID);
-    note.textContent = 'New place. Found: '+place.address+(approx?' (the map only knows the road, not the door, so the pin is approximate)':'')+'. It will be saved to the list.';
+    note.textContent = '✓ New place. Found: '+place.address+(approx?' (the map only knows the road, not the door, so the pin is approximate)':'')+'. It will be saved to the list.';
   } catch(e){
     tlog('lookup-failed', { read:it.name, query:q }, READ_ID);
     note.innerHTML = 'Not in the directory and no address found. <a href="#" data-new="'+i+'">Add it by hand</a>';
@@ -698,7 +699,7 @@ $('review').addEventListener('click', e => {
   { const rg = bk ? SM.sectionsOf(bk).region : '';
     if (airportOk(rg) && (rg==='south' || READ.stops.some(x=>x.is_airport))) setAirportQuiet(); }
   S.manual = null; tlog('review-added', { added, seconds:Math.round((Date.now()-READ_T0)/1000), decisions }, READ_ID); recompute().then(()=>tlog('route-built', { summary:$('summary').innerText.replace(/\n/g,' | ') }, READ_ID)); if ($('dir').style.display!=='none') renderDir();
-  $('uplMsg').textContent = 'Added '+added+' stop'+(added===1?'':'s')+'. Anything you skipped is still listed above.';
+  $('uplMsg').textContent = 'Added '+added+' stop'+(added===1?'':'s')+(added<rest.length?'. '+(rest.length-added)+' could not be placed. Use the add-by-hand link on those.':'.');
 });
 $('sReader').value = S.reader.url||'';
 $('sReader').addEventListener('change', () => { S.reader.url = $('sReader').value.trim(); save(); });
@@ -706,7 +707,7 @@ $('sReader').addEventListener('change', () => { S.reader.url = $('sReader').valu
 // ---------- boot ----------
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 applySheet();
-fetch('accounts.json').then(r=>r.json()).then(j => { ACC = j; fillList(); recompute(); })
+fetch('accounts.json?v=11', { cache:'no-cache' }).then(r=>r.json()).then(j => { ACC = j; fillList(); recompute(); })
   .catch(() => { $('summary').textContent = 'Could not load accounts.json'; });
 </script>
 <script data-goatcounter="https://jesserstrait.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
