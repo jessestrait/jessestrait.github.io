@@ -14,8 +14,8 @@
   "here": 0,
   "here_matched": 0,
   "matched": 12,
-  "tomtom": 496,
-  "tomtom_only": 485
+  "tomtom": 520,
+  "tomtom_only": 509
  },
  "date": "2026-12-20",
  "dispatch_life_capped": false,
@@ -43,13 +43,13 @@
   },
   "tomtom_highway": {
    "matched": 8,
-   "n": 215,
-   "pct": 3.7
+   "n": 227,
+   "pct": 3.5
   },
   "tomtom_surface": {
    "matched": 3,
-   "n": 281,
-   "pct": 1.1
+   "n": 293,
+   "pct": 1.0
   }
  },
  "matcher": {
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 438,
+  "hotspot_buckets": 460,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 467
+  "unreported_congestion": 491
  },
  "sampling": {
   "flow_spent_this_month": 4653,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 728,
+  "incidents_spent_this_month": 729,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -116,6 +116,13 @@
    "n": 3,
    "roadworks": false,
    "seg": "30.286,-97.724"
+  },
+  {
+   "from": "Domain Blvd",
+   "hour_of_week": 161,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.405,-97.723"
   },
   {
    "from": "E Martin Luther King Jr Blvd",
@@ -207,18 +214,11 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.299,-97.740"
-  },
-  {
-   "from": "Nueces St",
-   "hour_of_week": 144,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.280,-97.742"
   }
  ],
  "unmatched_pct": {
   "dispatch": 88.4,
-  "tomtom": 97.8
+  "tomtom": 97.9
  },
  "witnesses": {
   "both": 0,
