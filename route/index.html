@@ -218,6 +218,7 @@
   <h1><img src="icons/logo-header.png" alt="Texas French Bread" width="57" height="30"> <span>Morning Run</span></h1>
   <div><button id="btnSettings">Settings</button> <button id="btnNew">New day</button></div>
 </header>
+<div id="confirm"><b id="confirmTxt"></b><button class="btn primary" id="confirmOk">OK</button><button class="btn" id="confirmNo">Cancel</button></div>
 <div id="toast" role="status"></div>
 <div id="shell">
 <div id="map"></div>
@@ -226,7 +227,7 @@
   <div id="grab"><span class="sheetspacer" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span><button class="sheetclose" id="sheetclose" aria-label="Lower the panel">Map</button></div>
   <div class="card" id="nextcard"></div>
   <div class="card" id="settings">
-    <div class="eta" style="margin-bottom:8px">App version v26</div>
+    <div class="eta" style="margin-bottom:8px">App version v27</div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnCopyLog">Copy debug log</button> <span class="eta" id="logMsg"></span></div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnNotes">Notes from the last scan</button></div>
     <div id="notesBox" class="eta" style="display:none;white-space:pre-wrap;margin:0 0 10px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff"></div>
@@ -646,13 +647,23 @@ function render(nodes, order, ev){
 }
 
 // ---------- delivered: confirm, swipe ----------
-function askConfirm(id, toDone){          // no confirmation any more: it just happens, and the banner's Undo takes it back
+// Buttons ask first (OK / Cancel). A swipe on the list does not ask: it just happens, and the banner's Undo takes it back.
+let CONF = null;
+function setDone(id, toDone){
   const sv = stopById(id); if (!sv) return;
   sv.done = toDone; sv.doneAt = toDone ? Date.now() : null; S.open = null; buzz();
   EXPLAIN = (toDone ? 'Delivered ' : 'Back on the route: ') + sv.name;
   tlog(toDone ? 'delivered' : 'delivered-undone', { name:sv.name });
   recompute();
 }
+function askConfirm(id, toDone){
+  const sv = stopById(id); if (!sv) return;
+  CONF = { id, toDone };
+  $('confirmTxt').textContent = toDone ? 'Delivered: ' + sv.name + '?' : 'Send ' + sv.name + ' back to the route?';
+  $('confirm').style.display = 'block';
+}
+$('confirmNo').onclick = () => { CONF = null; $('confirm').style.display = 'none'; };
+$('confirmOk').onclick = () => { const c = CONF; CONF = null; $('confirm').style.display = 'none'; if (c) setDone(c.id, c.toDone); };
 $('btnMore').onclick = () => { $('upl').style.display = ''; $('morebar').style.display = 'none'; $('upl').scrollIntoView({ block:'start', behavior:'smooth' }); };
 (function rowTouch(){
   // One touch handler for the stop list. Quick horizontal drag = swipe (delivered). Press and hold = lift the row, then drag to reorder.
@@ -709,7 +720,7 @@ $('btnMore').onclick = () => { $('upl').style.display = ''; $('morebar').style.d
     clearTimeout(timer); if (!li) return; const el = li;
     if (mode === 'drag') { e.stopPropagation(); li = null; endDrag(el, e.type === 'touchend'); mode = ''; return; }
     li = null; el.style.transform = ''; el.style.background = ''; el.classList.remove('swiping','armed','left');
-    if (mode === 'swipe' && Math.abs(dx) > 90 && e.type === 'touchend') { const sv = stopById(el.dataset.id); if (sv) askConfirm(sv.id, !sv.done); }
+    if (mode === 'swipe' && Math.abs(dx) > 90 && e.type === 'touchend') { const sv = stopById(el.dataset.id); if (sv) setDone(sv.id, !sv.done); }
     mode = '';
   };
   ol.addEventListener('touchend', finish); ol.addEventListener('touchcancel', finish);
@@ -1040,7 +1051,7 @@ if ('serviceWorker' in navigator) addEventListener('load', () => navigator.servi
 SHEET.state = S.stops.some(x=>!x.skip && inRun(x) && !x.done) ? 'half' : 'full'; applySheet();
 // Left open in the background across noon? Start the new day when the app comes back.
 document.addEventListener('visibilitychange', () => { if (!document.hidden && S.day !== runDay()) { newDayIfStale(); save(); location.reload(); } });
-fetch('accounts.json?v=26', { cache:'no-cache' }).then(r=>r.json()).then(j => { ACC = j; fillList(); recompute(); })
+fetch('accounts.json?v=27', { cache:'no-cache' }).then(r=>r.json()).then(j => { ACC = j; fillList(); recompute(); })
   .catch(() => { $('summary').textContent = 'Could not load accounts.json'; });
 </script>
 <script data-goatcounter="https://jesserstrait.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
