@@ -198,7 +198,7 @@
   <div id="grab"><span class="sheetspacer" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span><button class="sheetclose" id="sheetclose" aria-label="Lower the panel">Map</button></div>
   <div class="card" id="nextcard"></div>
   <div class="card" id="settings">
-    <div class="eta" style="margin-bottom:8px">App version v21</div>
+    <div class="eta" style="margin-bottom:8px">App version v22</div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnCopyLog">Copy debug log</button> <span class="eta" id="logMsg"></span></div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnNotes">Notes from the last scan</button></div>
     <div id="notesBox" class="eta" style="display:none;white-space:pre-wrap;margin:0 0 10px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff"></div>
@@ -970,7 +970,7 @@ $('review').addEventListener('click', async e => {
   goBtn.dataset.busy = '1'; goBtn.firstChild.textContent = 'Finding addresses…'; await lkChain;   // new places still being looked up
   const sels = [...$('review').querySelectorAll('select[data-i]')];
   if (READ.list && !READ.list.region && bk) S.regionMap[READ.list.raw3] = SM.sectionsOf(bk).region;
-  let added = 0; const decisions = [];
+  let added = 0; const decisions = [], idsBefore = new Set(S.stops.map(x=>x.id)), keptManual = S.manual && S.manual.slice();
   sels.forEach(sel => {
     const di = rest[+sel.dataset.i];
     decisions.push({ read:di.name, chose:sel.value||'(skipped)', auto:$('review')._auto[+sel.dataset.i]||null, changed:(sel.value||'')!==($('review')._auto[+sel.dataset.i]||'') });
@@ -1001,7 +1001,11 @@ $('review').addEventListener('click', async e => {
   });
   { const rg = bk ? SM.sectionsOf(bk).region : '';
     if (airportOk(rg) && (rg==='south' || READ.stops.some(x=>x.is_airport))) setAirportQuiet(); }
-  if (added) EXPLAIN = 'Added ' + added + ' stop' + (added===1?'':'s'); S.manual = null; tlog('review-added', { added, seconds:Math.round((Date.now()-READ_T0)/1000), decisions }, READ_ID); recompute().then(()=>tlog('route-built', { summary:$('summary').innerText.replace(/\n/g,' | ') }, READ_ID)); if ($('dir').style.display!=='none') renderDir();
+  { const fresh = S.stops.filter(x => !idsBefore.has(x.id)).length, again = added - fresh;
+    // Extra photos join the route you already have: your hand-made order stays, new stops go on the end (Re-optimize to let the planner place them).
+    S.manual = keptManual ? [...keptManual, ...S.stops.filter(x => !idsBefore.has(x.id)).map(x => x.id)] : null;
+    if (added) EXPLAIN = 'Added ' + fresh + ' new stop' + (fresh===1?'':'s') + (again ? ' (' + again + ' already on the route)' : ''); }
+  tlog('review-added', { added, seconds:Math.round((Date.now()-READ_T0)/1000), decisions }, READ_ID); recompute().then(()=>tlog('route-built', { summary:$('summary').innerText.replace(/\n/g,' | ') }, READ_ID)); if ($('dir').style.display!=='none') renderDir();
   READ = null; renderReview(); $('upl').style.display = 'none'; $('morebar').style.display = 'block'; $('toast').style.display = 'none';
   setSheet('half'); setTimeout(() => $('panel').scrollTo({ top:0, behavior:'smooth' }), 300);
   $('uplMsg').textContent = 'Added '+added+' stop'+(added===1?'':'s')+(added<rest.length?'. '+(rest.length-added)+' could not be placed. Use the add-by-hand link on those.':'.');
@@ -1014,7 +1018,7 @@ if ('serviceWorker' in navigator) addEventListener('load', () => navigator.servi
 SHEET.state = S.stops.some(x=>!x.skip && inRun(x) && !x.done) ? 'half' : 'full'; applySheet();
 // Left open in the background across noon? Start the new day when the app comes back.
 document.addEventListener('visibilitychange', () => { if (!document.hidden && S.day !== runDay()) { newDayIfStale(); save(); location.reload(); } });
-fetch('accounts.json?v=21', { cache:'no-cache' }).then(r=>r.json()).then(j => { ACC = j; fillList(); recompute(); })
+fetch('accounts.json?v=22', { cache:'no-cache' }).then(r=>r.json()).then(j => { ACC = j; fillList(); recompute(); })
   .catch(() => { $('summary').textContent = 'Could not load accounts.json'; });
 </script>
 <script data-goatcounter="https://jesserstrait.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
