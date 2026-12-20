@@ -147,6 +147,8 @@
   #nextcard .acts .btn{flex:1;display:flex;align-items:center;justify-content:center;text-decoration:none;min-height:56px;font-size:18px;border-radius:30px}
   #nextcard .acts .done{background:#1a9a4a;color:#fff}
   #nextcard .acts .arrive{background:#d9a21b;color:#2b1d10}
+  #nextcard .near{margin:10px 0 0;padding:10px 12px;border:2px solid #d9a21b;border-radius:14px;font-weight:800;font-size:17px}
+  #nextcard .near .nacts{display:flex;align-items:center;gap:12px;margin-top:8px} #nextcard .near .btn{flex:1;min-height:48px;border-radius:26px} #nextcard .near .lnk{background:none;border:0;color:var(--mut);text-decoration:underline;font:inherit;font-weight:600;padding:8px}
   #nextcard .arv{margin:6px 0 0;font-size:15px;font-weight:700;color:var(--mut)} #nextcard .arv .lnk{background:none;border:0;color:inherit;text-decoration:underline;font:inherit;font-weight:600;margin-left:6px;padding:4px}
   /* sheet heights */
   @media (max-width:820px){
@@ -233,7 +235,7 @@
   <div id="grab"><span class="sheetspacer" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span><button class="sheetclose" id="sheetclose" aria-label="Lower the panel">Map</button></div>
   <div class="card" id="nextcard"></div>
   <div class="card" id="settings">
-    <div class="eta" style="margin-bottom:8px">App version v30</div>
+    <div class="eta" style="margin-bottom:8px">App version v31</div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnCopyLog">Copy debug log</button> <span class="eta" id="logMsg"></span></div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnNotes">Notes from the last scan</button></div>
     <div id="notesBox" class="eta" style="display:none;white-space:pre-wrap;margin:0 0 10px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff"></div>
@@ -374,19 +376,33 @@ const dropTxt = n => { const v = Object.values(n.drops||{}).filter(x=>x!=null); 
 // ---- run timing: tap Arrived when you pull up. Stamps the real time so plans can be compared with what really happened.
 const minOf = ms => { const d = new Date(ms); return d.getHours()*60 + d.getMinutes() + d.getSeconds()/60; };
 function lastDoneAt(exceptId){ const d = S.stops.filter(x => x.done && x.doneAt && x.id !== exceptId).map(x => x.doneAt); if (S.airLeftAt) d.push(S.airLeftAt); if (S.startedAt) d.push(S.startedAt); return d.length ? Math.max(...d) : null; }
-function setArrived(id, plan, on){
+function setArrived(id, plan, on, at){
   const sv = stopById(id); if (!sv) return;
   if (on) {
-    const now = Date.now(), prev = lastDoneAt(id);
+    const now = at || Date.now(), prev = lastDoneAt(id);
     sv.arrivedAt = now; sv.planArr = plan; sv.driveMin = prev ? +((now - prev)/60000).toFixed(1) : null;
-    tlog('arrived', { name:sv.name, planned:plan != null ? Math.round(plan*10)/10 : null, actual:+minOf(now).toFixed(1), diff_min: plan != null ? +(minOf(now) - plan).toFixed(1) : null, drive_min:sv.driveMin }); buzz();
+    tlog('arrived', { name:sv.name, planned:plan != null ? Math.round(plan*10)/10 : null, actual:+minOf(now).toFixed(1), diff_min: plan != null ? +(minOf(now) - plan).toFixed(1) : null, drive_min:sv.driveMin, from_near_prompt:!!at }); buzz();
   } else { sv.arrivedAt = null; sv.planArr = null; sv.driveMin = null; tlog('arrived-undone', { name:sv.name }); }
   save(); recompute();
 }
 const runStarted = () => !!S.startedAt || S.stops.some(x => x.done || x.arrivedAt) || !!S.airArrivedAt || !!S.airDone;
 function startRun(){ S.startedAt = Date.now(); tlog('run-started', { at:+minOf(S.startedAt).toFixed(1), stops:S.stops.filter(x=>!x.skip && inRun(x)).length }); buzz(); save(); recompute(); }
 function startUndo(){ S.startedAt = null; tlog('run-start-undone', {}); save(); recompute(); }
-function airArrive(plan){ const pv = lastDoneAt(null); S.airArrivedAt = Date.now(); S.airPlan = plan; tlog('airport-arrived', { drive_min: pv ? +((S.airArrivedAt - pv)/60000).toFixed(1) : null, planned:Math.round(plan*10)/10, actual:+minOf(S.airArrivedAt).toFixed(1), diff_min:+(minOf(S.airArrivedAt) - plan).toFixed(1), window:[S.cfg.aOpen, S.cfg.aClose], in_window: minOf(S.airArrivedAt) >= S.cfg.aOpen && minOf(S.airArrivedAt) <= S.cfg.aClose }); buzz(); save(); recompute(); }
+// ---- near-the-stop prompt: while the app is open, watch GPS and ASK "Arrived?" when you are close. Never stamps by itself.
+const NEAR_M = 90, NEAR_AIR_M = 160;
+let curNext = null, watchId = null, nearSince = {}, nearNo = {}, nearShown = false;
+function distM(a, b){ const d = Math.PI/180, R = 6371000, dl = (b.lat-a.lat)*d, dn = (b.lng-a.lng)*d, x = Math.sin(dl/2)**2 + Math.cos(a.lat*d)*Math.cos(b.lat*d)*Math.sin(dn/2)**2; return 2*R*Math.asin(Math.sqrt(x)); }
+const nearOn = () => !!(curNext && nearSince[curNext.id] && !nearNo[curNext.id] && !(curNext.isAir ? S.airArrivedAt : curNext.node.arrivedAt));
+function nearCheck(p){
+  const nx = curNext; if (!nx || !runStarted()) return;
+  if (nx.isAir ? S.airArrivedAt : nx.node.arrivedAt) return;
+  const acc = p.coords.accuracy || 0, d = distM({ lat:p.coords.latitude, lng:p.coords.longitude }, nx.node);
+  const lim = (nx.isAir ? NEAR_AIR_M : NEAR_M) + Math.min(acc, 60)/2;
+  if (acc <= 150 && d <= lim && !nearSince[nx.id]) { nearSince[nx.id] = Date.now(); tlog('near-detected', { name:nx.isAir ? 'airport' : nx.node.name, dist_m:Math.round(d), acc_m:Math.round(acc) }); buzz(); }
+  const on = nearOn(); if (on !== nearShown) { nearShown = on; paintNext(nx); }
+}
+function ensureWatch(){ if (watchId != null || !navigator.geolocation || !runStarted()) return; try { watchId = navigator.geolocation.watchPosition(nearCheck, e => tlog('geo-error', { code:e.code }), { enableHighAccuracy:true, maximumAge:5000, timeout:30000 }); } catch(e){} }
+function airArrive(plan, at){ const pv = lastDoneAt(null); S.airArrivedAt = at || Date.now(); S.airPlan = plan; tlog('airport-arrived', { drive_min: pv ? +((S.airArrivedAt - pv)/60000).toFixed(1) : null, planned:Math.round(plan*10)/10, actual:+minOf(S.airArrivedAt).toFixed(1), diff_min:+(minOf(S.airArrivedAt) - plan).toFixed(1), window:[S.cfg.aOpen, S.cfg.aClose], in_window: minOf(S.airArrivedAt) >= S.cfg.aOpen && minOf(S.airArrivedAt) <= S.cfg.aClose }); buzz(); save(); recompute(); }
 function airLeft(){ S.airDone = true; S.airLeftAt = Date.now(); tlog('airport-left', { at_airport_min:S.airArrivedAt ? +((S.airLeftAt - S.airArrivedAt)/60000).toFixed(1) : null, left:+minOf(S.airLeftAt).toFixed(1) }); buzz(); save(); recompute(); }
 function airUndo(){ S.airArrivedAt = null; S.airPlan = null; S.airDone = false; S.airLeftAt = null; tlog('airport-undone', {}); save(); recompute(); }
 function cycleDoor(id){ const sv = stopById(id); if (!sv) return; const cur = doorFor(sv.name); const nx = cur==='front' ? 'back' : cur==='back' ? '' : 'front'; S.entrance[sv.name] = nx; tlog('door-set', { name:sv.name, door:nx||null }); save(); recompute(); }
@@ -460,6 +476,7 @@ addEventListener('resize', applySheet);
 const cleanNote = t => String(t||'').replace(/\bDrop:\s*\d+/gi,'').replace(/^[\s·|]+|[\s·|]+$/g,'').replace(/\s*[·|]\s*[·|]\s*/g,' · ');
 const mapsUrl = n => 'https://maps.apple.com/?dirflg=d&daddr=' + encodeURIComponent(n.address ? (n.name + ', ' + n.address) : (n.lat + ',' + n.lng));
 function paintNext(nx){
+  curNext = nx; nearShown = nearOn(); ensureWatch();
   const el = $('nextcard'), live = S.stops.filter(x=>!x.skip && inRun(x)), doneN = live.filter(x=>x.done).length;
   if (!live.length) { el.innerHTML = ''; return; }
   if (nx && !runStarted()) {
@@ -478,9 +495,10 @@ function paintNext(nx){
     ${nx.isAir && S.airArrivedAt ? `<div class="arv">Arrived ${fmt(minOf(S.airArrivedAt))} · ${minOf(S.airArrivedAt) > S.cfg.aClose ? 'AFTER the ' + fmt(S.cfg.aClose) + ' cutoff' : minOf(S.airArrivedAt) < S.cfg.aOpen ? 'before it opens (' + fmt(S.cfg.aOpen) + ')' : 'inside the window'} <button class="lnk" data-air-undo="1" type="button">undo</button></div>` : ''}
     ${(!nx.isAir && n.arrivedAt) ? `<div class="arv">Arrived ${fmt(minOf(n.arrivedAt))}${n.planArr != null ? ' · ' + (Math.abs(minOf(n.arrivedAt) - n.planArr) < 1 ? 'on time' : Math.round(Math.abs(minOf(n.arrivedAt) - n.planArr)) + ' min ' + (minOf(n.arrivedAt) < n.planArr ? 'early' : 'late')) : ''}${n.driveMin != null ? ' · drive ' + Math.round(n.driveMin) + ' min' : ''} <button class="lnk" data-arrived-undo="${nx.id}" type="button">undo</button></div>` : ''}
     ${(S.startedAt && !n.arrivedAt && !doneN && !S.airArrivedAt && !S.airDone) ? `<div class="arv">Left bakery ${fmt(minOf(S.startedAt))} <button class="lnk" data-start-undo="1" type="button">undo</button></div>` : ''}
+    ${nearOn() ? `<div class="near"><div>📍 Looks like you're here</div><div class="nacts"><button class="btn arrive" data-near-yes="1" type="button">Yes, arrived</button><button class="lnk" data-near-no="1" type="button">not yet</button></div></div>` : ''}
     <div class="acts"><a class="btn" href="${mapsUrl(n)}">Navigate</a>${nx.isAir ? (S.airArrivedAt ? `<button class="btn done" data-air-left="1">Left airport ✓</button>` : `<button class="btn arrive" data-air-arrive="1" data-plan="${nx.arr}">Arrived</button>`) : (n.arrivedAt ? `<button class="btn done" data-next="${nx.id}">Delivered ✓</button>` : `<button class="btn arrive" data-arrive="${nx.id}" data-plan="${nx.arr}">Arrived</button>`)}</div>`;
 }
-$('nextcard').addEventListener('click', e => { if (e.target.closest('[data-start]')) return startRun(); if (e.target.closest('[data-start-undo]')) return startUndo(); const aa = e.target.closest('[data-air-arrive]'); if (aa) return airArrive(+aa.dataset.plan); if (e.target.closest('[data-air-left]')) return airLeft(); if (e.target.closest('[data-air-undo]')) return airUndo(); const a = e.target.closest('[data-arrive]'); if (a) return setArrived(a.dataset.arrive, +a.dataset.plan, true); const u = e.target.closest('[data-arrived-undo]'); if (u) return setArrived(u.dataset.arrivedUndo, null, false); const d = e.target.closest('[data-act="door"]'); if (d) return cycleDoor(d.dataset.did); const b = e.target.closest('[data-next]'); if (b) askConfirm(b.dataset.next, true); });
+$('nextcard').addEventListener('click', e => { if (e.target.closest('[data-near-no]')) { nearNo[curNext.id] = true; return paintNext(curNext); } if (e.target.closest('[data-near-yes]')) { const at = nearSince[curNext.id]; return curNext.isAir ? airArrive(curNext.arr, at) : setArrived(curNext.id, curNext.arr, true, at); } if (e.target.closest('[data-start]')) return startRun(); if (e.target.closest('[data-start-undo]')) return startUndo(); const aa = e.target.closest('[data-air-arrive]'); if (aa) return airArrive(+aa.dataset.plan, nearOn() ? nearSince.airport : undefined); if (e.target.closest('[data-air-left]')) return airLeft(); if (e.target.closest('[data-air-undo]')) return airUndo(); const a = e.target.closest('[data-arrive]'); if (a) return setArrived(a.dataset.arrive, +a.dataset.plan, true, nearOn() ? nearSince[a.dataset.arrive] : undefined); const u = e.target.closest('[data-arrived-undo]'); if (u) return setArrived(u.dataset.arrivedUndo, null, false); const d = e.target.closest('[data-act="door"]'); if (d) return cycleDoor(d.dataset.did); const b = e.target.closest('[data-next]'); if (b) askConfirm(b.dataset.next, true); });
 
 // ---------- lists bar ----------
 function paintLists(){
