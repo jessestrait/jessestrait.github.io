@@ -48,8 +48,38 @@
     return best;
   }
 
-  /** Returns order: array of node indices, with 1 (airport) in it. */
+  /** No airport today (north route, Sunday, or the driver switched it off): bakery -> stops -> bakery.
+   *  Honours "first"/"last", time windows and the pastry-early nudge. Never includes node 1. */
+  function planLoop(M, nodes, cfg) {
+    const idx = []; for (let i = 2; i < nodes.length; i++) idx.push(i);
+    const firstL = idx.filter(i => nodes[i].lock === 'first');
+    const lastL = idx.filter(i => nodes[i].lock === 'last' && !firstL.includes(i));
+    const rem = idx.filter(i => !firstL.includes(i) && !lastL.includes(i));
+    const wrap = p => [0, ...firstL, ...p, ...lastL, 0];
+    let mid = [];
+    while (rem.length) {
+      let best = null;
+      const baseT = travel(wrap(mid), M);
+      for (const c of rem) {
+        for (let pos = 0; pos <= mid.length; pos++) {
+          const p = mid.slice(0, pos).concat(c, mid.slice(pos));
+          const r = sim(wrap(p), cfg.depart, nodes, M, cfg);
+          let cost = travel(wrap(p), M) - baseT + 1000 * lateCount(r);
+          if (nodes[c].pastry) cost += 0.2 * (r.arr[firstL.length + pos + 1] - cfg.depart) - (cfg.pastryBonus ?? 8);
+          if (!best || cost < best.cost) best = { c, p, cost };
+        }
+      }
+      mid = best.p; rem.splice(rem.indexOf(best.c), 1);
+    }
+    const late = p => lateCount(sim(wrap(p), cfg.depart, nodes, M, cfg));
+    const lc0 = late(mid);
+    mid = twoOpt(mid, 0, wrap, M, p => late(p) <= lc0, p => travel(wrap(p), M));
+    return [...firstL, ...mid, ...lastL];
+  }
+
+  /** Returns order: array of node indices; includes 1 (airport) only when cfg.airport is on. */
   function plan(M, nodes, cfg) {
+    if (!cfg.airport) return planLoop(M, nodes, cfg);
     const limit = cfg.aClose - cfg.buffer;
     const idx = []; for (let i = 2; i < nodes.length; i++) idx.push(i);
     const firstL = idx.filter(i => nodes[i].lock === 'first' && nodes[i].side !== 'post');
@@ -114,14 +144,14 @@
   function evaluate(order, M, nodes, cfg) {
     const path = [0, ...order, 0];
     const r = sim(path, cfg.depart, nodes, M, cfg);
-    const ai = path.indexOf(1);
+    const ai = path.indexOf(1);          // -1 when there is no airport today
     return {
       path, r,
       airportIndex: ai,
-      airportArrive: r.arr[ai],
-      airportSlack: cfg.aClose - r.arr[ai],
-      preCount: ai - 1,
-      postCount: path.length - 2 - ai,
+      airportArrive: ai < 0 ? null : r.arr[ai],
+      airportSlack: ai < 0 ? null : cfg.aClose - r.arr[ai],
+      preCount: ai < 0 ? path.length - 2 : ai - 1,
+      postCount: ai < 0 ? 0 : path.length - 2 - ai,
       finish: r.end,
       driveMin: travel(path, M) * (1 + cfg.pad / 100),
       lateCount: lateCount(r),

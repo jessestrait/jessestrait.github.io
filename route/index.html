@@ -97,7 +97,7 @@
 <main id="panel">
   <div id="grab"><span class="sheetspacer" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span><button class="sheetclose" id="sheetclose" aria-label="Lower the panel">Map</button></div>
   <div class="card" id="settings">
-    <div class="eta" style="margin-bottom:8px">App version v7</div>
+    <div class="eta" style="margin-bottom:8px">App version v9</div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnCopyLog">Copy debug log</button> <span class="eta" id="logMsg"></span></div>
     <div class="grid2">
       <div><label>Leave bakery</label><input type="time" id="sDepart"></div>
@@ -119,6 +119,10 @@
     <div id="review" style="display:none;margin-top:8px"></div>
   </div>
 
+  <div class="card" id="airbar" style="display:flex;align-items:center;gap:10px;justify-content:space-between">
+    <div><b>✈ Airport run</b><div class="eta" id="airnote"></div></div>
+    <button class="btn" id="btnAir" aria-pressed="false" style="min-width:84px;font-weight:700"></button>
+  </div>
   <div class="card" id="summary">Add your stops below.</div>
 
   <div class="card">
@@ -155,9 +159,10 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="planner.js"></script>
+<script src="scanmatch.js"></script>
 <script>
 const KEY = 'tfb-route-v1';
-const DEF = { depart:120, aOpen:240, aClose:255, buffer:5, defSvc:10, airSvc:20, pad:10, pastryBonus:8 };
+const DEF = { airport:false, depart:120, aOpen:240, aClose:255, buffer:5, defSvc:10, airSvc:20, pad:10, pastryBonus:8 };
 let ACC = null;                       // accounts.json
 let S = { cfg:{...DEF}, stops:[], custom:[], manual:null, open:null, reader:{url:'',key:''} };
 try { const x = JSON.parse(localStorage.getItem(KEY)||'null'); if (x) S = { ...S, ...x, cfg:{...DEF, ...(x.cfg||{})} }; } catch(e){}
@@ -209,7 +214,7 @@ function addStop(acct){
   const ex = S.stops.find(s=>s.name===acct.name);
   if (ex) { ex.skip = false; return ex; }
   const ns = { id:'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,5), name:acct.name, lat:acct.lat, lng:acct.lng, address:acct.address||'',
-    svc:null, nb:null, na:null, lock:null, pastry:false, side:'auto', skip:false, note:'' };
+    svc:null, nb:null, na:null, lock:null, pastry:false, side:'auto', skip:false, note:'', unit:acct.unit||'' };
   S.stops.push(ns); S.manual = null; return ns;
 }
 
@@ -270,9 +275,9 @@ async function recompute(){
     const cfg = S.cfg;
     const idOf = i => i===1 ? 'airport' : nodes[i].id;
     if (S.manual) {
-      const ids = S.manual.filter(id => id==='airport' || active.some(s=>s.id===id));
+      const ids = S.manual.filter(id => (id==='airport' && cfg.airport) || active.some(s=>s.id===id));
       active.forEach(s => { if (!ids.includes(s.id)) ids.push(s.id); });
-      if (!ids.includes('airport')) ids.push('airport');
+      if (cfg.airport && !ids.includes('airport')) ids.push('airport');
       order = ids.map(id => id==='airport' ? 1 : nodes.findIndex(n=>n.id===id));
     } else {
       order = Planner.plan(M, nodes, cfg);
@@ -290,13 +295,18 @@ function render(nodes, order, ev){
   const sum = $('summary');
   if (!ev) { sum.innerHTML = 'Add your stops below. Pick a name from the list, then tap Add.'; }
   else {
-    const slack = ev.airportSlack, early = Math.max(0, cfg.aOpen - ev.airportArrive);
+    const hasAir = ev.airportIndex >= 0;
     const chips = [];
-    chips.push(`<span class="chip ${ev.airportArrive<=cfg.aClose?'good':'bad'}">Airport ${fmt(ev.airportArrive)}${ev.airportArrive<=cfg.aClose?` · ${Math.round(slack)} min before cutoff`:' · LATE'}</span>`);
-    if (early>0) chips.push(`<span class="chip">wait ${Math.round(early)} min for ${fmt(cfg.aOpen)}</span>`);
+    if (hasAir) {
+      const slack = ev.airportSlack, early = Math.max(0, cfg.aOpen - ev.airportArrive);
+      chips.push(`<span class="chip ${ev.airportArrive<=cfg.aClose?'good':'bad'}">Airport ${fmt(ev.airportArrive)}${ev.airportArrive<=cfg.aClose?` · ${Math.round(slack)} min before cutoff`:' · LATE'}</span>`);
+      if (early>0) chips.push(`<span class="chip">wait ${Math.round(early)} min for ${fmt(cfg.aOpen)}</span>`);
+    }
     chips.push(`<span class="chip">${Math.round(ev.driveMin)} min driving</span>`);
     if (ev.lateCount) chips.push(`<span class="chip bad">${ev.lateCount} stop${ev.lateCount>1?'s':''} past a time limit</span>`);
-    sum.innerHTML = `<b>${ev.preCount} stop${ev.preCount===1?'':'s'} before the airport</b>, ${ev.postCount} after · back at the bakery <b>${fmt(ev.finish)}</b><div class="chips">${chips.join('')}</div>`;
+    sum.innerHTML = hasAir
+      ? `<b>${ev.preCount} stop${ev.preCount===1?'':'s'} before the airport</b>, ${ev.postCount} after · back at the bakery <b>${fmt(ev.finish)}</b><div class="chips">${chips.join('')}</div>`
+      : `<b>${ev.preCount} stop${ev.preCount===1?'':'s'}</b> · back at the bakery <b>${fmt(ev.finish)}</b><div class="chips">${chips.join('')}</div>`;
   }
   // list
   const ol = $('route'); let h = '';
@@ -305,9 +315,9 @@ function render(nodes, order, ev){
   layer.clearLayers();
   layer.addLayer(pin('#6d4c2f','🏠',[fixed.depot.lat,fixed.depot.lng]));
   if (ev) {
-    const ai = ev.airportIndex; let n = 0;
+    const ai = ev.airportIndex, hasAir = ai >= 0; let n = 0;
     for (let k = 1; k < ev.path.length-1; k++) {
-      const ni = ev.path[k], node = nodes[ni], isAir = ni===1, side = k<ai?'pre':'post';
+      const ni = ev.path[k], node = nodes[ni], isAir = ni===1, side = (!hasAir || k<ai)?'pre':'post';
       const id = isAir ? 'airport' : node.id;
       const arr = ev.r.arr[k], wait = ev.r.wait[k], late = ev.r.late[k];
       if (!isAir) n++;
@@ -320,20 +330,20 @@ function render(nodes, order, ev){
       if (!isAir) {
         if (node.pastry) tags += '<span class="tag">pastry</span>';
         if (node.lock) tags += `<span class="tag">${node.lock==='first'?'first':'last'}</span>`;
-        if (node.side==='pre') tags += '<span class="tag">before ✈</span>'; if (node.side==='post') tags += '<span class="tag">after ✈</span>';
+        if (hasAir && node.side==='pre') tags += '<span class="tag">before ✈</span>'; if (hasAir && node.side==='post') tags += '<span class="tag">after ✈</span>';
         if (node.nb!=null) tags += `<span class="tag">not before ${fmt(node.nb)}</span>`;
         if (node.na!=null) tags += `<span class="tag">by ${fmt(node.na)}</span>`;
       }
       if (wait>1) tags += `<span class="tag wait">wait ${Math.round(wait)} min</span>`;
       if (late) tags += `<span class="tag bad">${isAir?'after cutoff':'too late'}</span>`;
-      const sub = isAir ? `${fmt(arr)} · window ${fmt(cfg.aOpen)}–${fmt(cfg.aClose)} · ${esc(node.address||'')}` : `${fmt(arr)} · ${node.svc??cfg.defSvc} min · ${esc(node.address||'')}${node.note?`<br>📦 ${esc(node.note)}`:''}`;
+      const sub = isAir ? `${fmt(arr)} · window ${fmt(cfg.aOpen)}–${fmt(cfg.aClose)} · ${esc(node.address||'')}` : `${fmt(arr)} · ${node.svc??cfg.defSvc} min · ${esc(node.address||'')}${node.unit?' · '+esc(node.unit):''}${node.note?`<br>📦 ${esc(node.note)}`:''}`;
       const open = S.open===id && !isAir;
       let detail = '';
       if (open) {
         const sv = stopById(id);
         detail = `<div class="detail">
           <div><label>Stop time (min)</label><input type="number" min="1" max="90" value="${sv.svc??''}" placeholder="${cfg.defSvc}" data-f="svc"></div>
-          <div><label>Which side of ✈</label><select data-f="side"><option value="auto">Planner decides</option><option value="pre"${sv.side==='pre'?' selected':''}>Before airport</option><option value="post"${sv.side==='post'?' selected':''}>After airport</option></select></div>
+          <div${hasAir?'':' style="display:none"'}><label>Which side of ✈</label><select data-f="side"><option value="auto">Planner decides</option><option value="pre"${sv.side==='pre'?' selected':''}>Before airport</option><option value="post"${sv.side==='post'?' selected':''}>After airport</option></select></div>
           <div><label>Not before</label><input type="time" value="${sv.nb!=null?toHHMM(sv.nb):''}" data-f="nb"></div>
           <div><label>Be there by</label><input type="time" value="${sv.na!=null?toHHMM(sv.na):''}" data-f="na"></div>
           <div><label>Position</label><select data-f="lock"><option value="">Anywhere</option><option value="first"${sv.lock==='first'?' selected':''}>Go here first</option><option value="last"${sv.lock==='last'?' selected':''}>Go here last</option></select></div>
@@ -471,25 +481,26 @@ for (const [id,[k,ty]] of Object.entries(SETMAP)) {
 }
 
 
-// ---------- photo reader ----------
-const STOPW = new Set(['coffee','cafe','the','and','co','bar','shop','house','roasters','roasting','bakery','austin','tx','of','at','in']);
-const toks = s => (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/['’]/g,'').split(/[^a-z0-9]+/).filter(t=>t && !STOPW.has(t));
-function candidates(item){
-  const qn = toks(item.name), qh = toks(item.location_hint);
-  const num = (item.address||'').match(/^\s*(\d{1,6})\b/)?.[1];
-  const st = toks((item.address||'').replace(/^\s*\d+\s*/,''))[0];
-  if (num && st) {                      // printed street address: match on number + street
-    const hit = allAccounts().filter(a => { const ad=(a.address||'').toLowerCase(); return new RegExp('(^|[^0-9])'+num+'\\b').test(ad) && toks(ad).includes(st); });
-    if (hit.length) return hit.map(a=>({a, score:1}));
-  }
-  if (!qn.length) return [];
-  return allAccounts().map(a => {
-    const set = new Set(toks(a.name+' '+(a.chain||'')+' '+(a.address||'')));
-    const nameHit = qn.filter(t=>set.has(t)).length / qn.length;
-    const hintHit = qh.length ? qh.filter(t=>set.has(t)).length / qh.length : 0;
-    return { a, score: nameHit*0.8 + hintHit*0.2 };
-  }).filter(x=>x.score>=0.4).sort((x,y)=>y.score-x.score || x.a.name.localeCompare(y.a.name)).slice(0,8);
+// ---------- airport switch ----------
+// The airport run only happens on the south route (not Sundays). The driver decides; a scan with airport
+// orders on it switches it on, but never overrides a tap afterwards.
+const isSunday = () => new Date().getDay() === 0;
+function paintAir(){
+  const on = !!S.cfg.airport, b = $('btnAir');
+  b.textContent = on ? '✈ ON' : 'OFF'; b.setAttribute('aria-pressed', on);
+  b.style.background = on ? '#111' : '#fff'; b.style.color = on ? '#fff' : '#1d1b18'; b.style.borderColor = on ? '#111' : 'var(--line)';
+  $('airnote').textContent = on ? 'Route goes to the cargo drop, with its time window.' : (isSunday() ? 'Sunday: no airport. Tap ON only if you are going.' : 'South route only. Tap ON to add it to today\'s run.');
 }
+function setAirport(on, why){
+  if (!!S.cfg.airport === !!on) return;
+  S.cfg.airport = !!on; S.manual = null; paintAir(); tlog('airport-'+(on?'on':'off'), { why: why||'tap' }); recompute();
+}
+$('btnAir').onclick = () => setAirport(!S.cfg.airport, 'tap');
+paintAir();
+
+// ---------- photo reader ----------
+const SM = ScanMatch;
+const candidates = item => SM.candidates(item, allAccounts());
 async function shrink(file){
   let bmp; try { bmp = await createImageBitmap(file, { imageOrientation:'from-image' }); } catch(e) { bmp = await createImageBitmap(file); }
   const k = Math.min(1, 1800/Math.max(bmp.width,bmp.height));
@@ -540,6 +551,8 @@ $('files').addEventListener('change', async e => {
     const r = await fetch(readerUrl(), { method:'POST', headers:{ 'content-type':'application/json' }, body:JSON.stringify({ images }) });
     let j = null; try { j = await r.json(); } catch(_) {}
     if (!r.ok) { const er = new Error((j && j.error) || ('Error '+r.status)); er.rid = j && j.id; er.status = r.status; throw er; }
+    j.stops = SM.dedupeStops(j.stops.filter(x => x && x.name).map(x => ({ ...x, name: SM.cleanName(x.name) })));
+    j.list = SM.listOf(j);
     READ = j; READ_ID = j.meta && j.meta.id; tlog('read-received', { ms:Date.now()-T0, stops:j.stops.length, notes:j.notes||null }, READ_ID);
     READ_T0 = Date.now();  say('Read '+j.stops.length+' stop'+(j.stops.length===1?'':'s')+'. Check the matches in the list, then add them.');
     setPanel(true); renderReview(); $('upl').scrollIntoView({ block:'start' });
@@ -549,12 +562,15 @@ function renderReview(){
   const box = $('review'); if (!READ) { box.style.display='none'; return; }
   const air = READ.stops.filter(x=>x.is_airport), rest = READ.stops.filter(x=>!x.is_airport);
   let h = '';
-  if (air.length) h += `<div class="rv"><b>✈ Airport</b> <span class="eta">${esc(air.map(a=>a.items).filter(Boolean).join(' · ')||'orders to the cargo drop')} — always on the route</span></div>`;
+  const L = READ.list;
+  if (L) h += `<div class="rv"><b>${L.route==='north'?'North':'South'} route${L.category?' · '+L.category:''}</b> <span class="eta">${L.code?esc(L.code)+' · ':''}read from the page${L.route==='north'?' · no airport on the north route':''}</span></div>`;
+  const airNo = isSunday() || (L && L.route==='north');
+  if (air.length) h += `<div class="rv"><b>✈ Airport</b> <span class="eta">${esc(air.map(a=>a.items).filter(Boolean).join(' · ')||'orders to the cargo drop')} — ${S.cfg.airport?'airport is ON':airNo?(L&&L.route==='north'?'this is a north list, so it stays OFF':'Sunday, so it stays OFF')+' (use the switch at the top if you are going)':'adding these will switch the airport ON'}</span></div>`;
   rest.forEach((it,i) => {
     const c = candidates(it);
-    const top = c[0], tie = c[1] && Math.abs(c[1].score-top.score) < 0.01;
-    const pick = top && top.score>=0.8 && !tie ? top.a.name : '';
-    const tags = [it.position && (it.position==='first'?'go first':'go last'), it.not_before&&('not before '+it.not_before), it.be_there_by&&('by '+it.be_there_by), it.category!=='unknown'&&it.category, it.confidence==='low'&&'⚠ hard to read'].filter(Boolean).join(' · ');
+    const pick = (SM.autoPick(c)||{}).name || '';
+    const pa = SM.parseAddress(it.address), dr = SM.dropOf(it);
+    const tags = [dr!=null && ('drop '+dr), pa.unit && pa.unit, it.position && (it.position==='first'?'go first':'go last'), it.not_before&&('not before '+it.not_before), it.be_there_by&&('by '+it.be_there_by), it.category!=='unknown'&&it.category, it.confidence==='low'&&'⚠ hard to read'].filter(Boolean).join(' · ');
     h += `<div class="rv" data-i="${i}"><b>${esc(it.name)}</b>${it.location_hint?` <span class="eta">(${esc(it.location_hint)})</span>`:''}
       <div class="src">${esc([it.address,it.items,it.instructions,tags].filter(Boolean).join(' · '))}</div>
       <select data-i="${i}"><option value="">— skip —</option>${c.map(x=>`<option value="${esc(x.a.name)}"${x.a.name===pick?' selected':''}>${esc(x.a.name)}</option>`).join('')}</select>
@@ -565,28 +581,35 @@ function renderReview(){
   if (READ.notes) h += `<div class="src" style="margin-top:6px">Notes from the page: ${esc(READ.notes)}</div>`;
   box.innerHTML = h; box.style.display = 'block';
   box._rest = rest;
-  box._auto = rest.map(it => { const c = candidates(it); const top = c[0], tie = c[1] && Math.abs(c[1].score-top.score) < 0.01; return top && top.score>=0.8 && !tie ? top.a.name : ''; });
+  box._auto = rest.map(it => (SM.autoPick(candidates(it))||{}).name || '');
   if (rest._logged !== READ) { rest._logged = READ;
     tlog('review-shown', { stops: rest.map((it,i) => ({ read:it.name, hint:it.location_hint||null, addr:it.address||null, low:it.confidence==='low', auto:box._auto[i]||null, top3:candidates(it).slice(0,3).map(x=>[x.a.name, +x.score.toFixed(2)]) })), airport:air.length }, READ_ID); }
   rest.forEach((it,i) => { if (!candidates(it).length) lookupQueue(it, i); });
 }
+function setAirportQuiet(){ if (!S.cfg.airport) { S.cfg.airport = true; paintAir(); tlog('airport-on', { why:'scan' }, READ_ID); } }
 let lkChain = Promise.resolve();
 function lookupQueue(it, i){ lkChain = lkChain.then(() => lookupNew(it, i)).then(() => new Promise(r=>setTimeout(r,1100))); }
+async function nominatim(params){
+  const u = new URL('https://nominatim.openstreetmap.org/search');
+  Object.entries({ format:'json', limit:'1', addressdetails:'1', ...params }).forEach(([k,v]) => u.searchParams.set(k, v));
+  return (await (await fetch(u)).json())[0] || null;
+}
 async function lookupNew(it, i){
   const note = document.getElementById('lk'+i); if (!note) return;
-  const q = it.address ? it.address+' Austin TX' : [it.name, it.location_hint].filter(Boolean).join(' ') + ' Austin TX';
+  const pa = SM.parseAddress(it.address), gp = SM.geocodeParams(it);
+  let q = gp ? JSON.stringify(gp) : SM.geocodeFallback(it), approx = false;
   try {
-    const url = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&addressdetails=1&bounded=1&viewbox=-98.1,30.7,-97.4,29.95&q='+encodeURIComponent(q);
-    const j = await (await fetch(url)).json();
-    if (!j.length) throw 0;
-    const a = j[0].address||{};
-    const street = [a.house_number, a.road].filter(Boolean).join(' ');
-    const addr = it.address ? it.address : (street ? street+', ' : '') + (a.city||a.town||'Austin') + ', TX';
-    it._found = { name: it.name + (it.location_hint?' – '+it.location_hint:''), address: addr, lat:+j[0].lat, lng:+j[0].lon, chain:'', source:'photo lookup' };
+    let g = gp ? await nominatim(gp) : null;
+    if (!g) { await new Promise(r=>setTimeout(r,1100)); g = await nominatim({ q: SM.geocodeFallback(it), countrycodes:'us' }); }
+    if (!g && gp) { await new Promise(r=>setTimeout(r,1100)); g = await nominatim(SM.geocodeStreetOnly(it)); approx = !!g; }
+    if (!g) throw 0;
+    if (pa.num && !new RegExp('(^|,\\s)'+pa.num+',').test(g.display_name||'')) approx = true;
+    const place = SM.placeFromScan(it, g, 'photo lookup'); if (approx) place.approx = true;
+    it._found = place;
     const sel = document.querySelector('#review select[data-i="'+i+'"]');
-    const opt = document.createElement('option'); opt.value = 'new:'+i; opt.textContent = '📍 New: '+it.name+' – '+addr; sel.appendChild(opt); sel.value = opt.value;
-    tlog('lookup-found', { read:it.name, query:q, found:addr, osm:j[0].display_name && j[0].display_name.slice(0,120) }, READ_ID);
-    note.textContent = 'Not in the directory. Found: '+addr+' (will be saved to the list). Check it looks right.';
+    const opt = document.createElement('option'); opt.value = 'new:'+i; opt.textContent = '📍 New: '+place.name+' – '+place.address; sel.appendChild(opt); sel.value = opt.value;
+    tlog('lookup-found', { read:it.name, query:q, found:place.address, approx, osm:g.display_name && g.display_name.slice(0,120) }, READ_ID);
+    note.textContent = 'New place. Found: '+place.address+(approx?' (the map only knows the road, not the door, so the pin is approximate)':'')+'. It will be saved to the list.';
   } catch(e){
     tlog('lookup-failed', { read:it.name, query:q }, READ_ID);
     note.innerHTML = 'Not in the directory and no address found. <a href="#" data-new="'+i+'">Add it by hand</a>';
@@ -594,7 +617,7 @@ async function lookupNew(it, i){
 }
 $('review').addEventListener('click', e => {
   const n = e.target.closest('[data-new]');
-  if (n) { e.preventDefault(); const it = $('review')._rest[+n.dataset.new]; $('cName').value = it.name; $('cAddr').value = (it.location_hint||'')+(it.location_hint?', ':'')+'Austin, TX'; $('cName').closest('details').open = true; $('cName').scrollIntoView({behavior:'smooth',block:'center'}); return; }
+  if (n) { e.preventDefault(); const it = $('review')._rest[+n.dataset.new]; $('cName').value = it.name; $('cAddr').value = it.address || ((it.location_hint||'')+(it.location_hint?', ':'')+'Texas'); $('cName').closest('details').open = true; $('cName').scrollIntoView({behavior:'smooth',block:'center'}); return; }
   if (e.target.id==='btnClearRead') { tlog('review-dismissed', {}, READ_ID); READ=null; $('uplMsg').textContent=''; return renderReview(); }
   if (e.target.id!=='btnAddRead') return;
   const rest = $('review')._rest, sels = [...$('review').querySelectorAll('select')];
@@ -612,6 +635,7 @@ $('review').addEventListener('click', e => {
     } else a = allAccounts().find(x=>x.name===sel.value);
     if (!a) return;
     const st = addStop(a);
+    if (!st.unit) st.unit = SM.parseAddress(it.address).unit || '';
     if (it.position) st.lock = it.position;
     if (it.not_before) st.nb = fromHHMM(it.not_before);
     if (it.be_there_by) st.na = fromHHMM(it.be_there_by);
@@ -620,6 +644,7 @@ $('review').addEventListener('click', e => {
     if (note && !st.note.includes(note)) st.note = st.note ? st.note+' | '+note : note;
     added++;
   });
+  if (READ.stops.some(x=>x.is_airport) && !isSunday() && !(READ.list && READ.list.route==='north')) setAirportQuiet();
   S.manual = null; tlog('review-added', { added, seconds:Math.round((Date.now()-READ_T0)/1000), decisions }, READ_ID); recompute().then(()=>tlog('route-built', { summary:$('summary').innerText.replace(/\n/g,' | ') }, READ_ID)); if ($('dir').style.display!=='none') renderDir();
   $('uplMsg').textContent = 'Added '+added+' stop'+(added===1?'':'s')+'. Anything you skipped is still listed above.';
 });
