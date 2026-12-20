@@ -43,6 +43,8 @@
     #sheetbtn{display:block;position:absolute;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:1150;background:var(--pre);color:#fff;border:0;border-radius:24px;padding:14px 22px;font-weight:700;font-size:15px;box-shadow:0 6px 22px rgba(0,0,0,.4)}
     #panel.open ~ #sheetbtn{display:none}
   }
+  main{display:flex;flex-direction:column} main>*{flex:none}
+  .running #settings{order:-7} .running #impact{order:-6} .running #summary{order:-5} .running .routecard{order:-4} .running #status{order:-3}
   .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0}
   #summary{font-size:15px}
   #summary b{font-size:17px}
@@ -111,7 +113,7 @@
 <main id="panel">
   <div id="grab"><span class="sheetspacer" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span><button class="sheetclose" id="sheetclose" aria-label="Lower the panel">Map</button></div>
   <div class="card" id="settings">
-    <div class="eta" style="margin-bottom:8px">App version v15</div>
+    <div class="eta" style="margin-bottom:8px">App version v16</div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnCopyLog">Copy debug log</button> <span class="eta" id="logMsg"></span></div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnNotes">Notes from the last scan</button></div>
     <div id="notesBox" class="eta" style="display:none;white-space:pre-wrap;margin:0 0 10px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff"></div>
@@ -170,7 +172,7 @@
     <div id="dlist" style="max-height:60vh;overflow:auto"></div>
   </div>
 
-  <div class="card"><ol id="route"></ol></div>
+  <div class="card routecard"><ol id="route"></ol></div>
   <div id="status"></div>
   <p class="note">Everything here is stored on this device only. The only things sent out are map and drive-time lookups (coordinates) and address lookups for businesses you add. No orders, codes or customer data.</p>
 </main>
@@ -371,6 +373,7 @@ async function recompute(){
 function render(nodes, order, ev){
   const cfg = S.cfg, fixed = ACC.fixed;
   paintLists();
+  document.body.classList.toggle('running', S.stops.some(x=>!x.skip && inRun(x)));
   // summary
   const sum = $('summary');
   if (!ev) { sum.innerHTML = S.stops.some(x=>!x.skip && inRun(x) && x.done) ? '<b>All delivered.</b> Head back to the bakery.' : 'Add your stops below. Pick a name from the list, then tap Add.'; }
@@ -859,7 +862,7 @@ $('review').addEventListener('click', async e => {
     if (airportOk(rg) && (rg==='south' || READ.stops.some(x=>x.is_airport))) setAirportQuiet(); }
   if (added) EXPLAIN = 'Added ' + added + ' stop' + (added===1?'':'s'); S.manual = null; tlog('review-added', { added, seconds:Math.round((Date.now()-READ_T0)/1000), decisions }, READ_ID); recompute().then(()=>tlog('route-built', { summary:$('summary').innerText.replace(/\n/g,' | ') }, READ_ID)); if ($('dir').style.display!=='none') renderDir();
   READ = null; renderReview(); $('upl').style.display = 'none'; $('morebar').style.display = 'block'; $('toast').style.display = 'none';
-  setTimeout(() => $('summary').scrollIntoView({ block:'start', behavior:'smooth' }), 400);
+  setTimeout(() => $('panel').scrollTo({ top:0, behavior:'smooth' }), 300);
   $('uplMsg').textContent = 'Added '+added+' stop'+(added===1?'':'s')+(added<rest.length?'. '+(rest.length-added)+' could not be placed. Use the add-by-hand link on those.':'.');
 });
 $('sReader').value = S.reader.url||'';
@@ -868,7 +871,7 @@ $('sReader').addEventListener('change', () => { S.reader.url = $('sReader').valu
 // ---------- boot ----------
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 applySheet();
-fetch('accounts.json?v=15', { cache:'no-cache' }).then(r=>r.json()).then(j => { ACC = j; fillList(); recompute(); })
+fetch('accounts.json?v=16', { cache:'no-cache' }).then(r=>r.json()).then(j => { ACC = j; fillList(); recompute(); })
   .catch(() => { $('summary').textContent = 'Could not load accounts.json'; });
 </script>
 <script data-goatcounter="https://jesserstrait.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
