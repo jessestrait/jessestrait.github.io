@@ -154,6 +154,14 @@
     #panel{border-radius:22px 22px 0 0;border-top:0}
     #sheetbtn{background:var(--pre)}
   }
+  /* v18: circle map buttons + one big blue Navigate pill */
+  #mapbtns{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:1100;display:flex;flex-direction:column;gap:10px}
+  #mapbtns button{width:48px;height:48px;border-radius:50%;border:0;background:rgba(28,28,30,.92);color:#fff;font-size:20px;box-shadow:0 2px 10px #0006;display:flex;align-items:center;justify-content:center}
+  @media (prefers-color-scheme: light){#mapbtns button{background:rgba(255,255,255,.95);color:#111}}
+  #nextcard .acts{flex-direction:column}
+  #nextcard .acts .btn{min-height:60px;font-size:20px;font-weight:800;border-radius:32px}
+  #nextcard .acts a.btn{background:#2158b8;color:#fff}
+  #nextcard .acts .done{min-height:54px;font-size:18px;background:#1a9a4a}
   /* map pins with name + arrival pills */
   .pin2{position:relative;width:30px;height:30px}
   .pin2 .n{width:30px;height:30px;border-radius:50%;color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;border:2.5px solid #fff;box-shadow:0 2px 6px #0007}
@@ -173,11 +181,12 @@
 <div id="toast" role="status"></div>
 <div id="shell">
 <div id="map"></div>
+<div id="mapbtns"><button id="mbFit" aria-label="Show whole route">⤢</button><button id="mbHere" aria-label="Where I am">➤</button></div>
 <main id="panel" data-s="half">
   <div id="grab"><span class="sheetspacer" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span><button class="sheetclose" id="sheetclose" aria-label="Lower the panel">Map</button></div>
   <div class="card" id="nextcard"></div>
   <div class="card" id="settings">
-    <div class="eta" style="margin-bottom:8px">App version v17</div>
+    <div class="eta" style="margin-bottom:8px">App version v18</div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnCopyLog">Copy debug log</button> <span class="eta" id="logMsg"></span></div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnNotes">Notes from the last scan</button></div>
     <div id="notesBox" class="eta" style="display:none;white-space:pre-wrap;margin:0 0 10px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff"></div>
@@ -261,7 +270,7 @@ const toHHMM = m => String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).pa
 const fromHHMM = v => { if(!v) return null; const [h,m]=v.split(':').map(Number); return h*60+m; };
 
 // ---------- map ----------
-const map = L.map('map', { zoomControl:true }).setView([30.2672,-97.7431], 11);
+const map = L.map('map', { zoomControl:false }).setView([30.2672,-97.7431], 11);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom:19, attribution:'&copy; OpenStreetMap' }).addTo(map);   // dark mode darkens these with a CSS filter
 const markZoom = () => $('map').classList.toggle('z13', map.getZoom() >= 13);
 map.on('zoomend', markZoom); markZoom();
@@ -323,6 +332,8 @@ function fitRoute(){
   map.invalidateSize();
   map.fitBounds(L.latLngBounds(lastPts), { paddingTopLeft:[30,30], paddingBottomRight:[30,bottom] });
 }
+$('mbFit').onclick = () => fitRoute();
+$('mbHere').onclick = () => { if (!navigator.geolocation) return; navigator.geolocation.getCurrentPosition(p => map.setView([p.coords.latitude, p.coords.longitude], Math.max(map.getZoom(),14)), () => {}, { enableHighAccuracy:true, timeout:8000 }); };
 function applySheet(){
   const p = $('panel'); p.dataset.s = SHEET.state === 'closed' ? 'half' : SHEET.state;
   p.classList.toggle('open', SHEET.open); p.style.transform = ''; p.style.height = '';
@@ -973,7 +984,7 @@ $('sReader').addEventListener('change', () => { S.reader.url = $('sReader').valu
 // ---------- boot ----------
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 SHEET.state = S.stops.some(x=>!x.skip && inRun(x) && !x.done) ? 'half' : 'full'; applySheet();
-fetch('accounts.json?v=17', { cache:'no-cache' }).then(r=>r.json()).then(j => { ACC = j; fillList(); recompute(); })
+fetch('accounts.json?v=18', { cache:'no-cache' }).then(r=>r.json()).then(j => { ACC = j; fillList(); recompute(); })
   .catch(() => { $('summary').textContent = 'Could not load accounts.json'; });
 </script>
 <script data-goatcounter="https://jesserstrait.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
