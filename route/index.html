@@ -65,6 +65,10 @@
   .grow{flex:1;min-width:0}
   .name{font-weight:600}
   .eta{color:var(--mut);font-size:14px}
+  .door{font-weight:800;letter-spacing:.05em;font-size:13px;padding:2px 9px;border-radius:6px;margin-left:6px;color:#fff;border:0;vertical-align:1px;cursor:pointer;font-family:inherit}
+  .door.front{background:#1f6feb} .door.back{background:#c2410c} .door.unk{background:#e5e1da;color:#777;font-weight:600;letter-spacing:0}
+  #nextcard .dl{margin:2px 0 4px;font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  #nextcard .dl .door{font-size:22px;padding:3px 14px;margin:0;border-radius:8px}
   .tag{font-size:12px;padding:1px 6px;border-radius:6px;background:#eee;margin-left:4px;vertical-align:1px}
   .tag.bad{background:#fbe4e1;color:var(--bad)} .tag.wait{background:#fff3d6;color:#8a5a00}
   .moves{display:flex;flex-direction:column;gap:4px}
@@ -227,7 +231,7 @@
   <div id="grab"><span class="sheetspacer" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span><button class="sheetclose" id="sheetclose" aria-label="Lower the panel">Map</button></div>
   <div class="card" id="nextcard"></div>
   <div class="card" id="settings">
-    <div class="eta" style="margin-bottom:8px">App version v27</div>
+    <div class="eta" style="margin-bottom:8px">App version v28</div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnCopyLog">Copy debug log</button> <span class="eta" id="logMsg"></span></div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnNotes">Notes from the last scan</button></div>
     <div id="notesBox" class="eta" style="display:none;white-space:pre-wrap;margin:0 0 10px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff"></div>
@@ -300,7 +304,7 @@
 const KEY = 'tfb-route-v1';
 const DEF = { airport:false, depart:120, aOpen:240, aClose:255, buffer:5, defSvc:10, airSvc:20, pad:10, pastryBonus:8 };
 let ACC = null;                       // accounts.json
-let S = { cfg:{...DEF}, stops:[], custom:[], manual:null, open:null, reader:{url:'',key:''}, listsOff:[], regionMap:{}, learned:{} };
+let S = { cfg:{...DEF}, stops:[], custom:[], manual:null, open:null, reader:{url:'',key:''}, listsOff:[], regionMap:{}, learned:{}, entrance:{} };
 try { const x = JSON.parse(localStorage.getItem(KEY)||'null'); if (x) S = { ...S, ...x, cfg:{...DEF, ...(x.cfg||{})} }; } catch(e){}
 // A run starts in the small hours and ends in the morning, so a "run day" turns over at noon, not midnight.
 const runDay = () => { const d = new Date(Date.now() - 12*3600e3); return d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate(); };
@@ -361,6 +365,11 @@ async function geometry(latlngs){
 const inRun = s => !(s.lists && s.lists.length) || s.lists.some(k => !S.listsOff.includes(k));
 const allAccounts = () => [...ACC.accounts, ...S.custom];
 const stopById = id => S.stops.find(s=>s.id===id);
+// Which door to deliver to. Remembered per business (carries over to tomorrow); an `entrance` in accounts.json is the default.
+function doorFor(name){ S.entrance = S.entrance || {}; if (name in S.entrance) return S.entrance[name] || null; const a = allAccounts().find(x=>x.name===name); return (a && a.entrance) || null; }
+const doorBtn = (name, id) => { const d = doorFor(name); return d ? `<button class="door ${d}" data-act="door" data-did="${id}">${d.toUpperCase()}</button>` : `<button class="door unk" data-act="door" data-did="${id}">door ?</button>`; };
+const dropTxt = n => { const v = Object.values(n.drops||{}).filter(x=>x!=null); return v.length ? 'drop #' + [...new Set(v)].join(' / #') : ''; };
+function cycleDoor(id){ const sv = stopById(id); if (!sv) return; const cur = doorFor(sv.name); const nx = cur==='front' ? 'back' : cur==='back' ? '' : 'front'; S.entrance[sv.name] = nx; tlog('door-set', { name:sv.name, door:nx||null }); save(); recompute(); }
 function addStop(acct){
   const ex = S.stops.find(s=>s.name===acct.name);
   if (ex) { ex.skip = false; return ex; }
@@ -440,10 +449,11 @@ function paintNext(nx){
   const n = nx.node, nn = cleanNote(n.note), note = (!nx.isAir && nn) ? `<div class="ad">📦 ${esc(nn)}</div>` : '';
   el.innerHTML = `<div class="lab">${nx.isAir ? 'Next: airport' : 'Next stop · ' + (doneN + 1) + ' of ' + live.length}</div>
     <div class="nm">${nx.isAir ? '✈ Airport' : esc(n.name)}</div>
+    ${nx.isAir ? '' : `<div class="dl">${dropTxt(n) ? '<span>' + dropTxt(n) + '</span>' : ''}${doorBtn(n.name, nx.id)}</div>`}
     <div class="ad">${esc(n.address || '')}${n.unit ? ' · ' + esc(n.unit) : ''} · arrive ${fmt(nx.arr)}</div>${note}
     <div class="acts"><a class="btn" href="${mapsUrl(n)}">Navigate</a>${nx.isAir ? '' : `<button class="btn done" data-next="${nx.id}">Delivered ✓</button>`}</div>`;
 }
-$('nextcard').addEventListener('click', e => { const b = e.target.closest('[data-next]'); if (b) askConfirm(b.dataset.next, true); });
+$('nextcard').addEventListener('click', e => { const d = e.target.closest('[data-act="door"]'); if (d) return cycleDoor(d.dataset.did); const b = e.target.closest('[data-next]'); if (b) askConfirm(b.dataset.next, true); });
 
 // ---------- lists bar ----------
 function paintLists(){
@@ -589,6 +599,8 @@ function render(nodes, order, ev){
       if (!nextInfo) nextInfo = { node, isAir, arr, id };
       let tags = '';
       if (!isAir) {
+        if (dropTxt(node)) tags += `<span class="tag">${dropTxt(node)}</span>`;
+        tags += doorBtn(node.name, node.id);
         const prods = node.products && node.products.length ? node.products : (node.pastry ? ['pastry'] : []);
         if (prods.length) tags += `<span class="tag">${prods.length>1?'pastry + bread':prods[0]}</span>`;
         if (new Set(S.stops.flatMap(x=>x.regions||[])).size > 1 && node.regions && node.regions.length) tags += `<span class="tag">${node.regions.map(r=>SM.REGION_NAME[r]||r).join(' + ')}</span>`;
@@ -610,6 +622,7 @@ function render(nodes, order, ev){
           <div><label>Not before</label><input type="time" value="${sv.nb!=null?toHHMM(sv.nb):''}" data-f="nb"></div>
           <div><label>Be there by</label><input type="time" value="${sv.na!=null?toHHMM(sv.na):''}" data-f="na"></div>
           <div><label>Position</label><select data-f="lock"><option value="">Anywhere</option><option value="first"${sv.lock==='first'?' selected':''}>Go here first</option><option value="last"${sv.lock==='last'?' selected':''}>Go here last</option></select></div>
+          <div><label>Deliver to</label><select data-f="door"><option value="">Not set</option><option value="front"${doorFor(sv.name)==='front'?' selected':''}>FRONT</option><option value="back"${doorFor(sv.name)==='back'?' selected':''}>BACK</option></select></div>
           <div><label>Pastry order?</label><select data-f="pastry"><option value="0">No / bread only</option><option value="1"${sv.pastry?' selected':''}>Yes, deliver early</option></select></div>
           <div class="full"><button class="btn small" data-act="skip">Skip today</button> <button class="btn small" data-act="remove">Remove</button></div>
         </div>`;
@@ -731,6 +744,7 @@ $('btnMore').onclick = () => { $('upl').style.display = ''; $('morebar').style.d
 $('route').addEventListener('click', e => {
   const t = e.target.closest('[data-act]'); if (!t) return;
   const li = t.closest('[data-id]'); const id = li && li.dataset.id; const act = t.dataset.act;
+  if (act==='door') return cycleDoor(t.dataset.did || id);
   if (act==='done' || act==='undone') return askConfirm(id, act==='done');
   if (act==='toggle') { S.open = S.open===id ? null : id; return recompute(); }
   if (act==='skip' || act==='remove' || act==='unskip') { const q = stopById(id); EXPLAIN = (act==='unskip' ? 'Added back ' : act==='skip' ? 'Skipped ' : 'Removed ') + (q ? q.name : 'a stop'); }
@@ -754,6 +768,7 @@ $('route').addEventListener('change', e => {
   else if (f==='nb' || f==='na') sv[f] = fromHHMM(v);
   else if (f==='lock') sv.lock = v || null;
   else if (f==='pastry') sv.pastry = v==='1';
+  else if (f==='door') { S.entrance[sv.name] = v; tlog('door-set', { name:sv.name, door:v||null }); save(); return recompute(); }
   else if (f==='side') sv.side = v;
   S.manual = null; recompute();
 });
@@ -1025,6 +1040,7 @@ $('review').addEventListener('click', async e => {
     { const pk = SM.placeKey(a); S.learned[pk] = SM.learnPlace(S.learned[pk] || {}, key, drop, SM.inferKind(a.name)); }
     if (!st.unit) st.unit = SM.parseAddress(it.address).unit || '';
     if (it.position) st.lock = it.position;
+    if (it.entrance && !(a.name in S.entrance)) S.entrance[a.name] = it.entrance;
     if (it.not_before) st.nb = fromHHMM(it.not_before);
     if (it.be_there_by) st.na = fromHHMM(it.be_there_by);
     if (it.category==='pastry' || it.category==='both') st.pastry = true;
