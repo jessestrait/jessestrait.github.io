@@ -101,6 +101,69 @@
   .rv .src{font-size:13px;color:var(--mut)}
   .rv select{margin-top:6px}
 </style>
+<style id="v17">
+  /* v17: dark-first look and feel, follows the iPhone setting. System font (SF Pro on the phone), big and bold. */
+  :root{--bg:#f2f2f4;--card:#fff;--ink:#101012;--mut:#6c6c72;--line:#e3e3e8;--btn:#e9e9ed;--btnink:#101012;--input:#fff;--chip:#ececf0;--chipink:#333;--okbg:#e3f3e4;--badbg:#fbe4e1;--done:#eaf6ec;--hdr:#141414;--pre:#276ef1;--post:#e08a2c}
+  @media (prefers-color-scheme: dark){
+    :root{--bg:#141414;--card:#1f1f22;--ink:#f5f5f7;--mut:#a3a3aa;--line:#2f2f34;--btn:#2d2d31;--btnink:#f5f5f7;--input:#1b1b1e;--chip:#2d2d31;--chipink:#e8e8ec;--okbg:#17321f;--badbg:#3a1c19;--done:#14261a;--ok:#5bd17c;--bad:#ff7a6b}
+  }
+  body{font:16px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  header{background:var(--hdr)}
+  .card{border:0;border-radius:20px;padding:14px 16px}
+  .btn{background:var(--btn);color:var(--btnink);border:0;border-radius:14px;min-height:52px;font-weight:700;font-size:17px}
+  .btn.small{min-height:44px;border-radius:12px;font-size:15px;padding:8px 14px}
+  .btn.primary{background:var(--pre);color:#fff}
+  input[type=text],input[type=number],input[type=time],select{background:var(--input);color:var(--ink);border:1px solid var(--line);border-radius:12px}
+  .chip,.tag{background:var(--chip);color:var(--chipink)}
+  .chip.good{background:var(--okbg);color:var(--ok)} .chip.bad,.tag.bad{background:var(--badbg);color:var(--bad)}
+  #summary{background:none;padding:8px 2px 2px}
+  #summary .hl{font-size:34px;font-weight:800;letter-spacing:-.025em;line-height:1.08}
+  #summary .sub{font-size:18px;color:var(--mut);margin-top:4px} #summary .sub b{font-size:18px;color:var(--ink)}
+  .row{border-top:1px solid var(--line)} .row .name{font-size:18px;font-weight:700;letter-spacing:-.01em}
+  .row.doneRow{background:var(--done)} .row.doneRow .name{color:var(--ok)}
+  .row.lifted{background:var(--card)}
+  .moves button{background:var(--btn);color:var(--btnink);border:0}
+  .moves .ok{background:#1a9a4a;color:#fff}
+  #impact{background:var(--card);border:0;border-left:5px solid #f0b429}
+  #impact.bad{background:var(--badbg);border-left-color:#e5483a} #impact.good{background:var(--okbg);border-left-color:#2fb457}
+  .btn.routenow{border-radius:40px;min-height:76px;font-size:28px;letter-spacing:-.01em}
+  .big{background:var(--card);border-color:var(--pre)}
+  #notesBox{background:var(--input)!important;color:var(--ink)}
+  #panel{background:var(--bg)}
+  #grab{background:var(--bg)} #grab .bar{background:var(--mut);opacity:.6;width:44px;max-width:44px;height:5px}
+  #panel{box-shadow:0 -10px 40px rgba(0,0,0,.45)}
+  #grab{order:-20}
+  /* next stop */
+  #nextcard{display:none;margin:4px 0 12px;padding:16px 16px 14px}
+  .running #nextcard{display:block;order:-9}
+  #nextcard .lab{color:var(--mut);font-size:14px;font-weight:700;letter-spacing:.02em;text-transform:uppercase}
+  #nextcard .nm{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.12;margin:3px 0 2px}
+  #nextcard .ad{color:var(--mut);font-size:16px}
+  #nextcard .acts{display:flex;gap:10px;margin-top:14px}
+  #nextcard .acts .btn{flex:1;display:flex;align-items:center;justify-content:center;text-decoration:none;min-height:56px;font-size:18px;border-radius:30px}
+  #nextcard .acts .done{background:#1a9a4a;color:#fff}
+  /* sheet heights */
+  @media (max-width:820px){
+    #panel{height:56%;transition:height .26s ease,transform .26s ease}
+    #panel[data-s=peek]{height:calc(300px + env(safe-area-inset-bottom))}
+    #panel[data-s=half]{height:56%}
+    #panel[data-s=full]{height:94%}
+    #panel.dragging{transition:none}
+    #panel[data-s=peek]{overflow-y:hidden}
+    #grab{border-radius:22px 22px 0 0}
+    #panel{border-radius:22px 22px 0 0;border-top:0}
+    #sheetbtn{background:var(--pre)}
+  }
+  /* map pins with name + arrival pills */
+  .pin2{position:relative;width:30px;height:30px}
+  .pin2 .n{width:30px;height:30px;border-radius:50%;color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;border:2.5px solid #fff;box-shadow:0 2px 6px #0007}
+  .pin2 .lab{position:absolute;left:34px;top:3px;white-space:nowrap;background:rgba(18,18,20,.92);color:#fff;font:700 12.5px/1 -apple-system,system-ui,sans-serif;padding:6px 9px;border-radius:999px;display:none;box-shadow:0 2px 6px #0006}
+  .z13 .pin2 .lab,.pin2.next .lab{display:block}
+  .pin2.next .n{box-shadow:0 0 0 5px #276ef155,0 2px 6px #0007}
+  .pin{border:2.5px solid #fff;font-weight:800}
+  @media (prefers-color-scheme: dark){ .leaflet-tile-pane{filter:invert(1) hue-rotate(190deg) brightness(.95) contrast(.88) saturate(.55)} #map{background:#1a1a1c} }
+  .leaflet-control-zoom a{background:var(--card)!important;color:var(--ink)!important;border:0!important}
+</style>
 </head>
 <body>
 <header>
@@ -110,10 +173,11 @@
 <div id="toast" role="status"></div>
 <div id="shell">
 <div id="map"></div>
-<main id="panel">
+<main id="panel" data-s="half">
   <div id="grab"><span class="sheetspacer" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span><button class="sheetclose" id="sheetclose" aria-label="Lower the panel">Map</button></div>
+  <div class="card" id="nextcard"></div>
   <div class="card" id="settings">
-    <div class="eta" style="margin-bottom:8px">App version v16</div>
+    <div class="eta" style="margin-bottom:8px">App version v17</div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnCopyLog">Copy debug log</button> <span class="eta" id="logMsg"></span></div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnNotes">Notes from the last scan</button></div>
     <div id="notesBox" class="eta" style="display:none;white-space:pre-wrap;margin:0 0 10px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff"></div>
@@ -198,8 +262,12 @@ const fromHHMM = v => { if(!v) return null; const [h,m]=v.split(':').map(Number)
 
 // ---------- map ----------
 const map = L.map('map', { zoomControl:true }).setView([30.2672,-97.7431], 11);
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom:19, attribution:'&copy; OpenStreetMap' }).addTo(map);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom:19, attribution:'&copy; OpenStreetMap' }).addTo(map);   // dark mode darkens these with a CSS filter
+const markZoom = () => $('map').classList.toggle('z13', map.getZoom() >= 13);
+map.on('zoomend', markZoom); markZoom();
 const layer = L.layerGroup().addTo(map);
+const shortT = m => fmt(m).replace(' ', '').toLowerCase();
+const pinL = (col, txt, ll, label, next) => L.marker(ll, { icon:L.divIcon({ className:'', html:`<div class="pin2${next?' next':''}"><div class="n" style="background:${col}">${txt}</div><div class="lab">${esc(label)}</div></div>`, iconSize:[30,30], iconAnchor:[15,15] }) });
 const pin = (cls, txt, ll) => L.marker(ll, { icon:L.divIcon({ className:'', html:`<div class="pin" style="background:${cls}">${txt}</div>`, iconSize:[28,28], iconAnchor:[14,14] }) });
 
 // ---------- drive times ----------
@@ -246,43 +314,73 @@ function addStop(acct){
 // ---------- bottom sheet (same behaviour as ATX Layers) ----------
 let lastPts = [];
 const isSheet = () => getComputedStyle($('grab')).display !== 'none';
-const SHEET = { open:true };
+const SHEET = { state:'half', get open(){ return this.state !== 'closed'; } };
+const probe = document.createElement('div'); probe.style.cssText = 'position:fixed;visibility:hidden;left:0;top:0;width:1px;height:calc(300px + env(safe-area-inset-bottom))'; document.body.appendChild(probe);
+const snapPx = st => st === 'peek' ? probe.offsetHeight : st === 'half' ? Math.round($('shell').clientHeight * 0.56) : st === 'full' ? Math.round($('shell').clientHeight * 0.94) : 0;
 function fitRoute(){
   if (lastPts.length < 2) return;
-  const bottom = isSheet() && SHEET.open ? Math.round($('shell').clientHeight*0.74)+44 : 30;
+  const bottom = isSheet() && SHEET.open ? $('panel').offsetHeight + 24 : 30;
   map.invalidateSize();
   map.fitBounds(L.latLngBounds(lastPts), { paddingTopLeft:[30,30], paddingBottomRight:[30,bottom] });
 }
 function applySheet(){
-  $('panel').classList.toggle('open', SHEET.open);
-  $('panel').style.transform = '';
-  setTimeout(fitRoute, 300);
+  const p = $('panel'); p.dataset.s = SHEET.state === 'closed' ? 'half' : SHEET.state;
+  p.classList.toggle('open', SHEET.open); p.style.transform = ''; p.style.height = '';
+  setTimeout(fitRoute, 320);
 }
-function setPanel(open){ SHEET.open = open; applySheet(); }
-$('sheetbtn').onclick = () => setPanel(!SHEET.open);
-$('sheetclose').onclick = () => setPanel(false);
+function setSheet(st){ SHEET.state = st; applySheet(); }
+function setPanel(open){ setSheet(open ? 'full' : 'closed'); }
+$('sheetbtn').onclick = () => setSheet('half');
+$('sheetclose').onclick = () => setSheet(S.stops.some(x=>!x.skip && inRun(x)) ? 'peek' : 'closed');
 addEventListener('resize', applySheet);
-(function swipeToClose(){
+(function sheetDrag(){
   const p = $('panel'), handle = $('grab');
-  let y0=0, t0=0, dy=0, live=false, armed=false;
-  const release = () => { live = armed = false; p.classList.remove('dragging'); p.style.transform = ''; };
+  let y0 = 0, t0 = 0, h0 = 0, live = false, armed = false, h = 0, onHandle = false;
+  const end = () => { live = armed = false; p.classList.remove('dragging'); };
   p.addEventListener('touchstart', e => {
-    if (!isSheet() || !SHEET.open || e.touches.length!==1) return;
-    armed = handle.contains(e.target) || p.scrollTop <= 0; live = false; dy = 0; y0 = e.touches[0].clientY; t0 = e.timeStamp;
+    if (!isSheet() || !SHEET.open || e.touches.length !== 1 || document.querySelector('.row.lifted')) return;
+    onHandle = handle.contains(e.target) || !!e.target.closest('#nextcard');
+    armed = onHandle || p.scrollTop <= 0; live = false; y0 = e.touches[0].clientY; t0 = e.timeStamp; h0 = p.offsetHeight;
   }, { passive:true });
   p.addEventListener('touchmove', e => {
-    if (!armed || e.touches.length!==1) return;
-    const d = e.touches[0].clientY - y0;
-    if (!live) { if (d < -6) { armed = false; return; } if (d < 6) return; live = true; p.classList.add('dragging'); }
-    dy = Math.max(0, d); e.preventDefault(); p.style.transform = 'translateY('+dy+'px)';
+    if (!armed || e.touches.length !== 1 || document.querySelector('.row.lifted')) return;
+    const d = y0 - e.touches[0].clientY;                       // up is positive
+    if (!live) {
+      if (Math.abs(d) < 8) return;
+      if (!onHandle && ((d > 0 && SHEET.state === 'full') || (d < 0 && p.scrollTop > 0))) { armed = false; return; }   // that is a scroll
+      live = true; p.classList.add('dragging');
+    }
+    e.preventDefault(); h = Math.max(60, Math.min(snapPx('full'), h0 + d)); p.style.height = h + 'px';
   }, { passive:false });
   p.addEventListener('touchend', e => {
     if (!live) { armed = false; return; }
-    const flung = dy / Math.max(1, e.timeStamp - t0) > 0.45, far = dy > p.clientHeight*0.25;
-    release(); if (flung || far) setPanel(false);
+    const v = (h - h0) / Math.max(1, e.timeStamp - t0), proj = h + v * 220;           // px per ms, projected a little ahead
+    end();
+    if (proj < snapPx('peek') * 0.6) return setSheet(S.stops.some(x=>!x.skip && inRun(x)) ? 'peek' : 'closed');
+    const cand = ['peek', 'half', 'full']; let best = 'half', bd = 1e9;
+    cand.forEach(c => { const dd = Math.abs(snapPx(c) - proj); if (dd < bd) { bd = dd; best = c; } });
+    setSheet(best);
   });
-  p.addEventListener('touchcancel', release);
+  p.addEventListener('touchcancel', () => { end(); applySheet(); });
 })();
+
+// ---------- next stop ----------
+const cleanNote = t => String(t||'').replace(/\bDrop:\s*\d+/gi,'').replace(/^[\s·|]+|[\s·|]+$/g,'').replace(/\s*[·|]\s*[·|]\s*/g,' · ');
+const mapsUrl = n => 'https://maps.apple.com/?dirflg=d&daddr=' + encodeURIComponent(n.address ? (n.name + ', ' + n.address) : (n.lat + ',' + n.lng));
+function paintNext(nx){
+  const el = $('nextcard'), live = S.stops.filter(x=>!x.skip && inRun(x)), doneN = live.filter(x=>x.done).length;
+  if (!live.length) { el.innerHTML = ''; return; }
+  if (!nx) {
+    el.innerHTML = doneN ? `<div class="lab">All delivered</div><div class="nm">Back to the bakery</div><div class="acts"><a class="btn primary" href="${mapsUrl(ACC.fixed.depot)}">Navigate</a></div>` : '';
+    return;
+  }
+  const n = nx.node, nn = cleanNote(n.note), note = (!nx.isAir && nn) ? `<div class="ad">📦 ${esc(nn)}</div>` : '';
+  el.innerHTML = `<div class="lab">${nx.isAir ? 'Next: airport' : 'Next stop · ' + (doneN + 1) + ' of ' + live.length}</div>
+    <div class="nm">${nx.isAir ? '✈ Airport' : esc(n.name)}</div>
+    <div class="ad">${esc(n.address || '')}${n.unit ? ' · ' + esc(n.unit) : ''} · arrive ${fmt(nx.arr)}</div>${note}
+    <div class="acts"><a class="btn" href="${mapsUrl(n)}">Navigate</a>${nx.isAir ? '' : `<button class="btn done" data-next="${nx.id}">Delivered ✓</button>`}</div>`;
+}
+$('nextcard').addEventListener('click', e => { const b = e.target.closest('[data-next]'); if (b) askConfirm(b.dataset.next, true); });
 
 // ---------- lists bar ----------
 function paintLists(){
@@ -391,8 +489,8 @@ function render(nodes, order, ev){
     chips.push(`<span class="chip">${Math.round(ev.driveMin)} min driving</span>`);
     if (ev.lateCount) chips.push(`<span class="chip bad">${ev.lateCount} stop${ev.lateCount>1?'s':''} past a time limit</span>`);
     sum.innerHTML = hasAir
-      ? `<b>${ev.preCount} stop${ev.preCount===1?'':'s'} before the airport</b>, ${ev.postCount} after · back at the bakery <b>${fmt(ev.finish)}</b><div class="chips">${chips.join('')}</div>`
-      : `<b>${ev.preCount} stop${ev.preCount===1?'':'s'}</b> · back at the bakery <b>${fmt(ev.finish)}</b><div class="chips">${chips.join('')}</div><div class="eta" style="margin-top:6px">Swipe a stop right (or tap ✓) when it is delivered.</div>`;
+      ? `<div class="hl">${ev.preCount} before the airport</div><div class="sub">${ev.postCount} after · back at the bakery <b>${fmt(ev.finish)}</b></div><div class="chips">${chips.join('')}</div><div class="eta" style="margin-top:6px">Swipe a stop right (or tap ✓) when it is delivered.</div>`
+      : `<div class="hl">${ev.preCount} stop${ev.preCount===1?'':'s'}</div><div class="sub">back at the bakery <b>${fmt(ev.finish)}</b></div><div class="chips">${chips.join('')}</div><div class="eta" style="margin-top:6px">Swipe a stop right (or tap ✓) when it is delivered.</div>`;
   }
   // list
   const ol = $('route'); let h = '';
@@ -400,6 +498,7 @@ function render(nodes, order, ev){
   h += HEREUSED ? `<li class="row"><div class="num dep" style="background:#1f6feb">📍</div><div class="grow"><div class="name">You are here</div><div class="eta">Planned from now, ${fmt(ev ? ev.r.dep[0] : (new Date().getHours()*60+new Date().getMinutes()))}</div></div></li>`
     : `<li class="row"><div class="num dep">🏠</div><div class="grow"><div class="name">${esc(fixed.depot.name)}</div><div class="eta">Leave ${fmt(cfg.depart)} · ${esc(fixed.depot.address)}</div></div></li>`;
   const layerPts = [[start.lat, start.lng]];
+  let nextInfo = null;
   layer.clearLayers();
   layer.addLayer(pin('#6d4c2f','🏠',[fixed.depot.lat,fixed.depot.lng]));
   if (HEREUSED) layer.addLayer(pin('#1f6feb','📍',[start.lat,start.lng]).bindTooltip('You are here'));
@@ -416,7 +515,9 @@ function render(nodes, order, ev){
       layerPts.push([node.lat,node.lng]);
       if (isDone) continue;                                   // shown under Completed, pinned in green below
       const col = isAir ? '#111' : (side==='pre' ? '#1f6feb' : '#d9822b');
-      layer.addLayer(pin(col, label, [node.lat,node.lng]).bindTooltip((isAir?'':n+'. ')+node.name));
+      const isNext = !nextInfo;
+      layer.addLayer(pinL(col, label, [node.lat,node.lng], (isAir ? 'Airport' : node.name.length > 20 ? node.name.slice(0, 19) + '…' : node.name) + ' · ' + shortT(arr), isNext));
+      if (!nextInfo) nextInfo = { node, isAir, arr, id };
       let tags = '';
       if (!isAir) {
         const prods = node.products && node.products.length ? node.products : (node.pastry ? ['pastry'] : []);
@@ -429,7 +530,7 @@ function render(nodes, order, ev){
       }
       if (wait>1) tags += `<span class="tag wait">wait ${Math.round(wait)} min</span>`;
       if (late) tags += `<span class="tag bad">${isAir?'after cutoff':'too late'}</span>`;
-      const sub = isAir ? `${fmt(arr)} · window ${fmt(cfg.aOpen)}–${fmt(cfg.aClose)} · ${esc(node.address||'')}` : `${fmt(arr)} · ${node.svc??cfg.defSvc} min · ${esc(node.address||'')}${node.unit?' · '+esc(node.unit):''}${node.note?`<br>📦 ${esc(node.note)}`:''}`;
+      const sub = isAir ? `${fmt(arr)} · window ${fmt(cfg.aOpen)}–${fmt(cfg.aClose)} · ${esc(node.address||'')}` : `${fmt(arr)} · ${node.svc??cfg.defSvc} min · ${esc(node.address||'')}${node.unit?' · '+esc(node.unit):''}${cleanNote(node.note)?`<br>📦 ${esc(cleanNote(node.note))}`:''}`;
       const open = S.open===id && !isAir;
       let detail = '';
       if (open) {
@@ -465,6 +566,7 @@ function render(nodes, order, ev){
   skipped.forEach(s => { h += `<li class="row skipped" data-id="${s.id}"><div class="num" style="background:#999">–</div><div class="grow"><div class="name">${esc(s.name)}</div><div class="eta">Skipped today</div></div><button class="btn small" data-act="unskip">Add back</button></li>`; });
   if (ev) h += `<li class="row" style="border-top:0"><button class="btn small" id="btnReopt">Re-optimize</button></li>`;
   ol.innerHTML = h;
+  paintNext(nextInfo);
   const rb = $('btnReopt'); if (rb) rb.onclick = () => { S.manual = null; recompute(); };
   // map
   lastPts = layerPts;
@@ -862,7 +964,7 @@ $('review').addEventListener('click', async e => {
     if (airportOk(rg) && (rg==='south' || READ.stops.some(x=>x.is_airport))) setAirportQuiet(); }
   if (added) EXPLAIN = 'Added ' + added + ' stop' + (added===1?'':'s'); S.manual = null; tlog('review-added', { added, seconds:Math.round((Date.now()-READ_T0)/1000), decisions }, READ_ID); recompute().then(()=>tlog('route-built', { summary:$('summary').innerText.replace(/\n/g,' | ') }, READ_ID)); if ($('dir').style.display!=='none') renderDir();
   READ = null; renderReview(); $('upl').style.display = 'none'; $('morebar').style.display = 'block'; $('toast').style.display = 'none';
-  setTimeout(() => $('panel').scrollTo({ top:0, behavior:'smooth' }), 300);
+  setSheet('half'); setTimeout(() => $('panel').scrollTo({ top:0, behavior:'smooth' }), 300);
   $('uplMsg').textContent = 'Added '+added+' stop'+(added===1?'':'s')+(added<rest.length?'. '+(rest.length-added)+' could not be placed. Use the add-by-hand link on those.':'.');
 });
 $('sReader').value = S.reader.url||'';
@@ -870,8 +972,8 @@ $('sReader').addEventListener('change', () => { S.reader.url = $('sReader').valu
 
 // ---------- boot ----------
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
-applySheet();
-fetch('accounts.json?v=16', { cache:'no-cache' }).then(r=>r.json()).then(j => { ACC = j; fillList(); recompute(); })
+SHEET.state = S.stops.some(x=>!x.skip && inRun(x) && !x.done) ? 'half' : 'full'; applySheet();
+fetch('accounts.json?v=17', { cache:'no-cache' }).then(r=>r.json()).then(j => { ACC = j; fillList(); recompute(); })
   .catch(() => { $('summary').textContent = 'Could not load accounts.json'; });
 </script>
 <script data-goatcounter="https://jesserstrait.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
