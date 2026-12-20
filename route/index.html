@@ -162,6 +162,7 @@
   #nextcard .acts .btn{min-height:60px;font-size:20px;font-weight:800;border-radius:32px}
   #nextcard .acts a.btn{background:#2158b8;color:#fff}
   #nextcard .acts .done{min-height:54px;font-size:18px;background:#1a9a4a}
+  #impact .btn{display:block;margin-top:10px;min-height:44px;width:100%}
   /* map pins with name + arrival pills */
   .pin2{position:relative;width:30px;height:30px}
   .pin2 .n{width:30px;height:30px;border-radius:50%;color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;border:2.5px solid #fff;box-shadow:0 2px 6px #0007}
@@ -186,7 +187,7 @@
   <div id="grab"><span class="sheetspacer" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span><button class="sheetclose" id="sheetclose" aria-label="Lower the panel">Map</button></div>
   <div class="card" id="nextcard"></div>
   <div class="card" id="settings">
-    <div class="eta" style="margin-bottom:8px">App version v18</div>
+    <div class="eta" style="margin-bottom:8px">App version v19</div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnCopyLog">Copy debug log</button> <span class="eta" id="logMsg"></span></div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnNotes">Notes from the last scan</button></div>
     <div id="notesBox" class="eta" style="display:none;white-space:pre-wrap;margin:0 0 10px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff"></div>
@@ -424,7 +425,8 @@ function getHere(){
       { enableHighAccuracy:false, timeout:7000, maximumAge:45000 });
   });
 }
-let EXPLAIN = null, PREV = null;      // EXPLAIN: what the driver just did; PREV: how the day looked before it
+let EXPLAIN = null, PREV = null, SNAP = null, UNDO = null;   // SNAP: the day as last drawn; UNDO: the day before the change the banner is about
+      // EXPLAIN: what the driver just did; PREV: how the day looked before it
 function buzz(){ try { let l = document.getElementById('hapt'); if (!l) { l = document.createElement('label'); l.id = 'hapt'; l.style.cssText = 'position:fixed;left:-99px;top:-99px;opacity:0'; l.innerHTML = '<input type="checkbox" switch>'; document.body.appendChild(l); } l.click(); } catch(_){} if (navigator.vibrate) navigator.vibrate(10); }
 function showImpact(ev, nodes){
   const box = $('impact'), cfg = S.cfg; box.className = ''; box.style.display = 'none';
@@ -435,10 +437,14 @@ function showImpact(ev, nodes){
   if (ev.airportIndex >= 0) lines.push(ev.airportArrive <= cfg.aClose ? `Airport ${fmt(ev.airportArrive)}, ${Math.round(ev.airportSlack)} min before cutoff` : `Airport ${fmt(ev.airportArrive)}: <b style="display:inline;color:#c0392b">after the ${fmt(cfg.aClose)} cutoff</b>`);
   if (dL > 0) lines.push(`<b style="display:inline;color:#c0392b">${dL} more stop${dL>1?'s':''} now past a time limit</b>`);
   box.className = (dL > 0 || (ev.airportIndex >= 0 && ev.airportArrive > cfg.aClose)) ? 'bad' : (dF > 10 ? '' : 'good');
-  box.innerHTML = `<b>${esc(EXPLAIN)}</b>${lines.join('<br>')}`; box.style.display = 'block'; EXPLAIN = null;
+  UNDO = SNAP;
+  box.innerHTML = `<b>${esc(EXPLAIN)}</b>${lines.join('<br>')}${UNDO ? '<button class="btn small" id="btnUndo" type="button">Undo</button>' : ''}`; box.style.display = 'block'; EXPLAIN = null;
 }
 $('summary').addEventListener('click', e => { if (e.target.id === 'btnHere') { S.hereOn = S.hereOn === false ? true : false; recompute(); } });
-$('impact').onclick = () => { $('impact').style.display = 'none'; };
+$('impact').onclick = e => {
+  if (e.target.id === 'btnUndo' && UNDO) { const back = UNDO; UNDO = null; try { S = JSON.parse(back); } catch(_){ return; } EXPLAIN = 'Undid the last change'; tlog('undo', {}); recompute(); if ($('dir').style.display!=='none') renderDir(); return; }
+  $('impact').style.display = 'none';
+};
 async function recompute(){
   const mine = ++seq;
   save();
@@ -475,6 +481,7 @@ async function recompute(){
   } else { $('status').textContent=''; }
   if (mine !== seq) return;
   showImpact(ev, nodes);
+  SNAP = JSON.stringify(S);
   PREV = ev ? { finish:ev.finish, drive:ev.driveMin, late:ev.lateCount } : null;
   render(nodes, order, ev);
 }
@@ -984,7 +991,7 @@ $('sReader').addEventListener('change', () => { S.reader.url = $('sReader').valu
 // ---------- boot ----------
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 SHEET.state = S.stops.some(x=>!x.skip && inRun(x) && !x.done) ? 'half' : 'full'; applySheet();
-fetch('accounts.json?v=18', { cache:'no-cache' }).then(r=>r.json()).then(j => { ACC = j; fillList(); recompute(); })
+fetch('accounts.json?v=19', { cache:'no-cache' }).then(r=>r.json()).then(j => { ACC = j; fillList(); recompute(); })
   .catch(() => { $('summary').textContent = 'Could not load accounts.json'; });
 </script>
 <script data-goatcounter="https://jesserstrait.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
