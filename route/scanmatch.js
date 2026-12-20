@@ -148,14 +148,66 @@ const accAddr = (a) => { let p = parsedCache.get(a); if (!p) { p = parseAddress(
 
   const dropOf = (it) => { const m = [it.name, it.items, it.instructions, it.location_hint].filter(Boolean).join(' ').match(/drop:?\s*(\d{1,3})/i); return m ? +m[1] : null; };
 
-  /** NORPAS / NORBRD / SOU... anywhere the reader put the page header. */
-  function listOf(read) {
-    const hay = JSON.stringify([read && read.notes, ...((read && read.stops) || []).map((s) => [s.name, s.instructions, s.items, s.location_hint])]);
-    const m = hay.match(/\b(NOR|SOU)(PAS|BRD)\b/i);
-    if (m) return { code: (m[1] + m[2]).toUpperCase(), route: /^nor/i.test(m[1]) ? 'north' : 'south', category: /^pas/i.test(m[2]) ? 'pastry' : 'bread' };
-    const routes = new Set(((read && read.stops) || []).map((s) => s.route).filter((r) => r && r !== 'unknown'));
-    return routes.size === 1 ? { code: null, route: [...routes][0], category: null } : null;
+  // ---- sections: four lists a day (north/south x pastry/bread), plus out of city on its own days ----
+  const REGION3 = { NOR: 'north', SOU: 'south', OOC: 'out_of_city', OUT: 'out_of_city', OOT: 'out_of_city' };   // OOC/OUT/OOT are guesses until a real out-of-city header is seen
+  const PRODUCT3 = { PAS: 'pastry', BRD: 'bread' };
+  const REGION_NAME = { north: 'North', south: 'South', out_of_city: 'Out of city' };
+  const CODE3 = { north: 'NOR', south: 'SOU', out_of_city: 'OOC' };
+  /** "NORPAS" -> { code, raw3, region: 'north', product: 'pastry' }. Any 3 letters + PAS/BRD parse; region is null if the 3 letters are unknown. */
+  function parseListCode(text, regionMap) {
+    const m = String(text == null ? '' : text).match(/\b([A-Za-z]{3})(PAS|BRD)\b/i);
+    if (!m) return null;
+    const raw3 = m[1].toUpperCase();
+    return { code: raw3 + m[2].toUpperCase(), raw3, region: (regionMap && regionMap[raw3]) || REGION3[raw3] || null, product: PRODUCT3[m[2].toUpperCase()] };
   }
+  const listKey = (region, product) => region + '|' + product;
+  const listName = (key) => { const [r, p] = String(key).split('|'); return (REGION_NAME[r] || r) + ' ' + p; };
+  const sectionsOf = (key) => { const [r, p] = String(key).split('|'); return { region: r, product: p }; };
+
+  /** The page header, wherever the reader put it. Returns { code, raw3, region, product, route } or null. `route` is kept as an alias of region. */
+  function listOf(read, regionMap) {
+    const hay = JSON.stringify([read && read.notes, ...((read && read.stops) || []).map((s) => [s.name, s.instructions, s.items, s.location_hint, s.list_code])]);
+    const l = parseListCode(hay, regionMap);
+    if (l) return { ...l, route: l.region };
+    const routes = new Set(((read && read.stops) || []).map((s) => s.route).filter((r) => r && r !== 'unknown'));
+    return routes.size === 1 ? { code: null, raw3: null, region: [...routes][0], product: null, route: [...routes][0] } : null;
+  }
+
+  /** Business type from the name. Public-facing guess only: Jesse can correct it in the saved place. */
+  function inferKind(name) {
+    const t = ' ' + norm(name) + ' ';
+    const has = (re) => re.test(t);
+    if (has(/ (books?|bookstore|bookshop|bookpeople) /)) return 'bookstore';
+    if (has(/ (butcher|grocery|market|cheese|deli|provisions?|mercantile|pantry|foods?) /)) return 'grocery';
+    if (has(/ (brewing|brewery|brewers?|beerworks|beer|taproom|brew works) /)) return 'brewery';
+    if (has(/ (pub|tavern|saloon|cocktails?|lounge|bar|beer|ale|biergarten) /)) return 'bar';
+    if (has(/ (hotel|inn|suites|resort) /)) return 'hotel';
+    if (has(/ (coffee|cafe|espresso|roasters?|roasting|beans|tea|teahouse|bakery|donuts?|kolaches?|eats) /)) return 'cafe';
+    if (has(/ (houndstooth|perky|instill|mazur|cuppa|dame|jos|saten|sa ten) /)) return 'cafe';
+    return 'other';
+  }
+
+  const uniq = (a, v) => (v && !a.includes(v) ? [...a, v] : a);
+  /** Put a list (and its drop number) onto a stop or saved place. A place on both lists ends up with both products. */
+  function tagStop(st, key, drop) {
+    if (!key) return st;
+    const { region, product } = sectionsOf(key);
+    st.lists = uniq(st.lists || [], key); st.regions = uniq(st.regions || [], region); st.products = uniq(st.products || [], product);
+    if (drop != null) { st.drops = { ...(st.drops || {}), [key]: drop }; }
+    if (st.products.includes('pastry')) st.pastry = true;   // a pastry list means deliver early; never switch off a manual yes
+    return st;
+  }
+  /** Same, onto a saved place record: sections / products / drops, never touching name or address. */
+  function learnPlace(place, key, drop, kind) {
+    if (!key) return place;
+    const { region, product } = sectionsOf(key);
+    place.sections = uniq(place.sections || [], region); place.products = uniq(place.products || [], product);
+    if (drop != null) place.drops = { ...(place.drops || {}), [key]: drop };
+    if (!place.kind && kind) place.kind = kind;
+    return place;
+  }
+  /** Stable key for a place so what we learn about a directory entry can be kept beside it. */
+  function placeKey(a) { const p = parseAddress(a.address); return p.num ? [p.num, coreTokens(p.street).join('-'), a.zip || p.zip || ''].join('|') : 'n:' + norm(a.name); }
 
   /** One entry per business when top and bottom photos overlap (the same card read twice). */
   function dedupeStops(stops) {
@@ -172,6 +224,6 @@ const accAddr = (a) => { let p = parsedCache.get(a); if (!p) { p = parseAddress(
     return out;
   }
 
-  const api = { norm, toks, cleanName, coreTokens, zipCity, parseAddress, candidates, autoPick, geocodeParams, geocodeFallback, geocodeStreetOnly, placeFromScan, dropOf, listOf, dedupeStops };
+  const api = { REGION3, CODE3, REGION_NAME, parseListCode, listKey, listName, sectionsOf, inferKind, tagStop, learnPlace, placeKey, norm, toks, cleanName, coreTokens, zipCity, parseAddress, candidates, autoPick, geocodeParams, geocodeFallback, geocodeStreetOnly, placeFromScan, dropOf, listOf, dedupeStops };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ScanMatch = api;
 })(typeof window !== 'undefined' ? window : globalThis);

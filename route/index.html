@@ -97,8 +97,9 @@
 <main id="panel">
   <div id="grab"><span class="sheetspacer" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span><button class="sheetclose" id="sheetclose" aria-label="Lower the panel">Map</button></div>
   <div class="card" id="settings">
-    <div class="eta" style="margin-bottom:8px">App version v9</div>
+    <div class="eta" style="margin-bottom:8px">App version v10</div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnCopyLog">Copy debug log</button> <span class="eta" id="logMsg"></span></div>
+    <div style="margin-bottom:8px"><button class="btn small" id="btnExport">Copy saved places</button> <span class="eta" id="expMsg"></span></div>
     <div class="grid2">
       <div><label>Leave bakery</label><input type="time" id="sDepart"></div>
       <div><label>Airport buffer (min)</label><input type="number" id="sBuffer" min="0" max="30"></div>
@@ -123,6 +124,7 @@
     <div><b>✈ Airport run</b><div class="eta" id="airnote"></div></div>
     <button class="btn" id="btnAir" aria-pressed="false" style="min-width:84px;font-weight:700"></button>
   </div>
+  <div class="card" id="listbar" style="display:none"></div>
   <div class="card" id="summary">Add your stops below.</div>
 
   <div class="card">
@@ -144,7 +146,7 @@
   <div class="card" id="dir" style="display:none">
     <div class="grid2" style="margin-bottom:8px">
       <input type="text" id="dq" placeholder="Search name or street…">
-      <select id="dk"><option value="all">All places</option><option value="coffee">Coffee shops</option><option value="pubs">Pubs, bars &amp; breweries</option></select>
+      <select id="dk"><option value="all">All places</option><option value="coffee">Coffee shops</option><option value="pubs">Pubs, bars &amp; breweries</option><option value="other">Shops &amp; other</option></select>
     </div>
     <div id="dcount" class="eta" style="margin-bottom:6px"></div>
     <div id="dlist" style="max-height:60vh;overflow:auto"></div>
@@ -164,7 +166,7 @@
 const KEY = 'tfb-route-v1';
 const DEF = { airport:false, depart:120, aOpen:240, aClose:255, buffer:5, defSvc:10, airSvc:20, pad:10, pastryBonus:8 };
 let ACC = null;                       // accounts.json
-let S = { cfg:{...DEF}, stops:[], custom:[], manual:null, open:null, reader:{url:'',key:''} };
+let S = { cfg:{...DEF}, stops:[], custom:[], manual:null, open:null, reader:{url:'',key:''}, listsOff:[], regionMap:{}, learned:{} };
 try { const x = JSON.parse(localStorage.getItem(KEY)||'null'); if (x) S = { ...S, ...x, cfg:{...DEF, ...(x.cfg||{})} }; } catch(e){}
 const save = () => localStorage.setItem(KEY, JSON.stringify(S));
 const $ = id => document.getElementById(id);
@@ -208,6 +210,8 @@ async function geometry(latlngs){
 }
 
 // ---------- state helpers ----------
+// A day can have up to four lists (north/south x pastry/bread) and, some days, out of city. Chips switch lists in or out of the run.
+const inRun = s => !(s.lists && s.lists.length) || s.lists.some(k => !S.listsOff.includes(k));
 const allAccounts = () => [...ACC.accounts, ...S.custom];
 const stopById = id => S.stops.find(s=>s.id===id);
 function addStop(acct){
@@ -259,12 +263,31 @@ addEventListener('resize', applySheet);
   p.addEventListener('touchcancel', release);
 })();
 
+// ---------- lists bar ----------
+function paintLists(){
+  const box = $('listbar'), keys = [];
+  S.stops.forEach(s => (s.lists||[]).forEach(k => { if (!keys.includes(k)) keys.push(k); }));
+  if (!keys.length) { box.style.display = 'none'; return; }
+  const order = ['north|pastry','north|bread','south|pastry','south|bread','out_of_city|pastry','out_of_city|bread'];
+  keys.sort((a,b) => (order.indexOf(a)<0?99:order.indexOf(a)) - (order.indexOf(b)<0?99:order.indexOf(b)));
+  box.innerHTML = '<div class="eta" style="margin-bottom:6px">Lists in today\'s run (tap to switch one out)</div><div class="chips" style="margin-top:0">' + keys.map(k => {
+    const n = S.stops.filter(s => !s.skip && (s.lists||[]).includes(k)).length, off = S.listsOff.includes(k);
+    return `<button class="chip ${off?'':'good'}" data-list="${esc(k)}" style="border:0;font-size:14px;padding:5px 11px;${off?'text-decoration:line-through;opacity:.6':''}">${esc(SM.listName(k))} · ${n}</button>`;
+  }).join('') + '</div>';
+  box.style.display = 'block';
+}
+$('listbar').addEventListener('click', e => {
+  const k = e.target.closest('[data-list]'); if (!k) return; const key = k.dataset.list;
+  S.listsOff = S.listsOff.includes(key) ? S.listsOff.filter(x=>x!==key) : [...S.listsOff, key];
+  S.manual = null; tlog('list-toggle', { list:key, off:S.listsOff.includes(key) }); recompute();
+});
+
 // ---------- compute + render ----------
 let seq = 0;
 async function recompute(){
   const mine = ++seq;
   save();
-  const active = S.stops.filter(s=>!s.skip);
+  const active = S.stops.filter(s=>!s.skip && inRun(s));
   const fixed = ACC.fixed;
   const nodes = [ {...fixed.depot}, {...fixed.airport}, ...active.map(s=>({ ...s })) ];
   let order = null, ev = null, M = null;
@@ -291,6 +314,7 @@ async function recompute(){
 
 function render(nodes, order, ev){
   const cfg = S.cfg, fixed = ACC.fixed;
+  paintLists();
   // summary
   const sum = $('summary');
   if (!ev) { sum.innerHTML = 'Add your stops below. Pick a name from the list, then tap Add.'; }
@@ -328,7 +352,9 @@ function render(nodes, order, ev){
       layerPts.push([node.lat,node.lng]);
       let tags = '';
       if (!isAir) {
-        if (node.pastry) tags += '<span class="tag">pastry</span>';
+        const prods = node.products && node.products.length ? node.products : (node.pastry ? ['pastry'] : []);
+        if (prods.length) tags += `<span class="tag">${prods.length>1?'pastry + bread':prods[0]}</span>`;
+        if (new Set(S.stops.flatMap(x=>x.regions||[])).size > 1 && node.regions && node.regions.length) tags += `<span class="tag">${node.regions.map(r=>SM.REGION_NAME[r]||r).join(' + ')}</span>`;
         if (node.lock) tags += `<span class="tag">${node.lock==='first'?'first':'last'}</span>`;
         if (hasAir && node.side==='pre') tags += '<span class="tag">before ✈</span>'; if (hasAir && node.side==='post') tags += '<span class="tag">after ✈</span>';
         if (node.nb!=null) tags += `<span class="tag">not before ${fmt(node.nb)}</span>`;
@@ -429,7 +455,8 @@ function renderDir(){
   const list = all.filter(a => {
     const kind = a.kind || 'cafe';
     if (k==='coffee' && kind!=='cafe') return false;
-    if (k==='pubs' && kind==='cafe') return false;
+    if (k==='pubs' && !['bar','pub','brewery','biergarten','restaurant'].includes(kind)) return false;
+    if (k==='other' && !['bookstore','grocery','hotel','other'].includes(kind)) return false;
     return !q || (a.name+' '+(a.address||'')+' '+(a.chain||'')).toLowerCase().includes(q);
   });
   const groups = new Map();
@@ -472,7 +499,7 @@ $('dlist').addEventListener('click', e => {
 });
 
 function fillList(){ $('accts').innerHTML = allAccounts().map(a=>`<option value="${esc(a.name)}">`).join(''); }
-$('btnNew').onclick = () => { if (!S.stops.length || confirm('Clear today\'s stops?')) { S.stops=[]; S.manual=null; S.open=null; recompute(); } };
+$('btnNew').onclick = () => { if (!S.stops.length || confirm('Clear today\'s stops?')) { S.stops=[]; S.manual=null; S.open=null; S.listsOff=[]; recompute(); } };
 $('btnSettings').onclick = () => $('settings').classList.toggle('open');
 const SETMAP = { sDepart:['depart','t'], sOpen:['aOpen','t'], sClose:['aClose','t'], sBuffer:['buffer','n'], sSvc:['defSvc','n'], sAirSvc:['airSvc','n'], sPad:['pad','n'], sBonus:['pastryBonus','n'] };
 for (const [id,[k,ty]] of Object.entries(SETMAP)) {
@@ -522,6 +549,7 @@ function tlog(kind, data, id){
 }
 addEventListener('error', ev => tlog('js-error', { msg:String(ev.message||'').slice(0,200), at:(ev.filename||'').split('/').pop()+':'+ev.lineno }));
 addEventListener('unhandledrejection', ev => tlog('js-rejection', { msg:String(ev.reason && ev.reason.message || ev.reason).slice(0,200) }));
+$('btnExport').onclick = async () => { const t = JSON.stringify({ custom:S.custom, learned:S.learned, regionMap:S.regionMap }); try { await navigator.clipboard.writeText(t); $('expMsg').textContent = 'Copied ('+S.custom.length+' new places, '+Object.keys(S.learned).length+' with notes)'; } catch(e){ $('expMsg').textContent = 'Could not copy'; } };
 $('btnCopyLog').onclick = async () => { const t = localStorage.getItem('tfb-log-v1')||'[]'; try { await navigator.clipboard.writeText(t); $('logMsg').textContent = 'Copied ('+JSON.parse(t).length+' entries)'; } catch(e){ $('logMsg').textContent = 'Could not copy'; } };
 let toastT = null;
 function say(text, err){
@@ -563,9 +591,9 @@ function renderReview(){
   const air = READ.stops.filter(x=>x.is_airport), rest = READ.stops.filter(x=>!x.is_airport);
   let h = '';
   const L = READ.list;
-  if (L) h += `<div class="rv"><b>${L.route==='north'?'North':'South'} route${L.category?' · '+L.category:''}</b> <span class="eta">${L.code?esc(L.code)+' · ':''}read from the page${L.route==='north'?' · no airport on the north route':''}</span></div>`;
-  const airNo = isSunday() || (L && L.route==='north');
-  if (air.length) h += `<div class="rv"><b>✈ Airport</b> <span class="eta">${esc(air.map(a=>a.items).filter(Boolean).join(' · ')||'orders to the cargo drop')} — ${S.cfg.airport?'airport is ON':airNo?(L&&L.route==='north'?'this is a north list, so it stays OFF':'Sunday, so it stays OFF')+' (use the switch at the top if you are going)':'adding these will switch the airport ON'}</span></div>`;
+  const pre = L && L.region && L.product ? SM.listKey(L.region, L.product) : '';
+  h += `<div class="rv"><b>Which list is this?</b><select id="batchList" style="margin-top:6px"><option value="">— choose —</option>${['north|pastry','north|bread','south|pastry','south|bread','out_of_city|pastry','out_of_city|bread'].map(k=>`<option value="${k}"${k===pre?' selected':''}>${esc(SM.listName(k))}</option>`).join('')}</select><div class="src" id="batchNote"></div></div>`;
+  if (air.length) h += `<div class="rv" id="airRow"><b>✈ Airport</b> <span class="eta" id="airTxt"></span></div>`;
   rest.forEach((it,i) => {
     const c = candidates(it);
     const pick = (SM.autoPick(c)||{}).name || '';
@@ -580,12 +608,26 @@ function renderReview(){
   h += `<div style="margin-top:10px"><button class="btn primary" id="btnAddRead">Add these to today's list</button> <button class="btn small" id="btnClearRead">Dismiss</button></div>`;
   if (READ.notes) h += `<div class="src" style="margin-top:6px">Notes from the page: ${esc(READ.notes)}</div>`;
   box.innerHTML = h; box.style.display = 'block';
-  box._rest = rest;
+  box._rest = rest; paintBatch();
   box._auto = rest.map(it => (SM.autoPick(candidates(it))||{}).name || '');
   if (rest._logged !== READ) { rest._logged = READ;
     tlog('review-shown', { stops: rest.map((it,i) => ({ read:it.name, hint:it.location_hint||null, addr:it.address||null, low:it.confidence==='low', auto:box._auto[i]||null, top3:candidates(it).slice(0,3).map(x=>[x.a.name, +x.score.toFixed(2)]) })), airport:air.length }, READ_ID); }
   rest.forEach((it,i) => { if (!candidates(it).length) lookupQueue(it, i); });
 }
+const batchKey = () => { const el = $('batchList'); return el ? el.value : ''; };
+const airportOk = region => !isSunday() && region !== 'north' && region !== 'out_of_city';
+function paintBatch(){
+  const L = READ && READ.list, key = batchKey(), region = key ? SM.sectionsOf(key).region : '', note = $('batchNote');
+  if (note) note.textContent = !L ? "The page header wasn't read, so choose the list. Add pastry and bread photos as separate batches."
+    : !L.region ? 'New list code '+L.code+': choose which section it belongs to. I will remember it.'
+    : 'Read from the page: '+L.code+'.';
+  const t = $('airTxt'); if (!t) return;
+  const air = READ.stops.filter(x=>x.is_airport);
+  t.textContent = (air.map(a=>a.items).filter(Boolean).join(' · ') || 'orders to the cargo drop') + ' — ' + (S.cfg.airport ? 'airport is ON'
+    : region==='north' ? 'this is a north list, so it stays OFF' : region==='out_of_city' ? 'out of city, so it stays OFF' : isSunday() ? 'Sunday, so it stays OFF' : region==='south' ? 'south list, adding these will switch the airport ON' : 'adding these will switch the airport ON')
+    + (!S.cfg.airport && region!=='south' && !airportOk(region) ? ' (use the switch at the top if you are going)' : '');
+}
+$('review').addEventListener('change', e => { if (e.target.id==='batchList') paintBatch(); });
 function setAirportQuiet(){ if (!S.cfg.airport) { S.cfg.airport = true; paintAir(); tlog('airport-on', { why:'scan' }, READ_ID); } }
 let lkChain = Promise.resolve();
 function lookupQueue(it, i){ lkChain = lkChain.then(() => lookupNew(it, i)).then(() => new Promise(r=>setTimeout(r,1100))); }
@@ -620,7 +662,10 @@ $('review').addEventListener('click', e => {
   if (n) { e.preventDefault(); const it = $('review')._rest[+n.dataset.new]; $('cName').value = it.name; $('cAddr').value = it.address || ((it.location_hint||'')+(it.location_hint?', ':'')+'Texas'); $('cName').closest('details').open = true; $('cName').scrollIntoView({behavior:'smooth',block:'center'}); return; }
   if (e.target.id==='btnClearRead') { tlog('review-dismissed', {}, READ_ID); READ=null; $('uplMsg').textContent=''; return renderReview(); }
   if (e.target.id!=='btnAddRead') return;
-  const rest = $('review')._rest, sels = [...$('review').querySelectorAll('select')];
+  const rest = $('review')._rest, sels = [...$('review').querySelectorAll('select[data-i]')];
+  const bk = batchKey();
+  if (!bk && !rest.some(x=>SM.parseListCode(x.list_code, S.regionMap))) { say('Choose which list these photos are from (for example North pastry) so the stops are tagged.', true); $('batchList').scrollIntoView({block:'center'}); return; }
+  if (READ.list && !READ.list.region && bk) S.regionMap[READ.list.raw3] = SM.sectionsOf(bk).region;
   let added = 0; const decisions = [];
   sels.forEach(sel => {
     const di = rest[+sel.dataset.i];
@@ -634,7 +679,13 @@ $('review').addEventListener('click', e => {
       if (!a) { a = it._found; S.custom.push(a); fillList(); }
     } else a = allAccounts().find(x=>x.name===sel.value);
     if (!a) return;
+    const lc = SM.parseListCode(it.list_code, S.regionMap), key = lc && lc.region ? SM.listKey(lc.region, lc.product) : bk;
     const st = addStop(a);
+    const other = (st.lists||[]).length && !(st.lists||[]).includes(key);
+    const drop = it.drop != null ? it.drop : SM.dropOf(it);
+    SM.tagStop(st, key, drop);
+    if (other) tlog('both-lists', { name:a.name, lists:st.lists }, READ_ID);
+    { const pk = SM.placeKey(a); S.learned[pk] = SM.learnPlace(S.learned[pk] || {}, key, drop, SM.inferKind(a.name)); }
     if (!st.unit) st.unit = SM.parseAddress(it.address).unit || '';
     if (it.position) st.lock = it.position;
     if (it.not_before) st.nb = fromHHMM(it.not_before);
@@ -644,7 +695,8 @@ $('review').addEventListener('click', e => {
     if (note && !st.note.includes(note)) st.note = st.note ? st.note+' | '+note : note;
     added++;
   });
-  if (READ.stops.some(x=>x.is_airport) && !isSunday() && !(READ.list && READ.list.route==='north')) setAirportQuiet();
+  { const rg = bk ? SM.sectionsOf(bk).region : '';
+    if (airportOk(rg) && (rg==='south' || READ.stops.some(x=>x.is_airport))) setAirportQuiet(); }
   S.manual = null; tlog('review-added', { added, seconds:Math.round((Date.now()-READ_T0)/1000), decisions }, READ_ID); recompute().then(()=>tlog('route-built', { summary:$('summary').innerText.replace(/\n/g,' | ') }, READ_ID)); if ($('dir').style.display!=='none') renderDir();
   $('uplMsg').textContent = 'Added '+added+' stop'+(added===1?'':'s')+'. Anything you skipped is still listed above.';
 });
