@@ -146,6 +146,8 @@
   #nextcard .acts{display:flex;gap:10px;margin-top:14px}
   #nextcard .acts .btn{flex:1;display:flex;align-items:center;justify-content:center;text-decoration:none;min-height:56px;font-size:18px;border-radius:30px}
   #nextcard .acts .done{background:#1a9a4a;color:#fff}
+  #nextcard .acts .arrive{background:#d9a21b;color:#2b1d10}
+  #nextcard .arv{margin:6px 0 0;font-size:15px;font-weight:700;color:var(--mut)} #nextcard .arv .lnk{background:none;border:0;color:inherit;text-decoration:underline;font:inherit;font-weight:600;margin-left:6px;padding:4px}
   /* sheet heights */
   @media (max-width:820px){
     #panel{height:56%;transition:height .26s ease,transform .26s ease}
@@ -231,7 +233,7 @@
   <div id="grab"><span class="sheetspacer" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span><button class="sheetclose" id="sheetclose" aria-label="Lower the panel">Map</button></div>
   <div class="card" id="nextcard"></div>
   <div class="card" id="settings">
-    <div class="eta" style="margin-bottom:8px">App version v28</div>
+    <div class="eta" style="margin-bottom:8px">App version v29</div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnCopyLog">Copy debug log</button> <span class="eta" id="logMsg"></span></div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnNotes">Notes from the last scan</button></div>
     <div id="notesBox" class="eta" style="display:none;white-space:pre-wrap;margin:0 0 10px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff"></div>
@@ -311,7 +313,7 @@ const runDay = () => { const d = new Date(Date.now() - 12*3600e3); return d.getF
 function newDayIfStale(){
   if (S.day === runDay()) return false;
   const had = S.stops.length;
-  S.stops = []; S.manual = null; S.open = null; S.listsOff = []; S.lastOrder = null; S.hereOn = undefined; S.cfg.airport = false; S.day = runDay();
+  S.stops = []; S.manual = null; S.open = null; S.listsOff = []; S.airDone = false; S.airArrivedAt = null; S.airLeftAt = null; S.lastOrder = null; S.hereOn = undefined; S.cfg.airport = false; S.day = runDay();
   return had > 0;
 }
 newDayIfStale();
@@ -369,6 +371,21 @@ const stopById = id => S.stops.find(s=>s.id===id);
 function doorFor(name){ S.entrance = S.entrance || {}; if (name in S.entrance) return S.entrance[name] || null; const a = allAccounts().find(x=>x.name===name); return (a && a.entrance) || null; }
 const doorBtn = (name, id) => { const d = doorFor(name); return d ? `<button class="door ${d}" data-act="door" data-did="${id}">${d.toUpperCase()}</button>` : `<button class="door unk" data-act="door" data-did="${id}">door ?</button>`; };
 const dropTxt = n => { const v = Object.values(n.drops||{}).filter(x=>x!=null); return v.length ? 'drop #' + [...new Set(v)].join(' / #') : ''; };
+// ---- run timing: tap Arrived when you pull up. Stamps the real time so plans can be compared with what really happened.
+const minOf = ms => { const d = new Date(ms); return d.getHours()*60 + d.getMinutes() + d.getSeconds()/60; };
+function lastDoneAt(exceptId){ const d = S.stops.filter(x => x.done && x.doneAt && x.id !== exceptId).map(x => x.doneAt); if (S.airLeftAt) d.push(S.airLeftAt); return d.length ? Math.max(...d) : null; }
+function setArrived(id, plan, on){
+  const sv = stopById(id); if (!sv) return;
+  if (on) {
+    const now = Date.now(), prev = lastDoneAt(id);
+    sv.arrivedAt = now; sv.planArr = plan; sv.driveMin = prev ? +((now - prev)/60000).toFixed(1) : null;
+    tlog('arrived', { name:sv.name, planned:plan != null ? Math.round(plan*10)/10 : null, actual:+minOf(now).toFixed(1), diff_min: plan != null ? +(minOf(now) - plan).toFixed(1) : null, drive_min:sv.driveMin }); buzz();
+  } else { sv.arrivedAt = null; sv.planArr = null; sv.driveMin = null; tlog('arrived-undone', { name:sv.name }); }
+  save(); recompute();
+}
+function airArrive(plan){ S.airArrivedAt = Date.now(); S.airPlan = plan; tlog('airport-arrived', { planned:Math.round(plan*10)/10, actual:+minOf(S.airArrivedAt).toFixed(1), diff_min:+(minOf(S.airArrivedAt) - plan).toFixed(1), window:[S.cfg.aOpen, S.cfg.aClose], in_window: minOf(S.airArrivedAt) >= S.cfg.aOpen && minOf(S.airArrivedAt) <= S.cfg.aClose }); buzz(); save(); recompute(); }
+function airLeft(){ S.airDone = true; S.airLeftAt = Date.now(); tlog('airport-left', { at_airport_min:S.airArrivedAt ? +((S.airLeftAt - S.airArrivedAt)/60000).toFixed(1) : null, left:+minOf(S.airLeftAt).toFixed(1) }); buzz(); save(); recompute(); }
+function airUndo(){ S.airArrivedAt = null; S.airPlan = null; S.airDone = false; S.airLeftAt = null; tlog('airport-undone', {}); save(); recompute(); }
 function cycleDoor(id){ const sv = stopById(id); if (!sv) return; const cur = doorFor(sv.name); const nx = cur==='front' ? 'back' : cur==='back' ? '' : 'front'; S.entrance[sv.name] = nx; tlog('door-set', { name:sv.name, door:nx||null }); save(); recompute(); }
 function addStop(acct){
   const ex = S.stops.find(s=>s.name===acct.name);
@@ -451,9 +468,11 @@ function paintNext(nx){
     <div class="nm">${nx.isAir ? '✈ Airport' : esc(n.name)}</div>
     ${nx.isAir ? '' : `<div class="dl">${dropTxt(n) ? '<span>' + dropTxt(n) + '</span>' : ''}${doorBtn(n.name, nx.id)}</div>`}
     <div class="ad">${esc(n.address || '')}${n.unit ? ' · ' + esc(n.unit) : ''} · arrive ${fmt(nx.arr)}</div>${note}
-    <div class="acts"><a class="btn" href="${mapsUrl(n)}">Navigate</a>${nx.isAir ? '' : `<button class="btn done" data-next="${nx.id}">Delivered ✓</button>`}</div>`;
+    ${nx.isAir && S.airArrivedAt ? `<div class="arv">Arrived ${fmt(minOf(S.airArrivedAt))} · ${minOf(S.airArrivedAt) > S.cfg.aClose ? 'AFTER the ' + fmt(S.cfg.aClose) + ' cutoff' : minOf(S.airArrivedAt) < S.cfg.aOpen ? 'before it opens (' + fmt(S.cfg.aOpen) + ')' : 'inside the window'} <button class="lnk" data-air-undo="1" type="button">undo</button></div>` : ''}
+    ${(!nx.isAir && n.arrivedAt) ? `<div class="arv">Arrived ${fmt(minOf(n.arrivedAt))}${n.planArr != null ? ' · ' + (Math.abs(minOf(n.arrivedAt) - n.planArr) < 1 ? 'on time' : Math.round(Math.abs(minOf(n.arrivedAt) - n.planArr)) + ' min ' + (minOf(n.arrivedAt) < n.planArr ? 'early' : 'late')) : ''}${n.driveMin != null ? ' · drive ' + Math.round(n.driveMin) + ' min' : ''} <button class="lnk" data-arrived-undo="${nx.id}" type="button">undo</button></div>` : ''}
+    <div class="acts"><a class="btn" href="${mapsUrl(n)}">Navigate</a>${nx.isAir ? (S.airArrivedAt ? `<button class="btn done" data-air-left="1">Left airport ✓</button>` : `<button class="btn arrive" data-air-arrive="1" data-plan="${nx.arr}">Arrived</button>`) : (n.arrivedAt ? `<button class="btn done" data-next="${nx.id}">Delivered ✓</button>` : `<button class="btn arrive" data-arrive="${nx.id}" data-plan="${nx.arr}">Arrived</button>`)}</div>`;
 }
-$('nextcard').addEventListener('click', e => { const d = e.target.closest('[data-act="door"]'); if (d) return cycleDoor(d.dataset.did); const b = e.target.closest('[data-next]'); if (b) askConfirm(b.dataset.next, true); });
+$('nextcard').addEventListener('click', e => { const aa = e.target.closest('[data-air-arrive]'); if (aa) return airArrive(+aa.dataset.plan); if (e.target.closest('[data-air-left]')) return airLeft(); if (e.target.closest('[data-air-undo]')) return airUndo(); const a = e.target.closest('[data-arrive]'); if (a) return setArrived(a.dataset.arrive, +a.dataset.plan, true); const u = e.target.closest('[data-arrived-undo]'); if (u) return setArrived(u.dataset.arrivedUndo, null, false); const d = e.target.closest('[data-act="door"]'); if (d) return cycleDoor(d.dataset.did); const b = e.target.closest('[data-next]'); if (b) askConfirm(b.dataset.next, true); });
 
 // ---------- lists bar ----------
 function paintLists(){
@@ -590,7 +609,7 @@ function render(nodes, order, ev){
       if (!isAir) n++;
       const label = isAir ? '✈' : n;
       const cls = isAir ? 'air' : side;
-      const isDone = !isAir && !!node.done;
+      const isDone = isAir ? !!S.airDone : !!node.done;
       layerPts.push([node.lat,node.lng]);
       if (isDone) continue;                                   // shown under Completed, pinned in green below
       const col = isAir ? '#111' : (side==='pre' ? '#9a5522' : '#c0392b');
@@ -637,7 +656,7 @@ function render(nodes, order, ev){
   // delivered: green pins, a Completed list, and the road already driven in green
   const dones = S.stops.filter(x=>!x.skip && inRun(x) && x.done).sort((p,q)=>(p.doneAt||0)-(q.doneAt||0));
   dones.forEach(d => layer.addLayer(pin('#5f8a3c','✓',[d.lat,d.lng]).bindTooltip(d.name)));
-  if (dones.length) h += `<li class="row" style="display:block;border-top:2px solid var(--line)"><b>Completed · ${dones.length}</b> <span class="eta">swipe right to send one back</span></li>` + dones.map(d => `<li class="row doneRow" data-id="${d.id}"><div class="num" style="background:#1a9a4a">✓</div><div class="grow"><div class="name">${esc(d.name)}</div><div class="eta">Delivered${d.doneAt?' '+fmt(new Date(d.doneAt).getHours()*60+new Date(d.doneAt).getMinutes()):''} · ${esc(d.address||'')}${d.unit?' · '+esc(d.unit):''}</div></div><button class="btn small" data-act="undone">Undo</button></li>`).join('');
+  if (dones.length) h += `<li class="row" style="display:block;border-top:2px solid var(--line)"><b>Completed · ${dones.length}</b> <span class="eta">swipe right to send one back</span></li>` + dones.map(d => `<li class="row doneRow" data-id="${d.id}"><div class="num" style="background:#1a9a4a">✓</div><div class="grow"><div class="name">${esc(d.name)}</div><div class="eta">${d.arrivedAt?'Arrived '+fmt(minOf(d.arrivedAt))+' · ':''}Delivered${d.doneAt?' '+fmt(new Date(d.doneAt).getHours()*60+new Date(d.doneAt).getMinutes()):''}${(d.arrivedAt&&d.doneAt)?' · '+Math.max(1,Math.round((d.doneAt-d.arrivedAt)/60000))+' min at stop':''} · ${esc(d.address||'')}${d.unit?' · '+esc(d.unit):''}</div></div><button class="btn small" data-act="undone">Undo</button></li>`).join('');
   if (dones.length) {
     const driven = [[fixed.depot.lat, fixed.depot.lng], ...dones.map(d=>[d.lat,d.lng])]; if (HEREUSED) driven.push([start.lat, start.lng]);
     const my0 = seq; geometry(driven).then(g => { if (my0 === seq) L.polyline(g, { color:'#5f8a3c', weight:6, opacity:.95 }).addTo(layer); });
@@ -667,6 +686,8 @@ function setDone(id, toDone){
   sv.done = toDone; sv.doneAt = toDone ? Date.now() : null; S.open = null; buzz();
   EXPLAIN = (toDone ? 'Delivered ' : 'Back on the route: ') + sv.name;
   tlog(toDone ? 'delivered' : 'delivered-undone', { name:sv.name });
+  if (toDone && sv.arrivedAt) tlog('stop-timing', { name:sv.name, planned_arr:sv.planArr != null ? Math.round(sv.planArr*10)/10 : null, arrived:+minOf(sv.arrivedAt).toFixed(1), delivered:+minOf(sv.doneAt).toFixed(1), at_stop_min:+((sv.doneAt - sv.arrivedAt)/60000).toFixed(1), drive_min:sv.driveMin, planned_svc:sv.svc ?? S.cfg.defSvc, door:doorFor(sv.name) });
+  if (!toDone) { sv.arrivedAt = null; sv.planArr = null; sv.driveMin = null; }
   recompute();
 }
 function askConfirm(id, toDone){
@@ -845,7 +866,7 @@ $('dlist').addEventListener('click', e => {
 });
 
 function fillList(){ $('accts').innerHTML = allAccounts().map(a=>`<option value="${esc(a.name)}">`).join(''); }
-$('btnNew').onclick = () => { if (!S.stops.length || confirm('Clear today\'s stops?')) { S.stops=[]; S.manual=null; S.open=null; S.listsOff=[]; recompute(); } };
+$('btnNew').onclick = () => { if (!S.stops.length || confirm('Clear today\'s stops?')) { S.stops=[]; S.manual=null; S.open=null; S.listsOff=[]; S.airDone=false; S.airArrivedAt=null; S.airLeftAt=null; recompute(); } };
 $('btnSettings').onclick = () => $('settings').classList.toggle('open');
 const SETMAP = { sDepart:['depart','t'], sOpen:['aOpen','t'], sClose:['aClose','t'], sBuffer:['buffer','n'], sSvc:['defSvc','n'], sAirSvc:['airSvc','n'], sPad:['pad','n'], sBonus:['pastryBonus','n'] };
 for (const [id,[k,ty]] of Object.entries(SETMAP)) {
