@@ -111,7 +111,7 @@
 <main id="panel">
   <div id="grab"><span class="sheetspacer" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span><button class="sheetclose" id="sheetclose" aria-label="Lower the panel">Map</button></div>
   <div class="card" id="settings">
-    <div class="eta" style="margin-bottom:8px">App version v14</div>
+    <div class="eta" style="margin-bottom:8px">App version v15</div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnCopyLog">Copy debug log</button> <span class="eta" id="logMsg"></span></div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnNotes">Notes from the last scan</button></div>
     <div id="notesBox" class="eta" style="display:none;white-space:pre-wrap;margin:0 0 10px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff"></div>
@@ -303,6 +303,16 @@ $('listbar').addEventListener('click', e => {
 
 // ---------- compute + render ----------
 let seq = 0;
+let HERE = null, HEREUSED = false;
+function getHere(){
+  return new Promise(res => {
+    if (!navigator.geolocation) return res(HERE);
+    navigator.geolocation.getCurrentPosition(
+      p => { HERE = { lat:p.coords.latitude, lng:p.coords.longitude, t:Date.now() }; res(HERE); },
+      () => res(HERE && Date.now() - HERE.t < 600000 ? HERE : null),
+      { enableHighAccuracy:false, timeout:7000, maximumAge:45000 });
+  });
+}
 let EXPLAIN = null, PREV = null;      // EXPLAIN: what the driver just did; PREV: how the day looked before it
 function buzz(){ try { let l = document.getElementById('hapt'); if (!l) { l = document.createElement('label'); l.id = 'hapt'; l.style.cssText = 'position:fixed;left:-99px;top:-99px;opacity:0'; l.innerHTML = '<input type="checkbox" switch>'; document.body.appendChild(l); } l.click(); } catch(_){} if (navigator.vibrate) navigator.vibrate(10); }
 function showImpact(ev, nodes){
@@ -316,19 +326,29 @@ function showImpact(ev, nodes){
   box.className = (dL > 0 || (ev.airportIndex >= 0 && ev.airportArrive > cfg.aClose)) ? 'bad' : (dF > 10 ? '' : 'good');
   box.innerHTML = `<b>${esc(EXPLAIN)}</b>${lines.join('<br>')}`; box.style.display = 'block'; EXPLAIN = null;
 }
+$('summary').addEventListener('click', e => { if (e.target.id === 'btnHere') { S.hereOn = S.hereOn === false ? true : false; recompute(); } });
 $('impact').onclick = () => { $('impact').style.display = 'none'; };
 async function recompute(){
   const mine = ++seq;
   save();
-  const active = S.stops.filter(s=>!s.skip && inRun(s));
   const fixed = ACC.fixed;
-  const nodes = [ {...fixed.depot}, {...fixed.airport}, ...active.map(s=>({ ...s })) ];
+  // Once something is delivered, plan the rest from where the phone is, starting now; the bakery is still the finish.
+  const deliveredN = S.stops.filter(s=>!s.skip && inRun(s) && s.done).length;
+  let here = null; if (deliveredN && S.hereOn !== false) here = await getHere();
+  if (mine !== seq) return;
+  HEREUSED = !!here;
+  const active = S.stops.filter(s=>!s.skip && inRun(s) && !(HEREUSED && s.done));
+  const nodes = [ HEREUSED ? { ...fixed.depot, lat:here.lat, lng:here.lng, name:'You are here' } : {...fixed.depot}, {...fixed.airport}, ...active.map(s=>({ ...s })) ];
   let order = null, ev = null, M = null;
   if (active.length) {
     $('status').textContent = 'Working out the route…';
-    M = await matrix(nodes);
+    let cfg = S.cfg;
+    if (HEREUSED) {
+      const nowD = new Date(); cfg = { ...S.cfg, depart: nowD.getHours()*60 + nowD.getMinutes() };
+      const full = await matrix([...nodes, {...fixed.depot}]), n = nodes.length;   // node 0 is "here" when leaving, the bakery when arriving
+      M = nodes.map((_, i) => nodes.map((__, j) => (i && !j) ? full[i][n] : full[i][j]));
+    } else M = await matrix(nodes);
     if (mine !== seq) return;
-    const cfg = S.cfg;
     const idOf = i => i===1 ? 'airport' : nodes[i].id;
     if (S.manual) {
       const ids = S.manual.filter(id => (id==='airport' && cfg.airport) || active.some(s=>s.id===id));
@@ -353,7 +373,7 @@ function render(nodes, order, ev){
   paintLists();
   // summary
   const sum = $('summary');
-  if (!ev) { sum.innerHTML = 'Add your stops below. Pick a name from the list, then tap Add.'; }
+  if (!ev) { sum.innerHTML = S.stops.some(x=>!x.skip && inRun(x) && x.done) ? '<b>All delivered.</b> Head back to the bakery.' : 'Add your stops below. Pick a name from the list, then tap Add.'; }
   else {
     const hasAir = ev.airportIndex >= 0;
     const chips = [];
@@ -364,6 +384,7 @@ function render(nodes, order, ev){
     }
     const totalStops = S.stops.filter(x=>!x.skip && inRun(x)).length, doneN = S.stops.filter(x=>!x.skip && inRun(x) && x.done).length;
     if (doneN) chips.push(`<span class="chip good">${doneN} of ${totalStops} delivered</span>`);
+    if (doneN) chips.push(HEREUSED ? '<button class="chip good" id="btnHere" style="border:0">📍 planned from where you are · tap to use the bakery</button>' : `<button class="chip" id="btnHere" style="border:0">📍 ${S.hereOn===false?'plan from my location':'location off: planned from the bakery'}</button>`);
     chips.push(`<span class="chip">${Math.round(ev.driveMin)} min driving</span>`);
     if (ev.lateCount) chips.push(`<span class="chip bad">${ev.lateCount} stop${ev.lateCount>1?'s':''} past a time limit</span>`);
     sum.innerHTML = hasAir
@@ -372,11 +393,13 @@ function render(nodes, order, ev){
   }
   // list
   const ol = $('route'); let h = '';
-  h += `<li class="row"><div class="num dep">🏠</div><div class="grow"><div class="name">${esc(fixed.depot.name)}</div><div class="eta">Leave ${fmt(cfg.depart)} · ${esc(fixed.depot.address)}</div></div></li>`;
-  const layerPts = [[fixed.depot.lat, fixed.depot.lng]];
-  const legDone = [], doneRows = [];   // legDone[k]: is the leg that ends at point k+1 delivered
+  const start = HEREUSED && nodes[0] ? nodes[0] : fixed.depot;
+  h += HEREUSED ? `<li class="row"><div class="num dep" style="background:#1f6feb">📍</div><div class="grow"><div class="name">You are here</div><div class="eta">Planned from now, ${fmt(ev ? ev.r.dep[0] : (new Date().getHours()*60+new Date().getMinutes()))}</div></div></li>`
+    : `<li class="row"><div class="num dep">🏠</div><div class="grow"><div class="name">${esc(fixed.depot.name)}</div><div class="eta">Leave ${fmt(cfg.depart)} · ${esc(fixed.depot.address)}</div></div></li>`;
+  const layerPts = [[start.lat, start.lng]];
   layer.clearLayers();
   layer.addLayer(pin('#6d4c2f','🏠',[fixed.depot.lat,fixed.depot.lng]));
+  if (HEREUSED) layer.addLayer(pin('#1f6feb','📍',[start.lat,start.lng]).bindTooltip('You are here'));
   if (ev) {
     const ai = ev.airportIndex, hasAir = ai >= 0; let n = 0;
     for (let k = 1; k < ev.path.length-1; k++) {
@@ -387,10 +410,10 @@ function render(nodes, order, ev){
       const label = isAir ? '✈' : n;
       const cls = isAir ? 'air' : side;
       const isDone = !isAir && !!node.done;
-      const col = isAir ? '#111' : isDone ? '#1a9a4a' : (side==='pre' ? '#1f6feb' : '#d9822b');
-      layer.addLayer(pin(col, isDone ? '✓' : label, [node.lat,node.lng]).bindTooltip((isAir?'':n+'. ')+node.name));
-      layerPts.push([node.lat,node.lng]); legDone.push(isDone);
-      if (isDone) { doneRows.push(`<li class="row doneRow" data-id="${id}"><div class="num" style="background:#1a9a4a">✓</div><div class="grow"><div class="name">${esc(node.name)}</div><div class="eta">Delivered · ${esc(node.address||'')}${node.unit?' · '+esc(node.unit):''}</div></div><button class="btn small" data-act="undone">Undo</button></li>`); continue; }
+      layerPts.push([node.lat,node.lng]);
+      if (isDone) continue;                                   // shown under Completed, pinned in green below
+      const col = isAir ? '#111' : (side==='pre' ? '#1f6feb' : '#d9822b');
+      layer.addLayer(pin(col, label, [node.lat,node.lng]).bindTooltip((isAir?'':n+'. ')+node.name));
       let tags = '';
       if (!isAir) {
         const prods = node.products && node.products.length ? node.products : (node.pastry ? ['pastry'] : []);
@@ -422,9 +445,17 @@ function render(nodes, order, ev){
         <div class="grow" ${isAir?'':'data-act="toggle" style="cursor:pointer"'}><div class="name">${esc(node.name)}${tags}</div><div class="eta">${sub}</div>${detail}</div>
         <div class="moves">${isAir?'':'<button class="ok" data-act="done" title="Delivered">✓</button>'}<button class="mv" data-act="up">▲</button><button class="mv" data-act="down">▼</button></div></li>`;
     }
-    layerPts.push([fixed.depot.lat, fixed.depot.lng]); legDone.push(false);
+    layerPts.push([fixed.depot.lat, fixed.depot.lng]);
     h += `<li class="row"><div class="num dep">🏠</div><div class="grow"><div class="name">Back at the bakery</div><div class="eta">${fmt(ev.finish)}</div></div></li>`;
-    if (doneRows.length) h += `<li class="row" style="display:block;border-top:2px solid var(--line)"><b>Completed · ${doneRows.length}</b> <span class="eta">swipe right to send one back</span></li>` + doneRows.join('');
+  }
+  // delivered: green pins, a Completed list, and the road already driven in green
+  const dones = S.stops.filter(x=>!x.skip && inRun(x) && x.done).sort((p,q)=>(p.doneAt||0)-(q.doneAt||0));
+  dones.forEach(d => layer.addLayer(pin('#1a9a4a','✓',[d.lat,d.lng]).bindTooltip(d.name)));
+  if (dones.length) h += `<li class="row" style="display:block;border-top:2px solid var(--line)"><b>Completed · ${dones.length}</b> <span class="eta">swipe right to send one back</span></li>` + dones.map(d => `<li class="row doneRow" data-id="${d.id}"><div class="num" style="background:#1a9a4a">✓</div><div class="grow"><div class="name">${esc(d.name)}</div><div class="eta">Delivered${d.doneAt?' '+fmt(new Date(d.doneAt).getHours()*60+new Date(d.doneAt).getMinutes()):''} · ${esc(d.address||'')}${d.unit?' · '+esc(d.unit):''}</div></div><button class="btn small" data-act="undone">Undo</button></li>`).join('');
+  if (dones.length) {
+    const driven = [[fixed.depot.lat, fixed.depot.lng], ...dones.map(d=>[d.lat,d.lng])]; if (HEREUSED) driven.push([start.lat, start.lng]);
+    const my0 = seq; geometry(driven).then(g => { if (my0 === seq) L.polyline(g, { color:'#1a9a4a', weight:6, opacity:.95 }).addTo(layer); });
+    if (!ev) { lastPts = driven.length > 1 ? driven : lastPts; fitRoute(); }
   }
   // skipped
   const skipped = S.stops.filter(s=>s.skip);
@@ -436,12 +467,8 @@ function render(nodes, order, ev){
   lastPts = layerPts;
   if (layerPts.length > 1) {
     fitRoute();
-    const my = seq; let k = 0;
-    while (k < layerPts.length-1) {
-      let j = k; while (j+1 < layerPts.length-1 && legDone[j+1] === legDone[k]) j++;
-      const seg = layerPts.slice(k, j+2), dn = legDone[k]; k = j+1;
-      geometry(seg).then(g => { if (my === seq) L.polyline(g, { color: dn ? '#1a9a4a' : '#1f6feb', weight: dn ? 6 : 4, opacity: dn ? .95 : .7 }).addTo(layer); });
-    }
+    const my = seq;
+    geometry(layerPts).then(g => { if (my === seq) L.polyline(g, { color:'#1f6feb', weight:4, opacity:.7 }).addTo(layer); });
   }
 }
 
@@ -841,7 +868,7 @@ $('sReader').addEventListener('change', () => { S.reader.url = $('sReader').valu
 // ---------- boot ----------
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 applySheet();
-fetch('accounts.json?v=14', { cache:'no-cache' }).then(r=>r.json()).then(j => { ACC = j; fillList(); recompute(); })
+fetch('accounts.json?v=15', { cache:'no-cache' }).then(r=>r.json()).then(j => { ACC = j; fillList(); recompute(); })
   .catch(() => { $('summary').textContent = 'Could not load accounts.json'; });
 </script>
 <script data-goatcounter="https://jesserstrait.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
