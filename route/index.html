@@ -163,6 +163,17 @@
   #nextcard .acts a.btn{background:#2158b8;color:#fff}
   #nextcard .acts .done{min-height:54px;font-size:18px;background:#1a9a4a}
   #impact .btn{display:block;margin-top:10px;min-height:44px;width:100%}
+  /* v21: header floats over the map; sheet can collapse to a handle */
+  @media (max-width:820px){
+    header{background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,0));pointer-events:none}
+    header>*{pointer-events:auto}
+    header h1{text-shadow:0 1px 6px #000a}
+    header button{background:rgba(28,28,30,.85);border:0;border-radius:22px;min-height:40px;padding:0 16px}
+    #shell{top:0}
+    #mapbtns{top:calc(64px + env(safe-area-inset-top))}
+    #panel[data-s=min]{height:calc(46px + env(safe-area-inset-bottom));overflow-y:hidden}
+    #panel[data-s=min] .sheetclose{visibility:hidden}
+  }
   /* map pins with name + arrival pills */
   .pin2{position:relative;width:30px;height:30px}
   .pin2 .n{width:30px;height:30px;border-radius:50%;color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;border:2.5px solid #fff;box-shadow:0 2px 6px #0007}
@@ -187,7 +198,7 @@
   <div id="grab"><span class="sheetspacer" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span><button class="sheetclose" id="sheetclose" aria-label="Lower the panel">Map</button></div>
   <div class="card" id="nextcard"></div>
   <div class="card" id="settings">
-    <div class="eta" style="margin-bottom:8px">App version v20</div>
+    <div class="eta" style="margin-bottom:8px">App version v21</div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnCopyLog">Copy debug log</button> <span class="eta" id="logMsg"></span></div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnNotes">Notes from the last scan</button></div>
     <div id="notesBox" class="eta" style="display:none;white-space:pre-wrap;margin:0 0 10px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff"></div>
@@ -335,12 +346,13 @@ let lastPts = [];
 const isSheet = () => getComputedStyle($('grab')).display !== 'none';
 const SHEET = { state:'half', get open(){ return this.state !== 'closed'; } };
 const probe = document.createElement('div'); probe.style.cssText = 'position:fixed;visibility:hidden;left:0;top:0;width:1px;height:calc(300px + env(safe-area-inset-bottom))'; document.body.appendChild(probe);
-const snapPx = st => st === 'peek' ? probe.offsetHeight : st === 'half' ? Math.round($('shell').clientHeight * 0.56) : st === 'full' ? Math.round($('shell').clientHeight * 0.94) : 0;
+const probeMin = document.createElement('div'); probeMin.style.cssText = 'position:fixed;visibility:hidden;left:0;top:0;width:1px;height:calc(46px + env(safe-area-inset-bottom))'; document.body.appendChild(probeMin);
+const snapPx = st => st === 'min' ? probeMin.offsetHeight : st === 'peek' ? probe.offsetHeight : st === 'half' ? Math.round($('shell').clientHeight * 0.56) : st === 'full' ? Math.round($('shell').clientHeight * 0.94) : 0;
 function fitRoute(){
   if (lastPts.length < 2) return;
   const bottom = isSheet() && SHEET.open ? $('panel').offsetHeight + 24 : 30;
   map.invalidateSize();
-  map.fitBounds(L.latLngBounds(lastPts), { paddingTopLeft:[30,30], paddingBottomRight:[30,bottom] });
+  map.fitBounds(L.latLngBounds(lastPts), { paddingTopLeft:[30,isSheet()?90:30], paddingBottomRight:[30,bottom] });
 }
 $('mbFit').onclick = () => fitRoute();
 $('mbHere').onclick = () => { if (!navigator.geolocation) return; navigator.geolocation.getCurrentPosition(p => map.setView([p.coords.latitude, p.coords.longitude], Math.max(map.getZoom(),14)), () => {}, { enableHighAccuracy:true, timeout:8000 }); };
@@ -352,7 +364,8 @@ function applySheet(){
 function setSheet(st){ SHEET.state = st; applySheet(); }
 function setPanel(open){ setSheet(open ? 'full' : 'closed'); }
 $('sheetbtn').onclick = () => setSheet('half');
-$('sheetclose').onclick = () => setSheet(S.stops.some(x=>!x.skip && inRun(x)) ? 'peek' : 'closed');
+$('sheetclose').onclick = () => setSheet('min');
+$('grab').addEventListener('click', e => { if (SHEET.state === 'min' && !e.target.closest('.sheetclose')) setSheet('peek'); });
 addEventListener('resize', applySheet);
 (function sheetDrag(){
   const p = $('panel'), handle = $('grab');
@@ -371,14 +384,13 @@ addEventListener('resize', applySheet);
       if (!onHandle && ((d > 0 && SHEET.state === 'full') || (d < 0 && p.scrollTop > 0))) { armed = false; return; }   // that is a scroll
       live = true; p.classList.add('dragging');
     }
-    e.preventDefault(); h = Math.max(60, Math.min(snapPx('full'), h0 + d)); p.style.height = h + 'px';
+    e.preventDefault(); h = Math.max(snapPx('min'), Math.min(snapPx('full'), h0 + d)); p.style.height = h + 'px';
   }, { passive:false });
   p.addEventListener('touchend', e => {
     if (!live) { armed = false; return; }
     const v = (h - h0) / Math.max(1, e.timeStamp - t0), proj = h + v * 220;           // px per ms, projected a little ahead
     end();
-    if (proj < snapPx('peek') * 0.6) return setSheet(S.stops.some(x=>!x.skip && inRun(x)) ? 'peek' : 'closed');
-    const cand = ['peek', 'half', 'full']; let best = 'half', bd = 1e9;
+    const cand = ['min', 'peek', 'half', 'full']; let best = 'half', bd = 1e9;
     cand.forEach(c => { const dd = Math.abs(snapPx(c) - proj); if (dd < bd) { bd = dd; best = c; } });
     setSheet(best);
   });
@@ -1002,7 +1014,7 @@ if ('serviceWorker' in navigator) addEventListener('load', () => navigator.servi
 SHEET.state = S.stops.some(x=>!x.skip && inRun(x) && !x.done) ? 'half' : 'full'; applySheet();
 // Left open in the background across noon? Start the new day when the app comes back.
 document.addEventListener('visibilitychange', () => { if (!document.hidden && S.day !== runDay()) { newDayIfStale(); save(); location.reload(); } });
-fetch('accounts.json?v=20', { cache:'no-cache' }).then(r=>r.json()).then(j => { ACC = j; fillList(); recompute(); })
+fetch('accounts.json?v=21', { cache:'no-cache' }).then(r=>r.json()).then(j => { ACC = j; fillList(); recompute(); })
   .catch(() => { $('summary').textContent = 'Could not load accounts.json'; });
 </script>
 <script data-goatcounter="https://jesserstrait.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
