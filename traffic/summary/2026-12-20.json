@@ -10,31 +10,31 @@
  ],
  "counts": {
   "dispatch": 32,
-  "dispatch_only": 28,
+  "dispatch_only": 26,
   "here": 0,
   "here_matched": 0,
-  "matched": 4,
-  "tomtom": 237,
-  "tomtom_only": 233
+  "matched": 6,
+  "tomtom": 383,
+  "tomtom_only": 377
  },
  "date": "2026-12-20",
  "dispatch_life_capped": false,
  "dispatch_record_life_min": {
   "max": 119.1,
-  "median": 64.6,
+  "median": 71.2,
   "min": 6.2,
-  "n": 21,
-  "q1": 25.7,
-  "q3": 111.2
+  "n": 22,
+  "q1": 27.3,
+  "q3": 115.7
  },
  "here_onset_offset_min": {
   "n": 0
  },
  "match_rate": {
   "dispatch_highway": {
-   "matched": 1,
+   "matched": 3,
    "n": 8,
-   "pct": 12.5
+   "pct": 37.5
   },
   "dispatch_surface": {
    "matched": 3,
@@ -42,13 +42,13 @@
    "pct": 12.5
   },
   "tomtom_highway": {
-   "matched": 4,
-   "n": 104,
-   "pct": 3.8
+   "matched": 6,
+   "n": 153,
+   "pct": 3.9
   },
   "tomtom_surface": {
    "matched": 0,
-   "n": 133,
+   "n": 230,
    "pct": 0.0
   }
  },
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 86.0,
-  "median": -4.3,
+  "median": 5.8,
   "min": -45.2,
-  "n": 4,
-  "q1": -38.6,
-  "q3": 67.0
+  "n": 6,
+  "q1": -25.5,
+  "q3": 85.6
  },
  "persistence_min": {
   "n": 0
@@ -84,15 +84,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 208,
+  "hotspot_buckets": 336,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 217
+  "unreported_congestion": 361
  },
  "sampling": {
   "flow_spent_this_month": 4473,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 715,
+  "incidents_spent_this_month": 716,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -106,11 +106,32 @@
  },
  "structural_hotspots": [
   {
+   "from": "N Interstate 35",
+   "hour_of_week": 145,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.286,-97.724"
+  },
+  {
    "from": "E Martin Luther King Jr Blvd",
    "hour_of_week": 141,
    "n": 2,
    "roadworks": false,
    "seg": "30.279,-97.731"
+  },
+  {
+   "from": "Austin",
+   "hour_of_week": 144,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.276,-97.767"
+  },
+  {
+   "from": "Guadalupe St",
+   "hour_of_week": 144,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.282,-97.742"
   },
   {
    "from": "San Jacinto Blvd",
@@ -120,11 +141,53 @@
    "seg": "30.290,-97.734"
   },
   {
-   "from": "Guadalupe St",
+   "from": "W 11th St (Lavaca St)",
    "hour_of_week": 144,
    "n": 2,
    "roadworks": false,
-   "seg": "30.276,-97.742"
+   "seg": "30.277,-97.742"
+  },
+  {
+   "from": "Colorado St",
+   "hour_of_week": 144,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.279,-97.737"
+  },
+  {
+   "from": "Manor Rd/Clyde Littlefield Dr (I-35)",
+   "hour_of_week": 144,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.287,-97.725"
+  },
+  {
+   "from": "Colorado St",
+   "hour_of_week": 144,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.280,-97.741"
+  },
+  {
+   "from": "Congress Ave (E 12th St)",
+   "hour_of_week": 144,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.272,-97.733"
+  },
+  {
+   "from": "E Martin Luther King Jr Blvd (I-35)",
+   "hour_of_week": 144,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.276,-97.731"
+  },
+  {
+   "from": "Manor Rd (Chicon St)",
+   "hour_of_week": 144,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.280,-97.721"
   },
   {
    "from": "Adage Dr / Epiphany Ln",
@@ -146,80 +209,17 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.320,-97.706"
-  },
-  {
-   "from": "N Interstate 35 / Clyde Littlefield Dr",
-   "hour_of_week": 137,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.283,-97.727"
-  },
-  {
-   "from": "Eastside Dr (Woodland Ave)",
-   "hour_of_week": 17,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.245,-97.744"
-  },
-  {
-   "from": "Ellas Inlet Dr / Felix Sparke Dr",
-   "hour_of_week": 68,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.148,-97.704"
-  },
-  {
-   "from": "N Lake Creek Pkwy",
-   "hour_of_week": 141,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.475,-97.794"
-  },
-  {
-   "from": "US Highway 183",
-   "hour_of_week": 140,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.470,-97.797"
-  },
-  {
-   "from": "FM-1325/Exit 250 (I-35)",
-   "hour_of_week": 139,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.502,-97.683"
-  },
-  {
-   "from": "Palm Way",
-   "hour_of_week": 141,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.405,-97.722"
-  },
-  {
-   "from": "N Mo Pac Expy",
-   "hour_of_week": 141,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.404,-97.725"
-  },
-  {
-   "from": "N Mo Pac Expy",
-   "hour_of_week": 141,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.402,-97.728"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 87.5,
-  "tomtom": 98.3
+  "dispatch": 81.2,
+  "tomtom": 98.4
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
   "n": 32,
-  "neither": 28,
-  "tomtom_only": 4
+  "neither": 26,
+  "tomtom_only": 6
  }
 }
