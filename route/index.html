@@ -179,6 +179,29 @@
   .row.swiping.armed{box-shadow:-100vw 0 0 #1fa152}
   .row.swiping.left{box-shadow:100vw 0 0 #2f7a4b} .row.swiping.left.armed{box-shadow:100vw 0 0 #1fa152}
   .row.swiping .name,.row.swiping .sub,.row.swiping .eta{color:var(--ink)}
+  /* v25: bakery colours. Espresso and crust in the dark, white and sunshine in the light. Colour only. */
+  :root{--bg:#fffaf0;--card:#ffffff;--ink:#2b1d10;--mut:#86704f;--line:#f1e4c6;--btn:#fdefc8;--btnink:#2b1d10;--input:#fff;--chip:#fdefc8;--chipink:#5a4325;
+    --okbg:#eef5d8;--badbg:#fde6e0;--done:#f3f7e2;--ok:#4c7a1f;--bad:#b3372b;--hdr:#2b1d10;--pre:#9a5522;--post:#c0392b;--sun:#f7b928;--suninkb:#2b1d10;--go:#5f8a3c}
+  @media (prefers-color-scheme: dark){
+    :root{--bg:#1a120c;--card:#2a1d14;--ink:#fbf1e1;--mut:#c4ab8c;--line:#3e2c1e;--btn:#3b2a1d;--btnink:#fbf1e1;--input:#20160f;--chip:#3b2a1d;--chipink:#f0dfc4;
+      --okbg:#26290f;--badbg:#3e1d17;--done:#20230f;--ok:#b2d66f;--bad:#ff8a78;--hdr:#140d08;--pre:#b8691a;--post:#c9453a;--sun:#e3a23a;--go:#6f9a45}
+  }
+  .btn.primary,#sheetbtn{background:var(--pre);color:#fff}
+  .num.pre{background:var(--pre)} .num.post{background:var(--post)}
+  .big{border-color:var(--pre)}
+  #impact{border-left-color:var(--sun)}
+  #impact.good{border-left-color:var(--go)}
+  .moves .ok{background:var(--go);color:#fff}
+  .row.swiping{box-shadow:-100vw 0 0 #7a9a52} .row.swiping.armed{box-shadow:-100vw 0 0 var(--go)}
+  .row.swiping.left{box-shadow:100vw 0 0 #7a9a52} .row.swiping.left.armed{box-shadow:100vw 0 0 var(--go)}
+  #nextcard .acts{flex-direction:row;gap:10px}
+  #nextcard .acts .btn{min-height:48px;font-size:17px;font-weight:800;border-radius:26px}
+  #nextcard .acts a.btn{background:var(--sun);color:#2b1d10;flex:1.25}
+  #nextcard .acts .done{background:var(--go);color:#fff;min-height:48px;font-size:17px;flex:1}
+  #mapbtns button{background:rgba(42,29,20,.92)}
+  @media (max-width:820px){ header button{background:rgba(43,29,16,.88)} }
+  @media (prefers-color-scheme: light){#mapbtns button{background:rgba(255,250,240,.96);color:#2b1d10}}
+  @media (prefers-color-scheme: dark){ .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) sepia(.5) brightness(.92) contrast(.9) saturate(.8)} #map{background:#1a120c} }
   /* map pins with name + arrival pills */
   .pin2{position:relative;width:30px;height:30px}
   .pin2 .n{width:30px;height:30px;border-radius:50%;color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;border:2.5px solid #fff;box-shadow:0 2px 6px #0007}
@@ -203,7 +226,7 @@
   <div id="grab"><span class="sheetspacer" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span><button class="sheetclose" id="sheetclose" aria-label="Lower the panel">Map</button></div>
   <div class="card" id="nextcard"></div>
   <div class="card" id="settings">
-    <div class="eta" style="margin-bottom:8px">App version v24</div>
+    <div class="eta" style="margin-bottom:8px">App version v25</div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnCopyLog">Copy debug log</button> <span class="eta" id="logMsg"></span></div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnNotes">Notes from the last scan</button></div>
     <div id="notesBox" class="eta" style="display:none;white-space:pre-wrap;margin:0 0 10px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff"></div>
@@ -541,13 +564,13 @@ function render(nodes, order, ev){
   // list
   const ol = $('route'); let h = '';
   const start = HEREUSED && nodes[0] ? nodes[0] : fixed.depot;
-  h += HEREUSED ? `<li class="row"><div class="num dep" style="background:#1f6feb">📍</div><div class="grow"><div class="name">You are here</div><div class="eta">Planned from now, ${fmt(ev ? ev.r.dep[0] : (new Date().getHours()*60+new Date().getMinutes()))}</div></div></li>`
+  h += HEREUSED ? `<li class="row"><div class="num dep" style="background:#9a5522">📍</div><div class="grow"><div class="name">You are here</div><div class="eta">Planned from now, ${fmt(ev ? ev.r.dep[0] : (new Date().getHours()*60+new Date().getMinutes()))}</div></div></li>`
     : `<li class="row"><div class="num dep">🏠</div><div class="grow"><div class="name">${esc(fixed.depot.name)}</div><div class="eta">Leave ${fmt(cfg.depart)} · ${esc(fixed.depot.address)}</div></div></li>`;
   const layerPts = [[start.lat, start.lng]];
   let nextInfo = null;
   layer.clearLayers();
   layer.addLayer(pin('#6d4c2f','🏠',[fixed.depot.lat,fixed.depot.lng]));
-  if (HEREUSED) layer.addLayer(pin('#1f6feb','📍',[start.lat,start.lng]).bindTooltip('You are here'));
+  if (HEREUSED) layer.addLayer(pin('#9a5522','📍',[start.lat,start.lng]).bindTooltip('You are here'));
   if (ev) {
     const ai = ev.airportIndex, hasAir = ai >= 0; let n = 0;
     for (let k = 1; k < ev.path.length-1; k++) {
@@ -560,7 +583,7 @@ function render(nodes, order, ev){
       const isDone = !isAir && !!node.done;
       layerPts.push([node.lat,node.lng]);
       if (isDone) continue;                                   // shown under Completed, pinned in green below
-      const col = isAir ? '#111' : (side==='pre' ? '#1f6feb' : '#d9822b');
+      const col = isAir ? '#111' : (side==='pre' ? '#9a5522' : '#c0392b');
       const isNext = !nextInfo;
       layer.addLayer(pinL(col, label, [node.lat,node.lng], (isAir ? 'Airport' : node.name.length > 20 ? node.name.slice(0, 19) + '…' : node.name) + ' · ' + shortT(arr), isNext));
       if (!nextInfo) nextInfo = { node, isAir, arr, id };
@@ -600,11 +623,11 @@ function render(nodes, order, ev){
   }
   // delivered: green pins, a Completed list, and the road already driven in green
   const dones = S.stops.filter(x=>!x.skip && inRun(x) && x.done).sort((p,q)=>(p.doneAt||0)-(q.doneAt||0));
-  dones.forEach(d => layer.addLayer(pin('#1a9a4a','✓',[d.lat,d.lng]).bindTooltip(d.name)));
+  dones.forEach(d => layer.addLayer(pin('#5f8a3c','✓',[d.lat,d.lng]).bindTooltip(d.name)));
   if (dones.length) h += `<li class="row" style="display:block;border-top:2px solid var(--line)"><b>Completed · ${dones.length}</b> <span class="eta">swipe right to send one back</span></li>` + dones.map(d => `<li class="row doneRow" data-id="${d.id}"><div class="num" style="background:#1a9a4a">✓</div><div class="grow"><div class="name">${esc(d.name)}</div><div class="eta">Delivered${d.doneAt?' '+fmt(new Date(d.doneAt).getHours()*60+new Date(d.doneAt).getMinutes()):''} · ${esc(d.address||'')}${d.unit?' · '+esc(d.unit):''}</div></div><button class="btn small" data-act="undone">Undo</button></li>`).join('');
   if (dones.length) {
     const driven = [[fixed.depot.lat, fixed.depot.lng], ...dones.map(d=>[d.lat,d.lng])]; if (HEREUSED) driven.push([start.lat, start.lng]);
-    const my0 = seq; geometry(driven).then(g => { if (my0 === seq) L.polyline(g, { color:'#1a9a4a', weight:6, opacity:.95 }).addTo(layer); });
+    const my0 = seq; geometry(driven).then(g => { if (my0 === seq) L.polyline(g, { color:'#5f8a3c', weight:6, opacity:.95 }).addTo(layer); });
     if (!ev) { lastPts = driven.length > 1 ? driven : lastPts; fitRoute(); }
   }
   // skipped
@@ -619,7 +642,7 @@ function render(nodes, order, ev){
   if (layerPts.length > 1) {
     fitRoute();
     const my = seq;
-    geometry(layerPts).then(g => { if (my === seq) L.polyline(g, { color:'#1f6feb', weight:4, opacity:.7 }).addTo(layer); });
+    geometry(layerPts).then(g => { if (my === seq) L.polyline(g, { color:'#c9791c', weight:5, opacity:.85 }).addTo(layer); });
   }
 }
 
@@ -1026,7 +1049,7 @@ if ('serviceWorker' in navigator) addEventListener('load', () => navigator.servi
 SHEET.state = S.stops.some(x=>!x.skip && inRun(x) && !x.done) ? 'half' : 'full'; applySheet();
 // Left open in the background across noon? Start the new day when the app comes back.
 document.addEventListener('visibilitychange', () => { if (!document.hidden && S.day !== runDay()) { newDayIfStale(); save(); location.reload(); } });
-fetch('accounts.json?v=24', { cache:'no-cache' }).then(r=>r.json()).then(j => { ACC = j; fillList(); recompute(); })
+fetch('accounts.json?v=25', { cache:'no-cache' }).then(r=>r.json()).then(j => { ACC = j; fillList(); recompute(); })
   .catch(() => { $('summary').textContent = 'Could not load accounts.json'; });
 </script>
 <script data-goatcounter="https://jesserstrait.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
