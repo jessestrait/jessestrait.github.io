@@ -16,13 +16,13 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
   :root{--bg:#f6f4ef;--card:#fff;--ink:#1d1b18;--mut:#6f6a60;--line:#e3ded3;--pre:#1f6feb;--post:#d9822b;--air:#111;--bad:#c0392b;--ok:#2e7d32}
-  *{box-sizing:border-box}
+  *{box-sizing:border-box;touch-action:manipulation}
   html,body{height:100%;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
   body{margin:0;font:16px/1.35 -apple-system,system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:env(safe-area-inset-bottom)}
   header{display:flex;align-items:center;justify-content:space-between;padding:env(safe-area-inset-top) 14px 0;height:calc(48px + env(safe-area-inset-top));background:#2b2118;color:#fff;position:fixed;top:0;left:0;right:0;z-index:1200}
   header h1{font-size:17px;margin:0;display:flex;align-items:center;gap:9px}
   header h1 img{height:30px;width:auto;display:block;border-radius:3px}
-  header button{background:none;border:1px solid #ffffff55;color:#fff;border-radius:8px;padding:6px 10px;font-size:14px}
+  header button{background:none;border:1px solid #ffffff55;color:#fff;border-radius:10px;padding:0 14px;min-height:40px;font-size:15px;font-weight:600}
   #shell{position:fixed;top:calc(48px + env(safe-area-inset-top));left:0;right:0;bottom:0}
   #map{position:absolute;inset:0;background:#ddd}
   #panel{position:absolute;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);padding:0 12px calc(40px + env(safe-area-inset-bottom));z-index:1000}
@@ -33,7 +33,7 @@
     #panel{top:0;right:0;bottom:0;width:440px;border-left:1px solid var(--line)}
   }
   @media (max-width:820px){
-    #panel{left:0;right:0;bottom:0;top:auto;height:74vh;border-top:1px solid var(--line);border-radius:16px 16px 0 0;
+    #panel{left:0;right:0;bottom:0;top:auto;height:78vh;height:78dvh;border-top:1px solid var(--line);border-radius:16px 16px 0 0;
       transform:translateY(100%);transition:transform .28s ease;box-shadow:0 -14px 40px rgba(0,0,0,.35)}
     #panel.open{transform:translateY(0)}
     #grab{display:flex;align-items:center;position:sticky;top:0;z-index:6;touch-action:none;padding:10px 4px 8px;margin:0 -12px;padding-left:16px;padding-right:16px;background:var(--bg);border-radius:16px 16px 0 0;cursor:grab}
@@ -51,14 +51,14 @@
   .chip.good{background:#e3f3e4;color:var(--ok)} .chip.bad{background:#fbe4e1;color:var(--bad)}
   .add{display:flex;gap:8px}
   input,select,button{font:inherit}
-  input[type=text],input[type=number],input[type=time],select{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:#fff}
-  .btn{padding:9px 14px;border-radius:8px;border:1px solid var(--line);background:#fff}
+  input[type=text],input[type=number],input[type=time],select{width:100%;min-height:46px;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+  .btn{padding:12px 16px;min-height:46px;border-radius:10px;border:1px solid var(--line);background:#fff}
   .btn.primary{background:var(--pre);border-color:var(--pre);color:#fff}
-  .btn.small{padding:5px 9px;font-size:14px}
+  .btn.small{padding:8px 13px;min-height:42px;font-size:15px}
   ol{list-style:none;margin:0;padding:0}
   .row{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
   .row:first-child{border-top:0}
-  .num{flex:none;width:32px;height:32px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+  .num{flex:none;width:36px;height:36px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
   .num.pre{background:var(--pre)} .num.post{background:var(--post)} .num.air{background:var(--air)} .num.dep{background:#6d4c2f}
   .grow{flex:1;min-width:0}
   .name{font-weight:600}
@@ -66,12 +66,12 @@
   .tag{font-size:12px;padding:1px 6px;border-radius:6px;background:#eee;margin-left:4px;vertical-align:1px}
   .tag.bad{background:#fbe4e1;color:var(--bad)} .tag.wait{background:#fff3d6;color:#8a5a00}
   .moves{display:flex;flex-direction:column;gap:4px}
-  .row{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  .row{padding:12px 0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
   .row input,.row select{-webkit-user-select:text;user-select:text}
   .moves .mv{display:none}
   @media (hover:hover) and (pointer:fine){ .moves .mv{display:block} }
   .row.lifted{position:relative;z-index:5;background:#fff;box-shadow:0 8px 22px #0004;transform-origin:center;border-radius:10px}
-  .moves button{padding:2px 9px;border:1px solid var(--line);background:#fff;border-radius:6px;font-size:14px}
+  .moves button{min-width:44px;min-height:44px;padding:2px 9px;border:1px solid var(--line);background:#fff;border-radius:10px;font-size:18px}
   .detail{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;font-size:14px}
   .detail label{display:block;color:var(--mut);font-size:12px;margin-bottom:2px}
   .detail .full{grid-column:1/-1}
@@ -84,7 +84,9 @@
   .btn.routenow small{display:block;font-size:13px;font-weight:600;opacity:.9}
   .row.doneRow .name{color:#4a7a5a} .row.doneRow{background:#f1faf3}
   .moves .ok{border-color:#1a9a4a;color:#1a9a4a;font-weight:700}
-  #confirm{position:fixed;left:10px;right:10px;bottom:14px;z-index:2000;background:#222;color:#fff;border-radius:14px;padding:14px;display:none;box-shadow:0 4px 18px #0006}
+  #impact{margin:10px 0 0;padding:11px 13px;border-radius:12px;background:#fff7e6;border:1px solid #f0d9a8;font-size:15px;display:none}
+  #impact b{display:block;font-size:16px;margin-bottom:3px} #impact.bad{background:#fdeceb;border-color:#f1b9b3} #impact.good{background:#eaf6ec;border-color:#b9dfc0}
+  #confirm{position:fixed;left:10px;right:10px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:2000;background:#222;color:#fff;border-radius:14px;padding:14px;display:none;box-shadow:0 4px 18px #0006}
   #confirm b{display:block;font-size:17px;margin-bottom:10px}
   #confirm .btn{min-height:48px;font-size:18px;margin-right:8px}
   .pin{width:28px;height:28px;border-radius:50%;color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 1px 4px #0006}
@@ -109,7 +111,7 @@
 <main id="panel">
   <div id="grab"><span class="sheetspacer" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span><button class="sheetclose" id="sheetclose" aria-label="Lower the panel">Map</button></div>
   <div class="card" id="settings">
-    <div class="eta" style="margin-bottom:8px">App version v13</div>
+    <div class="eta" style="margin-bottom:8px">App version v14</div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnCopyLog">Copy debug log</button> <span class="eta" id="logMsg"></span></div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnNotes">Notes from the last scan</button></div>
     <div id="notesBox" class="eta" style="display:none;white-space:pre-wrap;margin:0 0 10px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff"></div>
@@ -139,6 +141,7 @@
     <button class="btn" id="btnAir" aria-pressed="false" style="min-width:84px;font-weight:700"></button>
   </div>
   <div class="card" id="listbar" style="display:none"></div>
+  <div id="impact"></div>
   <div class="card" id="morebar" style="display:none"><button class="btn small" id="btnMore">📷 Add more photos</button></div>
   <div class="card" id="summary">Add your stops below.</div>
 
@@ -300,6 +303,20 @@ $('listbar').addEventListener('click', e => {
 
 // ---------- compute + render ----------
 let seq = 0;
+let EXPLAIN = null, PREV = null;      // EXPLAIN: what the driver just did; PREV: how the day looked before it
+function buzz(){ try { let l = document.getElementById('hapt'); if (!l) { l = document.createElement('label'); l.id = 'hapt'; l.style.cssText = 'position:fixed;left:-99px;top:-99px;opacity:0'; l.innerHTML = '<input type="checkbox" switch>'; document.body.appendChild(l); } l.click(); } catch(_){} if (navigator.vibrate) navigator.vibrate(10); }
+function showImpact(ev, nodes){
+  const box = $('impact'), cfg = S.cfg; box.className = ''; box.style.display = 'none';
+  if (!EXPLAIN || !PREV || !ev) { EXPLAIN = null; return; }
+  const dF = Math.round(ev.finish - PREV.finish), dD = Math.round(ev.driveMin - PREV.drive), dL = ev.lateCount - PREV.late;
+  const sign = n => (n > 0 ? '+' : n < 0 ? '−' : '±') + Math.abs(n) + ' min';
+  let lines = [`Back at the bakery ${fmt(PREV.finish)} → <b style="display:inline">${fmt(ev.finish)}</b> (${dF ? sign(dF) : 'no change'})`, `Driving ${Math.round(PREV.drive)} → ${Math.round(ev.driveMin)} min`];
+  if (ev.airportIndex >= 0) lines.push(ev.airportArrive <= cfg.aClose ? `Airport ${fmt(ev.airportArrive)}, ${Math.round(ev.airportSlack)} min before cutoff` : `Airport ${fmt(ev.airportArrive)}: <b style="display:inline;color:#c0392b">after the ${fmt(cfg.aClose)} cutoff</b>`);
+  if (dL > 0) lines.push(`<b style="display:inline;color:#c0392b">${dL} more stop${dL>1?'s':''} now past a time limit</b>`);
+  box.className = (dL > 0 || (ev.airportIndex >= 0 && ev.airportArrive > cfg.aClose)) ? 'bad' : (dF > 10 ? '' : 'good');
+  box.innerHTML = `<b>${esc(EXPLAIN)}</b>${lines.join('<br>')}`; box.style.display = 'block'; EXPLAIN = null;
+}
+$('impact').onclick = () => { $('impact').style.display = 'none'; };
 async function recompute(){
   const mine = ++seq;
   save();
@@ -325,6 +342,9 @@ async function recompute(){
     S.lastOrder = order.map(idOf);
     $('status').textContent = estimated ? 'Drive times are estimates (road lookup unavailable).' : (S.manual ? 'Manual order. Tap Re-optimize to let the planner redo it.' : '');
   } else { $('status').textContent=''; }
+  if (mine !== seq) return;
+  showImpact(ev, nodes);
+  PREV = ev ? { finish:ev.finish, drive:ev.driveMin, late:ev.lateCount } : null;
   render(nodes, order, ev);
 }
 
@@ -437,7 +457,7 @@ $('confirmNo').onclick = () => { CONF = null; $('confirm').style.display = 'none
 $('confirmOk').onclick = () => {
   const c = CONF; CONF = null; $('confirm').style.display = 'none'; if (!c) return;
   const sv = stopById(c.id); if (!sv) return;
-  sv.done = c.toDone; sv.doneAt = c.toDone ? Date.now() : null; S.open = null;
+  sv.done = c.toDone; sv.doneAt = c.toDone ? Date.now() : null; S.open = null; buzz();
   tlog(c.toDone ? 'delivered' : 'delivered-undone', { name:sv.name });
   recompute();
 };
@@ -463,12 +483,12 @@ $('btnMore').onclick = () => { $('upl').style.display = ''; $('morebar').style.d
     scroller = requestAnimationFrame(tick);
   };
   const endDrag = (el, save_) => {
-    cancelAnimationFrame(scroller); el.classList.remove('lifted'); el.style.transform = '';
+    cancelAnimationFrame(scroller); el.classList.remove('lifted'); el.style.transform = ''; buzz();
     if (save_) {
       const ids = live().map(x => x.dataset.id), cur = (S.manual || S.lastOrder || []).slice(), it = ids[Symbol.iterator]();
       const pending = new Set(ids);                        // delivered stops keep their places in the order
       S.manual = cur.map(id => pending.has(id) ? it.next().value : id);
-      tlog('reorder-drag', { name:(stopById(el.dataset.id)||{}).name });
+      tlog('reorder-drag', { name:(stopById(el.dataset.id)||{}).name }); EXPLAIN = 'Moved ' + ((stopById(el.dataset.id)||{}).name || 'a stop');
       recompute();
     }
   };
@@ -478,7 +498,7 @@ $('btnMore').onclick = () => { $('upl').style.display = ''; $('morebar').style.d
     x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; dx = 0; mode = '';
     if (!li.classList.contains('doneRow')) timer = setTimeout(() => {
       if (!li || mode) return; mode = 'drag'; const r = li.getBoundingClientRect(); grabY = y0 - r.top; fingerY = y0;
-      li.classList.add('lifted'); li.style.transform = 'scale(1.02)'; if (navigator.vibrate) navigator.vibrate(12);
+      li.classList.add('lifted'); li.style.transform = 'scale(1.02)'; buzz();
       scroller = requestAnimationFrame(tick);
     }, HOLD);
   }, { passive:true });
@@ -510,7 +530,9 @@ $('route').addEventListener('click', e => {
   const li = t.closest('[data-id]'); const id = li && li.dataset.id; const act = t.dataset.act;
   if (act==='done' || act==='undone') return askConfirm(id, act==='done');
   if (act==='toggle') { S.open = S.open===id ? null : id; return recompute(); }
+  if (act==='skip' || act==='remove' || act==='unskip') { const q = stopById(id); EXPLAIN = (act==='unskip' ? 'Added back ' : act==='skip' ? 'Skipped ' : 'Removed ') + (q ? q.name : 'a stop'); }
   if (act==='up' || act==='down') {
+    EXPLAIN = 'Moved ' + ((stopById(id)||{}).name || 'a stop');
     const ord = (S.manual || S.lastOrder || []).slice(); const i = ord.indexOf(id); const j = act==='up'?i-1:i+1;
     if (i<0 || j<0 || j>=ord.length) return; [ord[i],ord[j]] = [ord[j],ord[i]]; S.manual = ord; return recompute();
   }
@@ -539,7 +561,7 @@ function doAdd(){
   if (!m.length) m = list.filter(a => a.name.toLowerCase().includes(v));
   if (!m.length) { $('status').textContent = 'No match. Use "Add a business" below to add it.'; return; }
   if (m.length>1) { $('status').textContent = m.length+' matches: pick one from the list.'; return; }
-  addStop(m[0]); $('pick').value = ''; recompute(); if ($('dir').style.display!=='none') renderDir();
+  EXPLAIN = 'Added ' + m[0].name; addStop(m[0]); $('pick').value = ''; recompute(); if ($('dir').style.display!=='none') renderDir();
 }
 $('btnAdd').onclick = doAdd;
 $('pick').addEventListener('keydown', e => { if (e.key==='Enter') doAdd(); });
@@ -808,7 +830,7 @@ $('review').addEventListener('click', async e => {
   });
   { const rg = bk ? SM.sectionsOf(bk).region : '';
     if (airportOk(rg) && (rg==='south' || READ.stops.some(x=>x.is_airport))) setAirportQuiet(); }
-  S.manual = null; tlog('review-added', { added, seconds:Math.round((Date.now()-READ_T0)/1000), decisions }, READ_ID); recompute().then(()=>tlog('route-built', { summary:$('summary').innerText.replace(/\n/g,' | ') }, READ_ID)); if ($('dir').style.display!=='none') renderDir();
+  if (added) EXPLAIN = 'Added ' + added + ' stop' + (added===1?'':'s'); S.manual = null; tlog('review-added', { added, seconds:Math.round((Date.now()-READ_T0)/1000), decisions }, READ_ID); recompute().then(()=>tlog('route-built', { summary:$('summary').innerText.replace(/\n/g,' | ') }, READ_ID)); if ($('dir').style.display!=='none') renderDir();
   READ = null; renderReview(); $('upl').style.display = 'none'; $('morebar').style.display = 'block'; $('toast').style.display = 'none';
   setTimeout(() => $('summary').scrollIntoView({ block:'start', behavior:'smooth' }), 400);
   $('uplMsg').textContent = 'Added '+added+' stop'+(added===1?'':'s')+(added<rest.length?'. '+(rest.length-added)+' could not be placed. Use the add-by-hand link on those.':'.');
@@ -819,7 +841,7 @@ $('sReader').addEventListener('change', () => { S.reader.url = $('sReader').valu
 // ---------- boot ----------
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 applySheet();
-fetch('accounts.json?v=13', { cache:'no-cache' }).then(r=>r.json()).then(j => { ACC = j; fillList(); recompute(); })
+fetch('accounts.json?v=14', { cache:'no-cache' }).then(r=>r.json()).then(j => { ACC = j; fillList(); recompute(); })
   .catch(() => { $('summary').textContent = 'Could not load accounts.json'; });
 </script>
 <script data-goatcounter="https://jesserstrait.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
