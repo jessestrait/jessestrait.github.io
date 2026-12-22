@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 90,
-  "dispatch_only": 75,
+  "dispatch": 92,
+  "dispatch_only": 77,
   "here": 0,
   "here_matched": 0,
   "matched": 19,
-  "tomtom": 602,
-  "tomtom_only": 581
+  "tomtom": 623,
+  "tomtom_only": 602
  },
  "date": "2026-12-22",
  "dispatch_life_capped": true,
@@ -33,22 +33,22 @@
  "match_rate": {
   "dispatch_highway": {
    "matched": 5,
-   "n": 18,
-   "pct": 27.8
+   "n": 19,
+   "pct": 26.3
   },
   "dispatch_surface": {
    "matched": 10,
-   "n": 72,
-   "pct": 13.9
+   "n": 73,
+   "pct": 13.7
   },
   "tomtom_highway": {
    "matched": 16,
-   "n": 331,
-   "pct": 4.8
+   "n": 345,
+   "pct": 4.6
   },
   "tomtom_surface": {
    "matched": 5,
-   "n": 271,
+   "n": 278,
    "pct": 1.8
   }
  },
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 520,
+  "hotspot_buckets": 541,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 555
+  "unreported_congestion": 576
  },
  "sampling": {
   "flow_spent_this_month": 5103,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 801,
+  "incidents_spent_this_month": 802,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -111,13 +111,6 @@
   "this_poll": "rush"
  },
  "structural_hotspots": [
-  {
-   "from": "Domain Blvd",
-   "hour_of_week": 42,
-   "n": 3,
-   "roadworks": false,
-   "seg": "30.405,-97.723"
-  },
   {
    "from": "Rental Car Ln",
    "hour_of_week": 44,
@@ -182,6 +175,13 @@
    "seg": "30.405,-97.721"
   },
   {
+   "from": "Domain Blvd",
+   "hour_of_week": 42,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.405,-97.723"
+  },
+  {
    "from": "Gattis School Rd (A W Grimes Blvd)",
    "hour_of_week": 45,
    "n": 2,
@@ -218,14 +218,14 @@
   }
  ],
  "unmatched_pct": {
-  "dispatch": 83.3,
-  "tomtom": 96.5
+  "dispatch": 83.7,
+  "tomtom": 96.6
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 90,
-  "neither": 75,
+  "n": 92,
+  "neither": 77,
   "tomtom_only": 15
  }
 }
