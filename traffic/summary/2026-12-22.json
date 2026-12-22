@@ -14,17 +14,17 @@
   "here": 0,
   "here_matched": 0,
   "matched": 16,
-  "tomtom": 417,
-  "tomtom_only": 401
+  "tomtom": 425,
+  "tomtom_only": 409
  },
  "date": "2026-12-22",
  "dispatch_life_capped": false,
  "dispatch_record_life_min": {
   "max": 119.9,
-  "median": 115.4,
+  "median": 115.5,
   "min": 9.5,
-  "n": 69,
-  "q1": 75.0,
+  "n": 70,
+  "q1": 76.0,
   "q3": 117.7
  },
  "here_onset_offset_min": {
@@ -43,13 +43,13 @@
   },
   "tomtom_highway": {
    "matched": 12,
-   "n": 223,
-   "pct": 5.4
+   "n": 226,
+   "pct": 5.3
   },
   "tomtom_surface": {
    "matched": 4,
-   "n": 194,
-   "pct": 2.1
+   "n": 199,
+   "pct": 2.0
   }
  },
  "matcher": {
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 364,
+  "hotspot_buckets": 371,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 376
+  "unreported_congestion": 384
  },
  "sampling": {
   "flow_spent_this_month": 5076,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 788,
+  "incidents_spent_this_month": 789,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -160,6 +160,13 @@
    "seg": "30.275,-97.765"
   },
   {
+   "from": "Century Oaks Ter",
+   "hour_of_week": 44,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.403,-97.722"
+  },
+  {
    "from": "Adage Dr / Epiphany Ln",
    "hour_of_week": 59,
    "n": 2,
@@ -207,13 +214,6 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.456,-97.828"
-  },
-  {
-   "from": "N TX-183 (Anderson Mill Rd)",
-   "hour_of_week": 23,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.454,-97.824"
   }
  ],
  "unmatched_pct": {
