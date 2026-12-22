@@ -14,8 +14,8 @@
   "here": 0,
   "here_matched": 0,
   "matched": 16,
-  "tomtom": 458,
-  "tomtom_only": 441
+  "tomtom": 475,
+  "tomtom_only": 458
  },
  "date": "2026-12-22",
  "dispatch_life_capped": true,
@@ -43,12 +43,12 @@
   },
   "tomtom_highway": {
    "matched": 13,
-   "n": 248,
-   "pct": 5.2
+   "n": 260,
+   "pct": 5.0
   },
   "tomtom_surface": {
    "matched": 4,
-   "n": 210,
+   "n": 215,
    "pct": 1.9
   }
  },
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 399,
+  "hotspot_buckets": 413,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 416
+  "unreported_congestion": 433
  },
  "sampling": {
   "flow_spent_this_month": 5085,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 791,
+  "incidents_spent_this_month": 792,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -182,6 +182,27 @@
    "seg": "30.470,-97.797"
   },
   {
+   "from": "US-183/TX-1 Loop/N Mo Pac Expy (Research Blvd)",
+   "hour_of_week": 44,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.388,-97.744"
+  },
+  {
+   "from": "FM-2222/Northland Dr (TX-1)",
+   "hour_of_week": 45,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.360,-97.745"
+  },
+  {
+   "from": "US-290 (W William Cannon Dr)",
+   "hour_of_week": 45,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.221,-97.838"
+  },
+  {
    "from": "W 6th St",
    "hour_of_week": 44,
    "n": 2,
@@ -189,37 +210,16 @@
    "seg": "30.276,-97.766"
   },
   {
-   "from": "Rental Car Ln",
+   "from": "N Mo Pac Expy",
    "hour_of_week": 45,
    "n": 2,
    "roadworks": false,
-   "seg": "30.203,-97.669"
-  },
-  {
-   "from": "Adage Dr / Epiphany Ln",
-   "hour_of_week": 59,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.448,-97.631"
-  },
-  {
-   "from": "N Interstate 35",
-   "hour_of_week": 19,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.320,-97.706"
-  },
-  {
-   "from": "Eastside Dr (Woodland Ave)",
-   "hour_of_week": 17,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.245,-97.744"
+   "seg": "30.406,-97.722"
   }
  ],
  "unmatched_pct": {
   "dispatch": 84.5,
-  "tomtom": 96.3
+  "tomtom": 96.4
  },
  "witnesses": {
   "both": 0,
