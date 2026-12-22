@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 96,
-  "dispatch_only": 80,
+  "dispatch": 97,
+  "dispatch_only": 81,
   "here": 0,
   "here_matched": 0,
   "matched": 20,
-  "tomtom": 739,
-  "tomtom_only": 715
+  "tomtom": 763,
+  "tomtom_only": 739
  },
  "date": "2026-12-22",
  "dispatch_life_capped": true,
@@ -33,8 +33,8 @@
  "match_rate": {
   "dispatch_highway": {
    "matched": 6,
-   "n": 19,
-   "pct": 31.6
+   "n": 20,
+   "pct": 30.0
   },
   "dispatch_surface": {
    "matched": 10,
@@ -43,12 +43,12 @@
   },
   "tomtom_highway": {
    "matched": 19,
-   "n": 414,
-   "pct": 4.6
+   "n": 424,
+   "pct": 4.5
   },
   "tomtom_surface": {
    "matched": 5,
-   "n": 325,
+   "n": 339,
    "pct": 1.5
   }
  },
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 639,
+  "hotspot_buckets": 655,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 689
+  "unreported_congestion": 713
  },
  "sampling": {
   "flow_spent_this_month": 5121,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 807,
+  "incidents_spent_this_month": 808,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -145,6 +145,20 @@
    "n": 3,
    "roadworks": false,
    "seg": "30.405,-97.721"
+  },
+  {
+   "from": "Domain Dr",
+   "hour_of_week": 46,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.403,-97.721"
+  },
+  {
+   "from": "Lakeline Mall Dr",
+   "hour_of_week": 46,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.475,-97.795"
   },
   {
    "from": "N Mo Pac Expy",
@@ -201,31 +215,17 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.407,-97.719"
-  },
-  {
-   "from": "FM-2222/Northland Dr (TX-1)",
-   "hour_of_week": 45,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.360,-97.745"
-  },
-  {
-   "from": "W 6th St",
-   "hour_of_week": 44,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.276,-97.766"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 83.3,
-  "tomtom": 96.8
+  "dispatch": 83.5,
+  "tomtom": 96.9
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 96,
-  "neither": 80,
+  "n": 97,
+  "neither": 81,
   "tomtom_only": 16
  }
 }
