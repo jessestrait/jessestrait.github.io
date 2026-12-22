@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 99,
-  "dispatch_only": 82,
+  "dispatch": 100,
+  "dispatch_only": 83,
   "here": 0,
   "here_matched": 0,
   "matched": 21,
-  "tomtom": 829,
-  "tomtom_only": 803
+  "tomtom": 850,
+  "tomtom_only": 824
  },
  "date": "2026-12-22",
  "dispatch_life_capped": true,
@@ -38,17 +38,17 @@
   },
   "dispatch_surface": {
    "matched": 10,
-   "n": 79,
-   "pct": 12.7
+   "n": 80,
+   "pct": 12.5
   },
   "tomtom_highway": {
    "matched": 20,
-   "n": 457,
-   "pct": 4.4
+   "n": 469,
+   "pct": 4.3
   },
   "tomtom_surface": {
    "matched": 6,
-   "n": 372,
+   "n": 381,
    "pct": 1.6
   }
  },
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 704,
+  "hotspot_buckets": 723,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 777
+  "unreported_congestion": 797
  },
  "sampling": {
   "flow_spent_this_month": 5130,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 811,
+  "incidents_spent_this_month": 812,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -145,13 +145,6 @@
    "n": 3,
    "roadworks": false,
    "seg": "30.405,-97.721"
-  },
-  {
-   "from": "Domain Dr",
-   "hour_of_week": 46,
-   "n": 3,
-   "roadworks": false,
-   "seg": "30.403,-97.721"
   },
   {
    "from": "S 1st St (W Ben White Blvd)",
@@ -215,17 +208,24 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.517,-97.655"
+  },
+  {
+   "from": "E Martin Luther King Junior Blvd / FM 969 Rd",
+   "hour_of_week": 45,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.302,-97.660"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 82.8,
+  "dispatch": 83.0,
   "tomtom": 96.9
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 99,
-  "neither": 82,
+  "n": 100,
+  "neither": 83,
   "tomtom_only": 17
  }
 }
