@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 97,
+  "dispatch": 98,
   "dispatch_only": 81,
   "here": 0,
   "here_matched": 0,
-  "matched": 20,
-  "tomtom": 763,
-  "tomtom_only": 739
+  "matched": 21,
+  "tomtom": 791,
+  "tomtom_only": 765
  },
  "date": "2026-12-22",
  "dispatch_life_capped": true,
@@ -32,24 +32,24 @@
  },
  "match_rate": {
   "dispatch_highway": {
-   "matched": 6,
+   "matched": 7,
    "n": 20,
-   "pct": 30.0
+   "pct": 35.0
   },
   "dispatch_surface": {
    "matched": 10,
-   "n": 77,
-   "pct": 13.0
+   "n": 78,
+   "pct": 12.8
   },
   "tomtom_highway": {
-   "matched": 19,
-   "n": 424,
-   "pct": 4.5
+   "matched": 20,
+   "n": 439,
+   "pct": 4.6
   },
   "tomtom_surface": {
-   "matched": 5,
-   "n": 339,
-   "pct": 1.5
+   "matched": 6,
+   "n": 352,
+   "pct": 1.7
   }
  },
  "matcher": {
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 85.0,
-  "median": 21.7,
+  "median": 21.1,
   "min": -88.2,
-  "n": 20,
-  "q1": 8.4,
-  "q3": 70.6
+  "n": 21,
+  "q1": 7.5,
+  "q3": 69.1
  },
  "persistence_min": {
   "max": 15.2,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 655,
+  "hotspot_buckets": 677,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 713
+  "unreported_congestion": 739
  },
  "sampling": {
   "flow_spent_this_month": 5121,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 808,
+  "incidents_spent_this_month": 809,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -147,18 +147,18 @@
    "seg": "30.405,-97.721"
   },
   {
-   "from": "Domain Dr",
-   "hour_of_week": 46,
-   "n": 3,
-   "roadworks": false,
-   "seg": "30.403,-97.721"
-  },
-  {
    "from": "Lakeline Mall Dr",
    "hour_of_week": 46,
    "n": 3,
    "roadworks": false,
    "seg": "30.475,-97.795"
+  },
+  {
+   "from": "Austin",
+   "hour_of_week": 46,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.276,-97.768"
   },
   {
    "from": "N Mo Pac Expy",
@@ -218,14 +218,14 @@
   }
  ],
  "unmatched_pct": {
-  "dispatch": 83.5,
-  "tomtom": 96.9
+  "dispatch": 82.7,
+  "tomtom": 96.7
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 97,
+  "n": 98,
   "neither": 81,
-  "tomtom_only": 16
+  "tomtom_only": 17
  }
 }
