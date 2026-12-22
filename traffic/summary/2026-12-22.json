@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 84,
-  "dispatch_only": 71,
+  "dispatch": 85,
+  "dispatch_only": 72,
   "here": 0,
   "here_matched": 0,
   "matched": 16,
-  "tomtom": 475,
-  "tomtom_only": 458
+  "tomtom": 489,
+  "tomtom_only": 472
  },
  "date": "2026-12-22",
  "dispatch_life_capped": true,
@@ -33,8 +33,8 @@
  "match_rate": {
   "dispatch_highway": {
    "matched": 3,
-   "n": 15,
-   "pct": 20.0
+   "n": 16,
+   "pct": 18.8
   },
   "dispatch_surface": {
    "matched": 10,
@@ -43,13 +43,13 @@
   },
   "tomtom_highway": {
    "matched": 13,
-   "n": 260,
-   "pct": 5.0
+   "n": 267,
+   "pct": 4.9
   },
   "tomtom_surface": {
    "matched": 4,
-   "n": 215,
-   "pct": 1.9
+   "n": 222,
+   "pct": 1.8
   }
  },
  "matcher": {
@@ -67,11 +67,11 @@
   "q3": 73.7
  },
  "persistence_min": {
-  "max": 0.0,
-  "median": -30.4,
+  "max": 15.2,
+  "median": -22.8,
   "min": -103.8,
-  "n": 13,
-  "q1": -64.0,
+  "n": 14,
+  "q1": -55.3,
   "q3": 0.0,
   "unreliable": "dispatch records are capped, so their end is administrative rather than a clearance"
  },
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 413,
+  "hotspot_buckets": 427,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 433
+  "unreported_congestion": 447
  },
  "sampling": {
   "flow_spent_this_month": 5085,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 792,
+  "incidents_spent_this_month": 793,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -111,6 +111,13 @@
   "this_poll": "rush"
  },
  "structural_hotspots": [
+  {
+   "from": "Domain Blvd",
+   "hour_of_week": 42,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.405,-97.723"
+  },
   {
    "from": "Rental Car Ln",
    "hour_of_week": 44,
@@ -147,13 +154,6 @@
    "seg": "30.405,-97.721"
   },
   {
-   "from": "Domain Blvd",
-   "hour_of_week": 42,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.405,-97.723"
-  },
-  {
    "from": "W 6th St",
    "hour_of_week": 43,
    "n": 2,
@@ -182,11 +182,11 @@
    "seg": "30.470,-97.797"
   },
   {
-   "from": "US-183/TX-1 Loop/N Mo Pac Expy (Research Blvd)",
-   "hour_of_week": 44,
+   "from": "Rock Rose Ave",
+   "hour_of_week": 45,
    "n": 2,
    "roadworks": false,
-   "seg": "30.388,-97.744"
+   "seg": "30.407,-97.719"
   },
   {
    "from": "FM-2222/Northland Dr (TX-1)",
@@ -210,22 +210,22 @@
    "seg": "30.276,-97.766"
   },
   {
-   "from": "N Mo Pac Expy",
-   "hour_of_week": 45,
+   "from": "Adage Dr / Epiphany Ln",
+   "hour_of_week": 59,
    "n": 2,
    "roadworks": false,
-   "seg": "30.406,-97.722"
+   "seg": "30.448,-97.631"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 84.5,
-  "tomtom": 96.4
+  "dispatch": 84.7,
+  "tomtom": 96.5
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 84,
-  "neither": 71,
+  "n": 85,
+  "neither": 72,
   "tomtom_only": 13
  }
 }
