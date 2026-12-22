@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 40,
-  "dispatch_only": 36,
+  "dispatch": 41,
+  "dispatch_only": 37,
   "here": 0,
   "here_matched": 0,
   "matched": 4,
-  "tomtom": 223,
-  "tomtom_only": 219
+  "tomtom": 226,
+  "tomtom_only": 222
  },
  "date": "2026-12-22",
  "dispatch_life_capped": false,
@@ -38,13 +38,13 @@
   },
   "dispatch_surface": {
    "matched": 3,
-   "n": 37,
-   "pct": 8.1
+   "n": 38,
+   "pct": 7.9
   },
   "tomtom_highway": {
    "matched": 3,
-   "n": 103,
-   "pct": 2.9
+   "n": 106,
+   "pct": 2.8
   },
   "tomtom_surface": {
    "matched": 1,
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 197,
+  "hotspot_buckets": 199,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 204
+  "unreported_congestion": 206
  },
  "sampling": {
   "flow_spent_this_month": 4932,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 772,
+  "incidents_spent_this_month": 773,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -125,18 +125,18 @@
    "seg": "30.269,-97.770"
   },
   {
-   "from": "Adage Dr / Epiphany Ln",
-   "hour_of_week": 59,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.448,-97.631"
-  },
-  {
    "from": "Bluebonnet Ln",
    "hour_of_week": 23,
    "n": 2,
    "roadworks": false,
    "seg": "30.261,-97.769"
+  },
+  {
+   "from": "Adage Dr / Epiphany Ln",
+   "hour_of_week": 59,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.448,-97.631"
   },
   {
    "from": "N Interstate 35",
@@ -217,14 +217,14 @@
   }
  ],
  "unmatched_pct": {
-  "dispatch": 90.0,
+  "dispatch": 90.2,
   "tomtom": 98.2
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 40,
-  "neither": 36,
+  "n": 41,
+  "neither": 37,
   "tomtom_only": 4
  }
 }
