@@ -14,17 +14,17 @@
   "here": 0,
   "here_matched": 0,
   "matched": 16,
-  "tomtom": 425,
-  "tomtom_only": 409
+  "tomtom": 443,
+  "tomtom_only": 427
  },
  "date": "2026-12-22",
  "dispatch_life_capped": false,
  "dispatch_record_life_min": {
   "max": 119.9,
-  "median": 115.5,
+  "median": 116.0,
   "min": 9.5,
-  "n": 70,
-  "q1": 76.0,
+  "n": 73,
+  "q1": 85.7,
   "q3": 117.7
  },
  "here_onset_offset_min": {
@@ -43,12 +43,12 @@
   },
   "tomtom_highway": {
    "matched": 12,
-   "n": 226,
-   "pct": 5.3
+   "n": 238,
+   "pct": 5.0
   },
   "tomtom_surface": {
    "matched": 4,
-   "n": 199,
+   "n": 205,
    "pct": 2.0
   }
  },
@@ -68,10 +68,10 @@
  },
  "persistence_min": {
   "max": 0.0,
-  "median": -15.2,
+  "median": -30.4,
   "min": -103.8,
-  "n": 8,
-  "q1": -72.8,
+  "n": 11,
+  "q1": -46.6,
   "q3": 0.0
  },
  "poll_interval_min": 5.0,
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 371,
+  "hotspot_buckets": 388,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 384
+  "unreported_congestion": 402
  },
  "sampling": {
   "flow_spent_this_month": 5076,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 789,
+  "incidents_spent_this_month": 790,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -160,11 +160,18 @@
    "seg": "30.275,-97.765"
   },
   {
-   "from": "Century Oaks Ter",
+   "from": "E Martin Luther King Junior Blvd / FM 969 Rd",
+   "hour_of_week": 45,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.302,-97.660"
+  },
+  {
+   "from": "Austin",
    "hour_of_week": 44,
    "n": 2,
    "roadworks": false,
-   "seg": "30.403,-97.722"
+   "seg": "30.276,-97.766"
   },
   {
    "from": "Adage Dr / Epiphany Ln",
@@ -207,18 +214,11 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.500,-97.815"
-  },
-  {
-   "from": "FM-2769 (Anderson Mill Rd)",
-   "hour_of_week": 23,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.456,-97.828"
   }
  ],
  "unmatched_pct": {
   "dispatch": 84.5,
-  "tomtom": 96.2
+  "tomtom": 96.4
  },
  "witnesses": {
   "both": 0,
