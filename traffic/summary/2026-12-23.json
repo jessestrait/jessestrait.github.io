@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 35,
-  "dispatch_only": 34,
+  "dispatch": 36,
+  "dispatch_only": 35,
   "here": 0,
   "here_matched": 0,
   "matched": 1,
-  "tomtom": 257,
-  "tomtom_only": 256
+  "tomtom": 259,
+  "tomtom_only": 258
  },
  "date": "2026-12-23",
  "dispatch_life_capped": false,
@@ -33,7 +33,7 @@
  "match_rate": {
   "dispatch_highway": {
    "matched": 0,
-   "n": 9,
+   "n": 10,
    "pct": 0.0
   },
   "dispatch_surface": {
@@ -43,12 +43,12 @@
   },
   "tomtom_highway": {
    "matched": 0,
-   "n": 141,
+   "n": 142,
    "pct": 0.0
   },
   "tomtom_surface": {
    "matched": 1,
-   "n": 116,
+   "n": 117,
    "pct": 0.9
   }
  },
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 231,
+  "hotspot_buckets": 232,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 237
+  "unreported_congestion": 239
  },
  "sampling": {
   "flow_spent_this_month": 5247,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 835,
+  "incidents_spent_this_month": 836,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -123,6 +123,13 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.266,-97.770"
+  },
+  {
+   "from": "Austin",
+   "hour_of_week": 60,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.227,-97.612"
   },
   {
    "from": "Adage Dr / Epiphany Ln",
@@ -207,24 +214,17 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.501,-97.816"
-  },
-  {
-   "from": "Lakeline Blvd (S Bell Blvd/US-183)",
-   "hour_of_week": 46,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.500,-97.815"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 97.1,
+  "dispatch": 97.2,
   "tomtom": 99.6
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 35,
-  "neither": 34,
+  "n": 36,
+  "neither": 35,
   "tomtom_only": 1
  }
 }
