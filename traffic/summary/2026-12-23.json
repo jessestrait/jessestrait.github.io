@@ -14,8 +14,8 @@
   "here": 0,
   "here_matched": 0,
   "matched": 13,
-  "tomtom": 533,
-  "tomtom_only": 518
+  "tomtom": 560,
+  "tomtom_only": 544
  },
  "date": "2026-12-23",
  "dispatch_life_capped": false,
@@ -42,14 +42,14 @@
    "pct": 13.6
   },
   "tomtom_highway": {
-   "matched": 11,
-   "n": 315,
-   "pct": 3.5
+   "matched": 12,
+   "n": 330,
+   "pct": 3.6
   },
   "tomtom_surface": {
    "matched": 4,
-   "n": 218,
-   "pct": 1.8
+   "n": 230,
+   "pct": 1.7
   }
  },
  "matcher": {
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 478,
+  "hotspot_buckets": 500,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 493
+  "unreported_congestion": 519
  },
  "sampling": {
   "flow_spent_this_month": 5337,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 859,
+  "incidents_spent_this_month": 860,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -174,6 +174,13 @@
    "seg": "30.220,-97.758"
   },
   {
+   "from": "US-183/TX-1 Loop/N Mo Pac Expy (Research Blvd)",
+   "hour_of_week": 67,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.388,-97.744"
+  },
+  {
    "from": "S Interstate 35",
    "hour_of_week": 69,
    "n": 2,
@@ -188,6 +195,13 @@
    "seg": "30.405,-97.722"
   },
   {
+   "from": "Rental Car Ln",
+   "hour_of_week": 69,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.203,-97.669"
+  },
+  {
    "from": "Adage Dr / Epiphany Ln",
    "hour_of_week": 59,
    "n": 2,
@@ -200,25 +214,11 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.320,-97.706"
-  },
-  {
-   "from": "Eastside Dr (Woodland Ave)",
-   "hour_of_week": 17,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.245,-97.744"
-  },
-  {
-   "from": "Ellas Inlet Dr / Felix Sparke Dr",
-   "hour_of_week": 68,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.148,-97.704"
   }
  ],
  "unmatched_pct": {
   "dispatch": 85.7,
-  "tomtom": 97.2
+  "tomtom": 97.1
  },
  "witnesses": {
   "both": 0,
