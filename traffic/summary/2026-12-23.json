@@ -14,8 +14,8 @@
   "here": 0,
   "here_matched": 0,
   "matched": 29,
-  "tomtom": 880,
-  "tomtom_only": 847
+  "tomtom": 901,
+  "tomtom_only": 868
  },
  "date": "2026-12-23",
  "dispatch_life_capped": false,
@@ -23,8 +23,8 @@
   "max": 119.8,
   "median": 116.2,
   "min": 9.4,
-  "n": 72,
-  "q1": 79.2,
+  "n": 73,
+  "q1": 81.8,
   "q3": 117.9
  },
  "here_onset_offset_min": {
@@ -43,13 +43,13 @@
   },
   "tomtom_highway": {
    "matched": 23,
-   "n": 521,
-   "pct": 4.4
+   "n": 532,
+   "pct": 4.3
   },
   "tomtom_surface": {
    "matched": 10,
-   "n": 359,
-   "pct": 2.8
+   "n": 369,
+   "pct": 2.7
   }
  },
  "matcher": {
@@ -70,9 +70,9 @@
   "max": 99.9,
   "median": -36.3,
   "min": -151.9,
-  "n": 9,
-  "q1": -76.0,
-  "q3": 5.3
+  "n": 10,
+  "q1": -89.4,
+  "q3": -2.4
  },
  "poll_interval_min": 5.0,
  "probe_agreement": {
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 734,
+  "hotspot_buckets": 749,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 822
+  "unreported_congestion": 843
  },
  "sampling": {
   "flow_spent_this_month": 5373,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 875,
+  "incidents_spent_this_month": 876,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -123,13 +123,6 @@
    "n": 4,
    "roadworks": false,
    "seg": "30.502,-97.682"
-  },
-  {
-   "from": "US-183/TX-1 Loop/N Mo Pac Expy (Research Blvd)",
-   "hour_of_week": 67,
-   "n": 3,
-   "roadworks": false,
-   "seg": "30.388,-97.744"
   },
   {
    "from": "Rock Rose Ave",
@@ -195,6 +188,13 @@
    "seg": "30.405,-97.721"
   },
   {
+   "from": "Dessau Rd (E Braker Ln)",
+   "hour_of_week": 70,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.377,-97.675"
+  },
+  {
    "from": "W Ben White Blvd",
    "hour_of_week": 70,
    "n": 3,
@@ -202,23 +202,23 @@
    "seg": "30.223,-97.764"
   },
   {
+   "from": "W Slaughter Ln (I-35)",
+   "hour_of_week": 69,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.188,-97.772"
+  },
+  {
    "from": "N Mo Pac Expy",
    "hour_of_week": 47,
    "n": 2,
    "roadworks": false,
    "seg": "30.404,-97.724"
-  },
-  {
-   "from": "TX-1 Loop/Mopac Expy (Barton Springs Rd)",
-   "hour_of_week": 47,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.266,-97.770"
   }
  ],
  "unmatched_pct": {
   "dispatch": 79.6,
-  "tomtom": 96.2
+  "tomtom": 96.3
  },
  "witnesses": {
   "both": 0,
