@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 94,
-  "dispatch_only": 76,
+  "dispatch": 96,
+  "dispatch_only": 78,
   "here": 0,
   "here_matched": 0,
   "matched": 25,
-  "tomtom": 819,
-  "tomtom_only": 790
+  "tomtom": 839,
+  "tomtom_only": 810
  },
  "date": "2026-12-23",
  "dispatch_life_capped": false,
@@ -23,8 +23,8 @@
   "max": 119.8,
   "median": 116.2,
   "min": 9.4,
-  "n": 70,
-  "q1": 76.4,
+  "n": 71,
+  "q1": 76.6,
   "q3": 117.9
  },
  "here_onset_offset_min": {
@@ -33,22 +33,22 @@
  "match_rate": {
   "dispatch_highway": {
    "matched": 6,
-   "n": 22,
-   "pct": 27.3
+   "n": 23,
+   "pct": 26.1
   },
   "dispatch_surface": {
    "matched": 12,
-   "n": 72,
-   "pct": 16.7
+   "n": 73,
+   "pct": 16.4
   },
   "tomtom_highway": {
    "matched": 20,
-   "n": 479,
-   "pct": 4.2
+   "n": 493,
+   "pct": 4.1
   },
   "tomtom_surface": {
    "matched": 9,
-   "n": 340,
+   "n": 346,
    "pct": 2.6
   }
  },
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 688,
+  "hotspot_buckets": 707,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 765
+  "unreported_congestion": 785
  },
  "sampling": {
-  "flow_spent_this_month": 5364,
+  "flow_spent_this_month": 5373,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 872,
+  "incidents_spent_this_month": 873,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -111,18 +111,25 @@
  },
  "structural_hotspots": [
   {
-   "from": "Domain Blvd",
-   "hour_of_week": 69,
-   "n": 5,
-   "roadworks": false,
-   "seg": "30.405,-97.723"
-  },
-  {
    "from": "S Interstate 35",
    "hour_of_week": 69,
    "n": 4,
    "roadworks": false,
    "seg": "30.502,-97.682"
+  },
+  {
+   "from": "Domain Blvd",
+   "hour_of_week": 69,
+   "n": 4,
+   "roadworks": false,
+   "seg": "30.405,-97.723"
+  },
+  {
+   "from": "Esperanza Xing",
+   "hour_of_week": 69,
+   "n": 4,
+   "roadworks": false,
+   "seg": "30.402,-97.724"
   },
   {
    "from": "Rock Rose Ave",
@@ -165,13 +172,6 @@
    "n": 3,
    "roadworks": false,
    "seg": "30.349,-97.555"
-  },
-  {
-   "from": "Esperanza Xing",
-   "hour_of_week": 69,
-   "n": 3,
-   "roadworks": false,
-   "seg": "30.402,-97.724"
   },
   {
    "from": "TX-1 Loop (Frontage Rd/US-290)",
@@ -217,14 +217,14 @@
   }
  ],
  "unmatched_pct": {
-  "dispatch": 80.9,
+  "dispatch": 81.2,
   "tomtom": 96.5
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 94,
-  "neither": 76,
+  "n": 96,
+  "neither": 78,
   "tomtom_only": 18
  }
 }
