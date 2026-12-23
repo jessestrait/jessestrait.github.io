@@ -9,22 +9,22 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 92,
-  "dispatch_only": 75,
+  "dispatch": 94,
+  "dispatch_only": 76,
   "here": 0,
   "here_matched": 0,
-  "matched": 21,
-  "tomtom": 776,
-  "tomtom_only": 750
+  "matched": 22,
+  "tomtom": 798,
+  "tomtom_only": 771
  },
  "date": "2026-12-23",
  "dispatch_life_capped": false,
  "dispatch_record_life_min": {
   "max": 119.8,
-  "median": 116.1,
+  "median": 116.2,
   "min": 9.4,
-  "n": 69,
-  "q1": 76.2,
+  "n": 70,
+  "q1": 76.4,
   "q3": 117.9
  },
  "here_onset_offset_min": {
@@ -37,19 +37,19 @@
    "pct": 27.3
   },
   "dispatch_surface": {
-   "matched": 11,
-   "n": 70,
-   "pct": 15.7
+   "matched": 12,
+   "n": 72,
+   "pct": 16.7
   },
   "tomtom_highway": {
-   "matched": 19,
-   "n": 452,
-   "pct": 4.2
+   "matched": 20,
+   "n": 467,
+   "pct": 4.3
   },
   "tomtom_surface": {
    "matched": 7,
-   "n": 324,
-   "pct": 2.2
+   "n": 331,
+   "pct": 2.1
   }
  },
  "matcher": {
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 72.4,
-  "median": 8.5,
-  "min": -43.1,
-  "n": 21,
-  "q1": -8.1,
-  "q3": 34.7
+  "median": 6.8,
+  "min": -62.5,
+  "n": 22,
+  "q1": -12.6,
+  "q3": 33.8
  },
  "persistence_min": {
   "max": 20.8,
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 654,
+  "hotspot_buckets": 670,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 725
+  "unreported_congestion": 746
  },
  "sampling": {
   "flow_spent_this_month": 5364,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 870,
+  "incidents_spent_this_month": 871,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -217,14 +217,14 @@
   }
  ],
  "unmatched_pct": {
-  "dispatch": 81.5,
+  "dispatch": 80.9,
   "tomtom": 96.6
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 92,
-  "neither": 75,
-  "tomtom_only": 17
+  "n": 94,
+  "neither": 76,
+  "tomtom_only": 18
  }
 }
