@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 40,
-  "dispatch_only": 39,
+  "dispatch": 42,
+  "dispatch_only": 41,
   "here": 0,
   "here_matched": 0,
   "matched": 1,
-  "tomtom": 285,
-  "tomtom_only": 284
+  "tomtom": 286,
+  "tomtom_only": 285
  },
  "date": "2026-12-23",
  "dispatch_life_capped": false,
@@ -38,12 +38,12 @@
   },
   "dispatch_surface": {
    "matched": 1,
-   "n": 29,
-   "pct": 3.4
+   "n": 31,
+   "pct": 3.2
   },
   "tomtom_highway": {
    "matched": 0,
-   "n": 160,
+   "n": 161,
    "pct": 0.0
   },
   "tomtom_surface": {
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 255,
+  "hotspot_buckets": 257,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 264
+  "unreported_congestion": 265
  },
  "sampling": {
   "flow_spent_this_month": 5283,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 852,
+  "incidents_spent_this_month": 853,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -123,13 +123,6 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.266,-97.770"
-  },
-  {
-   "from": "S Interstate 35",
-   "hour_of_week": 60,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.186,-97.773"
   },
   {
    "from": "S Interstate 35",
@@ -214,17 +207,24 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.501,-97.817"
+  },
+  {
+   "from": "FM-1431/Whitestone Blvd (N Bell Blvd/US-183)",
+   "hour_of_week": 47,
+   "n": 1,
+   "roadworks": false,
+   "seg": "30.502,-97.818"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 97.5,
-  "tomtom": 99.6
+  "dispatch": 97.6,
+  "tomtom": 99.7
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 40,
-  "neither": 39,
+  "n": 42,
+  "neither": 41,
   "tomtom_only": 1
  }
 }
