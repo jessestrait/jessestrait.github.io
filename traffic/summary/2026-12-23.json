@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 98,
-  "dispatch_only": 78,
+  "dispatch": 99,
+  "dispatch_only": 79,
   "here": 0,
   "here_matched": 0,
   "matched": 29,
-  "tomtom": 921,
-  "tomtom_only": 888
+  "tomtom": 952,
+  "tomtom_only": 919
  },
  "date": "2026-12-23",
  "dispatch_life_capped": false,
@@ -38,18 +38,18 @@
   },
   "dispatch_surface": {
    "matched": 13,
-   "n": 75,
-   "pct": 17.3
+   "n": 76,
+   "pct": 17.1
   },
   "tomtom_highway": {
    "matched": 23,
-   "n": 545,
-   "pct": 4.2
+   "n": 562,
+   "pct": 4.1
   },
   "tomtom_surface": {
    "matched": 10,
-   "n": 376,
-   "pct": 2.7
+   "n": 390,
+   "pct": 2.6
   }
  },
  "matcher": {
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 765,
+  "hotspot_buckets": 785,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 863
+  "unreported_congestion": 894
  },
  "sampling": {
   "flow_spent_this_month": 5382,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 877,
+  "incidents_spent_this_month": 878,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -123,6 +123,13 @@
    "n": 4,
    "roadworks": false,
    "seg": "30.502,-97.682"
+  },
+  {
+   "from": "S Interstate 35",
+   "hour_of_week": 70,
+   "n": 4,
+   "roadworks": false,
+   "seg": "30.195,-97.767"
   },
   {
    "from": "US-183/TX-1 Loop/N Mo Pac Expy (Research Blvd)",
@@ -202,29 +209,22 @@
    "seg": "30.377,-97.675"
   },
   {
-   "from": "W Ben White Blvd",
+   "from": "TX-45 Toll/TX-130 Toll (Pflugerville Pkwy)",
    "hour_of_week": 70,
    "n": 3,
    "roadworks": false,
-   "seg": "30.223,-97.764"
-  },
-  {
-   "from": "W Slaughter Ln (I-35)",
-   "hour_of_week": 69,
-   "n": 3,
-   "roadworks": false,
-   "seg": "30.188,-97.772"
+   "seg": "30.456,-97.601"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 79.6,
-  "tomtom": 96.4
+  "dispatch": 79.8,
+  "tomtom": 96.5
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 98,
-  "neither": 78,
+  "n": 99,
+  "neither": 79,
   "tomtom_only": 20
  }
 }
