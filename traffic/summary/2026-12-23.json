@@ -13,9 +13,9 @@
   "dispatch_only": 73,
   "here": 0,
   "here_matched": 0,
-  "matched": 19,
-  "tomtom": 737,
-  "tomtom_only": 712
+  "matched": 20,
+  "tomtom": 759,
+  "tomtom_only": 733
  },
  "date": "2026-12-23",
  "dispatch_life_capped": false,
@@ -42,14 +42,14 @@
    "pct": 14.9
   },
   "tomtom_highway": {
-   "matched": 18,
-   "n": 432,
-   "pct": 4.2
+   "matched": 19,
+   "n": 444,
+   "pct": 4.3
   },
   "tomtom_surface": {
    "matched": 7,
-   "n": 305,
-   "pct": 2.3
+   "n": 315,
+   "pct": 2.2
   }
  },
  "matcher": {
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 72.4,
-  "median": 8.5,
+  "median": 13.1,
   "min": -43.1,
-  "n": 19,
-  "q1": -11.7,
-  "q3": 32.9
+  "n": 20,
+  "q1": -8.8,
+  "q3": 35.6
  },
  "persistence_min": {
   "max": 20.8,
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 618,
+  "hotspot_buckets": 636,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 687
+  "unreported_congestion": 708
  },
  "sampling": {
-  "flow_spent_this_month": 5355,
+  "flow_spent_this_month": 5364,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 868,
+  "incidents_spent_this_month": 869,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -111,25 +111,18 @@
  },
  "structural_hotspots": [
   {
+   "from": "Domain Blvd",
+   "hour_of_week": 69,
+   "n": 5,
+   "roadworks": false,
+   "seg": "30.405,-97.723"
+  },
+  {
    "from": "S Interstate 35",
    "hour_of_week": 69,
    "n": 4,
    "roadworks": false,
    "seg": "30.502,-97.682"
-  },
-  {
-   "from": "Domain Blvd",
-   "hour_of_week": 69,
-   "n": 4,
-   "roadworks": false,
-   "seg": "30.405,-97.723"
-  },
-  {
-   "from": "Esperanza Xing",
-   "hour_of_week": 69,
-   "n": 4,
-   "roadworks": false,
-   "seg": "30.402,-97.724"
   },
   {
    "from": "Rock Rose Ave",
@@ -174,6 +167,13 @@
    "seg": "30.349,-97.555"
   },
   {
+   "from": "Esperanza Xing",
+   "hour_of_week": 69,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.402,-97.724"
+  },
+  {
    "from": "TX-1 Loop (Frontage Rd/US-290)",
    "hour_of_week": 69,
    "n": 3,
@@ -181,11 +181,11 @@
    "seg": "30.233,-97.820"
   },
   {
-   "from": "Domain Dr",
+   "from": "Rock Rose Ave",
    "hour_of_week": 69,
    "n": 3,
    "roadworks": false,
-   "seg": "30.406,-97.722"
+   "seg": "30.405,-97.721"
   },
   {
    "from": "N Mo Pac Expy",
