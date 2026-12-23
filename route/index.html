@@ -66,7 +66,7 @@
   .name{font-weight:600}
   .eta{color:var(--mut);font-size:14px}
   .door{font-weight:800;letter-spacing:.05em;font-size:13px;padding:2px 9px;border-radius:6px;margin-left:6px;color:#fff;border:0;vertical-align:1px;cursor:pointer;font-family:inherit}
-  .door.front{background:#1f6feb} .door.back{background:#c2410c} .door.unk{background:#e5e1da;color:#777;font-weight:600;letter-spacing:0}
+  .door.front{background:#1f6feb} .door.back{background:#c2410c} .door.side{background:#7c3aed} .door.unk{background:#e5e1da;color:#777;font-weight:600;letter-spacing:0}
   #nextcard .dl{margin:2px 0 4px;font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
   #nextcard .dl .door{font-size:22px;padding:3px 14px;margin:0;border-radius:8px}
   .tag{font-size:12px;padding:1px 6px;border-radius:6px;background:#eee;margin-left:4px;vertical-align:1px}
@@ -235,7 +235,7 @@
   <div id="grab"><span class="sheetspacer" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span><button class="sheetclose" id="sheetclose" aria-label="Lower the panel">Map</button></div>
   <div class="card" id="nextcard"></div>
   <div class="card" id="settings">
-    <div class="eta" style="margin-bottom:8px">App version v31</div>
+    <div class="eta" style="margin-bottom:8px">App version v32</div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnCopyLog">Copy debug log</button> <span class="eta" id="logMsg"></span></div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnNotes">Notes from the last scan</button></div>
     <div id="notesBox" class="eta" style="display:none;white-space:pre-wrap;margin:0 0 10px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff"></div>
@@ -405,7 +405,7 @@ function ensureWatch(){ if (watchId != null || !navigator.geolocation || !runSta
 function airArrive(plan, at){ const pv = lastDoneAt(null); S.airArrivedAt = at || Date.now(); S.airPlan = plan; tlog('airport-arrived', { drive_min: pv ? +((S.airArrivedAt - pv)/60000).toFixed(1) : null, planned:Math.round(plan*10)/10, actual:+minOf(S.airArrivedAt).toFixed(1), diff_min:+(minOf(S.airArrivedAt) - plan).toFixed(1), window:[S.cfg.aOpen, S.cfg.aClose], in_window: minOf(S.airArrivedAt) >= S.cfg.aOpen && minOf(S.airArrivedAt) <= S.cfg.aClose }); buzz(); save(); recompute(); }
 function airLeft(){ S.airDone = true; S.airLeftAt = Date.now(); tlog('airport-left', { at_airport_min:S.airArrivedAt ? +((S.airLeftAt - S.airArrivedAt)/60000).toFixed(1) : null, left:+minOf(S.airLeftAt).toFixed(1) }); buzz(); save(); recompute(); }
 function airUndo(){ S.airArrivedAt = null; S.airPlan = null; S.airDone = false; S.airLeftAt = null; tlog('airport-undone', {}); save(); recompute(); }
-function cycleDoor(id){ const sv = stopById(id); if (!sv) return; const cur = doorFor(sv.name); const nx = cur==='front' ? 'back' : cur==='back' ? '' : 'front'; S.entrance[sv.name] = nx; tlog('door-set', { name:sv.name, door:nx||null }); save(); recompute(); }
+function cycleDoor(id){ const sv = stopById(id); if (!sv) return; const cur = doorFor(sv.name); const nx = cur==='front' ? 'back' : cur==='back' ? 'side' : cur==='side' ? '' : 'front'; S.entrance[sv.name] = nx; tlog('door-set', { name:sv.name, door:nx||null }); save(); recompute(); }
 function addStop(acct){
   const ex = S.stops.find(s=>s.name===acct.name);
   if (ex) { ex.skip = false; return ex; }
@@ -667,7 +667,7 @@ function render(nodes, order, ev){
           <div><label>Not before</label><input type="time" value="${sv.nb!=null?toHHMM(sv.nb):''}" data-f="nb"></div>
           <div><label>Be there by</label><input type="time" value="${sv.na!=null?toHHMM(sv.na):''}" data-f="na"></div>
           <div><label>Position</label><select data-f="lock"><option value="">Anywhere</option><option value="first"${sv.lock==='first'?' selected':''}>Go here first</option><option value="last"${sv.lock==='last'?' selected':''}>Go here last</option></select></div>
-          <div><label>Deliver to</label><select data-f="door"><option value="">Not set</option><option value="front"${doorFor(sv.name)==='front'?' selected':''}>FRONT</option><option value="back"${doorFor(sv.name)==='back'?' selected':''}>BACK</option></select></div>
+          <div><label>Deliver to</label><select data-f="door"><option value="">Not set</option><option value="front"${doorFor(sv.name)==='front'?' selected':''}>FRONT</option><option value="back"${doorFor(sv.name)==='back'?' selected':''}>BACK</option><option value="side"${doorFor(sv.name)==='side'?' selected':''}>SIDE</option></select></div>
           <div><label>Pastry order?</label><select data-f="pastry"><option value="0">No / bread only</option><option value="1"${sv.pastry?' selected':''}>Yes, deliver early</option></select></div>
           <div class="full"><button class="btn small" data-act="skip">Skip today</button> <button class="btn small" data-act="remove">Remove</button></div>
         </div>`;
