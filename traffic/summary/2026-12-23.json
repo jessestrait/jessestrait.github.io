@@ -9,22 +9,22 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 84,
-  "dispatch_only": 71,
+  "dispatch": 86,
+  "dispatch_only": 73,
   "here": 0,
   "here_matched": 0,
   "matched": 16,
-  "tomtom": 631,
-  "tomtom_only": 612
+  "tomtom": 652,
+  "tomtom_only": 633
  },
  "date": "2026-12-23",
  "dispatch_life_capped": false,
  "dispatch_record_life_min": {
   "max": 119.8,
-  "median": 115.5,
+  "median": 115.9,
   "min": 9.4,
-  "n": 63,
-  "q1": 71.2,
+  "n": 66,
+  "q1": 74.6,
   "q3": 117.8
  },
  "here_onset_offset_min": {
@@ -38,17 +38,17 @@
   },
   "dispatch_surface": {
    "matched": 8,
-   "n": 63,
-   "pct": 12.7
+   "n": 65,
+   "pct": 12.3
   },
   "tomtom_highway": {
    "matched": 14,
-   "n": 373,
-   "pct": 3.8
+   "n": 386,
+   "pct": 3.6
   },
   "tomtom_surface": {
    "matched": 5,
-   "n": 258,
+   "n": 266,
    "pct": 1.9
   }
  },
@@ -68,11 +68,11 @@
  },
  "persistence_min": {
   "max": 20.8,
-  "median": -15.2,
+  "median": -28.3,
   "min": -47.4,
-  "n": 4,
-  "q1": -40.6,
-  "q3": 13.1
+  "n": 6,
+  "q1": -39.1,
+  "q3": -2.4
  },
  "poll_interval_min": 5.0,
  "probe_agreement": {
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 547,
+  "hotspot_buckets": 562,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 587
+  "unreported_congestion": 608
  },
  "sampling": {
   "flow_spent_this_month": 5346,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 863,
+  "incidents_spent_this_month": 864,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -174,6 +174,13 @@
    "seg": "30.402,-97.724"
   },
   {
+   "from": "Robinson Rd",
+   "hour_of_week": 68,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.400,-97.727"
+  },
+  {
    "from": "US-290 (Brodie Ln)",
    "hour_of_week": 68,
    "n": 2,
@@ -181,18 +188,18 @@
    "seg": "30.231,-97.819"
   },
   {
-   "from": "Martin Luther King Blvd/19th St/Exit 235 (I-35)",
-   "hour_of_week": 66,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.271,-97.733"
-  },
-  {
    "from": "Woodward St (E Ben White Blvd/TX-71)",
    "hour_of_week": 68,
    "n": 2,
    "roadworks": false,
    "seg": "30.220,-97.758"
+  },
+  {
+   "from": "Hesters Crossing Rd (I-35)",
+   "hour_of_week": 68,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.502,-97.682"
   },
   {
    "from": "Mopac Expy S",
@@ -207,24 +214,17 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.405,-97.722"
-  },
-  {
-   "from": "Rock Rose Ave",
-   "hour_of_week": 69,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.407,-97.719"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 84.5,
-  "tomtom": 97.0
+  "dispatch": 84.9,
+  "tomtom": 97.1
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 84,
-  "neither": 71,
+  "n": 86,
+  "neither": 73,
   "tomtom_only": 13
  }
 }
