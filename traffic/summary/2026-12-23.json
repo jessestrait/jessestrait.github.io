@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 99,
-  "dispatch_only": 79,
+  "dispatch": 100,
+  "dispatch_only": 80,
   "here": 0,
   "here_matched": 0,
   "matched": 29,
-  "tomtom": 952,
-  "tomtom_only": 919
+  "tomtom": 967,
+  "tomtom_only": 934
  },
  "date": "2026-12-23",
  "dispatch_life_capped": false,
@@ -23,8 +23,8 @@
   "max": 119.8,
   "median": 116.2,
   "min": 9.4,
-  "n": 73,
-  "q1": 81.8,
+  "n": 75,
+  "q1": 87.0,
   "q3": 117.9
  },
  "here_onset_offset_min": {
@@ -38,18 +38,18 @@
   },
   "dispatch_surface": {
    "matched": 13,
-   "n": 76,
-   "pct": 17.1
+   "n": 77,
+   "pct": 16.9
   },
   "tomtom_highway": {
    "matched": 23,
-   "n": 562,
-   "pct": 4.1
+   "n": 570,
+   "pct": 4.0
   },
   "tomtom_surface": {
    "matched": 10,
-   "n": 390,
-   "pct": 2.6
+   "n": 397,
+   "pct": 2.5
   }
  },
  "matcher": {
@@ -70,9 +70,9 @@
   "max": 99.9,
   "median": -36.3,
   "min": -151.9,
-  "n": 10,
-  "q1": -89.4,
-  "q3": -2.4
+  "n": 13,
+  "q1": -86.8,
+  "q3": -15.2
  },
  "poll_interval_min": 5.0,
  "probe_agreement": {
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 785,
+  "hotspot_buckets": 796,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 894
+  "unreported_congestion": 909
  },
  "sampling": {
   "flow_spent_this_month": 5382,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 878,
+  "incidents_spent_this_month": 879,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -111,13 +111,6 @@
  },
  "structural_hotspots": [
   {
-   "from": "Domain Blvd",
-   "hour_of_week": 69,
-   "n": 5,
-   "roadworks": false,
-   "seg": "30.405,-97.723"
-  },
-  {
    "from": "S Interstate 35",
    "hour_of_week": 69,
    "n": 4,
@@ -125,11 +118,25 @@
    "seg": "30.502,-97.682"
   },
   {
+   "from": "Domain Blvd",
+   "hour_of_week": 69,
+   "n": 4,
+   "roadworks": false,
+   "seg": "30.405,-97.723"
+  },
+  {
    "from": "S Interstate 35",
    "hour_of_week": 70,
    "n": 4,
    "roadworks": false,
    "seg": "30.195,-97.767"
+  },
+  {
+   "from": "W Stassney Ln (Manchaca Rd/FM-2304)",
+   "hour_of_week": 70,
+   "n": 4,
+   "roadworks": false,
+   "seg": "30.204,-97.807"
   },
   {
    "from": "US-183/TX-1 Loop/N Mo Pac Expy (Research Blvd)",
@@ -207,24 +214,17 @@
    "n": 3,
    "roadworks": false,
    "seg": "30.377,-97.675"
-  },
-  {
-   "from": "TX-45 Toll/TX-130 Toll (Pflugerville Pkwy)",
-   "hour_of_week": 70,
-   "n": 3,
-   "roadworks": false,
-   "seg": "30.456,-97.601"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 79.8,
-  "tomtom": 96.5
+  "dispatch": 80.0,
+  "tomtom": 96.6
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 99,
-  "neither": 79,
+  "n": 100,
+  "neither": 80,
   "tomtom_only": 20
  }
 }
