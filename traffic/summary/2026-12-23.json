@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 86,
-  "dispatch_only": 72,
+  "dispatch": 87,
+  "dispatch_only": 73,
   "here": 0,
   "here_matched": 0,
   "matched": 17,
-  "tomtom": 678,
-  "tomtom_only": 657
+  "tomtom": 703,
+  "tomtom_only": 681
  },
  "date": "2026-12-23",
  "dispatch_life_capped": false,
@@ -38,18 +38,18 @@
   },
   "dispatch_surface": {
    "matched": 9,
-   "n": 65,
-   "pct": 13.8
+   "n": 66,
+   "pct": 13.6
   },
   "tomtom_highway": {
-   "matched": 15,
-   "n": 402,
-   "pct": 3.7
+   "matched": 16,
+   "n": 416,
+   "pct": 3.8
   },
   "tomtom_surface": {
    "matched": 6,
-   "n": 276,
-   "pct": 2.2
+   "n": 287,
+   "pct": 2.1
   }
  },
  "matcher": {
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 574,
+  "hotspot_buckets": 596,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 632
+  "unreported_congestion": 656
  },
  "sampling": {
   "flow_spent_this_month": 5355,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 865,
+  "incidents_spent_this_month": 866,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -146,18 +146,18 @@
    "seg": "30.405,-97.723"
   },
   {
-   "from": "Woodward St (E Ben White Blvd/TX-71)",
+   "from": "Manchaca Rd (TX-71)",
    "hour_of_week": 69,
    "n": 3,
    "roadworks": false,
-   "seg": "30.220,-97.758"
+   "seg": "30.227,-97.772"
   },
   {
-   "from": "Rock Rose Ave",
+   "from": "TX-212 Loop (US-290)",
    "hour_of_week": 69,
    "n": 3,
    "roadworks": false,
-   "seg": "30.405,-97.721"
+   "seg": "30.349,-97.555"
   },
   {
    "from": "N Mo Pac Expy",
@@ -217,14 +217,14 @@
   }
  ],
  "unmatched_pct": {
-  "dispatch": 83.7,
+  "dispatch": 83.9,
   "tomtom": 96.9
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 86,
-  "neither": 72,
+  "n": 87,
+  "neither": 73,
   "tomtom_only": 14
  }
 }
