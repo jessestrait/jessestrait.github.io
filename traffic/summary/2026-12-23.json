@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 75,
-  "dispatch_only": 64,
+  "dispatch": 76,
+  "dispatch_only": 65,
   "here": 0,
   "here_matched": 0,
   "matched": 13,
-  "tomtom": 484,
-  "tomtom_only": 470
+  "tomtom": 508,
+  "tomtom_only": 493
  },
  "date": "2026-12-23",
  "dispatch_life_capped": false,
@@ -38,18 +38,18 @@
   },
   "dispatch_surface": {
    "matched": 8,
-   "n": 57,
-   "pct": 14.0
+   "n": 58,
+   "pct": 13.8
   },
   "tomtom_highway": {
-   "matched": 10,
-   "n": 289,
-   "pct": 3.5
+   "matched": 11,
+   "n": 303,
+   "pct": 3.6
   },
   "tomtom_surface": {
    "matched": 4,
-   "n": 195,
-   "pct": 2.1
+   "n": 205,
+   "pct": 2.0
   }
  },
  "matcher": {
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 431,
+  "hotspot_buckets": 454,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 446
+  "unreported_congestion": 468
  },
  "sampling": {
   "flow_spent_this_month": 5337,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 857,
+  "incidents_spent_this_month": 858,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -167,13 +167,6 @@
    "seg": "30.402,-97.724"
   },
   {
-   "from": "Forest Creek Dr (Red Bud Ln)",
-   "hour_of_week": 68,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.498,-97.613"
-  },
-  {
    "from": "US-290 (Brodie Ln)",
    "hour_of_week": 68,
    "n": 2,
@@ -214,17 +207,24 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.148,-97.704"
+  },
+  {
+   "from": "US-183/N Bell Blvd (Whitestone Blvd)",
+   "hour_of_week": 47,
+   "n": 1,
+   "roadworks": false,
+   "seg": "30.515,-97.850"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 85.3,
-  "tomtom": 97.1
+  "dispatch": 85.5,
+  "tomtom": 97.0
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 75,
-  "neither": 64,
+  "n": 76,
+  "neither": 65,
   "tomtom_only": 11
  }
 }
