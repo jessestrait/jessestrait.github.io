@@ -9,23 +9,23 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 21,
-  "dispatch_only": 20,
+  "dispatch": 25,
+  "dispatch_only": 24,
   "here": 0,
   "here_matched": 0,
   "matched": 1,
-  "tomtom": 222,
-  "tomtom_only": 221
+  "tomtom": 239,
+  "tomtom_only": 238
  },
  "date": "2026-12-23",
  "dispatch_life_capped": false,
  "dispatch_record_life_min": {
   "max": 118.0,
-  "median": 117.3,
-  "min": 114.9,
-  "n": 5,
-  "q1": 115.6,
-  "q3": 117.8
+  "median": 87.0,
+  "min": 9.9,
+  "n": 21,
+  "q1": 45.4,
+  "q3": 111.4
  },
  "here_onset_offset_min": {
   "n": 0
@@ -33,23 +33,23 @@
  "match_rate": {
   "dispatch_highway": {
    "matched": 0,
-   "n": 5,
+   "n": 7,
    "pct": 0.0
   },
   "dispatch_surface": {
    "matched": 1,
-   "n": 16,
-   "pct": 6.2
+   "n": 18,
+   "pct": 5.6
   },
   "tomtom_highway": {
    "matched": 0,
-   "n": 118,
+   "n": 130,
    "pct": 0.0
   },
   "tomtom_surface": {
    "matched": 1,
-   "n": 104,
-   "pct": 1.0
+   "n": 109,
+   "pct": 0.9
   }
  },
  "matcher": {
@@ -67,7 +67,12 @@
   "q3": 36.5
  },
  "persistence_min": {
-  "n": 0
+  "max": -20.2,
+  "median": -20.2,
+  "min": -20.2,
+  "n": 1,
+  "q1": -20.2,
+  "q3": -20.2
  },
  "poll_interval_min": 5.0,
  "probe_agreement": {
@@ -84,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 200,
+  "hotspot_buckets": 212,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 206
+  "unreported_congestion": 219
  },
  "sampling": {
-  "flow_spent_this_month": 5157,
+  "flow_spent_this_month": 5166,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 822,
+  "incidents_spent_this_month": 823,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -146,6 +151,13 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.148,-97.704"
+  },
+  {
+   "from": "Heatherwilde Blvd (W Pecan St/FM-1825)",
+   "hour_of_week": 53,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.442,-97.666"
   },
   {
    "from": "US-183/N Bell Blvd (Whitestone Blvd)",
@@ -202,24 +214,17 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.501,-97.816"
-  },
-  {
-   "from": "Lakeline Blvd (S Bell Blvd/US-183)",
-   "hour_of_week": 46,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.500,-97.815"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 95.2,
-  "tomtom": 99.5
+  "dispatch": 96.0,
+  "tomtom": 99.6
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 21,
-  "neither": 20,
+  "n": 25,
+  "neither": 24,
   "tomtom_only": 1
  }
 }
