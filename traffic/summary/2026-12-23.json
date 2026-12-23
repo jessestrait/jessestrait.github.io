@@ -10,12 +10,12 @@
  ],
  "counts": {
   "dispatch": 86,
-  "dispatch_only": 73,
+  "dispatch_only": 72,
   "here": 0,
   "here_matched": 0,
-  "matched": 16,
-  "tomtom": 652,
-  "tomtom_only": 633
+  "matched": 17,
+  "tomtom": 678,
+  "tomtom_only": 657
  },
  "date": "2026-12-23",
  "dispatch_life_capped": false,
@@ -37,19 +37,19 @@
    "pct": 23.8
   },
   "dispatch_surface": {
-   "matched": 8,
+   "matched": 9,
    "n": 65,
-   "pct": 12.3
+   "pct": 13.8
   },
   "tomtom_highway": {
-   "matched": 14,
-   "n": 386,
-   "pct": 3.6
+   "matched": 15,
+   "n": 402,
+   "pct": 3.7
   },
   "tomtom_surface": {
-   "matched": 5,
-   "n": 266,
-   "pct": 1.9
+   "matched": 6,
+   "n": 276,
+   "pct": 2.2
   }
  },
  "matcher": {
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 72.4,
-  "median": 13.1,
+  "median": 8.5,
   "min": -43.1,
-  "n": 16,
-  "q1": -14.6,
-  "q3": 33.4
+  "n": 17,
+  "q1": -13.6,
+  "q3": 30.3
  },
  "persistence_min": {
   "max": 20.8,
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 562,
+  "hotspot_buckets": 574,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 608
+  "unreported_congestion": 632
  },
  "sampling": {
-  "flow_spent_this_month": 5346,
+  "flow_spent_this_month": 5355,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 864,
+  "incidents_spent_this_month": 865,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -118,11 +118,46 @@
    "seg": "30.502,-97.682"
   },
   {
+   "from": "Rock Rose Ave",
+   "hour_of_week": 69,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.407,-97.719"
+  },
+  {
    "from": "N Lake Creek Pkwy",
    "hour_of_week": 69,
    "n": 3,
    "roadworks": false,
    "seg": "30.475,-97.794"
+  },
+  {
+   "from": "S Interstate 35",
+   "hour_of_week": 69,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.195,-97.767"
+  },
+  {
+   "from": "Domain Blvd",
+   "hour_of_week": 69,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.405,-97.723"
+  },
+  {
+   "from": "Woodward St (E Ben White Blvd/TX-71)",
+   "hour_of_week": 69,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.220,-97.758"
+  },
+  {
+   "from": "Rock Rose Ave",
+   "hour_of_week": 69,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.405,-97.721"
   },
   {
    "from": "N Mo Pac Expy",
@@ -179,52 +214,17 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.400,-97.727"
-  },
-  {
-   "from": "US-290 (Brodie Ln)",
-   "hour_of_week": 68,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.231,-97.819"
-  },
-  {
-   "from": "Woodward St (E Ben White Blvd/TX-71)",
-   "hour_of_week": 68,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.220,-97.758"
-  },
-  {
-   "from": "Hesters Crossing Rd (I-35)",
-   "hour_of_week": 68,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.502,-97.682"
-  },
-  {
-   "from": "Mopac Expy S",
-   "hour_of_week": 69,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.225,-97.833"
-  },
-  {
-   "from": "N Mo Pac Expy",
-   "hour_of_week": 69,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.405,-97.722"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 84.9,
-  "tomtom": 97.1
+  "dispatch": 83.7,
+  "tomtom": 96.9
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
   "n": 86,
-  "neither": 73,
-  "tomtom_only": 13
+  "neither": 72,
+  "tomtom_only": 14
  }
 }
