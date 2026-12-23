@@ -9,22 +9,22 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 77,
-  "dispatch_only": 66,
+  "dispatch": 81,
+  "dispatch_only": 68,
   "here": 0,
   "here_matched": 0,
-  "matched": 13,
-  "tomtom": 560,
-  "tomtom_only": 544
+  "matched": 16,
+  "tomtom": 582,
+  "tomtom_only": 563
  },
  "date": "2026-12-23",
  "dispatch_life_capped": false,
  "dispatch_record_life_min": {
   "max": 119.8,
-  "median": 115.1,
+  "median": 115.3,
   "min": 9.4,
-  "n": 61,
-  "q1": 65.3,
+  "n": 62,
+  "q1": 68.2,
   "q3": 117.8
  },
  "here_onset_offset_min": {
@@ -32,24 +32,24 @@
  },
  "match_rate": {
   "dispatch_highway": {
-   "matched": 3,
-   "n": 18,
-   "pct": 16.7
+   "matched": 5,
+   "n": 20,
+   "pct": 25.0
   },
   "dispatch_surface": {
    "matched": 8,
-   "n": 59,
-   "pct": 13.6
+   "n": 61,
+   "pct": 13.1
   },
   "tomtom_highway": {
-   "matched": 12,
-   "n": 330,
-   "pct": 3.6
+   "matched": 14,
+   "n": 342,
+   "pct": 4.1
   },
   "tomtom_surface": {
-   "matched": 4,
-   "n": 230,
-   "pct": 1.7
+   "matched": 5,
+   "n": 240,
+   "pct": 2.1
   }
  },
  "matcher": {
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 72.4,
-  "median": 17.7,
-  "min": -17.4,
-  "n": 13,
-  "q1": -6.0,
-  "q3": 49.0
+  "median": 13.1,
+  "min": -43.1,
+  "n": 16,
+  "q1": -14.6,
+  "q3": 33.4
  },
  "persistence_min": {
   "max": -10.1,
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 500,
+  "hotspot_buckets": 513,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 519
+  "unreported_congestion": 538
  },
  "sampling": {
-  "flow_spent_this_month": 5337,
+  "flow_spent_this_month": 5346,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 860,
+  "incidents_spent_this_month": 861,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -110,6 +110,20 @@
   "this_poll": "rush"
  },
  "structural_hotspots": [
+  {
+   "from": "S Interstate 35",
+   "hour_of_week": 69,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.502,-97.682"
+  },
+  {
+   "from": "Domain Blvd",
+   "hour_of_week": 69,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.405,-97.723"
+  },
   {
    "from": "N Mo Pac Expy",
    "hour_of_week": 47,
@@ -181,11 +195,18 @@
    "seg": "30.388,-97.744"
   },
   {
-   "from": "S Interstate 35",
-   "hour_of_week": 69,
+   "from": "Hesters Crossing Rd (I-35)",
+   "hour_of_week": 68,
    "n": 2,
    "roadworks": false,
    "seg": "30.502,-97.682"
+  },
+  {
+   "from": "Mopac Expy S",
+   "hour_of_week": 69,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.225,-97.833"
   },
   {
    "from": "N Mo Pac Expy",
@@ -193,38 +214,17 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.405,-97.722"
-  },
-  {
-   "from": "Rental Car Ln",
-   "hour_of_week": 69,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.203,-97.669"
-  },
-  {
-   "from": "Adage Dr / Epiphany Ln",
-   "hour_of_week": 59,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.448,-97.631"
-  },
-  {
-   "from": "N Interstate 35",
-   "hour_of_week": 19,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.320,-97.706"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 85.7,
-  "tomtom": 97.1
+  "dispatch": 84.0,
+  "tomtom": 96.7
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 77,
-  "neither": 66,
-  "tomtom_only": 11
+  "n": 81,
+  "neither": 68,
+  "tomtom_only": 13
  }
 }
