@@ -9,8 +9,8 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 19,
-  "dispatch_only": 18,
+  "dispatch": 21,
+  "dispatch_only": 20,
   "here": 0,
   "here_matched": 0,
   "matched": 1,
@@ -38,8 +38,8 @@
   },
   "dispatch_surface": {
    "matched": 1,
-   "n": 16,
-   "pct": 6.2
+   "n": 18,
+   "pct": 5.6
   },
   "tomtom_highway": {
    "matched": 0,
@@ -106,6 +106,20 @@
  },
  "structural_hotspots": [
   {
+   "from": "Grand Avenue Pkwy (I-35)",
+   "hour_of_week": 72,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.474,-97.672"
+  },
+  {
+   "from": "W Louis Henna Blvd",
+   "hour_of_week": 72,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.480,-97.674"
+  },
+  {
    "from": "Adage Dr / Epiphany Ln",
    "hour_of_week": 59,
    "n": 2,
@@ -139,20 +153,6 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.148,-97.704"
-  },
-  {
-   "from": "W Louis Henna Blvd",
-   "hour_of_week": 72,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.480,-97.674"
-  },
-  {
-   "from": "I-35 S",
-   "hour_of_week": 72,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.474,-97.672"
   },
   {
    "from": "Lakeline Blvd (S Bell Blvd/US-183)",
@@ -212,14 +212,14 @@
   }
  ],
  "unmatched_pct": {
-  "dispatch": 94.7,
+  "dispatch": 95.2,
   "tomtom": 99.6
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 19,
-  "neither": 18,
+  "n": 21,
+  "neither": 20,
   "tomtom_only": 1
  }
 }
