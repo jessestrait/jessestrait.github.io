@@ -14,8 +14,8 @@
   "here": 0,
   "here_matched": 0,
   "matched": 1,
-  "tomtom": 188,
-  "tomtom_only": 187
+  "tomtom": 232,
+  "tomtom_only": 231
  },
  "date": "2026-12-24",
  "dispatch_life_capped": false,
@@ -43,13 +43,13 @@
   },
   "tomtom_highway": {
    "matched": 0,
-   "n": 79,
+   "n": 100,
    "pct": 0.0
   },
   "tomtom_surface": {
    "matched": 1,
-   "n": 109,
-   "pct": 0.9
+   "n": 132,
+   "pct": 0.8
   }
  },
  "matcher": {
@@ -84,15 +84,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 167,
+  "hotspot_buckets": 208,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 172
+  "unreported_congestion": 215
  },
  "sampling": {
   "flow_spent_this_month": 5427,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 890,
+  "incidents_spent_this_month": 891,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -139,6 +139,20 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.148,-97.704"
+  },
+  {
+   "from": "W Louis Henna Blvd",
+   "hour_of_week": 72,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.480,-97.674"
+  },
+  {
+   "from": "I-35 S",
+   "hour_of_week": 72,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.474,-97.672"
   },
   {
    "from": "Lakeline Blvd (S Bell Blvd/US-183)",
@@ -190,20 +204,6 @@
    "seg": "30.476,-97.672"
   },
   {
-   "from": "Parker Dr",
-   "hour_of_week": 71,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.483,-97.676"
-  },
-  {
-   "from": "Domain Blvd",
-   "hour_of_week": 71,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.402,-97.724"
-  },
-  {
    "from": "Austin",
    "hour_of_week": 71,
    "n": 1,
@@ -213,7 +213,7 @@
  ],
  "unmatched_pct": {
   "dispatch": 94.7,
-  "tomtom": 99.5
+  "tomtom": 99.6
  },
  "witnesses": {
   "both": 0,
