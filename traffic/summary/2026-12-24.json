@@ -1,7 +1,7 @@
 {
  "caveats": [
   "Dispatch published_date is when APD published, not when it happened.",
-  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 115, q3 118 min over 40 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
+  "Dispatch record lifetimes look like real clearances this day, not a cap.",
   "Clearance resolution equals the poll interval; shorter incidents are invisible.",
   "Incident Details is sampled every 5 minutes during weekday rush hours and every 45 minutes otherwise, to stay inside TomTom's 2,500/month allowance. The onset figure is therefore weighted toward rush hour: it is closer to 'how long a rush-hour incident takes to become a jam' than to a figure for all hours equally. Off-peak episodes shorter than 45 minutes can be missed entirely.",
   "Statistics from matched pairs are subject to the matcher's own tolerances; the unmatched rate is reported beside them for that reason.",
@@ -9,22 +9,22 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 46,
-  "dispatch_only": 45,
+  "dispatch": 58,
+  "dispatch_only": 55,
   "here": 0,
   "here_matched": 0,
-  "matched": 1,
-  "tomtom": 247,
-  "tomtom_only": 246
+  "matched": 3,
+  "tomtom": 288,
+  "tomtom_only": 285
  },
  "date": "2026-12-24",
- "dispatch_life_capped": true,
+ "dispatch_life_capped": false,
  "dispatch_record_life_min": {
   "max": 120.0,
-  "median": 116.7,
-  "min": 8.0,
-  "n": 40,
-  "q1": 114.9,
+  "median": 116.3,
+  "min": 6.7,
+  "n": 46,
+  "q1": 82.5,
   "q3": 118.3
  },
  "here_onset_offset_min": {
@@ -32,24 +32,24 @@
  },
  "match_rate": {
   "dispatch_highway": {
-   "matched": 0,
-   "n": 7,
-   "pct": 0.0
+   "matched": 1,
+   "n": 8,
+   "pct": 12.5
   },
   "dispatch_surface": {
-   "matched": 1,
-   "n": 39,
-   "pct": 2.6
+   "matched": 2,
+   "n": 50,
+   "pct": 4.0
   },
   "tomtom_highway": {
-   "matched": 0,
-   "n": 105,
-   "pct": 0.0
+   "matched": 2,
+   "n": 127,
+   "pct": 1.6
   },
   "tomtom_surface": {
    "matched": 1,
-   "n": 142,
-   "pct": 0.7
+   "n": 161,
+   "pct": 0.6
   }
  },
  "matcher": {
@@ -59,12 +59,12 @@
   "tolerance_min": 20.0
  },
  "onset_offset_min": {
-  "max": -17.3,
-  "median": -17.3,
+  "max": 15.3,
+  "median": 14.1,
   "min": -17.3,
-  "n": 1,
+  "n": 3,
   "q1": -17.3,
-  "q3": -17.3
+  "q3": 15.3
  },
  "persistence_min": {
   "max": -51.4,
@@ -72,8 +72,7 @@
   "min": -51.4,
   "n": 1,
   "q1": -51.4,
-  "q3": -51.4,
-  "unreliable": "dispatch records are capped, so their end is administrative rather than a clearance"
+  "q3": -51.4
  },
  "poll_interval_min": 5.0,
  "probe_agreement": {
@@ -90,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 219,
+  "hotspot_buckets": 255,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 226
+  "unreported_congestion": 264
  },
  "sampling": {
-  "flow_spent_this_month": 5571,
+  "flow_spent_this_month": 5580,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 922,
+  "incidents_spent_this_month": 923,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -133,6 +132,13 @@
    "seg": "30.266,-97.770"
   },
   {
+   "from": "S 1st St (W Riverside Dr)",
+   "hour_of_week": 80,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.261,-97.750"
+  },
+  {
    "from": "Adage Dr / Epiphany Ln",
    "hour_of_week": 59,
    "n": 2,
@@ -159,6 +165,13 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.148,-97.704"
+  },
+  {
+   "from": "Burnet Rd / Rosalind Way",
+   "hour_of_week": 92,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.403,-97.721"
   },
   {
    "from": "Lakeline Blvd (S Bell Blvd/US-183)",
@@ -201,31 +214,17 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.489,-97.676"
-  },
-  {
-   "from": "Grand Avenue Pkwy (I-35)",
-   "hour_of_week": 71,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.476,-97.672"
-  },
-  {
-   "from": "Austin",
-   "hour_of_week": 71,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.405,-97.722"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 97.8,
-  "tomtom": 99.6
+  "dispatch": 94.8,
+  "tomtom": 99.0
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 46,
-  "neither": 45,
-  "tomtom_only": 1
+  "n": 58,
+  "neither": 55,
+  "tomtom_only": 3
  }
 }
