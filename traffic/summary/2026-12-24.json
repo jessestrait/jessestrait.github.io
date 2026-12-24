@@ -9,23 +9,23 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 63,
-  "dispatch_only": 58,
+  "dispatch": 64,
+  "dispatch_only": 59,
   "here": 0,
   "here_matched": 0,
   "matched": 5,
-  "tomtom": 333,
-  "tomtom_only": 328
+  "tomtom": 343,
+  "tomtom_only": 338
  },
  "date": "2026-12-24",
  "dispatch_life_capped": false,
  "dispatch_record_life_min": {
   "max": 120.0,
-  "median": 116.3,
+  "median": 116.5,
   "min": 6.7,
-  "n": 48,
-  "q1": 83.5,
-  "q3": 118.3
+  "n": 50,
+  "q1": 83.7,
+  "q3": 118.4
  },
  "here_onset_offset_min": {
   "n": 0
@@ -38,18 +38,18 @@
   },
   "dispatch_surface": {
    "matched": 4,
-   "n": 55,
-   "pct": 7.3
+   "n": 56,
+   "pct": 7.1
   },
   "tomtom_highway": {
    "matched": 3,
-   "n": 145,
-   "pct": 2.1
+   "n": 151,
+   "pct": 2.0
   },
   "tomtom_surface": {
    "matched": 2,
-   "n": 188,
-   "pct": 1.1
+   "n": 192,
+   "pct": 1.0
   }
  },
  "matcher": {
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 299,
+  "hotspot_buckets": 306,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 307
+  "unreported_congestion": 317
  },
  "sampling": {
   "flow_spent_this_month": 5598,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 930,
+  "incidents_spent_this_month": 931,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -137,6 +137,27 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.261,-97.750"
+  },
+  {
+   "from": "Rock Rose Ave",
+   "hour_of_week": 93,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.400,-97.726"
+  },
+  {
+   "from": "Wm Cannon Dr exit [228]",
+   "hour_of_week": 93,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.195,-97.767"
+  },
+  {
+   "from": "Slaughter Ln/Exit 226 (I-35)",
+   "hour_of_week": 93,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.191,-97.770"
   },
   {
    "from": "Adage Dr / Epiphany Ln",
@@ -193,38 +214,17 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.507,-97.685"
-  },
-  {
-   "from": "FM-1431/Chandler St/Exit 256 (I-35)",
-   "hour_of_week": 68,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.531,-97.691"
-  },
-  {
-   "from": "Highway 45",
-   "hour_of_week": 71,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.489,-97.676"
-  },
-  {
-   "from": "Grand Avenue Pkwy (I-35)",
-   "hour_of_week": 71,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.476,-97.672"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 92.1,
+  "dispatch": 92.2,
   "tomtom": 98.5
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 63,
-  "neither": 58,
+  "n": 64,
+  "neither": 59,
   "tomtom_only": 5
  }
 }
