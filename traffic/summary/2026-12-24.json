@@ -9,23 +9,23 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 21,
-  "dispatch_only": 20,
+  "dispatch": 26,
+  "dispatch_only": 25,
   "here": 0,
   "here_matched": 0,
   "matched": 1,
-  "tomtom": 232,
-  "tomtom_only": 231
+  "tomtom": 236,
+  "tomtom_only": 235
  },
  "date": "2026-12-24",
  "dispatch_life_capped": false,
  "dispatch_record_life_min": {
   "max": 120.0,
-  "median": 116.8,
-  "min": 115.0,
-  "n": 10,
-  "q1": 115.8,
-  "q3": 118.6
+  "median": 115.0,
+  "min": 8.0,
+  "n": 21,
+  "q1": 61.7,
+  "q3": 117.3
  },
  "here_onset_offset_min": {
   "n": 0
@@ -38,18 +38,18 @@
   },
   "dispatch_surface": {
    "matched": 1,
-   "n": 18,
-   "pct": 5.6
+   "n": 23,
+   "pct": 4.3
   },
   "tomtom_highway": {
    "matched": 0,
-   "n": 100,
+   "n": 102,
    "pct": 0.0
   },
   "tomtom_surface": {
    "matched": 1,
-   "n": 132,
-   "pct": 0.8
+   "n": 134,
+   "pct": 0.7
   }
  },
  "matcher": {
@@ -67,7 +67,12 @@
   "q3": -17.3
  },
  "persistence_min": {
-  "n": 0
+  "max": -51.4,
+  "median": -51.4,
+  "min": -51.4,
+  "n": 1,
+  "q1": -51.4,
+  "q3": -51.4
  },
  "poll_interval_min": 5.0,
  "probe_agreement": {
@@ -84,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 208,
+  "hotspot_buckets": 209,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 215
+  "unreported_congestion": 216
  },
  "sampling": {
-  "flow_spent_this_month": 5427,
+  "flow_spent_this_month": 5436,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 891,
+  "incidents_spent_this_month": 892,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -120,18 +125,18 @@
    "seg": "30.480,-97.674"
   },
   {
-   "from": "Adage Dr / Epiphany Ln",
-   "hour_of_week": 59,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.448,-97.631"
-  },
-  {
    "from": "TX-1 Loop/Mopac Expy (Barton Springs Rd)",
    "hour_of_week": 71,
    "n": 2,
    "roadworks": false,
    "seg": "30.266,-97.770"
+  },
+  {
+   "from": "Adage Dr / Epiphany Ln",
+   "hour_of_week": 59,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.448,-97.631"
   },
   {
    "from": "N Interstate 35",
@@ -212,14 +217,14 @@
   }
  ],
  "unmatched_pct": {
-  "dispatch": 95.2,
+  "dispatch": 96.2,
   "tomtom": 99.6
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 21,
-  "neither": 20,
+  "n": 26,
+  "neither": 25,
   "tomtom_only": 1
  }
 }
