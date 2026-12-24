@@ -1,7 +1,7 @@
 {
  "caveats": [
   "Dispatch published_date is when APD published, not when it happened.",
-  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 94, q3 118 min over 53 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
+  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 100, q3 118 min over 54 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
   "Clearance resolution equals the poll interval; shorter incidents are invisible.",
   "Incident Details is sampled every 5 minutes during weekday rush hours and every 45 minutes otherwise, to stay inside TomTom's 2,500/month allowance. The onset figure is therefore weighted toward rush hour: it is closer to 'how long a rush-hour incident takes to become a jam' than to a figure for all hours equally. Off-peak episodes shorter than 45 minutes can be missed entirely.",
   "Statistics from matched pairs are subject to the matcher's own tolerances; the unmatched rate is reported beside them for that reason.",
@@ -14,17 +14,17 @@
   "here": 0,
   "here_matched": 0,
   "matched": 6,
-  "tomtom": 358,
-  "tomtom_only": 349
+  "tomtom": 361,
+  "tomtom_only": 352
  },
  "date": "2026-12-24",
  "dispatch_life_capped": true,
  "dispatch_record_life_min": {
   "max": 120.0,
-  "median": 116.6,
+  "median": 116.7,
   "min": 6.7,
-  "n": 53,
-  "q1": 94.3,
+  "n": 54,
+  "q1": 99.5,
   "q3": 118.5
  },
  "here_onset_offset_min": {
@@ -48,7 +48,7 @@
   },
   "tomtom_surface": {
    "matched": 2,
-   "n": 202,
+   "n": 205,
    "pct": 1.0
   }
  },
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 313,
+  "hotspot_buckets": 316,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 328
+  "unreported_congestion": 331
  },
  "sampling": {
   "flow_spent_this_month": 5607,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 935,
+  "incidents_spent_this_month": 936,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -111,6 +111,13 @@
   "this_poll": "rush"
  },
  "structural_hotspots": [
+  {
+   "from": "Manchaca Rd (Slaughter Ln)",
+   "hour_of_week": 93,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.167,-97.789"
+  },
   {
    "from": "Grand Avenue Pkwy (I-35)",
    "hour_of_week": 72,
@@ -147,25 +154,11 @@
    "seg": "30.288,-97.730"
   },
   {
-   "from": "Rock Rose Ave",
-   "hour_of_week": 93,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.400,-97.726"
-  },
-  {
    "from": "Domain Blvd",
    "hour_of_week": 93,
    "n": 2,
    "roadworks": false,
    "seg": "30.405,-97.723"
-  },
-  {
-   "from": "Manchaca Rd (Slaughter Ln)",
-   "hour_of_week": 93,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.167,-97.789"
   },
   {
    "from": "Wm Cannon Dr exit [228]",
@@ -182,11 +175,11 @@
    "seg": "30.189,-97.768"
   },
   {
-   "from": "S Pleasant Valley Rd (E William Cannon Dr)",
+   "from": "Rental Car Ln",
    "hour_of_week": 93,
    "n": 2,
    "roadworks": false,
-   "seg": "30.164,-97.728"
+   "seg": "30.203,-97.669"
   },
   {
    "from": "Adage Dr / Epiphany Ln",
@@ -215,6 +208,13 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.148,-97.704"
+  },
+  {
+   "from": "Lakeline Blvd (S Bell Blvd/US-183)",
+   "hour_of_week": 70,
+   "n": 1,
+   "roadworks": false,
+   "seg": "30.500,-97.816"
   }
  ],
  "unmatched_pct": {
