@@ -1,7 +1,7 @@
 {
  "caveats": [
   "Dispatch published_date is when APD published, not when it happened.",
-  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 116, q3 118 min over 35 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
+  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 116, q3 118 min over 37 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
   "Clearance resolution equals the poll interval; shorter incidents are invisible.",
   "Incident Details is sampled every 5 minutes during weekday rush hours and every 45 minutes otherwise, to stay inside TomTom's 2,500/month allowance. The onset figure is therefore weighted toward rush hour: it is closer to 'how long a rush-hour incident takes to become a jam' than to a figure for all hours equally. Off-peak episodes shorter than 45 minutes can be missed entirely.",
   "Statistics from matched pairs are subject to the matcher's own tolerances; the unmatched rate is reported beside them for that reason.",
@@ -14,8 +14,8 @@
   "here": 0,
   "here_matched": 0,
   "matched": 1,
-  "tomtom": 140,
-  "tomtom_only": 139
+  "tomtom": 143,
+  "tomtom_only": 142
  },
  "date": "2026-12-25",
  "dispatch_life_capped": true,
@@ -23,7 +23,7 @@
   "max": 120.0,
   "median": 116.8,
   "min": 115.0,
-  "n": 35,
+  "n": 37,
   "q1": 116.0,
   "q3": 118.4
  },
@@ -48,7 +48,7 @@
   },
   "tomtom_surface": {
    "matched": 0,
-   "n": 104,
+   "n": 107,
    "pct": 0.0
   }
  },
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 119,
+  "hotspot_buckets": 120,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 123
+  "unreported_congestion": 125
  },
  "sampling": {
   "flow_spent_this_month": 5733,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 965,
+  "incidents_spent_this_month": 966,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -111,6 +111,13 @@
   "this_poll": "off-peak"
  },
  "structural_hotspots": [
+  {
+   "from": "S 1st St (W Riverside Dr)",
+   "hour_of_week": 80,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.261,-97.750"
+  },
   {
    "from": "Adage Dr / Epiphany Ln",
    "hour_of_week": 59,
@@ -208,13 +215,6 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.148,-97.793"
-  },
-  {
-   "from": "W Martin Luther King Jr Blvd (Rio Grande St)",
-   "hour_of_week": 95,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.284,-97.745"
   }
  ],
  "unmatched_pct": {
