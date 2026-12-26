@@ -142,7 +142,7 @@
   .running #nextcard{display:block;order:-9}
   #routebar{display:none;margin:0 0 12px;padding:12px 14px} .running #routebar{display:block;order:-8}
   #routebar .btn{width:100%;min-height:48px;border-radius:26px;font-weight:800;font-size:17px} #routebar .modes{display:flex;gap:8px;margin-bottom:10px} #routebar .modes .btn{font-size:15px;min-height:40px;opacity:.55} #routebar .modes .btn.on{opacity:1;outline:2px solid #d9a21b}
-  #routebar .eta{margin:8px 0 0}
+  #routebar .eta{margin:8px 0 0} #liveline:empty{display:none} #liveline b.late{color:#ff8a65;font-size:18px} #liveline b.ok{color:#8bc34a;font-size:18px}
   #nextcard .lab{color:var(--mut);font-size:14px;font-weight:700;letter-spacing:.02em;text-transform:uppercase}
   #nextcard .nm{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.12;margin:3px 0 2px}
   #nextcard .ad{color:var(--mut);font-size:16px}
@@ -239,7 +239,7 @@
   <div class="card" id="nextcard"></div>
     <div class="card" id="routebar"></div>
   <div class="card" id="settings">
-    <div class="eta" style="margin-bottom:8px">App version v34</div>
+    <div class="eta" style="margin-bottom:8px">App version v35</div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnCopyLog">Copy debug log</button> <span class="eta" id="logMsg"></span></div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnNotes">Notes from the last scan</button></div>
     <div id="notesBox" class="eta" style="display:none;white-space:pre-wrap;margin:0 0 10px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff"></div>
@@ -249,7 +249,7 @@
       <div><label>Airport buffer (min)</label><input type="number" id="sBuffer" min="0" max="30"></div>
       <div><label>Airport opens</label><input type="time" id="sOpen"></div>
       <div><label>Airport cutoff</label><input type="time" id="sClose"></div>
-      <div><label>Default stop time (min)</label><input type="number" id="sSvc" min="1" max="60"></div>
+      <div><label>Stop time until stops are timed (min)</label><input type="number" id="sSvc" min="1" max="60"></div>
       <div><label>Airport drop time (min)</label><input type="number" id="sAirSvc" min="0" max="90"></div>
       <div><label>Drive-time padding (%)</label><input type="number" id="sPad" min="0" max="100"></div>
       <div><label>Pastry-first bonus (min)</label><input type="number" id="sBonus" min="0" max="30"></div>
@@ -420,7 +420,7 @@ function setArrived(id, plan, on, at){
   save(); recompute();
 }
 const runStarted = () => !!S.startedAt || S.stops.some(x => x.done || x.arrivedAt) || !!S.airArrivedAt || !!S.airDone;
-function startRun(){ S.startedAt = Date.now(); tlog('run-started', { at:+minOf(S.startedAt).toFixed(1), stops:S.stops.filter(x=>!x.skip && inRun(x)).length }); buzz(); save(); recompute(); }
+function startRun(){ S.baseFinish = null; S.startedAt = Date.now(); tlog('run-started', { at:+minOf(S.startedAt).toFixed(1), stops:S.stops.filter(x=>!x.skip && inRun(x)).length }); buzz(); save(); recompute(); }
 function startUndo(){ S.startedAt = null; tlog('run-start-undone', {}); save(); recompute(); }
 // ---- near-the-stop prompt: while the app is open, watch GPS and ASK "Arrived?" when you are close. Never stamps by itself.
 const NEAR_M = 90, NEAR_AIR_M = 160;
@@ -507,6 +507,38 @@ addEventListener('resize', applySheet);
   p.addEventListener('touchcancel', () => { end(); applySheet(); });
 })();
 
+// ---------- live pace and finish ----------
+// Stop time is the driver's own average (Arrived to Delivered), and the finish time slides while you run late.
+const SEED = [6.8,5,7.3,4.7,8.7,3.7,4.8,3,6.3,4.9,2.9,18.3,3.5,4.7,4.6,6.8];   // first timed run, 12/26
+if (!S.stopHist) S.stopHist = SEED.map(m => ({ d:'2026-12-26', n:'', m }));
+function pace(){
+  const today = S.stopHist.filter(x => x.d === S.day), use = today.length >= 4 ? today : S.stopHist.slice(-40);
+  let v = use.map(x => x.m).sort((a, b) => a - b); if (v.length >= 5) v = v.slice(1, -1);   // ignore the oddest one each way
+  return v.length ? { m: Math.round(v.reduce((a, b) => a + b, 0) / v.length * 10) / 10, today: use === today } : { m: S.cfg.defSvc, today:false };
+}
+function timeStop(sv, on){
+  S.stopHist = S.stopHist.filter(x => !(x.d === S.day && x.n === sv.name));
+  const m = on && sv.arrivedAt ? (sv.doneAt - sv.arrivedAt) / 60000 : 0;
+  if (m >= 1 && m <= 30) S.stopHist = [...S.stopHist, { d:S.day, n:sv.name, m:Math.round(m * 10) / 10 }].slice(-200);   // under a minute means both taps at once
+}
+let LIVE = null;   // { finish, nextArr, id }
+function lateBy(){
+  if (!LIVE || !S.startedAt || !LIVE.id) return 0;
+  const sv = LIVE.id === 'airport' ? null : stopById(LIVE.id), at = sv && sv.arrivedAt;
+  const due = at ? minOf(at) + (sv.svc ?? pace().m) : LIVE.nextArr;          // should have left by / should have arrived by
+  return Math.max(0, minOf(Date.now()) - due);
+}
+function paintLive(){
+  if (!LIVE) return;
+  const fin = LIVE.finish + lateBy(), p = pace();
+  document.querySelectorAll('.livefin').forEach(el => el.textContent = fmt(fin));
+  const el = $('liveline'); if (!el) return;
+  const diff = S.startedAt && S.baseFinish != null ? Math.round(fin - S.baseFinish) : null;
+  el.innerHTML = (diff == null ? '' : `<b class="${diff > 5 ? 'late' : 'ok'}">${Math.abs(diff) <= 5 ? 'On pace' : Math.abs(diff) + ' min ' + (diff > 0 ? 'behind' : 'ahead of') + (diff > 0 ? '' : ' plan')}</b> · `) + `averaging ${p.m} min a stop${p.today ? ' today' : ''}`;
+}
+setInterval(paintLive, 20000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) paintLive(); });
+
 // ---------- usual order, Save route ----------
 // The order you drove (Dennis's to start with) is replayed for the same businesses; anything new slots in where it adds least driving.
 function usualOrder(nodes, M){
@@ -535,7 +567,7 @@ function paintRouteBar(nodes, order, ev){
   el.innerHTML = modes + (S.locked
     ? `<button class="btn" data-unlock="1" type="button">🔒 Route saved · tap to unlock</button>`
     : `<button class="btn primary" data-lock="1" type="button">💾 Save route for today</button>`)
-    + `<div class="eta">Back at bakery about ${fmt(ev.finish)}${last != null ? ' · last pastry ' + fmt(last) : ''}</div>`;
+    + `<div class="eta" id="liveline"></div><div class="eta">Back at bakery about <span class="livefin">${fmt(ev.finish)}</span>${last != null ? ' · last pastry ' + fmt(last) : ''}</div>`;
 }
 $('routebar').addEventListener('click', e => {
   if (e.target.closest('[data-lock]')) { S.locked = true; S.manual = (S.lastOrder || []).slice(); rememberOrder(); tlog('route-saved', { names:S.manual.map(id => (stopById(id)||{}).name || id) }); buzz(); return recompute(); }
@@ -636,9 +668,11 @@ async function recompute(){
   let order = null, ev = null, M = null;
   if (active.length) {
     $('status').textContent = 'Working out the route…';
-    let cfg = S.startedAt ? { ...S.cfg, depart: Math.round(minOf(S.startedAt)) } : S.cfg;
+    let cfg = { ...S.cfg, defSvc: pace().m };
+    if (S.startedAt) cfg.depart = Math.round(minOf(S.startedAt));
     if (HEREUSED) {
-      const nowD = new Date(); cfg = { ...S.cfg, depart: nowD.getHours()*60 + nowD.getMinutes() };
+      const nowD = new Date(); cfg = { ...cfg, depart: nowD.getHours()*60 + nowD.getMinutes() };
+      nodes.forEach(n => { if (n.arrivedAt && !n.done) n.svc = Math.max(1, Math.round((n.svc ?? cfg.defSvc) - (Date.now() - n.arrivedAt) / 60000)); });   // part of this stop is already behind us
       const full = await matrix([...nodes, {...fixed.depot}]), n = nodes.length;   // node 0 is "here" when leaving, the bakery when arriving
       M = nodes.map((_, i) => nodes.map((__, j) => (i && !j) ? full[i][n] : full[i][j]));
     } else M = await matrix(nodes);
@@ -665,7 +699,7 @@ async function recompute(){
 }
 
 function render(nodes, order, ev){
-  const cfg = S.cfg, fixed = ACC.fixed;
+  const cfg = { ...S.cfg, defSvc: pace().m }, fixed = ACC.fixed;
   paintLists();
   document.body.classList.toggle('running', S.stops.some(x=>!x.skip && inRun(x)));
   // summary
@@ -685,8 +719,8 @@ function render(nodes, order, ev){
     chips.push(`<span class="chip">${Math.round(ev.driveMin)} min driving</span>`);
     if (ev.lateCount) chips.push(`<span class="chip bad">${ev.lateCount} stop${ev.lateCount>1?'s':''} past a time limit</span>`);
     sum.innerHTML = hasAir
-      ? `<div class="hl">${ev.preCount} before the airport</div><div class="sub">${ev.postCount} after · back at the bakery <b>${fmt(ev.finish)}</b></div><div class="chips">${chips.join('')}</div><div class="eta" style="margin-top:6px">Swipe a stop either way (or tap ✓) when it is delivered.</div>`
-      : `<div class="hl">${ev.preCount} stop${ev.preCount===1?'':'s'}</div><div class="sub">back at the bakery <b>${fmt(ev.finish)}</b></div><div class="chips">${chips.join('')}</div><div class="eta" style="margin-top:6px">Swipe a stop either way (or tap ✓) when it is delivered.</div>`;
+      ? `<div class="hl">${ev.preCount} before the airport</div><div class="sub">${ev.postCount} after · back at the bakery <b class="livefin">${fmt(ev.finish)}</b></div><div class="chips">${chips.join('')}</div><div class="eta" style="margin-top:6px">Swipe a stop either way (or tap ✓) when it is delivered.</div>`
+      : `<div class="hl">${ev.preCount} stop${ev.preCount===1?'':'s'}</div><div class="sub">back at the bakery <b class="livefin">${fmt(ev.finish)}</b></div><div class="chips">${chips.join('')}</div><div class="eta" style="margin-top:6px">Swipe a stop either way (or tap ✓) when it is delivered.</div>`;
   }
   // list
   const ol = $('route'); let h = '';
@@ -749,7 +783,7 @@ function render(nodes, order, ev){
         <div class="moves">${isAir?'':'<button class="ok" data-act="done" title="Delivered">✓</button>'}<button class="mv" data-act="up">▲</button><button class="mv" data-act="down">▼</button></div></li>`;
     }
     layerPts.push([fixed.depot.lat, fixed.depot.lng]);
-    h += `<li class="row"><div class="num dep">🏠</div><div class="grow"><div class="name">Back at the bakery</div><div class="eta">${fmt(ev.finish)}</div></div></li>`;
+    h += `<li class="row"><div class="num dep">🏠</div><div class="grow"><div class="name">Back at the bakery</div><div class="eta livefin">${fmt(ev.finish)}</div></div></li>`;
   }
   // delivered: green pins, a Completed list, and the road already driven in green
   const dones = S.stops.filter(x=>!x.skip && inRun(x) && x.done).sort((p,q)=>(p.doneAt||0)-(q.doneAt||0));
@@ -767,6 +801,9 @@ function render(nodes, order, ev){
   ol.innerHTML = h;
   paintNext(nextInfo);
   paintRouteBar(nodes, order, ev);
+  LIVE = ev ? { finish:ev.finish, nextArr:nextInfo && nextInfo.arr, id:nextInfo && nextInfo.id } : null;
+  if (ev && S.startedAt && S.baseFinish == null) S.baseFinish = ev.finish;   // the promise made at Start
+  paintLive();
   const rb = $('btnReopt'); if (rb) rb.onclick = () => { S.manual = null; recompute(); };
   // map
   lastPts = layerPts;
@@ -786,6 +823,7 @@ function setDone(id, toDone){
   EXPLAIN = (toDone ? 'Delivered ' : 'Back on the route: ') + sv.name;
   tlog(toDone ? 'delivered' : 'delivered-undone', { name:sv.name });
   if (toDone && sv.arrivedAt) tlog('stop-timing', { name:sv.name, planned_arr:sv.planArr != null ? Math.round(sv.planArr*10)/10 : null, arrived:+minOf(sv.arrivedAt).toFixed(1), delivered:+minOf(sv.doneAt).toFixed(1), at_stop_min:+((sv.doneAt - sv.arrivedAt)/60000).toFixed(1), drive_min:sv.driveMin, planned_svc:sv.svc ?? S.cfg.defSvc, door:doorFor(sv.name) });
+  timeStop(sv, toDone);
   if (!toDone) { sv.arrivedAt = null; sv.planArr = null; sv.driveMin = null; }
   recompute();
 }
