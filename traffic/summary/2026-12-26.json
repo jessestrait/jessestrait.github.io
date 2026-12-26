@@ -9,23 +9,23 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 19,
-  "dispatch_only": 19,
+  "dispatch": 20,
+  "dispatch_only": 20,
   "here": 0,
   "here_matched": 0,
   "matched": 0,
-  "tomtom": 94,
-  "tomtom_only": 94
+  "tomtom": 97,
+  "tomtom_only": 97
  },
  "date": "2026-12-26",
  "dispatch_life_capped": false,
  "dispatch_record_life_min": {
   "max": 119.8,
-  "median": 47.6,
+  "median": 51.1,
   "min": 6.1,
-  "n": 12,
-  "q1": 30.0,
-  "q3": 117.7
+  "n": 13,
+  "q1": 30.4,
+  "q3": 117.0
  },
  "here_onset_offset_min": {
   "n": 0
@@ -33,7 +33,7 @@
  "match_rate": {
   "dispatch_highway": {
    "matched": 0,
-   "n": 6,
+   "n": 7,
    "pct": 0.0
   },
   "dispatch_surface": {
@@ -48,7 +48,7 @@
   },
   "tomtom_surface": {
    "matched": 0,
-   "n": 71,
+   "n": 74,
    "pct": 0.0
   }
  },
@@ -79,15 +79,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 76,
+  "hotspot_buckets": 78,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 80
+  "unreported_congestion": 83
  },
  "sampling": {
   "flow_spent_this_month": 5904,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 978,
+  "incidents_spent_this_month": 979,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -100,6 +100,13 @@
   "this_poll": "off-peak"
  },
  "structural_hotspots": [
+  {
+   "from": "Speidel Dr",
+   "hour_of_week": 121,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.475,-97.567"
+  },
   {
    "from": "Adage Dr / Epiphany Ln",
    "hour_of_week": 59,
@@ -171,13 +178,6 @@
    "seg": "30.195,-97.864"
   },
   {
-   "from": "Pedernales Falls Dr",
-   "hour_of_week": 121,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.475,-97.566"
-  },
-  {
    "from": "Burr Ridge Dr",
    "hour_of_week": 87,
    "n": 1,
@@ -213,8 +213,8 @@
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 19,
-  "neither": 19,
+  "n": 20,
+  "neither": 20,
   "tomtom_only": 0
  }
 }
