@@ -48,6 +48,37 @@
     return best;
   }
 
+  /** Cafes need pastry early and bread can wait, so score an order by drive time PLUS how late the last pastry lands
+   *  and the average pastry arrival. Local search from a few fixed starting orders (same input, same answer). */
+  function pastryFirst(seed, wrap, M, nodes, cfg) {
+    const W = cfg.pastryWeight ?? 0.5;
+    const score = p => {
+      const path = wrap(p), r = sim(path, cfg.depart, nodes, M, cfg);
+      let sum = 0, n = 0, last = 0;
+      for (let i = 1; i < path.length - 1; i++) if (nodes[path[i]].pastry) { const a = r.arr[i] - cfg.depart; sum += a; n++; if (a > last) last = a; }
+      return travel(path, M) * (1 + cfg.pad / 100) + 1000 * lateCount(r) + (n ? W * (last + sum / n) : 0);
+    };
+    let rnd = 7; const rand = () => (rnd = (rnd * 48271) % 2147483647) / 2147483647;
+    const starts = [seed, seed.slice().sort((a, b) => (nodes[b].pastry ? 1 : 0) - (nodes[a].pastry ? 1 : 0))];
+    for (let s = 0; s < 6; s++) { const o = seed.slice(); for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } starts.push(o); }
+    let best = null, bv = Infinity;
+    for (const st of starts) {
+      let o = st.slice(), v = score(o), better = true, guard = 0;
+      const tryIt = c => { const w = score(c); if (w < v - 1e-6) { o = c; v = w; better = true; } };
+      while (better && guard++ < 40) {
+        better = false;
+        for (let L = 1; L <= 3; L++) for (let i = 0; i + L <= o.length; i++) for (let j = 0; j <= o.length - L; j++) {
+          if (i === j) continue;
+          const seg = o.slice(i, i + L), rest = o.slice(0, i).concat(o.slice(i + L));
+          tryIt(rest.slice(0, j).concat(seg, rest.slice(j)));
+        }
+        for (let i = 0; i < o.length - 1; i++) for (let j = i + 1; j < o.length; j++) tryIt(o.slice(0, i).concat(o.slice(i, j + 1).reverse(), o.slice(j + 1)));
+      }
+      if (v < bv) { bv = v; best = o; }
+    }
+    return best || seed;
+  }
+
   /** No airport today (north route, Sunday, or the driver switched it off): bakery -> stops -> bakery.
    *  Honours "first"/"last", time windows and the pastry-early nudge. Never includes node 1. */
   function planLoop(M, nodes, cfg) {
@@ -71,9 +102,12 @@
       }
       mid = best.p; rem.splice(rem.indexOf(best.c), 1);
     }
-    const late = p => lateCount(sim(wrap(p), cfg.depart, nodes, M, cfg));
-    const lc0 = late(mid);
-    mid = twoOpt(mid, 0, wrap, M, p => late(p) <= lc0, p => travel(wrap(p), M));
+    if (idx.length <= 40 && idx.some(i => nodes[i].pastry)) mid = pastryFirst(mid, wrap, M, nodes, cfg);
+    else {
+      const late = p => lateCount(sim(wrap(p), cfg.depart, nodes, M, cfg));
+      const lc0 = late(mid);
+      mid = twoOpt(mid, 0, wrap, M, p => late(p) <= lc0, p => travel(wrap(p), M));
+    }
     return [...firstL, ...mid, ...lastL];
   }
 

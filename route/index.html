@@ -140,6 +140,9 @@
   /* next stop */
   #nextcard{display:none;margin:4px 0 12px;padding:16px 16px 14px}
   .running #nextcard{display:block;order:-9}
+  #routebar{display:none;margin:0 0 12px;padding:12px 14px} .running #routebar{display:block;order:-8}
+  #routebar .btn{width:100%;min-height:48px;border-radius:26px;font-weight:800;font-size:17px} #routebar .modes{display:flex;gap:8px;margin-bottom:10px} #routebar .modes .btn{font-size:15px;min-height:40px;opacity:.55} #routebar .modes .btn.on{opacity:1;outline:2px solid #d9a21b}
+  #routebar .eta{margin:8px 0 0}
   #nextcard .lab{color:var(--mut);font-size:14px;font-weight:700;letter-spacing:.02em;text-transform:uppercase}
   #nextcard .nm{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.12;margin:3px 0 2px}
   #nextcard .ad{color:var(--mut);font-size:16px}
@@ -234,8 +237,9 @@
 <main id="panel" data-s="half">
   <div id="grab"><span class="sheetspacer" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span><button class="sheetclose" id="sheetclose" aria-label="Lower the panel">Map</button></div>
   <div class="card" id="nextcard"></div>
+    <div class="card" id="routebar"></div>
   <div class="card" id="settings">
-    <div class="eta" style="margin-bottom:8px">App version v33</div>
+    <div class="eta" style="margin-bottom:8px">App version v34</div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnCopyLog">Copy debug log</button> <span class="eta" id="logMsg"></span></div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnNotes">Notes from the last scan</button></div>
     <div id="notesBox" class="eta" style="display:none;white-space:pre-wrap;margin:0 0 10px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff"></div>
@@ -306,16 +310,20 @@
 <script src="scanmatch.js"></script>
 <script>
 const KEY = 'tfb-route-v1';
-const DEF = { airport:false, depart:120, aOpen:240, aClose:255, buffer:5, defSvc:10, airSvc:20, pad:10, pastryBonus:8 };
+const DEF = { airport:false, depart:180, aOpen:240, aClose:255, buffer:5, defSvc:6, airSvc:20, pad:10, pastryBonus:8 };
 let ACC = null;                       // accounts.json
 let S = { cfg:{...DEF}, stops:[], custom:[], manual:null, open:null, reader:{url:'',key:''}, listsOff:[], regionMap:{}, learned:{}, entrance:{}, entranceAt:{} };
 try { const x = JSON.parse(localStorage.getItem(KEY)||'null'); if (x) S = { ...S, ...x, cfg:{...DEF, ...(x.cfg||{})} }; } catch(e){}
+// One-time move to the new defaults (on the road by 3:00, about 6 minutes a stop) for a phone that saved the old ones.
+if (!S.v2) { if (S.cfg.depart === 120) S.cfg.depart = 180; if (S.cfg.defSvc === 10) S.cfg.defSvc = 6; S.v2 = 1; }
+// A saved route is locked: nothing re-plans it until it is unlocked or a new day starts.
+const clearOrder = () => { if (!S.locked) S.manual = null; };
 // A run starts in the small hours and ends in the morning, so a "run day" turns over at noon, not midnight.
 const runDay = () => { const d = new Date(Date.now() - 12*3600e3); return d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate(); };
 function newDayIfStale(){
   if (S.day === runDay()) return false;
   const had = S.stops.length;
-  S.stops = []; S.manual = null; S.open = null; S.listsOff = []; S.airDone = false; S.airArrivedAt = null; S.airLeftAt = null; S.startedAt = null; S.lastOrder = null; S.hereOn = undefined; S.cfg.airport = false; S.day = runDay();
+  S.stops = []; S.manual = null; S.open = null; S.listsOff = []; S.airDone = false; S.airArrivedAt = null; S.airLeftAt = null; S.startedAt = null; S.locked = false; S.lastOrder = null; S.hereOn = undefined; S.cfg.airport = false; S.day = runDay();
   return had > 0;
 }
 newDayIfStale();
@@ -395,12 +403,19 @@ const dropTxt = n => { const v = Object.values(n.drops||{}).filter(x=>x!=null); 
 // ---- run timing: tap Arrived when you pull up. Stamps the real time so plans can be compared with what really happened.
 const minOf = ms => { const d = new Date(ms); return d.getHours()*60 + d.getMinutes() + d.getSeconds()/60; };
 function lastDoneAt(exceptId){ const d = S.stops.filter(x => x.done && x.doneAt && x.id !== exceptId).map(x => x.doneAt); if (S.airLeftAt) d.push(S.airLeftAt); if (S.startedAt) d.push(S.startedAt); return d.length ? Math.max(...d) : null; }
+// Where the phone was when Arrived was tapped. Kept as that business's door spot for the next near-stop prompt.
+function spot(sv){
+  if (!lastPos || Date.now() - lastPos.at > 30000) return { gps:null };
+  const off = Math.round(distM(lastPos, sv));
+  if (lastPos.acc <= 40 && off <= 400) { S.pins = S.pins || {}; S.pins[sv.name] = { lat:lastPos.lat, lng:lastPos.lng }; }
+  return { gps:{ lat:+lastPos.lat.toFixed(5), lng:+lastPos.lng.toFixed(5), acc_m:lastPos.acc }, pin_off_m:off };
+}
 function setArrived(id, plan, on, at){
   const sv = stopById(id); if (!sv) return;
   if (on) {
     const now = at || Date.now(), prev = lastDoneAt(id);
     sv.arrivedAt = now; sv.planArr = plan; sv.driveMin = prev ? +((now - prev)/60000).toFixed(1) : null;
-    tlog('arrived', { name:sv.name, planned:plan != null ? Math.round(plan*10)/10 : null, actual:+minOf(now).toFixed(1), diff_min: plan != null ? +(minOf(now) - plan).toFixed(1) : null, drive_min:sv.driveMin, from_near_prompt:!!at }); buzz();
+    tlog('arrived', { name:sv.name, planned:plan != null ? Math.round(plan*10)/10 : null, actual:+minOf(now).toFixed(1), diff_min: plan != null ? +(minOf(now) - plan).toFixed(1) : null, drive_min:sv.driveMin, from_near_prompt:!!at, ...spot(sv) }); buzz();
   } else { sv.arrivedAt = null; sv.planArr = null; sv.driveMin = null; tlog('arrived-undone', { name:sv.name }); }
   save(); recompute();
 }
@@ -409,13 +424,14 @@ function startRun(){ S.startedAt = Date.now(); tlog('run-started', { at:+minOf(S
 function startUndo(){ S.startedAt = null; tlog('run-start-undone', {}); save(); recompute(); }
 // ---- near-the-stop prompt: while the app is open, watch GPS and ASK "Arrived?" when you are close. Never stamps by itself.
 const NEAR_M = 90, NEAR_AIR_M = 160;
-let curNext = null, watchId = null, nearSince = {}, nearNo = {}, nearShown = false;
+let lastPos = null, curNext = null, watchId = null, nearSince = {}, nearNo = {}, nearShown = false;
 function distM(a, b){ const d = Math.PI/180, R = 6371000, dl = (b.lat-a.lat)*d, dn = (b.lng-a.lng)*d, x = Math.sin(dl/2)**2 + Math.cos(a.lat*d)*Math.cos(b.lat*d)*Math.sin(dn/2)**2; return 2*R*Math.asin(Math.sqrt(x)); }
 const nearOn = () => !!(curNext && nearSince[curNext.id] && !nearNo[curNext.id] && !(curNext.isAir ? S.airArrivedAt : curNext.node.arrivedAt));
 function nearCheck(p){
+  lastPos = { lat:p.coords.latitude, lng:p.coords.longitude, acc:Math.round(p.coords.accuracy || 0), at:Date.now() };
   const nx = curNext; if (!nx || !runStarted()) return;
   if (nx.isAir ? S.airArrivedAt : nx.node.arrivedAt) return;
-  const acc = p.coords.accuracy || 0, d = distM({ lat:p.coords.latitude, lng:p.coords.longitude }, nx.node);
+  const acc = p.coords.accuracy || 0, pin = !nx.isAir && S.pins && S.pins[nx.node.name], d = Math.min(distM(lastPos, nx.node), pin ? distM(lastPos, pin) : Infinity);
   const lim = (nx.isAir ? NEAR_AIR_M : NEAR_M) + Math.min(acc, 60)/2;
   if (acc <= 150 && d <= lim && !nearSince[nx.id]) { nearSince[nx.id] = Date.now(); tlog('near-detected', { name:nx.isAir ? 'airport' : nx.node.name, dist_m:Math.round(d), acc_m:Math.round(acc) }); buzz(); }
   const on = nearOn(); if (on !== nearShown) { nearShown = on; paintNext(nx); }
@@ -429,8 +445,8 @@ function addStop(acct){
   const ex = S.stops.find(s=>s.name===acct.name);
   if (ex) { ex.skip = false; return ex; }
   const ns = { id:'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,5), name:acct.name, lat:acct.lat, lng:acct.lng, address:acct.address||'',
-    svc:null, nb:null, na:null, lock:null, pastry:false, side:'auto', skip:false, note:'', unit:acct.unit||'' };
-  S.stops.push(ns); S.manual = null; return ns;
+    svc:null, nb:null, na:null, lock:null, pastry:(acct.products||[]).includes('pastry'), side:'auto', skip:false, note:'', unit:acct.unit||'' };
+  S.stops.push(ns); clearOrder(); return ns;
 }
 
 // ---------- bottom sheet (same behaviour as ATX Layers) ----------
@@ -491,6 +507,42 @@ addEventListener('resize', applySheet);
   p.addEventListener('touchcancel', () => { end(); applySheet(); });
 })();
 
+// ---------- usual order, Save route ----------
+// The order you drove (Dennis's to start with) is replayed for the same businesses; anything new slots in where it adds least driving.
+function usualOrder(nodes, M){
+  const list = (S.usual && S.usual.length ? S.usual : ACC.usualOrder) || [];
+  const all = nodes.map((_, i) => i).slice(2), rank = i => list.indexOf(nodes[i].name);
+  const order = all.filter(i => rank(i) >= 0).sort((a, b) => rank(a) - rank(b));
+  if (order.length < 2 || order.length < all.length / 2) return null;
+  all.filter(i => rank(i) < 0).forEach(c => {
+    let best = null;
+    for (let p = 0; p <= order.length; p++) { const a = p ? order[p-1] : 0, b = p < order.length ? order[p] : 0, cost = M[a][c] + M[c][b] - M[a][b]; if (!best || cost < best.cost) best = { p, cost }; }
+    order.splice(best.p, 0, c);
+  });
+  return order;
+}
+function rememberOrder(){
+  const names = (S.lastOrder || []).map(id => (stopById(id) || {}).name).filter(Boolean);
+  const done = S.stops.filter(s => s.done).sort((a, b) => (a.doneAt||0) - (b.doneAt||0)).map(s => s.name);
+  const today = [...new Set([...done, ...names])];
+  const before = (S.usual && S.usual.length ? S.usual : ACC.usualOrder) || [];
+  S.usual = [...today, ...before.filter(n => !today.includes(n))];
+}
+function paintRouteBar(nodes, order, ev){
+  const el = $('routebar'); if (!ev) { el.innerHTML = ''; return; }
+  let last = null; order.forEach((ni, k) => { if (ni !== 1 && nodes[ni].pastry && !nodes[ni].done) last = Math.max(last || 0, ev.r.arr[k+1]); });
+  const modes = (S.locked || S.cfg.airport) ? '' : `<div class="modes"><button class="btn${S.orderMode!=='pastry'?' on':''}" data-mode="usual" type="button">Usual order</button><button class="btn${S.orderMode==='pastry'?' on':''}" data-mode="pastry" type="button">Pastry first</button></div>`;
+  el.innerHTML = modes + (S.locked
+    ? `<button class="btn" data-unlock="1" type="button">🔒 Route saved · tap to unlock</button>`
+    : `<button class="btn primary" data-lock="1" type="button">💾 Save route for today</button>`)
+    + `<div class="eta">Back at bakery about ${fmt(ev.finish)}${last != null ? ' · last pastry ' + fmt(last) : ''}</div>`;
+}
+$('routebar').addEventListener('click', e => {
+  if (e.target.closest('[data-lock]')) { S.locked = true; S.manual = (S.lastOrder || []).slice(); rememberOrder(); tlog('route-saved', { names:S.manual.map(id => (stopById(id)||{}).name || id) }); buzz(); return recompute(); }
+  if (e.target.closest('[data-unlock]')) { S.locked = false; tlog('route-unlocked', {}); return recompute(); }
+  const m = e.target.closest('[data-mode]'); if (m) { S.orderMode = m.dataset.mode; S.manual = null; tlog('order-mode', { mode:S.orderMode }); recompute(); }
+});
+
 // ---------- next stop ----------
 const cleanNote = t => String(t||'').replace(/\bDrop:\s*\d+/gi,'').replace(/^[\s·|]+|[\s·|]+$/g,'').replace(/\s*[·|]\s*[·|]\s*/g,' · ');
 const mapsUrl = n => 'https://maps.apple.com/?dirflg=d&daddr=' + encodeURIComponent(n.address ? (n.name + ', ' + n.address) : (n.lat + ',' + n.lng));
@@ -535,7 +587,7 @@ function paintLists(){
 $('listbar').addEventListener('click', e => {
   const k = e.target.closest('[data-list]'); if (!k) return; const key = k.dataset.list;
   S.listsOff = S.listsOff.includes(key) ? S.listsOff.filter(x=>x!==key) : [...S.listsOff, key];
-  S.manual = null; tlog('list-toggle', { list:key, off:S.listsOff.includes(key) }); recompute();
+  clearOrder(); tlog('list-toggle', { list:key, off:S.listsOff.includes(key) }); recompute();
 });
 
 // ---------- compute + render ----------
@@ -584,7 +636,7 @@ async function recompute(){
   let order = null, ev = null, M = null;
   if (active.length) {
     $('status').textContent = 'Working out the route…';
-    let cfg = S.cfg;
+    let cfg = S.startedAt ? { ...S.cfg, depart: Math.round(minOf(S.startedAt)) } : S.cfg;
     if (HEREUSED) {
       const nowD = new Date(); cfg = { ...S.cfg, depart: nowD.getHours()*60 + nowD.getMinutes() };
       const full = await matrix([...nodes, {...fixed.depot}]), n = nodes.length;   // node 0 is "here" when leaving, the bakery when arriving
@@ -598,10 +650,11 @@ async function recompute(){
       if (cfg.airport && !ids.includes('airport')) ids.push('airport');
       order = ids.map(id => id==='airport' ? 1 : nodes.findIndex(n=>n.id===id));
     } else {
-      order = Planner.plan(M, nodes, cfg);
+      order = (!cfg.airport && S.orderMode !== 'pastry' && usualOrder(nodes, M)) || Planner.plan(M, nodes, cfg);
     }
     ev = Planner.evaluate(order, M, nodes, cfg);
     S.lastOrder = order.map(idOf);
+    if (S.locked) { S.manual = S.lastOrder.slice(); rememberOrder(); }
     $('status').textContent = estimated ? 'Drive times are estimates (road lookup unavailable).' : (S.manual ? 'Manual order. Tap Re-optimize to let the planner redo it.' : '');
   } else { $('status').textContent=''; }
   if (mine !== seq) return;
@@ -639,7 +692,7 @@ function render(nodes, order, ev){
   const ol = $('route'); let h = '';
   const start = HEREUSED && nodes[0] ? nodes[0] : fixed.depot;
   h += HEREUSED ? `<li class="row"><div class="num dep" style="background:#9a5522">📍</div><div class="grow"><div class="name">You are here</div><div class="eta">Planned from now, ${fmt(ev ? ev.r.dep[0] : (new Date().getHours()*60+new Date().getMinutes()))}</div></div></li>`
-    : `<li class="row"><div class="num dep">🏠</div><div class="grow"><div class="name">${esc(fixed.depot.name)}</div><div class="eta">Leave ${fmt(cfg.depart)} · ${esc(fixed.depot.address)}</div></div></li>`;
+    : `<li class="row"><div class="num dep">🏠</div><div class="grow"><div class="name">${esc(fixed.depot.name)}</div><div class="eta">${S.startedAt ? 'Left ' + fmt(minOf(S.startedAt)) : 'Leave ' + fmt(cfg.depart)} · ${esc(fixed.depot.address)}</div></div></li>`;
   const layerPts = [[start.lat, start.lng]];
   let nextInfo = null;
   layer.clearLayers();
@@ -710,9 +763,10 @@ function render(nodes, order, ev){
   // skipped
   const skipped = S.stops.filter(s=>s.skip);
   skipped.forEach(s => { h += `<li class="row skipped" data-id="${s.id}"><div class="num" style="background:#999">–</div><div class="grow"><div class="name">${esc(s.name)}</div><div class="eta">Skipped today</div></div><button class="btn small" data-act="unskip">Add back</button></li>`; });
-  if (ev) h += `<li class="row" style="border-top:0"><button class="btn small" id="btnReopt">Re-optimize</button></li>`;
+  if (ev) h += S.locked ? '' : `<li class="row" style="border-top:0"><button class="btn small" id="btnReopt">Re-optimize</button></li>`;
   ol.innerHTML = h;
   paintNext(nextInfo);
+  paintRouteBar(nodes, order, ev);
   const rb = $('btnReopt'); if (rb) rb.onclick = () => { S.manual = null; recompute(); };
   // map
   lastPts = layerPts;
@@ -821,9 +875,9 @@ $('route').addEventListener('click', e => {
   }
   const sv = stopById(id); if (!sv) return;
   if (act==='skip' || act==='remove') tlog('edit-'+act, { name:sv && sv.name });
-  if (act==='skip') { sv.skip = true; S.manual = null; S.open = null; }
-  if (act==='unskip') { sv.skip = false; S.manual = null; }
-  if (act==='remove') { S.stops = S.stops.filter(s=>s.id!==id); S.manual = null; S.open = null; }
+  if (act==='skip') { sv.skip = true; clearOrder(); S.open = null; }
+  if (act==='unskip') { sv.skip = false; clearOrder(); }
+  if (act==='remove') { S.stops = S.stops.filter(s=>s.id!==id); clearOrder(); S.open = null; }
   recompute();
 });
 $('route').addEventListener('change', e => {
@@ -836,7 +890,7 @@ $('route').addEventListener('change', e => {
   else if (f==='pastry') sv.pastry = v==='1';
   else if (f==='door') { setDoor(sv.name, v); tlog('door-set', { name:sv.name, door:v||null }); save(); return recompute(); }
   else if (f==='side') sv.side = v;
-  S.manual = null; recompute();
+  clearOrder(); recompute();
 });
 function doAdd(){
   const v = $('pick').value.trim().toLowerCase(); if (!v) return;
@@ -907,11 +961,11 @@ $('dlist').addEventListener('click', e => {
     const everyOn = members.every(a=>S.stops.some(s=>s.name===a.name));
     if (everyOn) S.stops = S.stops.filter(s=>!members.some(a=>a.name===s.name)); else members.forEach(addStop);
   }
-  S.manual = null; recompute(); renderDir();
+  clearOrder(); recompute(); renderDir();
 });
 
 function fillList(){ $('accts').innerHTML = allAccounts().map(a=>`<option value="${esc(a.name)}">`).join(''); }
-$('btnNew').onclick = () => { if (!S.stops.length || confirm('Clear today\'s stops?')) { S.stops=[]; S.manual=null; S.open=null; S.listsOff=[]; S.airDone=false; S.airArrivedAt=null; S.airLeftAt=null; S.startedAt=null; recompute(); } };
+$('btnNew').onclick = () => { if (!S.stops.length || confirm('Clear today\'s stops?')) { S.stops=[]; S.manual=null; S.open=null; S.listsOff=[]; S.airDone=false; S.airArrivedAt=null; S.airLeftAt=null; S.startedAt=null; S.locked=false; recompute(); } };
 $('btnSettings').onclick = () => $('settings').classList.toggle('open');
 const SETMAP = { sDepart:['depart','t'], sOpen:['aOpen','t'], sClose:['aClose','t'], sBuffer:['buffer','n'], sSvc:['defSvc','n'], sAirSvc:['airSvc','n'], sPad:['pad','n'], sBonus:['pastryBonus','n'] };
 for (const [id,[k,ty]] of Object.entries(SETMAP)) {
@@ -932,7 +986,7 @@ function paintAir(){
 }
 function setAirport(on, why){
   if (!!S.cfg.airport === !!on) return;
-  S.cfg.airport = !!on; S.manual = null; paintAir(); tlog('airport-'+(on?'on':'off'), { why: why||'tap' }); recompute();
+  S.cfg.airport = !!on; clearOrder(); paintAir(); tlog('airport-'+(on?'on':'off'), { why: why||'tap' }); recompute();
 }
 $('btnAir').onclick = () => setAirport(!S.cfg.airport, 'tap');
 paintAir();
@@ -1133,8 +1187,10 @@ if ('serviceWorker' in navigator) addEventListener('load', () => navigator.servi
 SHEET.state = S.stops.some(x=>!x.skip && inRun(x) && !x.done) ? 'half' : 'full'; applySheet();
 // Left open in the background across noon? Start the new day when the app comes back.
 document.addEventListener('visibilitychange', () => { if (!document.hidden) syncDoors(); });
+// iPhone can quietly stop location updates while the app is in the background, so start them again on return.
+document.addEventListener('visibilitychange', () => { if (!document.hidden && watchId != null) { navigator.geolocation.clearWatch(watchId); watchId = null; ensureWatch(); } });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && S.day !== runDay()) { newDayIfStale(); save(); location.reload(); } });
-fetch('accounts.json?v=27', { cache:'no-cache' }).then(r=>r.json()).then(j => { ACC = j; fillList(); recompute(); syncDoors(); })
+fetch('accounts.json?v=34', { cache:'no-cache' }).then(r=>r.json()).then(j => { ACC = j; fillList(); recompute(); syncDoors(); })
   .catch(() => { $('summary').textContent = 'Could not load accounts.json'; });
 </script>
 <script data-goatcounter="https://jesserstrait.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
