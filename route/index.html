@@ -239,7 +239,7 @@
   <div class="card" id="nextcard"></div>
     <div class="card" id="routebar"></div>
   <div class="card" id="settings">
-    <div class="eta" style="margin-bottom:8px">App version v35</div>
+    <div class="eta" style="margin-bottom:8px">App version v36</div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnCopyLog">Copy debug log</button> <span class="eta" id="logMsg"></span></div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnNotes">Notes from the last scan</button></div>
     <div id="notesBox" class="eta" style="display:none;white-space:pre-wrap;margin:0 0 10px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff"></div>
@@ -519,7 +519,7 @@ function pace(){
 function timeStop(sv, on){
   S.stopHist = S.stopHist.filter(x => !(x.d === S.day && x.n === sv.name));
   const m = on && sv.arrivedAt ? (sv.doneAt - sv.arrivedAt) / 60000 : 0;
-  if (m >= 1 && m <= 30) S.stopHist = [...S.stopHist, { d:S.day, n:sv.name, m:Math.round(m * 10) / 10 }].slice(-200);   // under a minute means both taps at once
+  if (m >= 2 && m <= 30) S.stopHist = [...S.stopHist, { d:S.day, n:sv.name, m:Math.round(m * 10) / 10 }].slice(-200);   // under 2 minutes means the taps were made together, after the fact
 }
 let LIVE = null;   // { finish, nextArr, id }
 function lateBy(){
