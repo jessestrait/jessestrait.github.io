@@ -1,7 +1,7 @@
 {
  "caveats": [
   "Dispatch published_date is when APD published, not when it happened.",
-  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 115, q3 119 min over 40 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
+  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 115, q3 118 min over 41 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
   "Clearance resolution equals the poll interval; shorter incidents are invisible.",
   "Incident Details is sampled every 5 minutes during weekday rush hours and every 45 minutes otherwise, to stay inside TomTom's 2,500/month allowance. The onset figure is therefore weighted toward rush hour: it is closer to 'how long a rush-hour incident takes to become a jam' than to a figure for all hours equally. Off-peak episodes shorter than 45 minutes can be missed entirely.",
   "Statistics from matched pairs are subject to the matcher's own tolerances; the unmatched rate is reported beside them for that reason.",
@@ -13,9 +13,9 @@
   "dispatch_only": 53,
   "here": 0,
   "here_matched": 0,
-  "matched": 1,
-  "tomtom": 124,
-  "tomtom_only": 123
+  "matched": 2,
+  "tomtom": 141,
+  "tomtom_only": 139
  },
  "date": "2026-12-26",
  "dispatch_life_capped": true,
@@ -23,9 +23,9 @@
   "max": 119.8,
   "median": 116.1,
   "min": 6.1,
-  "n": 40,
-  "q1": 114.9,
-  "q3": 118.6
+  "n": 41,
+  "q1": 115.0,
+  "q3": 118.5
  },
  "here_onset_offset_min": {
   "n": 0
@@ -42,13 +42,13 @@
    "pct": 0.0
   },
   "tomtom_highway": {
-   "matched": 1,
-   "n": 34,
-   "pct": 2.9
+   "matched": 2,
+   "n": 43,
+   "pct": 4.7
   },
   "tomtom_surface": {
    "matched": 0,
-   "n": 90,
+   "n": 98,
    "pct": 0.0
   }
  },
@@ -59,12 +59,12 @@
   "tolerance_min": 20.0
  },
  "onset_offset_min": {
-  "max": -59.5,
-  "median": -59.5,
+  "max": 76.0,
+  "median": 8.2,
   "min": -59.5,
-  "n": 1,
+  "n": 2,
   "q1": -59.5,
-  "q3": -59.5
+  "q3": 76.0
  },
  "persistence_min": {
   "n": 0,
@@ -85,15 +85,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 103,
+  "hotspot_buckets": 118,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 109
+  "unreported_congestion": 125
  },
  "sampling": {
   "flow_spent_this_month": 6084,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 991,
+  "incidents_spent_this_month": 992,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -147,6 +147,13 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.148,-97.704"
+  },
+  {
+   "from": "Palm Way",
+   "hour_of_week": 139,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.402,-97.726"
   },
   {
    "from": "Rental Car Ln",
@@ -203,18 +210,11 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.475,-97.567"
-  },
-  {
-   "from": "Bergstrom Expy",
-   "hour_of_week": 121,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.305,-97.660"
   }
  ],
  "unmatched_pct": {
   "dispatch": 98.1,
-  "tomtom": 99.2
+  "tomtom": 98.6
  },
  "witnesses": {
   "both": 0,
