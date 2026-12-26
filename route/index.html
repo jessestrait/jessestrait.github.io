@@ -239,7 +239,7 @@
   <div class="card" id="nextcard"></div>
     <div class="card" id="routebar"></div>
   <div class="card" id="settings">
-    <div class="eta" style="margin-bottom:8px">App version v36</div>
+    <div class="eta" style="margin-bottom:8px">App version v37</div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnCopyLog">Copy debug log</button> <span class="eta" id="logMsg"></span></div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnNotes">Notes from the last scan</button></div>
     <div id="notesBox" class="eta" style="display:none;white-space:pre-wrap;margin:0 0 10px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff"></div>
@@ -300,7 +300,7 @@
 
   <div class="card routecard"><ol id="route"></ol></div>
   <div id="status"></div>
-  <p class="note">Stops are stored on this device. Door choices (business name and door) are also saved to your reader storage so they are not lost. Also sent out: map and drive-time lookups, address lookups, and the debug log. No orders, codes or customer data.</p>
+  <p class="note">Stops are stored on this device. Door choices (business name and door) are also saved to your reader storage so they are not lost. Also sent out: map and drive-time lookups, address lookups, and the debug log. While a route is running, your location trail is logged too (kept 30 days). No orders, codes or customer data.</p>
 </main>
 <button id="sheetbtn">Route &amp; stops</button>
 </div>
@@ -429,6 +429,7 @@ function distM(a, b){ const d = Math.PI/180, R = 6371000, dl = (b.lat-a.lat)*d, 
 const nearOn = () => !!(curNext && nearSince[curNext.id] && !nearNo[curNext.id] && !(curNext.isAir ? S.airArrivedAt : curNext.node.arrivedAt));
 function nearCheck(p){
   lastPos = { lat:p.coords.latitude, lng:p.coords.longitude, acc:Math.round(p.coords.accuracy || 0), at:Date.now() };
+  if (runStarted()) follow(lastPos);
   const nx = curNext; if (!nx || !runStarted()) return;
   if (nx.isAir ? S.airArrivedAt : nx.node.arrivedAt) return;
   const acc = p.coords.accuracy || 0, pin = !nx.isAir && S.pins && S.pins[nx.node.name], d = Math.min(distM(lastPos, nx.node), pin ? distM(lastPos, pin) : Infinity);
@@ -507,6 +508,48 @@ addEventListener('resize', applySheet);
   p.addEventListener('touchcancel', () => { end(); applySheet(); });
 })();
 
+// ---------- GPS while the route is open ----------
+// A web app gets no location once the phone is locked, so the screen is kept awake during a run. While it is open:
+// a breadcrumb trail goes to the debug log, and each stop remembers when you were there, so a missed tap still gets real times.
+let wake = null, waking = false, trkSent = Date.now();
+async function keepAwake(){
+  const on = runStarted() && S.stops.some(x => !x.skip && inRun(x) && !x.done);
+  try {
+    if (on && !wake && !waking && navigator.wakeLock && document.visibilityState === 'visible') { waking = true; wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => { wake = null; }); }
+    else if (!on && wake) { await wake.release(); wake = null; }
+  } catch(_){}
+  waking = false;
+}
+function sendTrack(){
+  if (!S.trk || !S.trk.length) return;
+  const pts = S.trk.splice(0, 60); trkSent = Date.now();
+  const back = () => { S.trk = [...pts, ...S.trk].slice(-600); save(); };
+  fetch(readerUrl().replace(/\/$/,'')+'/log', { method:'POST', keepalive:true, headers:{'content-type':'application/json'}, body:JSON.stringify({ kind:'track', session:SESSION, data:{ pts } }) }).then(r => { if (!r.ok) back(); }).catch(back);
+  save();
+}
+function follow(pos){
+  if (pos.acc > 100) return;
+  S.trk = S.trk || []; const p = S.trk[S.trk.length - 1], here = { lat:pos.lat, lng:pos.lng };
+  if (!p || pos.at - p[0]*1000 >= 60000 || distM(here, { lat:p[1], lng:p[2] }) >= 60) S.trk.push([Math.round(pos.at/1000), +pos.lat.toFixed(5), +pos.lng.toFixed(5), pos.acc]);
+  if (S.trk.length >= 30 || Date.now() - trkSent > 5*60000) sendTrack();
+  S.visit = S.visit || {}; let changed = false;
+  S.stops.filter(x => !x.skip && inRun(x) && !x.done).forEach(sv => {
+    const pin = S.pins && S.pins[sv.name], d = Math.min(distM(here, sv), pin ? distM(here, pin) : Infinity), v = S.visit[sv.id];
+    if (d <= 90 + Math.min(pos.acc, 60)/2) {
+      if (!v || v.away || pos.at - v.last > 20*60000) { S.visit[sv.id] = { first:pos.at, last:pos.at }; changed = true; } else v.last = pos.at;
+    } else if (v && !v.away && d > 250) { v.away = true; changed = true; }
+  });
+  if (changed) { save(); if (curNext) paintNext(curNext); }
+}
+const visitOf = sv => { const v = S.visit && S.visit[sv.id]; return v && Date.now() - v.first < 60*60000 ? v : null; };
+const leftStop = () => S.stops.find(x => { const v = !x.skip && !x.done && inRun(x) && visitOf(x); return v && v.away && !v.no && v.last - v.first >= 2*60000; });
+function fillTimes(sv){                                   // at the Delivered tick: use when GPS saw you, if that beats the tap
+  const v = visitOf(sv); if (!v) return;
+  if (!sv.arrivedAt || v.first < sv.arrivedAt) { sv.arrivedAt = v.first; tlog('gps-arrival', { name:sv.name, at:+minOf(v.first).toFixed(1) }); }
+  if (v.away && v.last - sv.arrivedAt > 60000) { sv.doneAt = v.last; tlog('gps-departure', { name:sv.name, at:+minOf(v.last).toFixed(1) }); }
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) sendTrack(); else keepAwake(); });
+
 // ---------- live pace and finish ----------
 // Stop time is the driver's own average (Arrived to Delivered), and the finish time slides while you run late.
 const SEED = [6.8,5,7.3,4.7,8.7,3.7,4.8,3,6.3,4.9,2.9,18.3,3.5,4.7,4.6,6.8];   // first timed run, 12/26
@@ -579,7 +622,7 @@ $('routebar').addEventListener('click', e => {
 const cleanNote = t => String(t||'').replace(/\bDrop:\s*\d+/gi,'').replace(/^[\s·|]+|[\s·|]+$/g,'').replace(/\s*[·|]\s*[·|]\s*/g,' · ');
 const mapsUrl = n => 'https://maps.apple.com/?dirflg=d&daddr=' + encodeURIComponent(n.address ? (n.name + ', ' + n.address) : (n.lat + ',' + n.lng));
 function paintNext(nx){
-  curNext = nx; nearShown = nearOn(); ensureWatch();
+  curNext = nx; nearShown = nearOn(); ensureWatch(); keepAwake();
   const el = $('nextcard'), live = S.stops.filter(x=>!x.skip && inRun(x)), doneN = live.filter(x=>x.done).length;
   if (!live.length) { el.innerHTML = ''; return; }
   if (nx && !runStarted()) {
@@ -599,9 +642,10 @@ function paintNext(nx){
     ${(!nx.isAir && n.arrivedAt) ? `<div class="arv">Arrived ${fmt(minOf(n.arrivedAt))}${n.planArr != null ? ' · ' + (Math.abs(minOf(n.arrivedAt) - n.planArr) < 1 ? 'on time' : Math.round(Math.abs(minOf(n.arrivedAt) - n.planArr)) + ' min ' + (minOf(n.arrivedAt) < n.planArr ? 'early' : 'late')) : ''}${n.driveMin != null ? ' · drive ' + Math.round(n.driveMin) + ' min' : ''} <button class="lnk" data-arrived-undo="${nx.id}" type="button">undo</button></div>` : ''}
     ${(S.startedAt && !n.arrivedAt && !doneN && !S.airArrivedAt && !S.airDone) ? `<div class="arv">Left bakery ${fmt(minOf(S.startedAt))} <button class="lnk" data-start-undo="1" type="button">undo</button></div>` : ''}
     ${nearOn() ? `<div class="near"><div>📍 Looks like you're here</div><div class="nacts"><button class="btn arrive" data-near-yes="1" type="button">Yes, arrived</button><button class="lnk" data-near-no="1" type="button">not yet</button></div></div>` : ''}
+    ${(lv => lv ? `<div class="near"><div>📍 You left ${esc(lv.name)}</div><div class="nacts"><button class="btn arrive" data-left-yes="${lv.id}" type="button">Mark delivered</button><button class="lnk" data-left-no="${lv.id}" type="button">no</button></div></div>` : '')(leftStop())}
     <div class="acts"><a class="btn" href="${mapsUrl(n)}">Navigate</a>${nx.isAir ? (S.airArrivedAt ? `<button class="btn done" data-air-left="1">Left airport ✓</button>` : `<button class="btn arrive" data-air-arrive="1" data-plan="${nx.arr}">Arrived</button>`) : (n.arrivedAt ? `<button class="btn done" data-next="${nx.id}">Delivered ✓</button>` : `<button class="btn arrive" data-arrive="${nx.id}" data-plan="${nx.arr}">Arrived</button>`)}</div>`;
 }
-$('nextcard').addEventListener('click', e => { if (e.target.closest('[data-near-no]')) { nearNo[curNext.id] = true; return paintNext(curNext); } if (e.target.closest('[data-near-yes]')) { const at = nearSince[curNext.id]; return curNext.isAir ? airArrive(curNext.arr, at) : setArrived(curNext.id, curNext.arr, true, at); } if (e.target.closest('[data-start]')) return startRun(); if (e.target.closest('[data-start-undo]')) return startUndo(); const aa = e.target.closest('[data-air-arrive]'); if (aa) return airArrive(+aa.dataset.plan, nearOn() ? nearSince.airport : undefined); if (e.target.closest('[data-air-left]')) return airLeft(); if (e.target.closest('[data-air-undo]')) return airUndo(); const a = e.target.closest('[data-arrive]'); if (a) return setArrived(a.dataset.arrive, +a.dataset.plan, true, nearOn() ? nearSince[a.dataset.arrive] : undefined); const u = e.target.closest('[data-arrived-undo]'); if (u) return setArrived(u.dataset.arrivedUndo, null, false); const d = e.target.closest('[data-act="door"]'); if (d) return cycleDoor(d.dataset.did); const b = e.target.closest('[data-next]'); if (b) askConfirm(b.dataset.next, true); });
+$('nextcard').addEventListener('click', e => { const ly = e.target.closest('[data-left-yes]'); if (ly) return setDone(ly.dataset.leftYes, true); const ln = e.target.closest('[data-left-no]'); if (ln) { S.visit[ln.dataset.leftNo].no = true; save(); return paintNext(curNext); } if (e.target.closest('[data-near-no]')) { nearNo[curNext.id] = true; return paintNext(curNext); } if (e.target.closest('[data-near-yes]')) { const at = nearSince[curNext.id]; return curNext.isAir ? airArrive(curNext.arr, at) : setArrived(curNext.id, curNext.arr, true, at); } if (e.target.closest('[data-start]')) return startRun(); if (e.target.closest('[data-start-undo]')) return startUndo(); const aa = e.target.closest('[data-air-arrive]'); if (aa) return airArrive(+aa.dataset.plan, nearOn() ? nearSince.airport : undefined); if (e.target.closest('[data-air-left]')) return airLeft(); if (e.target.closest('[data-air-undo]')) return airUndo(); const a = e.target.closest('[data-arrive]'); if (a) return setArrived(a.dataset.arrive, +a.dataset.plan, true, nearOn() ? nearSince[a.dataset.arrive] : undefined); const u = e.target.closest('[data-arrived-undo]'); if (u) return setArrived(u.dataset.arrivedUndo, null, false); const d = e.target.closest('[data-act="door"]'); if (d) return cycleDoor(d.dataset.did); const b = e.target.closest('[data-next]'); if (b) askConfirm(b.dataset.next, true); });
 
 // ---------- lists bar ----------
 function paintLists(){
@@ -820,6 +864,7 @@ let CONF = null;
 function setDone(id, toDone){
   const sv = stopById(id); if (!sv) return;
   sv.done = toDone; sv.doneAt = toDone ? Date.now() : null; S.open = null; buzz();
+  if (toDone) fillTimes(sv);
   EXPLAIN = (toDone ? 'Delivered ' : 'Back on the route: ') + sv.name;
   tlog(toDone ? 'delivered' : 'delivered-undone', { name:sv.name });
   if (toDone && sv.arrivedAt) tlog('stop-timing', { name:sv.name, planned_arr:sv.planArr != null ? Math.round(sv.planArr*10)/10 : null, arrived:+minOf(sv.arrivedAt).toFixed(1), delivered:+minOf(sv.doneAt).toFixed(1), at_stop_min:+((sv.doneAt - sv.arrivedAt)/60000).toFixed(1), drive_min:sv.driveMin, planned_svc:sv.svc ?? S.cfg.defSvc, door:doorFor(sv.name) });
