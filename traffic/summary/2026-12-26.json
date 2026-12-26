@@ -14,8 +14,8 @@
   "here": 0,
   "here_matched": 0,
   "matched": 2,
-  "tomtom": 165,
-  "tomtom_only": 163
+  "tomtom": 176,
+  "tomtom_only": 174
  },
  "date": "2026-12-26",
  "dispatch_life_capped": false,
@@ -43,12 +43,12 @@
   },
   "tomtom_highway": {
    "matched": 2,
-   "n": 49,
-   "pct": 4.1
+   "n": 54,
+   "pct": 3.7
   },
   "tomtom_surface": {
    "matched": 0,
-   "n": 116,
+   "n": 122,
    "pct": 0.0
   }
  },
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 143,
+  "hotspot_buckets": 153,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 149
+  "unreported_congestion": 160
  },
  "sampling": {
   "flow_spent_this_month": 6111,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 993,
+  "incidents_spent_this_month": 994,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -151,6 +151,13 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.148,-97.704"
+  },
+  {
+   "from": "Austin-Bergstrom International Airport (Presidential Blvd)",
+   "hour_of_week": 143,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.203,-97.669"
   },
   {
    "from": "Rental Car Ln",
@@ -207,18 +214,11 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.475,-97.567"
-  },
-  {
-   "from": "Bergstrom Expy",
-   "hour_of_week": 121,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.305,-97.660"
   }
  ],
  "unmatched_pct": {
   "dispatch": 98.5,
-  "tomtom": 98.8
+  "tomtom": 98.9
  },
  "witnesses": {
   "both": 0,
