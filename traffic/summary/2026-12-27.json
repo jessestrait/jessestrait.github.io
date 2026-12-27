@@ -14,18 +14,18 @@
   "here": 0,
   "here_matched": 0,
   "matched": 0,
-  "tomtom": 112,
-  "tomtom_only": 112
+  "tomtom": 129,
+  "tomtom_only": 129
  },
  "date": "2026-12-27",
  "dispatch_life_capped": false,
  "dispatch_record_life_min": {
-  "max": 119.1,
-  "median": 119.1,
+  "max": 119.9,
+  "median": 119.5,
   "min": 119.1,
-  "n": 1,
+  "n": 2,
   "q1": 119.1,
-  "q3": 119.1
+  "q3": 119.9
  },
  "here_onset_offset_min": {
   "n": 0
@@ -43,12 +43,12 @@
   },
   "tomtom_highway": {
    "matched": 0,
-   "n": 29,
+   "n": 33,
    "pct": 0.0
   },
   "tomtom_surface": {
    "matched": 0,
-   "n": 83,
+   "n": 96,
    "pct": 0.0
   }
  },
@@ -79,15 +79,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 97,
+  "hotspot_buckets": 114,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 102
+  "unreported_congestion": 119
  },
  "sampling": {
   "flow_spent_this_month": 6129,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 994,
+  "incidents_spent_this_month": 995,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -150,46 +150,11 @@
    "seg": "30.475,-97.794"
   },
   {
-   "from": "Braker Ln (TX-1)",
-   "hour_of_week": 143,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.406,-97.724"
-  },
-  {
-   "from": "Esperanza Xing",
-   "hour_of_week": 143,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.404,-97.722"
-  },
-  {
    "from": "Domain Dr",
    "hour_of_week": 140,
    "n": 1,
    "roadworks": false,
    "seg": "30.403,-97.721"
-  },
-  {
-   "from": "N Mo Pac Expy",
-   "hour_of_week": 142,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.402,-97.728"
-  },
-  {
-   "from": "Alterra Pkwy",
-   "hour_of_week": 140,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.404,-97.722"
-  },
-  {
-   "from": "Alterra Pkwy / Gault Ln",
-   "hour_of_week": 139,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.403,-97.724"
   },
   {
    "from": "Domain Dr",
@@ -199,11 +164,46 @@
    "seg": "30.406,-97.722"
   },
   {
-   "from": "Rock Rose Ave",
+   "from": "Waters Edge Dr",
    "hour_of_week": 143,
    "n": 1,
    "roadworks": false,
-   "seg": "30.405,-97.721"
+   "seg": "30.322,-97.773"
+  },
+  {
+   "from": "Grand Avenue Pkwy (I-35)",
+   "hour_of_week": 143,
+   "n": 1,
+   "roadworks": false,
+   "seg": "30.441,-97.669"
+  },
+  {
+   "from": "Northeast Travis",
+   "hour_of_week": 142,
+   "n": 1,
+   "roadworks": false,
+   "seg": "30.474,-97.594"
+  },
+  {
+   "from": "US-183/E Anderson Ln (I-35)",
+   "hour_of_week": 142,
+   "n": 1,
+   "roadworks": false,
+   "seg": "30.355,-97.690"
+  },
+  {
+   "from": "E 7th St",
+   "hour_of_week": 143,
+   "n": 1,
+   "roadworks": false,
+   "seg": "30.266,-97.738"
+  },
+  {
+   "from": "Riverside Dr/Exit 233 (I-35)",
+   "hour_of_week": 143,
+   "n": 1,
+   "roadworks": false,
+   "seg": "30.241,-97.737"
   }
  ],
  "unmatched_pct": {
