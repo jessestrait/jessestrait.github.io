@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 77,
-  "dispatch_only": 73,
+  "dispatch": 79,
+  "dispatch_only": 75,
   "here": 0,
   "here_matched": 0,
   "matched": 6,
-  "tomtom": 207,
-  "tomtom_only": 203
+  "tomtom": 224,
+  "tomtom_only": 220
  },
  "date": "2026-12-27",
  "dispatch_life_capped": true,
@@ -38,17 +38,17 @@
   },
   "dispatch_surface": {
    "matched": 3,
-   "n": 68,
-   "pct": 4.4
+   "n": 70,
+   "pct": 4.3
   },
   "tomtom_highway": {
    "matched": 4,
-   "n": 72,
-   "pct": 5.6
+   "n": 78,
+   "pct": 5.1
   },
   "tomtom_surface": {
    "matched": 0,
-   "n": 135,
+   "n": 146,
    "pct": 0.0
   }
  },
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 181,
+  "hotspot_buckets": 196,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 190
+  "unreported_congestion": 207
  },
  "sampling": {
   "flow_spent_this_month": 6399,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 1011,
+  "incidents_spent_this_month": 1012,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -133,6 +133,13 @@
    "seg": "30.472,-97.592"
   },
   {
+   "from": "Barton Springs Rd",
+   "hour_of_week": 167,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.269,-97.768"
+  },
+  {
    "from": "Aldrich St",
    "hour_of_week": 157,
    "n": 2,
@@ -145,6 +152,13 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.401,-97.727"
+  },
+  {
+   "from": "Palm Way",
+   "hour_of_week": 167,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.402,-97.726"
   },
   {
    "from": "Adage Dr / Epiphany Ln",
@@ -201,31 +215,17 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.406,-97.722"
-  },
-  {
-   "from": "Waters Edge Dr",
-   "hour_of_week": 143,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.322,-97.773"
-  },
-  {
-   "from": "Grand Avenue Pkwy (I-35)",
-   "hour_of_week": 143,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.441,-97.669"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 94.8,
-  "tomtom": 98.1
+  "dispatch": 94.9,
+  "tomtom": 98.2
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 77,
-  "neither": 73,
+  "n": 79,
+  "neither": 75,
   "tomtom_only": 4
  }
 }
