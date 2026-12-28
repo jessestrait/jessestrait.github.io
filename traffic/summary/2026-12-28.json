@@ -14,8 +14,8 @@
   "here": 0,
   "here_matched": 0,
   "matched": 2,
-  "tomtom": 138,
-  "tomtom_only": 136
+  "tomtom": 226,
+  "tomtom_only": 224
  },
  "date": "2026-12-28",
  "dispatch_life_capped": true,
@@ -43,12 +43,12 @@
   },
   "tomtom_highway": {
    "matched": 2,
-   "n": 51,
-   "pct": 3.9
+   "n": 76,
+   "pct": 2.6
   },
   "tomtom_surface": {
    "matched": 0,
-   "n": 87,
+   "n": 150,
    "pct": 0.0
   }
  },
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 120,
+  "hotspot_buckets": 149,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 126
+  "unreported_congestion": 204
  },
  "sampling": {
   "flow_spent_this_month": 6516,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 1029,
+  "incidents_spent_this_month": 1030,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -111,6 +111,20 @@
   "this_poll": "rush"
  },
  "structural_hotspots": [
+  {
+   "from": "Eastside Dr (Woodland Ave)",
+   "hour_of_week": 17,
+   "n": 4,
+   "roadworks": false,
+   "seg": "30.245,-97.744"
+  },
+  {
+   "from": "Ellas Inlet Dr / Felix Sparke Dr",
+   "hour_of_week": 68,
+   "n": 4,
+   "roadworks": false,
+   "seg": "30.148,-97.704"
+  },
   {
    "from": "Palm Way",
    "hour_of_week": 167,
@@ -126,100 +140,86 @@
    "seg": "30.403,-97.721"
   },
   {
-   "from": "Adage Dr / Epiphany Ln",
-   "hour_of_week": 59,
+   "from": "FM-812 (North) (FM-973)",
+   "hour_of_week": 1,
    "n": 2,
    "roadworks": false,
-   "seg": "30.448,-97.631"
+   "seg": "30.162,-97.664"
   },
   {
-   "from": "N Interstate 35",
-   "hour_of_week": 19,
+   "from": "Ranch Road 2222",
+   "hour_of_week": 121,
    "n": 2,
    "roadworks": false,
-   "seg": "30.320,-97.706"
+   "seg": "30.359,-97.793"
   },
   {
-   "from": "Eastside Dr (Woodland Ave)",
-   "hour_of_week": 17,
+   "from": "Raindrop Cv",
+   "hour_of_week": 88,
    "n": 2,
    "roadworks": false,
-   "seg": "30.245,-97.744"
+   "seg": "30.405,-97.759"
   },
   {
-   "from": "Ellas Inlet Dr / Felix Sparke Dr",
+   "from": "Rising Hills Dr",
+   "hour_of_week": 86,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.404,-97.759"
+  },
+  {
+   "from": "N Capital of Texas Highway South Bound / N Capital of Texas Hwy",
+   "hour_of_week": 14,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.383,-97.767"
+  },
+  {
+   "from": "Spicewood Springs Rd / Adirondack Trl",
+   "hour_of_week": 12,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.383,-97.767"
+  },
+  {
+   "from": "Burnet Rd",
+   "hour_of_week": 70,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.406,-97.718"
+  },
+  {
+   "from": "Alterra Pkwy",
    "hour_of_week": 68,
    "n": 2,
    "roadworks": false,
-   "seg": "30.148,-97.704"
+   "seg": "30.406,-97.717"
   },
   {
-   "from": "N Lake Creek Pkwy",
-   "hour_of_week": 167,
-   "n": 1,
+   "from": "Saunders Ln",
+   "hour_of_week": 116,
+   "n": 2,
    "roadworks": false,
-   "seg": "30.475,-97.794"
+   "seg": "30.380,-97.724"
   },
   {
-   "from": "Waters Edge Dr",
-   "hour_of_week": 167,
-   "n": 1,
+   "from": "Burnet Rd",
+   "hour_of_week": 61,
+   "n": 2,
    "roadworks": false,
-   "seg": "30.322,-97.773"
+   "seg": "30.393,-97.716"
   },
   {
-   "from": "Balcones Dr",
-   "hour_of_week": 167,
-   "n": 1,
+   "from": "W Braker Ln",
+   "hour_of_week": 13,
+   "n": 2,
    "roadworks": false,
-   "seg": "30.323,-97.772"
-  },
-  {
-   "from": "W Wells Branch Pkwy",
-   "hour_of_week": 167,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.441,-97.666"
-  },
-  {
-   "from": "Berrywood Dr/Meadow Lark Ave (I-35)",
-   "hour_of_week": 167,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.404,-97.675"
-  },
-  {
-   "from": "US-79 (TX-130)",
-   "hour_of_week": 167,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.521,-97.576"
-  },
-  {
-   "from": "Immanuel Rd",
-   "hour_of_week": 167,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.425,-97.626"
-  },
-  {
-   "from": "Poppy Pass",
-   "hour_of_week": 167,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.436,-97.610"
-  },
-  {
-   "from": "Martin Luther King Blvd/19th St/Exit 235A (I-35)",
-   "hour_of_week": 167,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.287,-97.725"
+   "seg": "30.393,-97.715"
   }
  ],
  "unmatched_pct": {
   "dispatch": 92.9,
-  "tomtom": 98.6
+  "tomtom": 99.1
  },
  "witnesses": {
   "both": 0,
