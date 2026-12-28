@@ -240,7 +240,7 @@
     <div class="card" id="nextcard"></div>
     <div class="card" id="routebar"></div>
   <div class="card" id="settings">
-    <div class="eta" style="margin-bottom:8px">App version v40</div>
+    <div class="eta" style="margin-bottom:8px">App version v41</div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnCopyLog">Copy debug log</button> <span class="eta" id="logMsg"></span></div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnNotes">Notes from the last scan</button></div>
     <div id="notesBox" class="eta" style="display:none;white-space:pre-wrap;margin:0 0 10px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff"></div>
@@ -1294,7 +1294,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) sync
 // iPhone can quietly stop location updates while the app is in the background, so start them again on return.
 document.addEventListener('visibilitychange', () => { if (!document.hidden && watchId != null) { navigator.geolocation.clearWatch(watchId); watchId = null; ensureWatch(); } });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && S.day !== runDay()) { newDayIfStale(); save(); location.reload(); } });
-fetch('accounts.json?v=40', { cache:'no-cache' }).then(r=>r.json()).then(j => { ACC = j; S.stops.forEach(s => { const a = j.accounts.find(x => x.name === s.name); if (a) { s.lat = a.lat; s.lng = a.lng; } }); save(); fillList(); recompute(); syncDoors(); })
+fetch('accounts.json?v=41', { cache:'no-cache' }).then(r=>r.json()).then(j => { ACC = j; S.stops.forEach(s => { const a = j.accounts.find(x => x.name === s.name); if (a) { s.lat = a.lat; s.lng = a.lng; } }); save(); fillList(); recompute(); syncDoors(); })
   .catch(() => { $('summary').textContent = 'Could not load accounts.json'; });
 </script>
 <script data-goatcounter="https://jesserstrait.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
