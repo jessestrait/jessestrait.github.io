@@ -142,7 +142,7 @@
   .running #nextcard{display:block;order:-9}
   #routebar{display:none;margin:0 0 12px;padding:12px 14px} .running #routebar{display:block;order:-8}
   #routebar .btn{width:100%;min-height:48px;border-radius:26px;font-weight:800;font-size:17px} #routebar .modes{display:flex;gap:8px;margin-bottom:10px} #routebar .modes .btn{font-size:15px;min-height:40px;opacity:.55} #routebar .modes .btn.on{opacity:1;outline:2px solid #d9a21b}
-  #routebar .eta{margin:8px 0 0} #liveline:empty{display:none} #liveline b.late{color:#ff8a65;font-size:18px} #liveline b.ok{color:#8bc34a;font-size:18px}
+  #dennis{order:-10} #dennis .btn{width:100%;min-height:52px;border-radius:26px;font-weight:800;font-size:17px;margin:0 0 12px} #dennis:empty{display:none} #routebar .eta{margin:8px 0 0} #liveline:empty{display:none} #liveline b.late{color:#ff8a65;font-size:18px} #liveline b.ok{color:#8bc34a;font-size:18px}
   #nextcard .lab{color:var(--mut);font-size:14px;font-weight:700;letter-spacing:.02em;text-transform:uppercase}
   #nextcard .nm{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.12;margin:3px 0 2px}
   #nextcard .ad{color:var(--mut);font-size:16px}
@@ -236,10 +236,11 @@
 <div id="mapbtns"><button id="mbFit" aria-label="Show whole route">⤢</button><button id="mbHere" aria-label="Where I am">➤</button></div>
 <main id="panel" data-s="half">
   <div id="grab"><span class="sheetspacer" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span><button class="sheetclose" id="sheetclose" aria-label="Lower the panel">Map</button></div>
-  <div class="card" id="nextcard"></div>
+  <div id="dennis"></div>
+    <div class="card" id="nextcard"></div>
     <div class="card" id="routebar"></div>
   <div class="card" id="settings">
-    <div class="eta" style="margin-bottom:8px">App version v38</div>
+    <div class="eta" style="margin-bottom:8px">App version v39</div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnCopyLog">Copy debug log</button> <span class="eta" id="logMsg"></span></div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnNotes">Notes from the last scan</button></div>
     <div id="notesBox" class="eta" style="display:none;white-space:pre-wrap;margin:0 0 10px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff"></div>
@@ -551,6 +552,24 @@ function fillTimes(sv){                                   // at the Delivered ti
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden) sendTrack(); else keepAwake(); });
 
+// ---------- Dennis's list for the day ----------
+// One tap makes today's route exactly that list, in that order, and saves it. Anything else loaded is skipped, not deleted.
+function paintDennis(){
+  const el = $('dennis'), L = ACC && ACC.dennis;
+  if (!L || Date.now() > new Date(L.until).getTime()) { el.innerHTML = ''; return; }
+  const have = S.stops.filter(x => !x.skip).map(x => x.name), same = have.length === L.names.length && L.names.every(n => have.includes(n));
+  el.innerHTML = same && S.locked ? '' : `<button class="btn primary" type="button" data-dennis="1">📋 Load Dennis's ${esc(L.label)} list · ${L.names.length} stops</button>`;
+}
+function loadDennis(){
+  const names = ACC.dennis.names;
+  S.stops.forEach(x => { x.skip = !names.includes(x.name); });
+  const ids = names.map(n => { const a = ACC.accounts.find(x => x.name === n), sv = addStop(a); sv.skip = false; Object.assign(sv, { lat:a.lat, lng:a.lng, address:a.address || sv.address }); return sv.id; });
+  S.listsOff = []; S.cfg.airport = false; S.orderMode = 'usual'; S.locked = true; S.manual = ids;
+  S.usual = [...names, ...((S.usual && S.usual.length ? S.usual : ACC.usualOrder) || []).filter(n => !names.includes(n))];
+  tlog('dennis-loaded', { label:ACC.dennis.label, stops:ids.length }); buzz(); save(); recompute();
+}
+document.addEventListener('click', e => { if (e.target.closest('[data-dennis]')) loadDennis(); });
+
 // ---------- live pace and finish ----------
 // Stop time is the driver's own average (Arrived to Delivered), and the finish time slides while you run late.
 const SEED = [6.8,5,7.3,4.7,8.7,3.7,4.8,3,6.3,4.9,2.9,18.3,3.5,4.7,4.6,6.8];   // first timed run, 12/26
@@ -846,6 +865,7 @@ function render(nodes, order, ev){
   ol.innerHTML = h;
   paintNext(nextInfo);
   paintRouteBar(nodes, order, ev);
+  paintDennis();
   LIVE = ev ? { finish:ev.finish, nextArr:nextInfo && nextInfo.arr, id:nextInfo && nextInfo.id } : null;
   if (ev && S.startedAt && S.baseFinish == null) S.baseFinish = ev.finish;   // the promise made at Start
   paintLive();
@@ -1274,7 +1294,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) sync
 // iPhone can quietly stop location updates while the app is in the background, so start them again on return.
 document.addEventListener('visibilitychange', () => { if (!document.hidden && watchId != null) { navigator.geolocation.clearWatch(watchId); watchId = null; ensureWatch(); } });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && S.day !== runDay()) { newDayIfStale(); save(); location.reload(); } });
-fetch('accounts.json?v=34', { cache:'no-cache' }).then(r=>r.json()).then(j => { ACC = j; fillList(); recompute(); syncDoors(); })
+fetch('accounts.json?v=39', { cache:'no-cache' }).then(r=>r.json()).then(j => { ACC = j; fillList(); recompute(); syncDoors(); })
   .catch(() => { $('summary').textContent = 'Could not load accounts.json'; });
 </script>
 <script data-goatcounter="https://jesserstrait.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
