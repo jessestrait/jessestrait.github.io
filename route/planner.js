@@ -192,6 +192,42 @@
     };
   }
 
-  const api = { plan, evaluate, sim, travel };
+  // Two habits read off Dennis's 12/26 and 12/28 lists, applied to a replayed order on a day without a list.
+  // 1. The far north is one loop. With Georgetown: Domain, Round Rock, Georgetown, Leander, Cedar Park, Parmer.
+  //    Without it: Leander, Cedar Park, Parmer, Round Rock, Domain.
+  // 2. Bread-only stops near the bakery go last. His exception: Local Pastures goes before Violet Crown.
+  const NEAR_HOME_KM = 4.5;
+  function zoneOf(n, georgetown) {
+    if (n.lat < 30.38) return null;
+    if (n.lat > 30.57) return n.lng > -97.75 ? 'G' : 'L';
+    if (n.lat > 30.46 && n.lng > -97.72) return 'RR';
+    if (n.lat > 30.49 && n.lng <= -97.79) return 'CP';
+    if (n.lat > 30.44 && n.lng <= -97.74) return 'PA';
+    if (n.lat > 30.46) return 'RR';
+    return georgetown && n.lng <= -97.735 ? 'DW' : 'D';
+  }
+  function dennisHabits(order, nodes, depot) {
+    let out = order.slice();
+    // Learned from North lists only: leave South, out-of-city and very short runs alone.
+    if (out.length < 8 || out.some((i) => nodes[i].lat < 30.24)) return out;
+    const georgetown = out.some((i) => nodes[i].lat > 30.57 && nodes[i].lng > -97.75);
+    const ring = georgetown ? ['D', 'RR', 'G', 'L', 'CP', 'PA', 'DW'] : ['L', 'CP', 'PA', 'RR', 'D'];
+    const far = out.filter((i) => zoneOf(nodes[i], georgetown));
+    if (far.length) {
+      const at = out.indexOf(far[0]);
+      const loop = far.slice().sort((a, b) => ring.indexOf(zoneOf(nodes[a], georgetown)) - ring.indexOf(zoneOf(nodes[b], georgetown)));
+      out = out.filter((i) => !far.includes(i));
+      out.splice(at, 0, ...loop);
+    }
+    const km = (a, b) => Math.hypot((a.lat - b.lat) * 111, (a.lng - b.lng) * 96);
+    const isLP = (i) => /local pastures/i.test(nodes[i].name), isVC = (i) => /violet crown/i.test(nodes[i].name);
+    const home = out.filter((i) => nodes[i].breadOnly && km(nodes[i], depot || nodes[0]) <= NEAR_HOME_KM && !(isLP(i) && out.some(isVC)));
+    out = out.filter((i) => !home.includes(i)).concat(home);
+    const lp = out.find(isLP);
+    if (lp !== undefined && out.some(isVC)) { out = out.filter((i) => i !== lp); out.splice(out.findIndex(isVC), 0, lp); }
+    return out;
+  }
+
+  const api = { plan, evaluate, sim, travel, dennisHabits };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Planner = api;
 })(typeof window !== 'undefined' ? window : globalThis);
