@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 13,
-  "dispatch_only": 13,
+  "dispatch": 16,
+  "dispatch_only": 16,
   "here": 0,
   "here_matched": 0,
   "matched": 0,
-  "tomtom": 111,
-  "tomtom_only": 111
+  "tomtom": 122,
+  "tomtom_only": 122
  },
  "date": "2026-12-28",
  "dispatch_life_capped": false,
@@ -36,17 +36,17 @@
   },
   "dispatch_surface": {
    "matched": 0,
-   "n": 13,
+   "n": 16,
    "pct": 0.0
   },
   "tomtom_highway": {
    "matched": 0,
-   "n": 31,
+   "n": 37,
    "pct": 0.0
   },
   "tomtom_surface": {
    "matched": 0,
-   "n": 80,
+   "n": 85,
    "pct": 0.0
   }
  },
@@ -77,15 +77,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 96,
+  "hotspot_buckets": 106,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 101
+  "unreported_congestion": 112
  },
  "sampling": {
-  "flow_spent_this_month": 6417,
+  "flow_spent_this_month": 6426,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 1012,
+  "incidents_spent_this_month": 1013,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -99,11 +99,18 @@
  },
  "structural_hotspots": [
   {
-   "from": "Esperanza Xing",
+   "from": "Palm Way",
    "hour_of_week": 167,
    "n": 2,
    "roadworks": false,
    "seg": "30.402,-97.726"
+  },
+  {
+   "from": "Domain Blvd",
+   "hour_of_week": 167,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.403,-97.721"
   },
   {
    "from": "Adage Dr / Epiphany Ln",
@@ -141,48 +148,6 @@
    "seg": "30.475,-97.794"
   },
   {
-   "from": "Domain Blvd",
-   "hour_of_week": 165,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.404,-97.722"
-  },
-  {
-   "from": "Kramer Ln",
-   "hour_of_week": 167,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.401,-97.725"
-  },
-  {
-   "from": "Domain Dr",
-   "hour_of_week": 166,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.403,-97.721"
-  },
-  {
-   "from": "Domain Blvd",
-   "hour_of_week": 166,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.402,-97.724"
-  },
-  {
-   "from": "Domain Blvd",
-   "hour_of_week": 167,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.403,-97.721"
-  },
-  {
-   "from": "Domain Dr",
-   "hour_of_week": 165,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.400,-97.726"
-  },
-  {
    "from": "Waters Edge Dr",
    "hour_of_week": 167,
    "n": 1,
@@ -202,6 +167,41 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.441,-97.666"
+  },
+  {
+   "from": "Berrywood Dr/Meadow Lark Ave (I-35)",
+   "hour_of_week": 167,
+   "n": 1,
+   "roadworks": false,
+   "seg": "30.404,-97.675"
+  },
+  {
+   "from": "US-79 (TX-130)",
+   "hour_of_week": 167,
+   "n": 1,
+   "roadworks": false,
+   "seg": "30.521,-97.576"
+  },
+  {
+   "from": "Immanuel Rd",
+   "hour_of_week": 167,
+   "n": 1,
+   "roadworks": false,
+   "seg": "30.425,-97.626"
+  },
+  {
+   "from": "Poppy Pass",
+   "hour_of_week": 167,
+   "n": 1,
+   "roadworks": false,
+   "seg": "30.436,-97.610"
+  },
+  {
+   "from": "Martin Luther King Blvd/19th St/Exit 235A (I-35)",
+   "hour_of_week": 167,
+   "n": 1,
+   "roadworks": false,
+   "seg": "30.287,-97.725"
   }
  ],
  "unmatched_pct": {
@@ -211,8 +211,8 @@
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 13,
-  "neither": 13,
+  "n": 16,
+  "neither": 16,
   "tomtom_only": 0
  }
 }
