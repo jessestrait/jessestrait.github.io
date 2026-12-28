@@ -67,6 +67,7 @@
   .eta{color:var(--mut);font-size:14px}
   .door{font-weight:800;letter-spacing:.05em;font-size:13px;padding:2px 9px;border-radius:6px;margin-left:6px;color:#fff;border:0;vertical-align:1px;cursor:pointer;font-family:inherit}
   .door.front{background:#1f6feb} .door.back{background:#c2410c} .door.side{background:#7c3aed} .door.unk{background:#e5e1da;color:#777;font-weight:600;letter-spacing:0}
+  #nextcard .both{margin:6px 0;padding:10px 12px;border-radius:10px;background:#ffd400;color:#111;font-size:19px;font-weight:800;line-height:1.25}
   #nextcard .dl{margin:2px 0 4px;font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
   #nextcard .dl .door{font-size:22px;padding:3px 14px;margin:0;border-radius:8px}
   .tag{font-size:12px;padding:1px 6px;border-radius:6px;background:#eee;margin-left:4px;vertical-align:1px}
@@ -240,7 +241,7 @@
     <div class="card" id="nextcard"></div>
     <div class="card" id="routebar"></div>
   <div class="card" id="settings">
-    <div class="eta" style="margin-bottom:8px">App version v44</div>
+    <div class="eta" style="margin-bottom:8px">App version v45</div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnCopyLog">Copy debug log</button> <span class="eta" id="logMsg"></span></div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnNotes">Notes from the last scan</button></div>
     <div id="notesBox" class="eta" style="display:none;white-space:pre-wrap;margin:0 0 10px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff"></div>
@@ -659,6 +660,7 @@ function paintNext(nx){
   el.innerHTML = `<div class="lab">${nx.isAir ? 'Next: airport' : 'Next stop · ' + (doneN + 1) + ' of ' + live.length}</div>
     <div class="nm">${nx.isAir ? '✈ Airport' : esc(n.name)}</div>
     ${nx.isAir ? '' : `<div class="dl">${dropTxt(n) ? '<span>' + dropTxt(n) + '</span>' : ''}${doorBtn(n.name, nx.id)}</div>`}
+    ${!nx.isAir && orderBoth(n) ? `<div class="both">${orderBoth(n)}</div>` : ''}
     <div class="ad">${esc(n.address || '')}${n.unit ? ' · ' + esc(n.unit) : ''} · arrive ${fmt(nx.arr)}</div>${note}
     ${nx.isAir && S.airArrivedAt ? `<div class="arv">Arrived ${fmt(minOf(S.airArrivedAt))} · ${minOf(S.airArrivedAt) > S.cfg.aClose ? 'AFTER the ' + fmt(S.cfg.aClose) + ' cutoff' : minOf(S.airArrivedAt) < S.cfg.aOpen ? 'before it opens (' + fmt(S.cfg.aOpen) + ')' : 'inside the window'} <button class="lnk" data-air-undo="1" type="button">undo</button></div>` : ''}
     ${(!nx.isAir && n.arrivedAt) ? `<div class="arv">Arrived ${fmt(minOf(n.arrivedAt))}${n.planArr != null ? ' · ' + (Math.abs(minOf(n.arrivedAt) - n.planArr) < 1 ? 'on time' : Math.round(Math.abs(minOf(n.arrivedAt) - n.planArr)) + ' min ' + (minOf(n.arrivedAt) < n.planArr ? 'early' : 'late')) : ''}${n.driveMin != null ? ' · drive ' + Math.round(n.driveMin) + ' min' : ''} <button class="lnk" data-arrived-undo="${nx.id}" type="button">undo</button></div>` : ''}
@@ -667,7 +669,14 @@ function paintNext(nx){
     ${(lv => lv ? `<div class="near"><div>📍 You left ${esc(lv.name)}</div><div class="nacts"><button class="btn arrive" data-left-yes="${lv.id}" type="button">Mark delivered</button><button class="lnk" data-left-no="${lv.id}" type="button">no</button></div></div>` : '')(leftStop())}
     <div class="acts"><a class="btn" href="${mapsUrl(n)}">Navigate</a>${nx.isAir ? (S.airArrivedAt ? `<button class="btn done" data-air-left="1">Left airport ✓</button>` : `<button class="btn arrive" data-air-arrive="1" data-plan="${nx.arr}">Arrived</button>`) : (n.arrivedAt ? `<button class="btn done" data-next="${nx.id}">Delivered ✓</button>` : `<button class="btn arrive" data-arrive="${nx.id}" data-plan="${nx.arr}">Arrived</button>`)}</div>`;
 }
-$('nextcard').addEventListener('click', e => { const ly = e.target.closest('[data-left-yes]'); if (ly) return setDone(ly.dataset.leftYes, true); const ln = e.target.closest('[data-left-no]'); if (ln) { S.visit[ln.dataset.leftNo].no = true; save(); return paintNext(curNext); } if (e.target.closest('[data-near-no]')) { nearNo[curNext.id] = true; return paintNext(curNext); } if (e.target.closest('[data-near-yes]')) { const at = nearSince[curNext.id]; return curNext.isAir ? airArrive(curNext.arr, at) : setArrived(curNext.id, curNext.arr, true, at); } if (e.target.closest('[data-start]')) return startRun(); if (e.target.closest('[data-start-undo]')) return startUndo(); const aa = e.target.closest('[data-air-arrive]'); if (aa) return airArrive(+aa.dataset.plan, nearOn() ? nearSince.airport : undefined); if (e.target.closest('[data-air-left]')) return airLeft(); if (e.target.closest('[data-air-undo]')) return airUndo(); const a = e.target.closest('[data-arrive]'); if (a) return setArrived(a.dataset.arrive, +a.dataset.plan, true, nearOn() ? nearSince[a.dataset.arrive] : undefined); const u = e.target.closest('[data-arrived-undo]'); if (u) return setArrived(u.dataset.arrivedUndo, null, false); const d = e.target.closest('[data-act="door"]'); if (d) return cycleDoor(d.dataset.did); const b = e.target.closest('[data-next]'); if (b) askConfirm(b.dataset.next, true); });
+// Stops that take pastry and bread get a loud reminder: the bread is easy to miss. "Usually", because some days they order only one.
+function orderBoth(n){
+  const has = p => (n.lists || []).some(k => k.endsWith('|' + p));
+  if (has('pastry') && has('bread')) return '🥐 Pastry + 🍞 bread today: take both';
+  const a = allAccounts().find(x => x.name === n.name), p = (a && a.products) || [];
+  return p.includes('pastry') && p.includes('bread') ? '🥐 Usually pastry + 🍞 bread: check for both' : '';
+}
+$('nextcard').addEventListener('click', e => { if (Date.now() - lastDelivered < 1500) return; const ly = e.target.closest('[data-left-yes]'); if (ly) return setDone(ly.dataset.leftYes, true); const ln = e.target.closest('[data-left-no]'); if (ln) { S.visit[ln.dataset.leftNo].no = true; save(); return paintNext(curNext); } if (e.target.closest('[data-near-no]')) { nearNo[curNext.id] = true; return paintNext(curNext); } if (e.target.closest('[data-near-yes]')) { const at = nearSince[curNext.id]; return curNext.isAir ? airArrive(curNext.arr, at) : setArrived(curNext.id, curNext.arr, true, at); } if (e.target.closest('[data-start]')) return startRun(); if (e.target.closest('[data-start-undo]')) return startUndo(); const aa = e.target.closest('[data-air-arrive]'); if (aa) return airArrive(+aa.dataset.plan, nearOn() ? nearSince.airport : undefined); if (e.target.closest('[data-air-left]')) return airLeft(); if (e.target.closest('[data-air-undo]')) return airUndo(); const a = e.target.closest('[data-arrive]'); if (a) return setArrived(a.dataset.arrive, +a.dataset.plan, true, nearOn() ? nearSince[a.dataset.arrive] : undefined); const u = e.target.closest('[data-arrived-undo]'); if (u) return setArrived(u.dataset.arrivedUndo, null, false); const d = e.target.closest('[data-act="door"]'); if (d) return cycleDoor(d.dataset.did); const b = e.target.closest('[data-next]'); if (b) askConfirm(b.dataset.next, true); });
 
 // ---------- lists bar ----------
 function paintLists(){
@@ -895,8 +904,10 @@ function setDone(id, toDone){
   if (!toDone) { sv.arrivedAt = null; sv.planArr = null; sv.driveMin = null; }
   recompute();
 }
+let lastDelivered = 0;
 function askConfirm(id, toDone){
   const sv = stopById(id); if (!sv) return;
+  if (toDone) { lastDelivered = Date.now(); return setDone(id, true); }   // one tap; Undo appears afterwards
   CONF = { id, toDone };
   $('confirmTxt').textContent = toDone ? 'Delivered: ' + sv.name + '?' : 'Send ' + sv.name + ' back to the route?';
   $('confirm').style.display = 'block';
@@ -1317,7 +1328,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) sync
 // iPhone can quietly stop location updates while the app is in the background, so start them again on return.
 document.addEventListener('visibilitychange', () => { if (!document.hidden && watchId != null) { navigator.geolocation.clearWatch(watchId); watchId = null; ensureWatch(); } });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && S.day !== runDay()) { newDayIfStale(); save(); location.reload(); } });
-fetch('accounts.json?v=44', { cache:'no-cache' }).then(r=>r.json()).then(j => { ACC = j; S.stops.forEach(s => { const a = j.accounts.find(x => x.name === s.name); if (a) { s.lat = a.lat; s.lng = a.lng; } }); save(); fillList(); recompute(); syncDoors(); })
+fetch('accounts.json?v=45', { cache:'no-cache' }).then(r=>r.json()).then(j => { ACC = j; S.stops.forEach(s => { const a = j.accounts.find(x => x.name === s.name); if (a) { s.lat = a.lat; s.lng = a.lng; } }); save(); fillList(); recompute(); syncDoors(); })
   .catch(() => { $('summary').textContent = 'Could not load accounts.json'; });
 </script>
 <script data-goatcounter="https://jesserstrait.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
