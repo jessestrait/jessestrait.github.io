@@ -15,7 +15,7 @@
   /** Lowercase, no accents, no apostrophes of ANY kind (the Outbound app prints a backtick: Jo`s). */
   const norm = (s) => String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .replace(/[`'\u2018\u2019\u00b4\u02bc]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim();
-  const toks = (s) => norm(s).split(' ').filter((t) => t && !STOPW.has(t));
+  const toks = (s) => norm(s).split(' ').filter((t) => t && !STOPW.has(t)).map((t) => ABBR[t] || t);
 
   /** "Jo`s Coffee Red River - Order" -> "Jo's Coffee Red River". */
   function cleanName(s) {
