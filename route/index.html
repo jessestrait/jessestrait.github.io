@@ -240,7 +240,7 @@
     <div class="card" id="nextcard"></div>
     <div class="card" id="routebar"></div>
   <div class="card" id="settings">
-    <div class="eta" style="margin-bottom:8px">App version v42</div>
+    <div class="eta" style="margin-bottom:8px">App version v43</div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnCopyLog">Copy debug log</button> <span class="eta" id="logMsg"></span></div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnNotes">Notes from the last scan</button></div>
     <div id="notesBox" class="eta" style="display:none;white-space:pre-wrap;margin:0 0 10px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff"></div>
@@ -1136,6 +1136,28 @@ try {
   const t0 = +localStorage.getItem('tfb-pick'); localStorage.removeItem('tfb-pick');
   if (t0 && Date.now() - t0 < 5*60*1000) setTimeout(() => { tlog('app-restarted-during-pick', { ms:Date.now()-t0 }); say('The app restarted while you were picking the photo (iPhone does this sometimes), so the photo was lost. Try again, or take the photo with the camera.', true); }, 600);
 } catch(e){}
+// Locking the phone cuts the upload off ("Load failed"). Keep the screen on while reading, and if the
+// connection drops anyway, send the same photos again once the app is back on screen.
+const onScreen = () => new Promise(ok => { if (!document.hidden) return ok(); const f = () => { if (document.hidden) return; document.removeEventListener('visibilitychange', f); ok(); }; document.addEventListener('visibilitychange', f); });
+async function sendPhotos(body){
+  let lock = null;
+  try {
+    for (let n = 0; ; n++) {
+      try { if (navigator.wakeLock && !document.hidden) lock = await navigator.wakeLock.request('screen'); } catch(_){}
+      try {
+        const r = await fetch(readerUrl(), { method:'POST', headers:{ 'content-type':'application/json' }, body });
+        let j = null; try { j = await r.json(); } catch(e) { if (r.ok) throw e; }
+        return { r, j };
+      } catch (err) {
+        if (n >= 2) throw err;
+        tlog('read-retry', { n:n+1, message:String(err && err.message || err).slice(0,200), hidden:document.hidden });
+        await onScreen();
+        say('Reading the orders again… the connection dropped, so the photos are being re-sent.');
+        await new Promise(ok => setTimeout(ok, 1500));
+      }
+    }
+  } finally { try { if (lock) await lock.release(); } catch(_){} }
+}
 $('files').addEventListener('change', async e => {
   try {
     const files = [...e.target.files]; e.target.value = '';
@@ -1148,8 +1170,7 @@ $('files').addEventListener('change', async e => {
     const images = await Promise.all(files.map(shrink));
     tlog('prepared', { ms:Date.now()-T0, kb:images.map(im=>Math.round(im.data.length*0.75/1024)) });
     say('Reading the orders… this takes about 20–60 seconds.');
-    const r = await fetch(readerUrl(), { method:'POST', headers:{ 'content-type':'application/json' }, body:JSON.stringify({ images }) });
-    let j = null; try { j = await r.json(); } catch(_) {}
+    const { r, j } = await sendPhotos(JSON.stringify({ images }));
     if (!r.ok) { const er = new Error((j && j.error) || ('Error '+r.status)); er.rid = j && j.id; er.status = r.status; throw er; }
     const rawN = j.stops.filter(x => x && x.name).length;
     j.stops = SM.dedupeStops(j.stops.filter(x => x && x.name).map(x => ({ ...x, name: SM.cleanName(x.name) }))); j.merged = rawN - j.stops.length;
@@ -1294,7 +1315,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) sync
 // iPhone can quietly stop location updates while the app is in the background, so start them again on return.
 document.addEventListener('visibilitychange', () => { if (!document.hidden && watchId != null) { navigator.geolocation.clearWatch(watchId); watchId = null; ensureWatch(); } });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && S.day !== runDay()) { newDayIfStale(); save(); location.reload(); } });
-fetch('accounts.json?v=42', { cache:'no-cache' }).then(r=>r.json()).then(j => { ACC = j; S.stops.forEach(s => { const a = j.accounts.find(x => x.name === s.name); if (a) { s.lat = a.lat; s.lng = a.lng; } }); save(); fillList(); recompute(); syncDoors(); })
+fetch('accounts.json?v=43', { cache:'no-cache' }).then(r=>r.json()).then(j => { ACC = j; S.stops.forEach(s => { const a = j.accounts.find(x => x.name === s.name); if (a) { s.lat = a.lat; s.lng = a.lng; } }); save(); fillList(); recompute(); syncDoors(); })
   .catch(() => { $('summary').textContent = 'Could not load accounts.json'; });
 </script>
 <script data-goatcounter="https://jesserstrait.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
