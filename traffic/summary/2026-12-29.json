@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 80,
-  "dispatch_only": 71,
+  "dispatch": 81,
+  "dispatch_only": 72,
   "here": 0,
   "here_matched": 0,
   "matched": 15,
-  "tomtom": 347,
-  "tomtom_only": 334
+  "tomtom": 355,
+  "tomtom_only": 342
  },
  "date": "2026-12-29",
  "dispatch_life_capped": true,
@@ -38,18 +38,18 @@
   },
   "dispatch_surface": {
    "matched": 5,
-   "n": 62,
-   "pct": 8.1
+   "n": 63,
+   "pct": 7.9
   },
   "tomtom_highway": {
    "matched": 10,
-   "n": 208,
-   "pct": 4.8
+   "n": 211,
+   "pct": 4.7
   },
   "tomtom_surface": {
    "matched": 3,
-   "n": 139,
-   "pct": 2.2
+   "n": 144,
+   "pct": 2.1
   }
  },
  "matcher": {
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 305,
+  "hotspot_buckets": 309,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 324
+  "unreported_congestion": 332
  },
  "sampling": {
   "flow_spent_this_month": 6912,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 1085,
+  "incidents_spent_this_month": 1086,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -117,6 +117,13 @@
    "n": 3,
    "roadworks": false,
    "seg": "30.496,-97.613"
+  },
+  {
+   "from": "Union Park Ln",
+   "hour_of_week": 46,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.163,-97.726"
   },
   {
    "from": "E Martin Luther King Junior Blvd / FM 969 Rd",
@@ -196,13 +203,6 @@
    "seg": "30.390,-97.743"
   },
   {
-   "from": "Union Park Ln",
-   "hour_of_week": 46,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.163,-97.726"
-  },
-  {
    "from": "Dessau Rd (E Braker Ln)",
    "hour_of_week": 46,
    "n": 2,
@@ -218,14 +218,14 @@
   }
  ],
  "unmatched_pct": {
-  "dispatch": 88.8,
+  "dispatch": 88.9,
   "tomtom": 96.3
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 80,
-  "neither": 71,
+  "n": 81,
+  "neither": 72,
   "tomtom_only": 9
  }
 }
