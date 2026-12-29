@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 72,
-  "dispatch_only": 64,
+  "dispatch": 74,
+  "dispatch_only": 65,
   "here": 0,
   "here_matched": 0,
-  "matched": 14,
-  "tomtom": 263,
-  "tomtom_only": 251
+  "matched": 15,
+  "tomtom": 271,
+  "tomtom_only": 258
  },
  "date": "2026-12-29",
  "dispatch_life_capped": true,
@@ -37,18 +37,18 @@
    "pct": 25.0
   },
   "dispatch_surface": {
-   "matched": 4,
-   "n": 56,
-   "pct": 7.1
+   "matched": 5,
+   "n": 58,
+   "pct": 8.6
   },
   "tomtom_highway": {
-   "matched": 10,
-   "n": 147,
-   "pct": 6.8
+   "matched": 11,
+   "n": 152,
+   "pct": 7.2
   },
   "tomtom_surface": {
    "matched": 2,
-   "n": 116,
+   "n": 119,
    "pct": 1.7
   }
  },
@@ -60,10 +60,10 @@
  },
  "onset_offset_min": {
   "max": 83.9,
-  "median": 18.5,
+  "median": 17.9,
   "min": -85.0,
-  "n": 14,
-  "q1": -0.9,
+  "n": 15,
+  "q1": 0.5,
   "q3": 38.0
  },
  "persistence_min": {
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 229,
+  "hotspot_buckets": 235,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 241
+  "unreported_congestion": 248
  },
  "sampling": {
-  "flow_spent_this_month": 6894,
+  "flow_spent_this_month": 6903,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 1078,
+  "incidents_spent_this_month": 1079,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -152,6 +152,13 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.403,-97.721"
+  },
+  {
+   "from": "US-183/Exit 239-240 (I-35)",
+   "hour_of_week": 45,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.353,-97.691"
   },
   {
    "from": "W Ben White Blvd",
@@ -208,24 +215,17 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.327,-97.727"
-  },
-  {
-   "from": "Stone Hill Dr",
-   "hour_of_week": 19,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.474,-97.596"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 88.9,
-  "tomtom": 95.4
+  "dispatch": 87.8,
+  "tomtom": 95.2
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 72,
-  "neither": 64,
-  "tomtom_only": 8
+  "n": 74,
+  "neither": 65,
+  "tomtom_only": 9
  }
 }
