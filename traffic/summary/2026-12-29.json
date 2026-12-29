@@ -10,12 +10,12 @@
  ],
  "counts": {
   "dispatch": 60,
-  "dispatch_only": 55,
+  "dispatch_only": 54,
   "here": 0,
   "here_matched": 0,
-  "matched": 5,
-  "tomtom": 135,
-  "tomtom_only": 130
+  "matched": 8,
+  "tomtom": 156,
+  "tomtom_only": 149
  },
  "date": "2026-12-29",
  "dispatch_life_capped": true,
@@ -32,9 +32,9 @@
  },
  "match_rate": {
   "dispatch_highway": {
-   "matched": 2,
+   "matched": 3,
    "n": 13,
-   "pct": 15.4
+   "pct": 23.1
   },
   "dispatch_surface": {
    "matched": 3,
@@ -42,14 +42,14 @@
    "pct": 6.4
   },
   "tomtom_highway": {
-   "matched": 4,
-   "n": 59,
-   "pct": 6.8
+   "matched": 6,
+   "n": 71,
+   "pct": 8.5
   },
   "tomtom_surface": {
    "matched": 1,
-   "n": 76,
-   "pct": 1.3
+   "n": 85,
+   "pct": 1.2
   }
  },
  "matcher": {
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 83.9,
-  "median": 17.2,
+  "median": 18.2,
   "min": -85.0,
-  "n": 5,
-  "q1": -35.7,
-  "q3": 51.7
+  "n": 8,
+  "q1": -60.4,
+  "q3": 30.0
  },
  "persistence_min": {
   "max": -32.1,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 116,
+  "hotspot_buckets": 134,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 120
+  "unreported_congestion": 139
  },
  "sampling": {
   "flow_spent_this_month": 6867,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 1064,
+  "incidents_spent_this_month": 1065,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -108,9 +108,16 @@
    18
   ],
   "rush_min": 5,
-  "this_poll": "off-peak"
+  "this_poll": "rush"
  },
  "structural_hotspots": [
+  {
+   "from": "E 38 1/2 St/Exit 236 (I-35)",
+   "hour_of_week": 43,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.283,-97.727"
+  },
   {
    "from": "Adage Dr / Epiphany Ln",
    "hour_of_week": 60,
@@ -208,24 +215,17 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.281,-97.729"
-  },
-  {
-   "from": "Cesar Chavez St/1st St/Exit 234 (I-35)",
-   "hour_of_week": 19,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.245,-97.735"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 91.7,
-  "tomtom": 96.3
+  "dispatch": 90.0,
+  "tomtom": 95.5
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
   "n": 60,
-  "neither": 55,
-  "tomtom_only": 5
+  "neither": 54,
+  "tomtom_only": 6
  }
 }
