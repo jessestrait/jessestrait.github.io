@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 69,
-  "dispatch_only": 62,
+  "dispatch": 72,
+  "dispatch_only": 65,
   "here": 0,
   "here_matched": 0,
   "matched": 12,
-  "tomtom": 238,
-  "tomtom_only": 228
+  "tomtom": 250,
+  "tomtom_only": 240
  },
  "date": "2026-12-29",
  "dispatch_life_capped": true,
@@ -33,22 +33,22 @@
  "match_rate": {
   "dispatch_highway": {
    "matched": 4,
-   "n": 15,
-   "pct": 26.7
+   "n": 16,
+   "pct": 25.0
   },
   "dispatch_surface": {
    "matched": 3,
-   "n": 54,
-   "pct": 5.6
+   "n": 56,
+   "pct": 5.4
   },
   "tomtom_highway": {
    "matched": 9,
-   "n": 130,
-   "pct": 6.9
+   "n": 137,
+   "pct": 6.6
   },
   "tomtom_surface": {
    "matched": 1,
-   "n": 108,
+   "n": 113,
    "pct": 0.9
   }
  },
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 207,
+  "hotspot_buckets": 217,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 218
+  "unreported_congestion": 230
  },
  "sampling": {
   "flow_spent_this_month": 6894,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 1075,
+  "incidents_spent_this_month": 1076,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -114,7 +114,7 @@
   {
    "from": "Heatherwilde Blvd (Red Bud Ln)",
    "hour_of_week": 45,
-   "n": 2,
+   "n": 3,
    "roadworks": false,
    "seg": "30.496,-97.613"
   },
@@ -152,6 +152,13 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.403,-97.721"
+  },
+  {
+   "from": "US-183/Exit 239-240 (I-35)",
+   "hour_of_week": 45,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.353,-97.691"
   },
   {
    "from": "W Ben White Blvd",
@@ -208,24 +215,17 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.327,-97.727"
-  },
-  {
-   "from": "Stone Hill Dr",
-   "hour_of_week": 19,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.474,-97.596"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 89.9,
-  "tomtom": 95.8
+  "dispatch": 90.3,
+  "tomtom": 96.0
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 69,
-  "neither": 62,
+  "n": 72,
+  "neither": 65,
   "tomtom_only": 7
  }
 }
