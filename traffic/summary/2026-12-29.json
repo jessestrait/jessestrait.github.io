@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 84,
-  "dispatch_only": 73,
+  "dispatch": 85,
+  "dispatch_only": 74,
   "here": 0,
   "here_matched": 0,
   "matched": 18,
-  "tomtom": 408,
-  "tomtom_only": 390
+  "tomtom": 425,
+  "tomtom_only": 407
  },
  "date": "2026-12-29",
  "dispatch_life_capped": true,
@@ -38,18 +38,18 @@
   },
   "dispatch_surface": {
    "matched": 7,
-   "n": 65,
-   "pct": 10.8
+   "n": 66,
+   "pct": 10.6
   },
   "tomtom_highway": {
-   "matched": 14,
-   "n": 251,
-   "pct": 5.6
+   "matched": 13,
+   "n": 262,
+   "pct": 5.0
   },
   "tomtom_surface": {
-   "matched": 4,
-   "n": 157,
-   "pct": 2.5
+   "matched": 5,
+   "n": 163,
+   "pct": 3.1
   }
  },
  "matcher": {
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 351,
+  "hotspot_buckets": 367,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 380
+  "unreported_congestion": 397
  },
  "sampling": {
   "flow_spent_this_month": 6930,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 1091,
+  "incidents_spent_this_month": 1092,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -124,13 +124,6 @@
    "n": 3,
    "roadworks": false,
    "seg": "30.225,-97.767"
-  },
-  {
-   "from": "US-183/N Bell Blvd (Whitestone Blvd)",
-   "hour_of_week": 46,
-   "n": 3,
-   "roadworks": false,
-   "seg": "30.515,-97.849"
   },
   {
    "from": "Onion Creek Pkwy/Exit 225 (I-35)",
@@ -196,6 +189,13 @@
    "seg": "30.221,-97.838"
   },
   {
+   "from": "US-183/N Bell Blvd (Whitestone Blvd)",
+   "hour_of_week": 46,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.515,-97.849"
+  },
+  {
    "from": "Wolf Ln (Pearce Ln)",
    "hour_of_week": 46,
    "n": 2,
@@ -218,14 +218,14 @@
   }
  ],
  "unmatched_pct": {
-  "dispatch": 86.9,
-  "tomtom": 95.6
+  "dispatch": 87.1,
+  "tomtom": 95.8
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 84,
-  "neither": 73,
+  "n": 85,
+  "neither": 74,
   "tomtom_only": 11
  }
 }
