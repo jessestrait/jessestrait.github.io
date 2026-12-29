@@ -1,7 +1,7 @@
 {
  "caveats": [
   "Dispatch published_date is when APD published, not when it happened.",
-  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 106, q3 118 min over 63 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
+  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 108, q3 118 min over 64 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
   "Clearance resolution equals the poll interval; shorter incidents are invisible.",
   "Incident Details is sampled every 5 minutes during weekday rush hours and every 45 minutes otherwise, to stay inside TomTom's 2,500/month allowance. The onset figure is therefore weighted toward rush hour: it is closer to 'how long a rush-hour incident takes to become a jam' than to a figure for all hours equally. Off-peak episodes shorter than 45 minutes can be missed entirely.",
   "Statistics from matched pairs are subject to the matcher's own tolerances; the unmatched rate is reported beside them for that reason.",
@@ -13,19 +13,19 @@
   "dispatch_only": 73,
   "here": 0,
   "here_matched": 0,
-  "matched": 16,
-  "tomtom": 377,
-  "tomtom_only": 362
+  "matched": 17,
+  "tomtom": 387,
+  "tomtom_only": 370
  },
  "date": "2026-12-29",
  "dispatch_life_capped": true,
  "dispatch_record_life_min": {
   "max": 119.8,
-  "median": 116.1,
+  "median": 116.2,
   "min": 3.0,
-  "n": 63,
-  "q1": 106.5,
-  "q3": 118.1
+  "n": 64,
+  "q1": 107.8,
+  "q3": 118.2
  },
  "here_onset_offset_min": {
   "n": 0
@@ -43,13 +43,13 @@
   },
   "tomtom_highway": {
    "matched": 13,
-   "n": 230,
-   "pct": 5.7
+   "n": 235,
+   "pct": 5.5
   },
   "tomtom_surface": {
-   "matched": 2,
-   "n": 147,
-   "pct": 1.4
+   "matched": 4,
+   "n": 152,
+   "pct": 2.6
   }
  },
  "matcher": {
@@ -59,12 +59,12 @@
   "tolerance_min": 20.0
  },
  "onset_offset_min": {
-  "max": 83.9,
-  "median": 17.5,
+  "max": 84.5,
+  "median": 17.9,
   "min": -85.0,
-  "n": 16,
-  "q1": 1.4,
-  "q3": 36.9
+  "n": 17,
+  "q1": 2.4,
+  "q3": 38.0
  },
  "persistence_min": {
   "max": -32.1,
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 325,
+  "hotspot_buckets": 331,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 352
+  "unreported_congestion": 360
  },
  "sampling": {
   "flow_spent_this_month": 6921,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 1088,
+  "incidents_spent_this_month": 1089,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -131,6 +131,13 @@
    "n": 3,
    "roadworks": false,
    "seg": "30.515,-97.849"
+  },
+  {
+   "from": "Onion Creek Pkwy/Exit 225 (I-35)",
+   "hour_of_week": 46,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.083,-97.822"
   },
   {
    "from": "E Martin Luther King Junior Blvd / FM 969 Rd",
@@ -208,18 +215,11 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.163,-97.726"
-  },
-  {
-   "from": "Dessau Rd (E Braker Ln)",
-   "hour_of_week": 46,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.377,-97.675"
   }
  ],
  "unmatched_pct": {
   "dispatch": 88.0,
-  "tomtom": 96.0
+  "tomtom": 95.6
  },
  "witnesses": {
   "both": 0,
