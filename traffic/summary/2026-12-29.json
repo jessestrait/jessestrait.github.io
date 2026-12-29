@@ -1,7 +1,7 @@
 {
  "caveats": [
   "Dispatch published_date is when APD published, not when it happened.",
-  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 112, q3 118 min over 71 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
+  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 112, q3 118 min over 72 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
   "Clearance resolution equals the poll interval; shorter incidents are invisible.",
   "Incident Details is sampled every 5 minutes during weekday rush hours and every 45 minutes otherwise, to stay inside TomTom's 2,500/month allowance. The onset figure is therefore weighted toward rush hour: it is closer to 'how long a rush-hour incident takes to become a jam' than to a figure for all hours equally. Off-peak episodes shorter than 45 minutes can be missed entirely.",
   "Statistics from matched pairs are subject to the matcher's own tolerances; the unmatched rate is reported beside them for that reason.",
@@ -9,23 +9,23 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 86,
-  "dispatch_only": 74,
+  "dispatch": 87,
+  "dispatch_only": 75,
   "here": 0,
   "here_matched": 0,
   "matched": 20,
-  "tomtom": 484,
-  "tomtom_only": 463
+  "tomtom": 490,
+  "tomtom_only": 468
  },
  "date": "2026-12-29",
  "dispatch_life_capped": true,
  "dispatch_record_life_min": {
   "max": 119.8,
-  "median": 116.2,
+  "median": 116.3,
   "min": 3.0,
-  "n": 71,
-  "q1": 111.5,
-  "q3": 118.4
+  "n": 72,
+  "q1": 112.3,
+  "q3": 118.5
  },
  "here_onset_offset_min": {
   "n": 0
@@ -38,18 +38,18 @@
   },
   "dispatch_surface": {
    "matched": 7,
-   "n": 67,
-   "pct": 10.4
+   "n": 68,
+   "pct": 10.3
   },
   "tomtom_highway": {
-   "matched": 16,
-   "n": 295,
-   "pct": 5.4
+   "matched": 18,
+   "n": 300,
+   "pct": 6.0
   },
   "tomtom_surface": {
-   "matched": 5,
-   "n": 189,
-   "pct": 2.6
+   "matched": 4,
+   "n": 190,
+   "pct": 2.1
   }
  },
  "matcher": {
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 415,
+  "hotspot_buckets": 418,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 453
+  "unreported_congestion": 458
  },
  "sampling": {
   "flow_spent_this_month": 6939,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 1097,
+  "incidents_spent_this_month": 1098,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -111,6 +111,13 @@
   "this_poll": "rush"
  },
  "structural_hotspots": [
+  {
+   "from": "Onion Creek Pkwy/Exit 225 (I-35)",
+   "hour_of_week": 46,
+   "n": 4,
+   "roadworks": false,
+   "seg": "30.083,-97.822"
+  },
   {
    "from": "Heatherwilde Blvd (Red Bud Ln)",
    "hour_of_week": 45,
@@ -126,18 +133,18 @@
    "seg": "30.225,-97.767"
   },
   {
-   "from": "Onion Creek Pkwy/Exit 225 (I-35)",
-   "hour_of_week": 46,
-   "n": 3,
-   "roadworks": false,
-   "seg": "30.083,-97.822"
-  },
-  {
    "from": "Barton Springs Rd (S Congress Ave)",
    "hour_of_week": 47,
    "n": 3,
    "roadworks": false,
    "seg": "30.263,-97.745"
+  },
+  {
+   "from": "Heatherwilde Blvd (Red Bud Ln)",
+   "hour_of_week": 47,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.497,-97.613"
   },
   {
    "from": "E Martin Luther King Junior Blvd / FM 969 Rd",
@@ -208,24 +215,17 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.162,-97.608"
-  },
-  {
-   "from": "TX-1 Loop/N Mo Pac Expy (TX-360 Loop)",
-   "hour_of_week": 46,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.390,-97.743"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 86.0,
-  "tomtom": 95.7
+  "dispatch": 86.2,
+  "tomtom": 95.5
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 86,
-  "neither": 74,
+  "n": 87,
+  "neither": 75,
   "tomtom_only": 12
  }
 }
