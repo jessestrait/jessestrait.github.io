@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 85,
-  "dispatch_only": 74,
+  "dispatch": 86,
+  "dispatch_only": 75,
   "here": 0,
   "here_matched": 0,
   "matched": 18,
-  "tomtom": 425,
-  "tomtom_only": 407
+  "tomtom": 439,
+  "tomtom_only": 421
  },
  "date": "2026-12-29",
  "dispatch_life_capped": true,
@@ -38,18 +38,18 @@
   },
   "dispatch_surface": {
    "matched": 7,
-   "n": 66,
-   "pct": 10.6
+   "n": 67,
+   "pct": 10.4
   },
   "tomtom_highway": {
    "matched": 13,
-   "n": 262,
-   "pct": 5.0
+   "n": 269,
+   "pct": 4.8
   },
   "tomtom_surface": {
    "matched": 5,
-   "n": 163,
-   "pct": 3.1
+   "n": 170,
+   "pct": 2.9
   }
  },
  "matcher": {
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 367,
+  "hotspot_buckets": 379,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 397
+  "unreported_congestion": 411
  },
  "sampling": {
   "flow_spent_this_month": 6930,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 1092,
+  "incidents_spent_this_month": 1093,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -131,6 +131,13 @@
    "n": 3,
    "roadworks": false,
    "seg": "30.083,-97.822"
+  },
+  {
+   "from": "Barton Springs Rd (S Congress Ave)",
+   "hour_of_week": 47,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.263,-97.745"
   },
   {
    "from": "E Martin Luther King Junior Blvd / FM 969 Rd",
@@ -208,24 +215,17 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.390,-97.743"
-  },
-  {
-   "from": "Union Park Ln",
-   "hour_of_week": 46,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.163,-97.726"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 87.1,
-  "tomtom": 95.8
+  "dispatch": 87.2,
+  "tomtom": 95.9
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 85,
-  "neither": 74,
+  "n": 86,
+  "neither": 75,
   "tomtom_only": 11
  }
 }
