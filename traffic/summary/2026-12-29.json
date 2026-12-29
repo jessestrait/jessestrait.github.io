@@ -1,7 +1,7 @@
 {
  "caveats": [
   "Dispatch published_date is when APD published, not when it happened.",
-  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 104, q3 118 min over 58 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
+  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 104, q3 118 min over 59 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
   "Clearance resolution equals the poll interval; shorter incidents are invisible.",
   "Incident Details is sampled every 5 minutes during weekday rush hours and every 45 minutes otherwise, to stay inside TomTom's 2,500/month allowance. The onset figure is therefore weighted toward rush hour: it is closer to 'how long a rush-hour incident takes to become a jam' than to a figure for all hours equally. Off-peak episodes shorter than 45 minutes can be missed entirely.",
   "Statistics from matched pairs are subject to the matcher's own tolerances; the unmatched rate is reported beside them for that reason.",
@@ -14,8 +14,8 @@
   "here": 0,
   "here_matched": 0,
   "matched": 15,
-  "tomtom": 284,
-  "tomtom_only": 271
+  "tomtom": 299,
+  "tomtom_only": 286
  },
  "date": "2026-12-29",
  "dispatch_life_capped": true,
@@ -23,8 +23,8 @@
   "max": 119.8,
   "median": 115.9,
   "min": 3.0,
-  "n": 58,
-  "q1": 103.6,
+  "n": 59,
+  "q1": 104.0,
   "q3": 117.8
  },
  "here_onset_offset_min": {
@@ -43,13 +43,13 @@
   },
   "tomtom_highway": {
    "matched": 11,
-   "n": 164,
-   "pct": 6.7
+   "n": 176,
+   "pct": 6.2
   },
   "tomtom_surface": {
    "matched": 2,
-   "n": 120,
-   "pct": 1.7
+   "n": 123,
+   "pct": 1.6
   }
  },
  "matcher": {
@@ -68,10 +68,10 @@
  },
  "persistence_min": {
   "max": -32.1,
-  "median": -32.1,
-  "min": -96.4,
-  "n": 4,
-  "q1": -80.3,
+  "median": -54.5,
+  "min": -128.9,
+  "n": 7,
+  "q1": -96.4,
   "q3": -32.1,
   "unreliable": "dispatch records are capped, so their end is administrative rather than a clearance"
  },
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 247,
+  "hotspot_buckets": 262,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 261
+  "unreported_congestion": 276
  },
  "sampling": {
   "flow_spent_this_month": 6903,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 1080,
+  "incidents_spent_this_month": 1081,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -154,6 +154,13 @@
    "seg": "30.403,-97.721"
   },
   {
+   "from": "35th St (TX-1)",
+   "hour_of_week": 45,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.298,-97.759"
+  },
+  {
    "from": "W Ben White Blvd",
    "hour_of_week": 45,
    "n": 2,
@@ -166,13 +173,6 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.164,-97.728"
-  },
-  {
-   "from": "Slaughter Ln/Exit 226 (I-35)",
-   "hour_of_week": 46,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.153,-97.792"
   },
   {
    "from": "US-290 (W William Cannon Dr)",
@@ -219,7 +219,7 @@
  ],
  "unmatched_pct": {
   "dispatch": 88.0,
-  "tomtom": 95.4
+  "tomtom": 95.7
  },
  "witnesses": {
   "both": 0,
