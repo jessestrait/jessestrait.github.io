@@ -14,8 +14,8 @@
   "here": 0,
   "here_matched": 0,
   "matched": 15,
-  "tomtom": 310,
-  "tomtom_only": 297
+  "tomtom": 317,
+  "tomtom_only": 304
  },
  "date": "2026-12-29",
  "dispatch_life_capped": true,
@@ -43,13 +43,13 @@
   },
   "tomtom_highway": {
    "matched": 10,
-   "n": 183,
-   "pct": 5.5
+   "n": 188,
+   "pct": 5.3
   },
   "tomtom_surface": {
    "matched": 3,
-   "n": 127,
-   "pct": 2.4
+   "n": 129,
+   "pct": 2.3
   }
  },
  "matcher": {
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 273,
+  "hotspot_buckets": 278,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 287
+  "unreported_congestion": 294
  },
  "sampling": {
-  "flow_spent_this_month": 6903,
+  "flow_spent_this_month": 6912,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 1082,
+  "incidents_spent_this_month": 1083,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -168,11 +168,18 @@
    "seg": "30.223,-97.764"
   },
   {
-   "from": "S Pleasant Valley Rd (E William Cannon Dr)",
-   "hour_of_week": 45,
+   "from": "W Ben White Blvd",
+   "hour_of_week": 46,
    "n": 2,
    "roadworks": false,
-   "seg": "30.164,-97.728"
+   "seg": "30.225,-97.767"
+  },
+  {
+   "from": "Slaughter Ln/Exit 226 (I-35)",
+   "hour_of_week": 46,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.153,-97.792"
   },
   {
    "from": "US-290 (W William Cannon Dr)",
@@ -180,6 +187,13 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.221,-97.838"
+  },
+  {
+   "from": "TX-1 Loop/N Mo Pac Expy (TX-360 Loop)",
+   "hour_of_week": 46,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.390,-97.743"
   },
   {
    "from": "Adage Dr / Epiphany Ln",
@@ -201,25 +215,11 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.148,-97.704"
-  },
-  {
-   "from": "Shops Pkwy",
-   "hour_of_week": 19,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.306,-97.941"
-  },
-  {
-   "from": "Burnet Rd / Rosalind Way",
-   "hour_of_week": 20,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.403,-97.721"
   }
  ],
  "unmatched_pct": {
   "dispatch": 88.2,
-  "tomtom": 95.8
+  "tomtom": 95.9
  },
  "witnesses": {
   "both": 0,
