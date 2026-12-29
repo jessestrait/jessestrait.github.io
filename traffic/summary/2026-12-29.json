@@ -1,7 +1,7 @@
 {
  "caveats": [
   "Dispatch published_date is when APD published, not when it happened.",
-  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 100, q3 118 min over 50 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
+  "Dispatch records appear to be dropped on a fixed life of about two hours (q1 101, q3 118 min over 51 episodes), so their end time is the feed's retention rather than a clearance. persistence_min is not a measure of how long the jam outlived the wreck.",
   "Clearance resolution equals the poll interval; shorter incidents are invisible.",
   "Incident Details is sampled every 5 minutes during weekday rush hours and every 45 minutes otherwise, to stay inside TomTom's 2,500/month allowance. The onset figure is therefore weighted toward rush hour: it is closer to 'how long a rush-hour incident takes to become a jam' than to a figure for all hours equally. Off-peak episodes shorter than 45 minutes can be missed entirely.",
   "Statistics from matched pairs are subject to the matcher's own tolerances; the unmatched rate is reported beside them for that reason.",
@@ -13,9 +13,9 @@
   "dispatch_only": 60,
   "here": 0,
   "here_matched": 0,
-  "matched": 11,
-  "tomtom": 199,
-  "tomtom_only": 190
+  "matched": 12,
+  "tomtom": 209,
+  "tomtom_only": 199
  },
  "date": "2026-12-29",
  "dispatch_life_capped": true,
@@ -23,9 +23,9 @@
   "max": 119.8,
   "median": 115.8,
   "min": 3.0,
-  "n": 50,
-  "q1": 100.5,
-  "q3": 118.1
+  "n": 51,
+  "q1": 101.0,
+  "q3": 117.9
  },
  "here_onset_offset_min": {
   "n": 0
@@ -42,13 +42,13 @@
    "pct": 5.8
   },
   "tomtom_highway": {
-   "matched": 8,
-   "n": 101,
-   "pct": 7.9
+   "matched": 9,
+   "n": 110,
+   "pct": 8.2
   },
   "tomtom_surface": {
    "matched": 1,
-   "n": 98,
+   "n": 99,
    "pct": 1.0
   }
  },
@@ -60,10 +60,10 @@
  },
  "onset_offset_min": {
   "max": 83.9,
-  "median": 19.2,
+  "median": 19.4,
   "min": -85.0,
-  "n": 11,
-  "q1": 4.3,
+  "n": 12,
+  "q1": 6.6,
   "q3": 38.0
  },
  "persistence_min": {
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 175,
+  "hotspot_buckets": 183,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 180
+  "unreported_congestion": 189
  },
  "sampling": {
-  "flow_spent_this_month": 6876,
+  "flow_spent_this_month": 6885,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 1070,
+  "incidents_spent_this_month": 1071,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -111,6 +111,13 @@
   "this_poll": "rush"
  },
  "structural_hotspots": [
+  {
+   "from": "E Martin Luther King Junior Blvd / FM 969 Rd",
+   "hour_of_week": 45,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.302,-97.660"
+  },
   {
    "from": "W Oltorf St (S 1st St)",
    "hour_of_week": 45,
@@ -208,18 +215,11 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.279,-97.730"
-  },
-  {
-   "from": "26th St (I-35)",
-   "hour_of_week": 19,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.281,-97.729"
   }
  ],
  "unmatched_pct": {
   "dispatch": 89.6,
-  "tomtom": 95.5
+  "tomtom": 95.2
  },
  "witnesses": {
   "both": 0,
