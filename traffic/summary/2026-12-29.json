@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 76,
-  "dispatch_only": 67,
+  "dispatch": 78,
+  "dispatch_only": 69,
   "here": 0,
   "here_matched": 0,
   "matched": 15,
-  "tomtom": 317,
-  "tomtom_only": 304
+  "tomtom": 325,
+  "tomtom_only": 312
  },
  "date": "2026-12-29",
  "dispatch_life_capped": true,
@@ -33,22 +33,22 @@
  "match_rate": {
   "dispatch_highway": {
    "matched": 4,
-   "n": 16,
-   "pct": 25.0
+   "n": 17,
+   "pct": 23.5
   },
   "dispatch_surface": {
    "matched": 5,
-   "n": 60,
-   "pct": 8.3
+   "n": 61,
+   "pct": 8.2
   },
   "tomtom_highway": {
    "matched": 10,
-   "n": 188,
-   "pct": 5.3
+   "n": 193,
+   "pct": 5.2
   },
   "tomtom_surface": {
    "matched": 3,
-   "n": 129,
+   "n": 132,
    "pct": 2.3
   }
  },
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 278,
+  "hotspot_buckets": 287,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 294
+  "unreported_congestion": 302
  },
  "sampling": {
   "flow_spent_this_month": 6912,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 1083,
+  "incidents_spent_this_month": 1084,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -175,13 +175,6 @@
    "seg": "30.225,-97.767"
   },
   {
-   "from": "Slaughter Ln/Exit 226 (I-35)",
-   "hour_of_week": 46,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.153,-97.792"
-  },
-  {
    "from": "US-290 (W William Cannon Dr)",
    "hour_of_week": 46,
    "n": 2,
@@ -215,17 +208,24 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.148,-97.704"
+  },
+  {
+   "from": "Shops Pkwy",
+   "hour_of_week": 19,
+   "n": 1,
+   "roadworks": false,
+   "seg": "30.306,-97.941"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 88.2,
-  "tomtom": 95.9
+  "dispatch": 88.5,
+  "tomtom": 96.0
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 76,
-  "neither": 67,
+  "n": 78,
+  "neither": 69,
   "tomtom_only": 9
  }
 }
