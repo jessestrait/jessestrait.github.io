@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 78,
-  "dispatch_only": 69,
+  "dispatch": 80,
+  "dispatch_only": 71,
   "here": 0,
   "here_matched": 0,
   "matched": 15,
-  "tomtom": 325,
-  "tomtom_only": 312
+  "tomtom": 347,
+  "tomtom_only": 334
  },
  "date": "2026-12-29",
  "dispatch_life_capped": true,
@@ -33,23 +33,23 @@
  "match_rate": {
   "dispatch_highway": {
    "matched": 4,
-   "n": 17,
-   "pct": 23.5
+   "n": 18,
+   "pct": 22.2
   },
   "dispatch_surface": {
    "matched": 5,
-   "n": 61,
-   "pct": 8.2
+   "n": 62,
+   "pct": 8.1
   },
   "tomtom_highway": {
    "matched": 10,
-   "n": 193,
-   "pct": 5.2
+   "n": 208,
+   "pct": 4.8
   },
   "tomtom_surface": {
    "matched": 3,
-   "n": 132,
-   "pct": 2.3
+   "n": 139,
+   "pct": 2.2
   }
  },
  "matcher": {
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 287,
+  "hotspot_buckets": 305,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 302
+  "unreported_congestion": 324
  },
  "sampling": {
   "flow_spent_this_month": 6912,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 1084,
+  "incidents_spent_this_month": 1085,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -182,6 +182,13 @@
    "seg": "30.221,-97.838"
   },
   {
+   "from": "US-183/N Bell Blvd (Whitestone Blvd)",
+   "hour_of_week": 46,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.515,-97.849"
+  },
+  {
    "from": "TX-1 Loop/N Mo Pac Expy (TX-360 Loop)",
    "hour_of_week": 46,
    "n": 2,
@@ -189,43 +196,36 @@
    "seg": "30.390,-97.743"
   },
   {
-   "from": "Adage Dr / Epiphany Ln",
-   "hour_of_week": 60,
+   "from": "Union Park Ln",
+   "hour_of_week": 46,
    "n": 2,
    "roadworks": false,
-   "seg": "30.448,-97.631"
+   "seg": "30.163,-97.726"
   },
   {
-   "from": "N Interstate 35",
-   "hour_of_week": 18,
+   "from": "Dessau Rd (E Braker Ln)",
+   "hour_of_week": 46,
    "n": 2,
    "roadworks": false,
-   "seg": "30.320,-97.706"
+   "seg": "30.377,-97.675"
   },
   {
-   "from": "Ellas Inlet Dr / Felix Sparke Dr",
-   "hour_of_week": 68,
+   "from": "Austin-Bergstrom International Airport (Presidential Blvd)",
+   "hour_of_week": 46,
    "n": 2,
    "roadworks": false,
-   "seg": "30.148,-97.704"
-  },
-  {
-   "from": "Shops Pkwy",
-   "hour_of_week": 19,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.306,-97.941"
+   "seg": "30.203,-97.670"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 88.5,
-  "tomtom": 96.0
+  "dispatch": 88.8,
+  "tomtom": 96.3
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 78,
-  "neither": 69,
+  "n": 80,
+  "neither": 71,
   "tomtom_only": 9
  }
 }
