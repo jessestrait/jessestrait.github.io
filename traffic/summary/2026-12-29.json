@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 68,
-  "dispatch_only": 61,
+  "dispatch": 69,
+  "dispatch_only": 62,
   "here": 0,
   "here_matched": 0,
   "matched": 12,
-  "tomtom": 221,
-  "tomtom_only": 211
+  "tomtom": 233,
+  "tomtom_only": 223
  },
  "date": "2026-12-29",
  "dispatch_life_capped": true,
@@ -38,18 +38,18 @@
   },
   "dispatch_surface": {
    "matched": 3,
-   "n": 53,
-   "pct": 5.7
+   "n": 54,
+   "pct": 5.6
   },
   "tomtom_highway": {
    "matched": 9,
-   "n": 120,
-   "pct": 7.5
+   "n": 127,
+   "pct": 7.1
   },
   "tomtom_surface": {
    "matched": 1,
-   "n": 101,
-   "pct": 1.0
+   "n": 106,
+   "pct": 0.9
   }
  },
  "matcher": {
@@ -90,15 +90,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 195,
+  "hotspot_buckets": 203,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 201
+  "unreported_congestion": 213
  },
  "sampling": {
   "flow_spent_this_month": 6885,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 1073,
+  "incidents_spent_this_month": 1074,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -112,6 +112,13 @@
  },
  "structural_hotspots": [
   {
+   "from": "Heatherwilde Blvd (Red Bud Ln)",
+   "hour_of_week": 45,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.496,-97.613"
+  },
+  {
    "from": "E Martin Luther King Junior Blvd / FM 969 Rd",
    "hour_of_week": 45,
    "n": 2,
@@ -119,11 +126,39 @@
    "seg": "30.302,-97.660"
   },
   {
+   "from": "TX-130 Toll/TX-45 Toll (TX-71)",
+   "hour_of_week": 44,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.184,-97.545"
+  },
+  {
    "from": "W Oltorf St (S 1st St)",
    "hour_of_week": 45,
    "n": 2,
    "roadworks": false,
    "seg": "30.228,-97.769"
+  },
+  {
+   "from": "Pearce Ln (FM-973)",
+   "hour_of_week": 45,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.154,-97.669"
+  },
+  {
+   "from": "Burnet Rd / Rosalind Way",
+   "hour_of_week": 45,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.403,-97.721"
+  },
+  {
+   "from": "S Pleasant Valley Rd (E William Cannon Dr)",
+   "hour_of_week": 45,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.164,-97.728"
   },
   {
    "from": "Adage Dr / Epiphany Ln",
@@ -138,13 +173,6 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.320,-97.706"
-  },
-  {
-   "from": "Eastside Dr (Woodland Ave)",
-   "hour_of_week": 17,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.245,-97.744"
   },
   {
    "from": "Ellas Inlet Dr / Felix Sparke Dr",
@@ -187,45 +215,17 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.474,-97.595"
-  },
-  {
-   "from": "US-183/E Anderson Ln (I-35)",
-   "hour_of_week": 19,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.356,-97.689"
-  },
-  {
-   "from": "Panther Dr",
-   "hour_of_week": 19,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.475,-97.592"
-  },
-  {
-   "from": "Cesar Chavez St/1st St/Exit 234 (I-35)",
-   "hour_of_week": 20,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.270,-97.733"
-  },
-  {
-   "from": "Manor Rd (Overpass) (I-35)",
-   "hour_of_week": 20,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.279,-97.730"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 89.7,
-  "tomtom": 95.5
+  "dispatch": 89.9,
+  "tomtom": 95.7
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 68,
-  "neither": 61,
+  "n": 69,
+  "neither": 62,
   "tomtom_only": 7
  }
 }
