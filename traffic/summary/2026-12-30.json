@@ -9,8 +9,8 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 37,
-  "dispatch_only": 36,
+  "dispatch": 38,
+  "dispatch_only": 37,
   "here": 0,
   "here_matched": 0,
   "matched": 1,
@@ -38,8 +38,8 @@
   },
   "dispatch_surface": {
    "matched": 1,
-   "n": 28,
-   "pct": 3.6
+   "n": 29,
+   "pct": 3.4
   },
   "tomtom_highway": {
    "matched": 0,
@@ -89,7 +89,7 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 150,
+  "hotspot_buckets": 149,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
   "unreported_congestion": 157
@@ -97,7 +97,7 @@
  "sampling": {
   "flow_spent_this_month": 7056,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 1119,
+  "incidents_spent_this_month": 1120,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -137,6 +137,13 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.186,-97.773"
+  },
+  {
+   "from": "E Braker Ln (I-35)",
+   "hour_of_week": 60,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.360,-97.687"
   },
   {
    "from": "Adage Dr / Epiphany Ln",
@@ -207,24 +214,17 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.488,-97.676"
-  },
-  {
-   "from": "Domain Blvd",
-   "hour_of_week": 46,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.404,-97.724"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 97.3,
+  "dispatch": 97.4,
   "tomtom": 99.4
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 37,
-  "neither": 36,
+  "n": 38,
+  "neither": 37,
   "tomtom_only": 1
  }
 }
