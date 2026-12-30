@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 64,
+  "dispatch": 65,
   "dispatch_only": 61,
   "here": 0,
   "here_matched": 0,
-  "matched": 3,
-  "tomtom": 262,
-  "tomtom_only": 259
+  "matched": 4,
+  "tomtom": 277,
+  "tomtom_only": 273
  },
  "date": "2026-12-30",
  "dispatch_life_capped": false,
@@ -37,18 +37,18 @@
    "pct": 0.0
   },
   "dispatch_surface": {
-   "matched": 3,
-   "n": 48,
-   "pct": 6.2
+   "matched": 4,
+   "n": 49,
+   "pct": 8.2
   },
   "tomtom_highway": {
-   "matched": 0,
-   "n": 138,
-   "pct": 0.0
+   "matched": 1,
+   "n": 150,
+   "pct": 0.7
   },
   "tomtom_surface": {
    "matched": 3,
-   "n": 124,
+   "n": 127,
    "pct": 2.4
   }
  },
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 33.4,
-  "median": 23.5,
-  "min": 10.8,
-  "n": 3,
-  "q1": 10.8,
-  "q3": 33.4
+  "median": 17.1,
+  "min": -11.1,
+  "n": 4,
+  "q1": -5.6,
+  "q3": 30.9
  },
  "persistence_min": {
   "max": -15.2,
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 239,
+  "hotspot_buckets": 252,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 248
+  "unreported_congestion": 262
  },
  "sampling": {
   "flow_spent_this_month": 7146,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 1134,
+  "incidents_spent_this_month": 1135,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -151,6 +151,13 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.406,-97.722"
+  },
+  {
+   "from": "E Slaughter Ln (Bluff Springs Rd/Old Lockhart Rd)",
+   "hour_of_week": 70,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.189,-97.768"
   },
   {
    "from": "Adage Dr / Epiphany Ln",
@@ -207,24 +214,17 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.503,-97.683"
-  },
-  {
-   "from": "FM-1431/Chandler St/Exit 256 (I-35)",
-   "hour_of_week": 47,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.530,-97.691"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 95.3,
-  "tomtom": 98.9
+  "dispatch": 93.8,
+  "tomtom": 98.6
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 64,
+  "n": 65,
   "neither": 61,
-  "tomtom_only": 3
+  "tomtom_only": 4
  }
 }
