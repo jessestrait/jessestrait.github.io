@@ -14,8 +14,8 @@
   "here": 0,
   "here_matched": 0,
   "matched": 4,
-  "tomtom": 340,
-  "tomtom_only": 336
+  "tomtom": 357,
+  "tomtom_only": 353
  },
  "date": "2026-12-30",
  "dispatch_life_capped": false,
@@ -43,13 +43,13 @@
   },
   "tomtom_highway": {
    "matched": 1,
-   "n": 187,
+   "n": 195,
    "pct": 0.5
   },
   "tomtom_surface": {
    "matched": 3,
-   "n": 153,
-   "pct": 2.0
+   "n": 162,
+   "pct": 1.9
   }
  },
  "matcher": {
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 308,
+  "hotspot_buckets": 323,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 325
+  "unreported_congestion": 342
  },
  "sampling": {
-  "flow_spent_this_month": 7155,
+  "flow_spent_this_month": 7164,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 1139,
+  "incidents_spent_this_month": 1140,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -110,6 +110,13 @@
   "this_poll": "rush"
  },
  "structural_hotspots": [
+  {
+   "from": "N Mo Pac Expy",
+   "hour_of_week": 70,
+   "n": 3,
+   "roadworks": false,
+   "seg": "30.406,-97.722"
+  },
   {
    "from": "Austin",
    "hour_of_week": 60,
@@ -167,25 +174,18 @@
    "seg": "30.167,-97.789"
   },
   {
-   "from": "US-183/N Bell Blvd (Whitestone Blvd)",
-   "hour_of_week": 70,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.515,-97.849"
-  },
-  {
-   "from": "N Mo Pac Expy",
-   "hour_of_week": 70,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.406,-97.722"
-  },
-  {
    "from": "W Ben White Blvd",
    "hour_of_week": 70,
    "n": 2,
    "roadworks": false,
    "seg": "30.223,-97.764"
+  },
+  {
+   "from": "Dittmar Rd (S Congress Ave)",
+   "hour_of_week": 70,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.169,-97.788"
   },
   {
    "from": "Old San Antonio Rd / Steel Timber Dr",
@@ -202,23 +202,23 @@
    "seg": "30.368,-97.742"
   },
   {
+   "from": "Burnet Rd / Rosalind Way",
+   "hour_of_week": 70,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.403,-97.721"
+  },
+  {
    "from": "S Interstate 35",
    "hour_of_week": 70,
    "n": 2,
    "roadworks": false,
    "seg": "30.195,-97.767"
-  },
-  {
-   "from": "Adage Dr / Epiphany Ln",
-   "hour_of_week": 60,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.448,-97.631"
   }
  ],
  "unmatched_pct": {
   "dispatch": 94.0,
-  "tomtom": 98.8
+  "tomtom": 98.9
  },
  "witnesses": {
   "both": 0,
