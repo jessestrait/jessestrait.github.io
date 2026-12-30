@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 67,
-  "dispatch_only": 63,
+  "dispatch": 69,
+  "dispatch_only": 65,
   "here": 0,
   "here_matched": 0,
-  "matched": 4,
-  "tomtom": 357,
-  "tomtom_only": 353
+  "matched": 5,
+  "tomtom": 371,
+  "tomtom_only": 366
  },
  "date": "2026-12-30",
  "dispatch_life_capped": false,
@@ -38,18 +38,18 @@
   },
   "dispatch_surface": {
    "matched": 4,
-   "n": 50,
-   "pct": 8.0
+   "n": 52,
+   "pct": 7.7
   },
   "tomtom_highway": {
    "matched": 1,
-   "n": 195,
+   "n": 205,
    "pct": 0.5
   },
   "tomtom_surface": {
-   "matched": 3,
-   "n": 162,
-   "pct": 1.9
+   "matched": 4,
+   "n": 166,
+   "pct": 2.4
   }
  },
  "matcher": {
@@ -60,11 +60,11 @@
  },
  "onset_offset_min": {
   "max": 33.4,
-  "median": 17.1,
+  "median": 18.4,
   "min": -11.1,
-  "n": 4,
-  "q1": -5.6,
-  "q3": 30.9
+  "n": 5,
+  "q1": -0.1,
+  "q3": 28.4
  },
  "persistence_min": {
   "max": -15.2,
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 323,
+  "hotspot_buckets": 336,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 342
+  "unreported_congestion": 355
  },
  "sampling": {
   "flow_spent_this_month": 7164,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 1140,
+  "incidents_spent_this_month": 1141,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -110,13 +110,6 @@
   "this_poll": "rush"
  },
  "structural_hotspots": [
-  {
-   "from": "N Mo Pac Expy",
-   "hour_of_week": 70,
-   "n": 3,
-   "roadworks": false,
-   "seg": "30.406,-97.722"
-  },
   {
    "from": "Austin",
    "hour_of_week": 60,
@@ -174,6 +167,13 @@
    "seg": "30.167,-97.789"
   },
   {
+   "from": "N Mo Pac Expy",
+   "hour_of_week": 70,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.406,-97.722"
+  },
+  {
    "from": "W Ben White Blvd",
    "hour_of_week": 70,
    "n": 2,
@@ -195,6 +195,13 @@
    "seg": "30.115,-97.807"
   },
   {
+   "from": "US Highway 183",
+   "hour_of_week": 70,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.470,-97.797"
+  },
+  {
    "from": "Anderson Ln/Spicewood Springs Rd (TX-1)",
    "hour_of_week": 70,
    "n": 2,
@@ -207,24 +214,17 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.403,-97.721"
-  },
-  {
-   "from": "S Interstate 35",
-   "hour_of_week": 70,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.195,-97.767"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 94.0,
-  "tomtom": 98.9
+  "dispatch": 94.2,
+  "tomtom": 98.7
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 67,
-  "neither": 63,
+  "n": 69,
+  "neither": 65,
   "tomtom_only": 4
  }
 }
