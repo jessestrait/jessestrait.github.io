@@ -9,23 +9,23 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 26,
-  "dispatch_only": 25,
+  "dispatch": 28,
+  "dispatch_only": 27,
   "here": 0,
   "here_matched": 0,
   "matched": 1,
-  "tomtom": 150,
-  "tomtom_only": 149
+  "tomtom": 151,
+  "tomtom_only": 150
  },
  "date": "2026-12-30",
  "dispatch_life_capped": false,
  "dispatch_record_life_min": {
   "max": 119.6,
-  "median": 117.5,
-  "min": 114.2,
-  "n": 11,
-  "q1": 115.3,
-  "q3": 119.5
+  "median": 100.1,
+  "min": 11.0,
+  "n": 26,
+  "q1": 30.5,
+  "q3": 117.1
  },
  "here_onset_offset_min": {
   "n": 0
@@ -33,13 +33,13 @@
  "match_rate": {
   "dispatch_highway": {
    "matched": 0,
-   "n": 7,
+   "n": 8,
    "pct": 0.0
   },
   "dispatch_surface": {
    "matched": 1,
-   "n": 19,
-   "pct": 5.3
+   "n": 20,
+   "pct": 5.0
   },
   "tomtom_highway": {
    "matched": 0,
@@ -48,7 +48,7 @@
   },
   "tomtom_surface": {
    "matched": 1,
-   "n": 85,
+   "n": 86,
    "pct": 1.2
   }
  },
@@ -67,7 +67,12 @@
   "q3": 23.5
  },
  "persistence_min": {
-  "n": 0
+  "max": -15.2,
+  "median": -15.2,
+  "min": -15.2,
+  "n": 1,
+  "q1": -15.2,
+  "q3": -15.2
  },
  "poll_interval_min": 5.0,
  "probe_agreement": {
@@ -90,9 +95,9 @@
   "unreported_congestion": 139
  },
  "sampling": {
-  "flow_spent_this_month": 6966,
+  "flow_spent_this_month": 6975,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 1099,
+  "incidents_spent_this_month": 1100,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -212,14 +217,14 @@
   }
  ],
  "unmatched_pct": {
-  "dispatch": 96.2,
+  "dispatch": 96.4,
   "tomtom": 99.3
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 26,
-  "neither": 25,
+  "n": 28,
+  "neither": 27,
   "tomtom_only": 1
  }
 }
