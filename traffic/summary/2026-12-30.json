@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 36,
-  "dispatch_only": 35,
+  "dispatch": 37,
+  "dispatch_only": 36,
   "here": 0,
   "here_matched": 0,
   "matched": 1,
-  "tomtom": 162,
-  "tomtom_only": 161
+  "tomtom": 165,
+  "tomtom_only": 164
  },
  "date": "2026-12-30",
  "dispatch_life_capped": false,
@@ -38,17 +38,17 @@
   },
   "dispatch_surface": {
    "matched": 1,
-   "n": 27,
-   "pct": 3.7
+   "n": 28,
+   "pct": 3.6
   },
   "tomtom_highway": {
    "matched": 0,
-   "n": 72,
+   "n": 74,
    "pct": 0.0
   },
   "tomtom_surface": {
    "matched": 1,
-   "n": 90,
+   "n": 91,
    "pct": 1.1
   }
  },
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 146,
+  "hotspot_buckets": 147,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 150
+  "unreported_congestion": 153
  },
  "sampling": {
-  "flow_spent_this_month": 7038,
+  "flow_spent_this_month": 7047,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 1113,
+  "incidents_spent_this_month": 1114,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -116,6 +116,20 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.226,-97.612"
+  },
+  {
+   "from": "Teri Rd",
+   "hour_of_week": 60,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.228,-97.618"
+  },
+  {
+   "from": "Braker Ln (I-35)",
+   "hour_of_week": 60,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.364,-97.685"
   },
   {
    "from": "Adage Dr / Epiphany Ln",
@@ -200,31 +214,17 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.403,-97.722"
-  },
-  {
-   "from": "Domain Dr",
-   "hour_of_week": 47,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.406,-97.722"
-  },
-  {
-   "from": "Burnet Rd / Rosalind Way",
-   "hour_of_week": 47,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.403,-97.721"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 97.2,
+  "dispatch": 97.3,
   "tomtom": 99.4
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 36,
-  "neither": 35,
+  "n": 37,
+  "neither": 36,
   "tomtom_only": 1
  }
 }
