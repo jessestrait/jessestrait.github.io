@@ -14,17 +14,17 @@
   "here": 0,
   "here_matched": 0,
   "matched": 10,
-  "tomtom": 502,
-  "tomtom_only": 489
+  "tomtom": 511,
+  "tomtom_only": 498
  },
  "date": "2026-12-30",
  "dispatch_life_capped": false,
  "dispatch_record_life_min": {
   "max": 119.6,
-  "median": 116.0,
+  "median": 115.9,
   "min": 11.0,
-  "n": 61,
-  "q1": 74.6,
+  "n": 62,
+  "q1": 75.3,
   "q3": 117.8
  },
  "here_onset_offset_min": {
@@ -43,13 +43,13 @@
   },
   "tomtom_highway": {
    "matched": 3,
-   "n": 288,
+   "n": 293,
    "pct": 1.0
   },
   "tomtom_surface": {
    "matched": 10,
-   "n": 214,
-   "pct": 4.7
+   "n": 218,
+   "pct": 4.6
   }
  },
  "matcher": {
@@ -68,10 +68,10 @@
  },
  "persistence_min": {
   "max": -15.2,
-  "median": -15.3,
-  "min": -15.4,
-  "n": 2,
-  "q1": -15.4,
+  "median": -15.4,
+  "min": -56.4,
+  "n": 3,
+  "q1": -56.4,
   "q3": -15.2
  },
  "poll_interval_min": 5.0,
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 445,
+  "hotspot_buckets": 453,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 478
+  "unreported_congestion": 487
  },
  "sampling": {
   "flow_spent_this_month": 7182,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 1150,
+  "incidents_spent_this_month": 1151,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -123,13 +123,6 @@
    "n": 3,
    "roadworks": false,
    "seg": "30.456,-97.602"
-  },
-  {
-   "from": "N Mo Pac Expy",
-   "hour_of_week": 71,
-   "n": 3,
-   "roadworks": false,
-   "seg": "30.403,-97.724"
   },
   {
    "from": "Austin",
@@ -209,6 +202,13 @@
    "seg": "30.223,-97.764"
   },
   {
+   "from": "Dittmar Rd (S Congress Ave)",
+   "hour_of_week": 70,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.169,-97.788"
+  },
+  {
    "from": "Old San Antonio Rd / Steel Timber Dr",
    "hour_of_week": 70,
    "n": 2,
@@ -218,7 +218,7 @@
  ],
  "unmatched_pct": {
   "dispatch": 90.4,
-  "tomtom": 97.4
+  "tomtom": 97.5
  },
  "witnesses": {
   "both": 0,
