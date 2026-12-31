@@ -241,7 +241,7 @@
     <div class="card" id="nextcard"></div>
     <div class="card" id="routebar"></div>
   <div class="card" id="settings">
-    <div class="eta" style="margin-bottom:8px">App version v48</div>
+    <div class="eta" style="margin-bottom:8px">App version v49</div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnCopyLog">Copy debug log</button> <span class="eta" id="logMsg"></span></div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnNotes">Notes from the last scan</button></div>
     <div id="notesBox" class="eta" style="display:none;white-space:pre-wrap;margin:0 0 10px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff"></div>
@@ -422,7 +422,7 @@ function setArrived(id, plan, on, at){
   save(); recompute();
 }
 const runStarted = () => !!S.startedAt || S.stops.some(x => x.done || x.arrivedAt) || !!S.airArrivedAt || !!S.airDone;
-function startRun(){ S.baseFinish = null; S.startedAt = Date.now(); tlog('run-started', { at:+minOf(S.startedAt).toFixed(1), stops:S.stops.filter(x=>!x.skip && inRun(x)).length }); buzz(); save(); recompute(); }
+function startRun(){ S.startedAt = Date.now(); tlog('run-started', { at:+minOf(S.startedAt).toFixed(1), stops:S.stops.filter(x=>!x.skip && inRun(x)).length }); buzz(); save(); recompute(); }
 function startUndo(){ S.startedAt = null; tlog('run-start-undone', {}); save(); recompute(); }
 // ---- near-the-stop prompt: while the app is open, watch GPS and ASK "Arrived?" when you are close. Never stamps by itself.
 const NEAR_M = 90, NEAR_AIR_M = 160;
@@ -569,7 +569,7 @@ function loadDennis(){
   Object.entries(L.notes || {}).forEach(([n, t]) => { const sv = S.stops.find(x => x.name === n); if (sv) sv.note = t; });
   if (L.airportAfter) ids.splice(names.indexOf(L.airportAfter) + 1, 0, 'airport');
   S.listsOff = []; S.cfg.airport = !!L.airportAfter; S.orderMode = 'usual'; S.locked = true; S.manual = ids; paintAir();
-  if ((L.done || []).length && !S.startedAt) { S.startedAt = Date.now(); S.baseFinish = null; }
+  if ((L.done || []).length && !S.startedAt) S.startedAt = Date.now();
   S.usual = [...names, ...((S.usual && S.usual.length ? S.usual : ACC.usualOrder) || []).filter(n => !names.includes(n))];
   tlog('dennis-loaded', { label:ACC.dennis.label, stops:ids.length }); buzz(); save(); recompute();
 }
@@ -596,13 +596,19 @@ function lateBy(){
   const due = at ? minOf(at) + (sv.svc ?? pace().m) : LIVE.nextArr;          // should have left by / should have arrived by
   return Math.max(0, minOf(Date.now()) - due);
 }
+// When the shift ends: 8:00 for North and South, 6:00 when any out-of-city stop is in the run. "Behind" is measured from this.
+function shiftEnd(){
+  const out = s => (s.lists && s.lists.length) ? s.lists.some(k => k.startsWith('out_of_city|') && !S.listsOff.includes(k))
+    : (sec => sec.length > 0 && sec.every(x => x === 'out_of_city'))((allAccounts().find(a => a.name === s.name) || {}).sections || []);
+  return S.stops.some(s => !s.skip && inRun(s) && out(s)) ? 360 : 480;
+}
 function paintLive(){
   if (!LIVE) return;
   const fin = LIVE.finish + lateBy(), p = pace();
   document.querySelectorAll('.livefin').forEach(el => el.textContent = fmt(fin));
   const el = $('liveline'); if (!el) return;
-  const diff = S.startedAt && S.baseFinish != null ? Math.round(fin - S.baseFinish) : null;
-  el.innerHTML = (diff == null ? '' : `<b class="${diff > 5 ? 'late' : 'ok'}">${Math.abs(diff) <= 5 ? 'On pace' : Math.abs(diff) + ' min ' + (diff > 0 ? 'behind' : 'ahead of') + (diff > 0 ? '' : ' plan')}</b> · `) + `averaging ${p.m} min a stop${p.today ? ' today' : ''}`;
+  const end = shiftEnd(), diff = S.startedAt ? Math.round(fin - end) : null;
+  el.innerHTML = (diff == null ? '' : `<b class="${diff > 5 ? 'late' : 'ok'}">${Math.abs(diff) <= 5 ? 'On pace for ' : Math.abs(diff) + ' min ' + (diff > 0 ? 'behind ' : 'ahead of ')}${fmt(end)}</b> · `) + `averaging ${p.m} min a stop${p.today ? ' today' : ''}`;
 }
 setInterval(paintLive, 20000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) paintLive(); });
@@ -883,7 +889,6 @@ function render(nodes, order, ev){
   paintRouteBar(nodes, order, ev);
   paintDennis();
   LIVE = ev ? { finish:ev.finish, nextArr:nextInfo && nextInfo.arr, id:nextInfo && nextInfo.id } : null;
-  if (ev && S.startedAt && S.baseFinish == null) S.baseFinish = ev.finish;   // the promise made at Start
   paintLive();
   const rb = $('btnReopt'); if (rb) rb.onclick = () => { S.manual = null; recompute(); };
   // map
@@ -1333,7 +1338,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) sync
 // iPhone can quietly stop location updates while the app is in the background, so start them again on return.
 document.addEventListener('visibilitychange', () => { if (!document.hidden && watchId != null) { navigator.geolocation.clearWatch(watchId); watchId = null; ensureWatch(); } });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && S.day !== runDay()) { newDayIfStale(); save(); location.reload(); } });
-fetch('accounts.json?v=48', { cache:'no-cache' }).then(r=>r.json()).then(j => { ACC = j; S.stops.forEach(s => { const a = j.accounts.find(x => x.name === s.name); if (a) { s.lat = a.lat; s.lng = a.lng; } }); save(); fillList(); recompute(); syncDoors(); })
+fetch('accounts.json?v=49', { cache:'no-cache' }).then(r=>r.json()).then(j => { ACC = j; S.stops.forEach(s => { const a = j.accounts.find(x => x.name === s.name); if (a) { s.lat = a.lat; s.lng = a.lng; } }); save(); fillList(); recompute(); syncDoors(); })
   .catch(() => { $('summary').textContent = 'Could not load accounts.json'; });
 </script>
 <script data-goatcounter="https://jesserstrait.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
