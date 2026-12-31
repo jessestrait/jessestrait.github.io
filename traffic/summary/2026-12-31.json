@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 16,
-  "dispatch_only": 14,
+  "dispatch": 17,
+  "dispatch_only": 15,
   "here": 0,
   "here_matched": 0,
   "matched": 2,
-  "tomtom": 133,
-  "tomtom_only": 131
+  "tomtom": 170,
+  "tomtom_only": 168
  },
  "date": "2026-12-31",
  "dispatch_life_capped": false,
@@ -38,18 +38,18 @@
   },
   "dispatch_surface": {
    "matched": 2,
-   "n": 14,
-   "pct": 14.3
+   "n": 15,
+   "pct": 13.3
   },
   "tomtom_highway": {
    "matched": 0,
-   "n": 55,
+   "n": 73,
    "pct": 0.0
   },
   "tomtom_surface": {
    "matched": 2,
-   "n": 78,
-   "pct": 2.6
+   "n": 97,
+   "pct": 2.1
   }
  },
  "matcher": {
@@ -84,15 +84,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 116,
+  "hotspot_buckets": 152,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 120
+  "unreported_congestion": 157
  },
  "sampling": {
   "flow_spent_this_month": 7209,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 1152,
+  "incidents_spent_this_month": 1153,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -134,6 +134,13 @@
    "seg": "30.148,-97.704"
   },
   {
+   "from": "W Ben White Blvd",
+   "hour_of_week": 72,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.230,-97.788"
+  },
+  {
    "from": "FM-1431/Whitestone Blvd (N Bell Blvd/US-183)",
    "hour_of_week": 71,
    "n": 1,
@@ -155,13 +162,6 @@
    "seg": "30.470,-97.797"
   },
   {
-   "from": "FM-1431/Chandler St/Exit 256 (I-35)",
-   "hour_of_week": 67,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.535,-97.692"
-  },
-  {
    "from": "FM-1325/Exit 250 (I-35)",
    "hour_of_week": 67,
    "n": 1,
@@ -176,20 +176,6 @@
    "seg": "30.488,-97.676"
   },
   {
-   "from": "Alterra Pkwy / Gault Ln",
-   "hour_of_week": 71,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.405,-97.723"
-  },
-  {
-   "from": "Domain Blvd",
-   "hour_of_week": 71,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.403,-97.722"
-  },
-  {
    "from": "Domain Dr",
    "hour_of_week": 71,
    "n": 1,
@@ -197,29 +183,43 @@
    "seg": "30.403,-97.723"
   },
   {
-   "from": "Domain Blvd",
-   "hour_of_week": 71,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.403,-97.721"
-  },
-  {
    "from": "Grand Avenue Pkwy (I-35)",
    "hour_of_week": 71,
    "n": 1,
    "roadworks": false,
    "seg": "30.444,-97.668"
+  },
+  {
+   "from": "US-290/TX-71 (TX-1)",
+   "hour_of_week": 71,
+   "n": 1,
+   "roadworks": false,
+   "seg": "30.217,-97.840"
+  },
+  {
+   "from": "Research Blvd",
+   "hour_of_week": 71,
+   "n": 1,
+   "roadworks": false,
+   "seg": "30.374,-97.726"
+  },
+  {
+   "from": "Thermal Dr/Metric Blvd (E Howard Ln)",
+   "hour_of_week": 71,
+   "n": 1,
+   "roadworks": false,
+   "seg": "30.425,-97.673"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 87.5,
-  "tomtom": 98.5
+  "dispatch": 88.2,
+  "tomtom": 98.8
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 16,
-  "neither": 14,
+  "n": 17,
+  "neither": 15,
   "tomtom_only": 2
  }
 }
