@@ -9,8 +9,8 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 17,
-  "dispatch_only": 15,
+  "dispatch": 18,
+  "dispatch_only": 16,
   "here": 0,
   "here_matched": 0,
   "matched": 2,
@@ -38,8 +38,8 @@
   },
   "dispatch_surface": {
    "matched": 2,
-   "n": 15,
-   "pct": 13.3
+   "n": 16,
+   "pct": 12.5
   },
   "tomtom_highway": {
    "matched": 0,
@@ -106,6 +106,13 @@
  },
  "structural_hotspots": [
   {
+   "from": "W Ben White Blvd",
+   "hour_of_week": 72,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.230,-97.788"
+  },
+  {
    "from": "Adage Dr / Epiphany Ln",
    "hour_of_week": 60,
    "n": 2,
@@ -132,13 +139,6 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.148,-97.704"
-  },
-  {
-   "from": "W Ben White Blvd",
-   "hour_of_week": 72,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.230,-97.788"
   },
   {
    "from": "FM-1431/Whitestone Blvd (N Bell Blvd/US-183)",
@@ -212,14 +212,14 @@
   }
  ],
  "unmatched_pct": {
-  "dispatch": 88.2,
+  "dispatch": 88.9,
   "tomtom": 98.8
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 17,
-  "neither": 15,
+  "n": 18,
+  "neither": 16,
   "tomtom_only": 2
  }
 }
