@@ -241,7 +241,7 @@
     <div class="card" id="nextcard"></div>
     <div class="card" id="routebar"></div>
   <div class="card" id="settings">
-    <div class="eta" style="margin-bottom:8px">App version v49</div>
+    <div class="eta" style="margin-bottom:8px">App version v50</div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnCopyLog">Copy debug log</button> <span class="eta" id="logMsg"></span></div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnNotes">Notes from the last scan</button></div>
     <div id="notesBox" class="eta" style="display:none;white-space:pre-wrap;margin:0 0 10px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff"></div>
@@ -312,12 +312,13 @@
 <script src="scanmatch.js"></script>
 <script>
 const KEY = 'tfb-route-v1';
-const DEF = { airport:false, depart:180, aOpen:240, aClose:255, buffer:5, defSvc:6, airSvc:20, pad:10, pastryBonus:8 };
+const DEF = { airport:false, depart:180, aOpen:240, aClose:255, buffer:5, defSvc:6, airSvc:31, pad:10, pastryBonus:8 };
 let ACC = null;                       // accounts.json
 let S = { cfg:{...DEF}, stops:[], custom:[], manual:null, open:null, reader:{url:'',key:''}, listsOff:[], regionMap:{}, learned:{}, entrance:{}, entranceAt:{} };
 try { const x = JSON.parse(localStorage.getItem(KEY)||'null'); if (x) S = { ...S, ...x, cfg:{...DEF, ...(x.cfg||{})} }; } catch(e){}
 // One-time move to the new defaults (on the road by 3:00, about 6 minutes a stop) for a phone that saved the old ones.
 if (!S.v2) { if (S.cfg.depart === 120) S.cfg.depart = 180; if (S.cfg.defSvc === 10) S.cfg.defSvc = 6; S.v2 = 1; }
+if (!S.v3) { if (S.cfg.airSvc === 20) S.cfg.airSvc = 31; S.v3 = 1; }   // measured at the airport on 12/31
 // A saved route is locked: nothing re-plans it until it is unlocked or a new day starts.
 const clearOrder = () => { if (!S.locked) S.manual = null; };
 // A run starts in the small hours and ends in the morning, so a "run day" turns over at noon, not midnight.
@@ -364,6 +365,28 @@ async function matrix(nodes){
     M = j.durations.map(row=>row.map(s=>s/60)); estimated = false;
   } catch(e){ M = nodes.map(a=>nodes.map(b=>haversineMin(a,b))); estimated = true; }
   mcache.set(key, M); return M;
+}
+// Real minutes from a driven run (accounts.json "timing"): how long a stop takes, and door to door between two stops.
+// A leg nobody has timed gets the road time plus the usual few minutes lost pulling in and out.
+const realSvc = n => { const t = ACC && ACC.timing; return t && Object.hasOwn(t.svc, n.name) ? t.svc[n.name] : null; };
+function realLeg(a, b, road){
+  const t = ACC && ACC.timing; if (!t) return null;
+  const k = a.name + ' > ' + b.name; if (Object.hasOwn(t.legs, k)) return t.legs[k];
+  return a.name !== b.name && realSvc(a) != null && realSvc(b) != null ? road + t.legExtra : null;
+}
+/** Copy of M with the real legs in it. The planner pads every leg, so divide that back out. prev = the stop just left. */
+function withRealLegs(M, nodes, cfg, here, prev, prevRow){
+  const k = 1 + cfg.pad/100;
+  return M.map((row, i) => row.map((road, j) => {
+    if (i === j) return road;
+    const to = j ? nodes[j] : ACC.fixed.depot;
+    if (!i && here) {                                        // part way there: the same slowdown on the road that is left
+      if (!prev) return road;
+      const leg = realLeg(prev, to, prevRow[j]*k); if (leg == null) return road;
+      return Math.min(road*k * leg / Math.max(prevRow[j]*k, 0.5), Math.max(leg, road*k)) / k;
+    }
+    const leg = realLeg(nodes[i], to, road*k); return leg == null ? road : leg / k;
+  }));
 }
 async function geometry(latlngs){
   try {
@@ -593,7 +616,7 @@ let LIVE = null;   // { finish, nextArr, id }
 function lateBy(){
   if (!LIVE || !S.startedAt || !LIVE.id) return 0;
   const sv = LIVE.id === 'airport' ? null : stopById(LIVE.id), at = sv && sv.arrivedAt;
-  const due = at ? minOf(at) + (sv.svc ?? pace().m) : LIVE.nextArr;          // should have left by / should have arrived by
+  const due = at ? minOf(at) + (sv.svc ?? realSvc(sv) ?? pace().m) : LIVE.nextArr;          // should have left by / should have arrived by
   return Math.max(0, minOf(Date.now()) - due);
 }
 // When the shift ends: 8:00 for North and South, 6:00 when any out-of-city stop is in the run. "Behind" is measured from this.
@@ -753,15 +776,20 @@ async function recompute(){
   let order = null, ev = null, M = null;
   if (active.length) {
     $('status').textContent = 'Working out the route…';
-    let cfg = { ...S.cfg, defSvc: pace().m };
+    let cfg = { ...S.cfg, defSvc: pace().m }, prev = null, prevRow = null;
+    nodes.slice(2).forEach(n => { n.svc = n.svc ?? realSvc(n); });
     if (S.startedAt) cfg.depart = Math.round(minOf(S.startedAt));
     if (HEREUSED) {
       const nowD = new Date(); cfg = { ...cfg, depart: nowD.getHours()*60 + nowD.getMinutes() };
       nodes.forEach(n => { if (n.arrivedAt && !n.done) n.svc = Math.max(1, Math.round((n.svc ?? cfg.defSvc) - (Date.now() - n.arrivedAt) / 60000)); });   // part of this stop is already behind us
-      const full = await matrix([...nodes, {...fixed.depot}]), n = nodes.length;   // node 0 is "here" when leaving, the bakery when arriving
-      M = nodes.map((_, i) => nodes.map((__, j) => (i && !j) ? full[i][n] : full[i][j]));
+      const ld = S.stops.filter(s => !s.skip && s.done && s.doneAt).sort((a, b) => b.doneAt - a.doneAt)[0];
+      prev = S.airDone && S.airLeftAt && !(ld && ld.doneAt > S.airLeftAt) ? fixed.airport : ld || null;
+      const full = await matrix([...nodes, {...fixed.depot}, ...(prev ? [{ ...prev }] : [])]), n = nodes.length;   // node 0 is "here" when leaving, the bakery when arriving
+      M = nodes.map((_, i) => nodes.map((__, j) => (!j) ? full[i][n] : full[i][j]));
+      if (prev) prevRow = nodes.map((_, j) => full[n + 1][j ? j : n]);
     } else M = await matrix(nodes);
     if (mine !== seq) return;
+    M = withRealLegs(M, nodes, cfg, HEREUSED, prev, prevRow);
     const idOf = i => i===1 ? 'airport' : nodes[i].id;
     if (S.manual) {
       const airOn = cfg.airport && !(HEREUSED && S.airDone);   // once you have left the airport, do not route back through it
@@ -1338,7 +1366,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) sync
 // iPhone can quietly stop location updates while the app is in the background, so start them again on return.
 document.addEventListener('visibilitychange', () => { if (!document.hidden && watchId != null) { navigator.geolocation.clearWatch(watchId); watchId = null; ensureWatch(); } });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && S.day !== runDay()) { newDayIfStale(); save(); location.reload(); } });
-fetch('accounts.json?v=49', { cache:'no-cache' }).then(r=>r.json()).then(j => { ACC = j; S.stops.forEach(s => { const a = j.accounts.find(x => x.name === s.name); if (a) { s.lat = a.lat; s.lng = a.lng; } }); save(); fillList(); recompute(); syncDoors(); })
+fetch('accounts.json?v=50', { cache:'no-cache' }).then(r=>r.json()).then(j => { ACC = j; S.stops.forEach(s => { const a = j.accounts.find(x => x.name === s.name); if (a) { s.lat = a.lat; s.lng = a.lng; } }); save(); fillList(); recompute(); syncDoors(); })
   .catch(() => { $('summary').textContent = 'Could not load accounts.json'; });
 </script>
 <script data-goatcounter="https://jesserstrait.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
