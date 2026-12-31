@@ -241,7 +241,7 @@
     <div class="card" id="nextcard"></div>
     <div class="card" id="routebar"></div>
   <div class="card" id="settings">
-    <div class="eta" style="margin-bottom:8px">App version v50</div>
+    <div class="eta" style="margin-bottom:8px">App version v51</div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnCopyLog">Copy debug log</button> <span class="eta" id="logMsg"></span></div>
     <div style="margin-bottom:8px"><button class="btn small" id="btnNotes">Notes from the last scan</button></div>
     <div id="notesBox" class="eta" style="display:none;white-space:pre-wrap;margin:0 0 10px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff"></div>
@@ -262,7 +262,7 @@
   <div class="card" id="upl">
     <label class="big" for="files">📷 Add photos of today's orders</label>
     <input type="file" id="files" class="vh" accept="image/*" multiple>
-    <div id="uplMsg" class="eta" style="margin-top:8px"></div>
+    <div id="photoq" class="chips"></div><div id="uplMsg" class="eta" style="margin-top:8px"></div>
     <div id="review" style="display:none;margin-top:8px"></div>
   </div>
 
@@ -652,6 +652,15 @@ function usualOrder(nodes, M){
   nodes.forEach(n => { if (n && n.name) n.breadOnly = !n.pastry && ((known(n.name).products || []).includes('bread') || (n.lists || []).some(k => k.endsWith('|bread'))); });
   return Planner.dennisHabits(order, nodes, ACC.fixed.depot);
 }
+// Airport day: keep the usual order and go to the airport as late as the cutoff allows.
+function withAirport(order, M, nodes, cfg){
+  if (!order || !cfg.airport) return order;
+  for (let p = order.length; p > 0; p--) {
+    const o = [...order.slice(0, p), 1, ...order.slice(p)];
+    if (Planner.evaluate(o, M, nodes, cfg).airportArrive <= cfg.aClose - cfg.buffer) return o;
+  }
+  return [1, ...order];
+}
 function rememberOrder(){
   const names = (S.lastOrder || []).map(id => (stopById(id) || {}).name).filter(Boolean);
   const done = S.stops.filter(s => s.done).sort((a, b) => (a.doneAt||0) - (b.doneAt||0)).map(s => s.name);
@@ -790,6 +799,7 @@ async function recompute(){
     } else M = await matrix(nodes);
     if (mine !== seq) return;
     M = withRealLegs(M, nodes, cfg, HEREUSED, prev, prevRow);
+    if (HEREUSED && S.airDone) cfg.airport = false;
     const idOf = i => i===1 ? 'airport' : nodes[i].id;
     if (S.manual) {
       const airOn = cfg.airport && !(HEREUSED && S.airDone);   // once you have left the airport, do not route back through it
@@ -798,7 +808,7 @@ async function recompute(){
       if (airOn && !ids.includes('airport')) { if (HEREUSED) ids.unshift('airport'); else ids.push('airport'); }
       order = ids.map(id => id==='airport' ? 1 : nodes.findIndex(n=>n.id===id));
     } else {
-      order = (!cfg.airport && S.orderMode !== 'pastry' && usualOrder(nodes, M)) || Planner.plan(M, nodes, cfg);
+      order = (S.orderMode !== 'pastry' && withAirport(usualOrder(nodes, M), M, nodes, cfg)) || Planner.plan(M, nodes, cfg);
     }
     ev = Planner.evaluate(order, M, nodes, cfg);
     S.lastOrder = order.map(idOf);
@@ -1209,130 +1219,160 @@ async function sendPhotos(body){
     }
   } finally { try { if (lock) await lock.release(); } catch(_){} }
 }
-$('files').addEventListener('change', async e => {
+// ---- photos: each one is read on its own, all at the same time, and joins the same pile until "Route now".
+// A photo that fails keeps its place with a Retry button; the others are not touched.
+let PHOTOS = [], LOOK = {}, CHOICE = {}, goWhenDone = false, askedOnce = false, photoSeq = 0;
+const keepScan = () => { try { const d = PHOTOS.filter(p => p.read).map(p => p.read); if (d.length) localStorage.setItem('tfb-scan', JSON.stringify({ day:runDay(), reads:d })); else localStorage.removeItem('tfb-scan'); } catch(_){} };
+const reading = () => PHOTOS.filter(p => p.state === 'reading').length;
+async function readPhoto(p){
+  p.state = 'reading'; p.err = ''; paintPhotos();
+  const T0 = Date.now();
   try {
-    const files = [...e.target.files]; e.target.value = '';
-    if (!files.length) { say('No photo was selected.', true); return; }
-    const T0 = Date.now();
-    tlog('pick', { files: files.map(f=>({ name:f.name, kb:Math.round(f.size/1024), type:f.type, modified:f.lastModified?new Date(f.lastModified).toISOString():null })) });
-    say('Got '+files.length+' photo'+(files.length>1?'s':'')+'…');
-    if (files.length > 8) { say('Pick 8 photos or fewer at a time.', true); return; }
-    say('Preparing '+files.length+' photo'+(files.length>1?'s':'')+'…');
-    const images = await Promise.all(files.map(shrink));
-    tlog('prepared', { ms:Date.now()-T0, kb:images.map(im=>Math.round(im.data.length*0.75/1024)) });
-    say('Reading the orders… this takes about 20–60 seconds.');
-    const { r, j } = await sendPhotos(JSON.stringify({ images }));
+    if (!p.image) p.image = await shrink(p.file);
+    const body = JSON.stringify({ images:[p.image] });
+    let got = null;
+    for (let n = 0; n < 5; n++) {
+      got = await sendPhotos(body);
+      if (got.r.ok || !(got.r.status === 429 || got.r.status >= 500) || n === 4) break;
+      tlog('read-wait', { photo:p.n, status:got.r.status, n:n+1 });
+      await new Promise(ok => setTimeout(ok, got.r.status === 429 ? 12000 : 2000));      // the reader takes 6 photos a minute
+    }
+    const { r, j } = got;
     if (!r.ok) { const er = new Error((j && j.error) || ('Error '+r.status)); er.rid = j && j.id; er.status = r.status; throw er; }
-    const rawN = j.stops.filter(x => x && x.name).length;
-    j.stops = SM.dedupeStops(j.stops.filter(x => x && x.name).map(x => ({ ...x, name: SM.cleanName(x.name) }))); j.merged = rawN - j.stops.length;
-    j.list = SM.listOf(j);
-    READ = j; READ_ID = j.meta && j.meta.id; S.lastNotes = { at:new Date().toISOString(), text:String(j.notes||'') }; save(); tlog('read-received', { dir:(ACC&&ACC.accounts?ACC.accounts.length:0), ms:Date.now()-T0, stops:j.stops.length, notes:j.notes||null }, READ_ID);
-    READ_T0 = Date.now();  say('Read '+j.stops.length+' stop'+(j.stops.length===1?'':'s')+(j.merged>0?' ('+j.merged+' repeat'+(j.merged===1?'':'s')+' from overlapping photos merged)':'')+'. Check the matches in the list, then add them.');
-    setPanel(true); renderReview(); $('upl').scrollIntoView({ block:'start' });
-  } catch (err) { tlog('read-failed', { message:String(err && err.message || err).slice(0,200), status:err && err.status || null }, err && err.rid); say('Could not read the photos: '+(err && err.message ? err.message : err), true); }
+    if (!PHOTOS.includes(p)) return;                                                     // dismissed meanwhile
+    p.read = { stops:(j.stops||[]).filter(x => x && x.name), notes:j.notes||'', id:j.meta && j.meta.id }; p.state = 'done'; p.file = p.image = null;
+    tlog('read-received', { photo:p.n, ms:Date.now()-T0, stops:p.read.stops.length, notes:p.read.notes||null }, p.read.id);
+  } catch (err) {
+    p.state = 'failed'; p.err = String(err && err.message || err).slice(0,120);
+    tlog('read-failed', { photo:p.n, message:p.err, status:err && err.status || null }, err && err.rid);
+  }
+  if (!PHOTOS.includes(p)) return;
+  keepScan(); rebuildRead();
+  if (goWhenDone && !reading()) { goWhenDone = false; if (!PHOTOS.some(x => x.state === 'failed')) routeNow(); else say('A photo did not read. Tap Retry on it, or Route now to go without it.', true); }
+}
+function rebuildRead(){
+  const reads = PHOTOS.filter(p => p.read).map(p => p.read);
+  if (!reads.length) { READ = null; renderReview(); return; }
+  if (!READ) READ_T0 = Date.now();
+  READ = SM.mergePhotos(reads, S.regionMap); READ_ID = reads[reads.length-1].id || '';
+  S.lastNotes = { at:new Date().toISOString(), text:reads.map(r => r.notes).filter(Boolean).join('\n\n') }; save();
+  renderReview();
+}
+function paintPhotos(){
+  const el = $('photoq'); if (!PHOTOS.length) { el.innerHTML = ''; return; }
+  el.innerHTML = PHOTOS.map(p => `<span class="chip ${p.state==='done'?'good':p.state==='failed'?'bad':''}">Photo ${p.n} ${p.state==='done' ? '✓ '+p.read.stops.length : p.state==='failed' ? '✗ <button class="lnk" data-retry="'+p.n+'" type="button">Retry</button>' : '⏳ reading'}</span>`).join('');
+  if (reading()) $('uplMsg').textContent = 'You can add the next photo now, no need to wait.';
+  else $('uplMsg').textContent = PHOTOS.some(p => p.state==='failed') ? 'Tap Retry on the photo that failed. The others are kept.' : '';
+}
+$('photoq').addEventListener('click', e => { const b = e.target.closest('[data-retry]'); if (!b) return; const p = PHOTOS.find(x => x.n === +b.dataset.retry); if (p) readPhoto(p); });
+$('files').addEventListener('change', e => {
+  const files = [...e.target.files]; e.target.value = '';
+  if (!files.length) { say('No photo was selected.', true); return; }
+  tlog('pick', { files: files.map(f=>({ name:f.name, kb:Math.round(f.size/1024), type:f.type })), pending:PHOTOS.length });
+  $('toast').style.display = 'none'; setPanel(true);
+  const fresh = files.map(file => ({ n:++photoSeq, file, state:'reading' })); PHOTOS.push(...fresh); fresh.forEach(readPhoto); renderReview();
+  $('upl').scrollIntoView({ block:'start' });
 });
+const itemKey = it => SM.placeKey({ name:it.name, address:it.address }) + '#' + SM.norm(it.name);
+// What to do with one thing the reader found: a place we know, a new place with a printed address, or a question.
+function resolveStop(it){
+  const k = itemKey(it), c = candidates(it), pa = SM.parseAddress(it.address);
+  const a = (CHOICE[k] && allAccounts().find(x => x.name === CHOICE[k])) || SM.autoPick(c);
+  if (a) return { kind:'known', k, a };
+  if (pa.num && pa.street) return { kind:'new', k, c };
+  return { kind:'ask', k, c };
+}
 function renderReview(){
-  const box = $('review'); if (!READ) { box.style.display='none'; return; }
-  const air = READ.stops.filter(x=>x.is_airport), rest = READ.stops.filter(x=>!x.is_airport);
-  let h = '';
-  const L = READ.list;
-  const pre = L && L.region && L.product ? SM.listKey(L.region, L.product) : '';
-  h += `<div class="rv"><b>Which list is this?</b><select id="batchList" style="margin-top:6px"><option value="">— choose —</option>${['north|pastry','north|bread','south|pastry','south|bread','out_of_city|pastry','out_of_city|bread'].map(k=>`<option value="${k}"${k===pre?' selected':''}>${esc(SM.listName(k))}</option>`).join('')}</select><div class="src" id="batchNote"></div></div>`;
-  if (air.length) h += `<div class="rv" id="airRow"><b>✈ Airport</b> <span class="eta" id="airTxt"></span></div>`;
-  rest.forEach((it,i) => {
-    const c = candidates(it);
-    const pick = (SM.autoPick(c)||{}).name || '';
-    const pa = SM.parseAddress(it.address), dr = SM.dropOf(it);
-    const tags = [dr!=null && ('drop '+dr), pa.unit && pa.unit, it.position && (it.position==='first'?'go first':'go last'), it.not_before&&('not before '+it.not_before), it.be_there_by&&('by '+it.be_there_by), it.category!=='unknown'&&it.category, it.confidence==='low'&&'⚠ hard to read'].filter(Boolean).join(' · ');
-    h += `<div class="rv" data-i="${i}"><b>${esc(it.name)}</b>${it.location_hint?` <span class="eta">(${esc(it.location_hint)})</span>`:''}
-      <div class="src">${esc([it.address,it.items,it.instructions,tags].filter(Boolean).join(' · '))}</div>
-      <select data-i="${i}" style="${(c.length && !pick) ? '' : 'display:none'}"><option value="">Which place is this?</option>${c.map(x=>`<option value="${esc(x.a.name)}"${x.a.name===pick?' selected':''}>${esc(x.a.name)}</option>`).join('')}</select>
-      ${pick ? '<div class="src">✓ '+esc(pick)+(pick!==SM.cleanName(it.name)?' (matched by address)':'')+'</div>' : ''}
-      ${c.length?'':'<div class="src" id="lk'+i+'">Not in the directory. Looking up its address…</div>'}
-      ${(c.length && !pick)?'<div class="src">More than one place could be this. Pick the right one.</div>':''}</div>`;
-  });
-  h += `<button class="btn routenow" id="btnAddRead">Route now!<small>${rest.length} stop${rest.length===1?'':'s'}${air.length?' + airport':''}</small></button><div style="margin-top:8px"><button class="btn small" id="btnClearRead">Dismiss</button></div>`;
-  box.innerHTML = h; box.style.display = 'block';
-  box._rest = rest; paintBatch();
-  box._auto = rest.map(it => (SM.autoPick(candidates(it))||{}).name || '');
-  if (rest._logged !== READ) { rest._logged = READ;
-    tlog('review-shown', { stops: rest.map((it,i) => ({ read:it.name, hint:it.location_hint||null, addr:it.address||null, low:it.confidence==='low', auto:box._auto[i]||null, top3:candidates(it).slice(0,3).map(x=>[x.a.name, +x.score.toFixed(2)]) })), airport:air.length }, READ_ID); }
-  rest.forEach((it,i) => { if (!candidates(it).length) lookupQueue(it, i); });
+  const box = $('review'); paintPhotos();
+  if (!READ) { box.style.display = 'none'; box.innerHTML = ''; return; }
+  const air = READ.stops.filter(x=>x.is_airport), rest = READ.stops.filter(x=>!x.is_airport), res = rest.map(resolveStop);
+  const asks = res.filter(r => r.kind === 'ask').length, wait = reading();
+  let h = `<button class="btn routenow" id="btnAddRead">${goWhenDone && wait ? 'Routing when the photos finish…' : 'Route now!'}<small>${rest.length} stop${rest.length===1?'':'s'}${air.length?' + airport':''}${wait ? ' so far' : ''}</small></button>`;
+  if (asks) h += `<div class="rv"><b>⚠ ${asks} stop${asks===1?' needs':'s need'} you</b><div class="src">No address on the photo. Pick the place below.</div></div>`;
+  if (READ.uncoded) h += `<div class="rv"><b>Which list is this?</b><select id="batchList" style="margin-top:6px"><option value="">— not sure —</option>${['north|pastry','north|bread','south|pastry','south|bread','out_of_city|pastry','out_of_city|bread'].map(k=>`<option value="${k}"${k===box._bk?' selected':''}>${esc(SM.listName(k))}</option>`).join('')}</select></div>`;
+  const row = i => {
+    const it = rest[i], r = res[i], dr = SM.dropOf(it), lc = SM.parseListCode(it.list_code, S.regionMap), L = LOOK[r.k];
+    const tags = [lc && lc.region && SM.listName(SM.listKey(lc.region, lc.product)), dr!=null && ('drop '+dr), it.position && (it.position==='first'?'go first':'go last'), it.not_before&&('not before '+it.not_before), it.be_there_by&&('by '+it.be_there_by), it.confidence==='low'&&'⚠ hard to read'].filter(Boolean).join(' · ');
+    return `<div class="rv" data-i="${i}"><b>${esc(it.name)}</b><div class="src">${esc([it.address, it.instructions, tags].filter(Boolean).join(' · '))}</div>` +
+      (r.kind === 'known' ? `<div class="src">✓ ${esc(r.a.name)}</div>`
+      : r.kind === 'new' ? `<div class="src">✓ New place, added with the address on the photo${L && L.done && L.place.approx ? ' (map pin is approximate)' : ''}</div>`
+      : `<select data-i="${i}"><option value="">Which place is this?</option>${r.c.map(x=>`<option value="${esc(x.a.name)}">${esc(x.a.name)}</option>`).join('')}</select><div class="src"><a href="#" data-new="${i}">Add it by hand</a></div>`) + '</div>';
+  };
+  const idx = rest.map((_, i) => i);
+  h += [...idx.filter(i => res[i].kind === 'ask'), ...idx.filter(i => res[i].kind !== 'ask')].map(row).join('');
+  if (air.length) h += `<div class="rv"><b>✈ Airport</b><div class="src">${esc([...new Set(air.map(a=>a.items).filter(Boolean))].join(' · ') || 'orders to the cargo drop')}</div></div>`;
+  h += `<div style="margin-top:8px"><button class="btn small" id="btnClearRead">Dismiss</button></div>`;
+  box.innerHTML = h; box.style.display = 'block'; box._rest = rest;
+  rest.forEach((it, i) => { if (res[i].kind === 'new' && !LOOK[res[i].k]) lookupQueue(it, res[i].k); });
 }
 const batchKey = () => { const el = $('batchList'); return el ? el.value : ''; };
 const airportOk = region => !isSunday() && region !== 'north' && region !== 'out_of_city';
-function paintBatch(){
-  const L = READ && READ.list, key = batchKey(), region = key ? SM.sectionsOf(key).region : '', note = $('batchNote');
-  if (note) note.textContent = !L ? "The page header wasn't read, so choose the list. Add pastry and bread photos as separate batches."
-    : !L.region ? 'New list code '+L.code+': choose which section it belongs to. I will remember it.'
-    : 'Read from the page: '+L.code+'.';
-  const t = $('airTxt'); if (!t) return;
-  const air = READ.stops.filter(x=>x.is_airport);
-  t.textContent = (air.map(a=>a.items).filter(Boolean).join(' · ') || 'orders to the cargo drop') + ' — ' + (S.cfg.airport ? 'airport is ON'
-    : region==='north' ? 'this is a north list, so it stays OFF' : region==='out_of_city' ? 'out of city, so it stays OFF' : isSunday() ? 'Sunday, so it stays OFF' : region==='south' ? 'south list, adding these will switch the airport ON' : 'adding these will switch the airport ON')
-    + (!S.cfg.airport && region!=='south' && !airportOk(region) ? ' (use the switch at the top if you are going)' : '');
-}
-$('review').addEventListener('change', e => { if (e.target.id==='batchList') paintBatch(); });
+$('review').addEventListener('change', e => {
+  if (e.target.id === 'batchList') { $('review')._bk = e.target.value; return; }
+  const i = e.target.dataset.i; if (i == null || !e.target.value) return;
+  CHOICE[itemKey($('review')._rest[+i])] = e.target.value; renderReview();
+});
 function setAirportQuiet(){ if (!S.cfg.airport) { S.cfg.airport = true; paintAir(); tlog('airport-on', { why:'scan' }, READ_ID); } }
+// New places get a rough pin right away (same ZIP), so nothing waits on the map. The real pin replaces it when the lookup answers.
 let lkChain = Promise.resolve();
-function lookupQueue(it, i){ lkChain = lkChain.then(() => lookupNew(it, i)).then(() => new Promise(r=>setTimeout(r,1100))); }
+function lookupQueue(it, k){
+  const L = LOOK[k] = { done:false, place:{ ...SM.placeFromScan(it, SM.roughSpot(it, allAccounts()), 'photo lookup'), approx:true } };
+  lkChain = lkChain.then(() => lookupNew(it, L)).then(() => new Promise(r=>setTimeout(r,1100)));
+}
 async function nominatim(params){
   const u = new URL('https://nominatim.openstreetmap.org/search');
   Object.entries({ format:'json', limit:'1', addressdetails:'1', ...params }).forEach(([k,v]) => u.searchParams.set(k, v));
   return (await (await fetch(u)).json())[0] || null;
 }
-async function lookupNew(it, i){
-  const note = document.getElementById('lk'+i); if (!note) return;
-  const pa = SM.parseAddress(it.address), gp = SM.geocodeParams(it);
-  let q = gp ? JSON.stringify(gp) : SM.geocodeFallback(it), approx = false;
+async function lookupNew(it, L){
+  const pa = SM.parseAddress(it.address), gp = SM.geocodeParams(it), q = JSON.stringify(gp);
+  let approx = false;
   try {
-    let g = gp ? await nominatim(gp) : null;
+    let g = await nominatim(gp);
     if (!g) { await new Promise(r=>setTimeout(r,1100)); g = await nominatim({ q: SM.geocodeFallback(it), countrycodes:'us' }); }
-    if (!g && gp) { await new Promise(r=>setTimeout(r,1100)); g = await nominatim(SM.geocodeStreetOnly(it)); approx = !!g; }
+    if (!g) { await new Promise(r=>setTimeout(r,1100)); g = await nominatim(SM.geocodeStreetOnly(it)); approx = !!g; }
     if (!g) throw 0;
-    if (pa.num && !new RegExp('(^|,\\s)'+pa.num+',').test(g.display_name||'')) approx = true;
-    const place = SM.placeFromScan(it, g, 'photo lookup'); if (approx) place.approx = true;
-    it._found = place;
-    const sel = document.querySelector('#review select[data-i="'+i+'"]');
-    const opt = document.createElement('option'); opt.value = 'new:'+i; opt.textContent = '📍 New: '+place.name+' – '+place.address; sel.appendChild(opt); sel.value = opt.value; sel.style.display = 'none';
-    tlog('lookup-found', { read:it.name, query:q, found:place.address, approx, osm:g.display_name && g.display_name.slice(0,120) }, READ_ID);
-    note.textContent = '✓ New place. Found: '+place.address+(approx?' (the map only knows the road, not the door, so the pin is approximate)':'')+'. It will be saved to the list.';
-  } catch(e){
-    tlog('lookup-failed', { read:it.name, query:q }, READ_ID);
-    note.innerHTML = 'Not in the directory and no address found. <a href="#" data-new="'+i+'">Add it by hand</a>';
-  }
+    if (!new RegExp('(^|,\\s)'+pa.num+',').test(g.display_name||'')) approx = true;
+    L.place.lat = +g.lat; L.place.lng = +g.lon; if (approx) L.place.approx = true; else delete L.place.approx;
+    tlog('lookup-found', { read:it.name, query:q, found:L.place.address, approx, osm:g.display_name && g.display_name.slice(0,120) }, READ_ID);
+    if (L.used) {                                                                        // already on the route: move the pin
+      S.custom.forEach(a => { if (a.name === L.place.name) { a.lat = L.place.lat; a.lng = L.place.lng; if (approx) a.approx = true; else delete a.approx; } });
+      S.stops.forEach(s => { if (s.name === L.place.name) { s.lat = L.place.lat; s.lng = L.place.lng; } });
+      save(); recompute();
+    }
+  } catch(e){ tlog('lookup-failed', { read:it.name, query:q }, READ_ID); }
+  L.done = true; if (READ && !L.used) renderReview();
 }
-$('review').addEventListener('click', async e => {
+$('review').addEventListener('click', e => {
   const n = e.target.closest('[data-new]');
   if (n) { e.preventDefault(); const it = $('review')._rest[+n.dataset.new]; $('cName').value = it.name; $('cAddr').value = it.address || ((it.location_hint||'')+(it.location_hint?', ':'')+'Texas'); $('cName').closest('details').open = true; $('cName').scrollIntoView({behavior:'smooth',block:'center'}); return; }
-  if (e.target.id==='btnClearRead') { tlog('review-dismissed', {}, READ_ID); READ=null; $('uplMsg').textContent=''; return renderReview(); }
-  if (e.target.id!=='btnAddRead') return;
-  const rest = $('review')._rest;
-  const bk = batchKey();
-  const goBtn = $('btnAddRead'); if (goBtn.dataset.busy) return;
-  if (!bk && !rest.some(x=>SM.parseListCode(x.list_code, S.regionMap))) { say('Choose which list these photos are from (for example North pastry) so the stops are tagged.', true); $('batchList').scrollIntoView({block:'center'}); return; }
-  goBtn.dataset.busy = '1'; goBtn.firstChild.textContent = 'Finding addresses…'; await lkChain;   // new places still being looked up
-  const sels = [...$('review').querySelectorAll('select[data-i]')];
-  if (READ.list && !READ.list.region && bk) S.regionMap[READ.list.raw3] = SM.sectionsOf(bk).region;
-  let added = 0; const decisions = [], idsBefore = new Set(S.stops.map(x=>x.id)), keptManual = S.manual && S.manual.slice();
-  sels.forEach(sel => {
-    const di = rest[+sel.dataset.i];
-    decisions.push({ read:di.name, chose:sel.value||'(skipped)', auto:$('review')._auto[+sel.dataset.i]||null, changed:(sel.value||'')!==($('review')._auto[+sel.dataset.i]||'') });
-    if (!sel.value) return;
-    const it = rest[+sel.dataset.i];
-    let a;
-    if (sel.value.startsWith('new:')) {
-      if (!it._found) return;
-      a = allAccounts().find(x=>x.name===it._found.name);
-      if (!a) { a = it._found; S.custom.push(a); fillList(); }
-    } else a = allAccounts().find(x=>x.name===sel.value);
-    if (!a) return;
+  if (e.target.closest('#btnClearRead')) { tlog('review-dismissed', {}, READ_ID); clearScan(); return renderReview(); }
+  if (e.target.closest('#btnAddRead')) routeNow();
+});
+function clearScan(){ PHOTOS = []; LOOK = {}; CHOICE = {}; READ = null; goWhenDone = askedOnce = false; photoSeq = 0; $('review')._bk = ''; $('uplMsg').textContent = ''; keepScan(); }
+function routeNow(){
+  if (!READ) return;
+  if (reading()) { goWhenDone = !goWhenDone; return renderReview(); }
+  const rest = READ.stops.filter(x=>!x.is_airport), res = rest.map(resolveStop), bk = batchKey();
+  const asks = rest.filter((_, i) => res[i].kind === 'ask').map(x => x.name);
+  if (asks.length && !askedOnce) { askedOnce = true; renderReview(); say('Not placed yet: ' + asks.join(', ') + '. Pick the place, or tap Route now again to go without.', true); return; }
+  let added = 0; const decisions = [], idsBefore = new Set(S.stops.map(x=>x.id)), keptManual = S.manual && S.manual.slice(), regions = new Set(bk ? [SM.sectionsOf(bk).region] : []);
+  rest.forEach((it, i) => {
+    const r = res[i]; let a = r.a;
+    if (r.kind === 'ask') { decisions.push({ read:it.name, chose:'(skipped)' }); return; }
+    if (r.kind === 'new') {
+      const L = LOOK[r.k], same = allAccounts().find(x => x.name === L.place.name);
+      if (same && SM.placeKey(same) !== SM.placeKey(L.place)) L.place.name += ' – ' + L.place.address.split(',')[0];   // another branch already has this name
+      a = allAccounts().find(x => x.name === L.place.name);
+      if (!a) { a = { ...L.place }; S.custom.push(a); }
+      L.used = true;
+    }
+    decisions.push({ read:it.name, chose:a.name, kind:r.kind });
     const lc = SM.parseListCode(it.list_code, S.regionMap), key = lc && lc.region ? SM.listKey(lc.region, lc.product) : bk;
-    const st = addStop(a);
-    const other = (st.lists||[]).length && !(st.lists||[]).includes(key);
-    const drop = it.drop != null ? it.drop : SM.dropOf(it);
+    if (key) regions.add(SM.sectionsOf(key).region);
+    const st = addStop(a), drop = it.drop != null ? it.drop : SM.dropOf(it);
+    if (key && (st.lists||[]).length && !st.lists.includes(key)) tlog('both-lists', { name:a.name, lists:[...st.lists, key] }, READ_ID);
     SM.tagStop(st, key, drop);
-    if (other) tlog('both-lists', { name:a.name, lists:st.lists }, READ_ID);
     { const pk = SM.placeKey(a); S.learned[pk] = SM.learnPlace(S.learned[pk] || {}, key, drop, SM.inferKind(a.name)); }
     if (!st.unit) st.unit = SM.parseAddress(it.address).unit || '';
     if (it.position) st.lock = it.position;
@@ -1340,21 +1380,31 @@ $('review').addEventListener('click', async e => {
     if (it.not_before) st.nb = fromHHMM(it.not_before);
     if (it.be_there_by) st.na = fromHHMM(it.be_there_by);
     if (it.category==='pastry' || it.category==='both') st.pastry = true;
-    const note = [it.items, it.instructions].filter(Boolean).join(' · ');
-    if (note && !st.note.includes(note)) st.note = st.note ? st.note+' | '+note : note;
+    const note = [it.orders && it.orders.length > 1 ? it.orders.length+' orders here: '+it.orders.join(' + ') : '', it.items, it.instructions].filter(Boolean).join(' · ');
+    if (note && !(st.note||'').includes(note)) st.note = st.note ? st.note+' | '+note : note;
     added++;
   });
-  { const rg = bk ? SM.sectionsOf(bk).region : '';
-    if (airportOk(rg) && (rg==='south' || READ.stops.some(x=>x.is_airport))) setAirportQuiet(); }
-  { const fresh = S.stops.filter(x => !idsBefore.has(x.id)).length, again = added - fresh;
+  fillList();
+  if (regions.has('south') ? airportOk('south') : READ.stops.some(x=>x.is_airport) && ![...regions].some(r => !airportOk(r)) && airportOk('')) setAirportQuiet();
+  { const freshS = S.stops.filter(x => !idsBefore.has(x.id)), again = added - freshS.length;
     // Extra photos join the route you already have: your hand-made order stays, new stops go on the end (Re-optimize to let the planner place them).
-    S.manual = keptManual ? [...keptManual, ...S.stops.filter(x => !idsBefore.has(x.id)).map(x => x.id)] : null;
-    if (added) EXPLAIN = 'Added ' + fresh + ' new stop' + (fresh===1?'':'s') + (again ? ' (' + again + ' already on the route)' : ''); }
-  tlog('review-added', { added, seconds:Math.round((Date.now()-READ_T0)/1000), decisions }, READ_ID); recompute().then(()=>tlog('route-built', { summary:$('summary').innerText.replace(/\n/g,' | ') }, READ_ID)); if ($('dir').style.display!=='none') renderDir();
-  READ = null; renderReview(); $('upl').style.display = 'none'; $('morebar').style.display = 'block'; $('toast').style.display = 'none';
+    S.manual = keptManual ? [...keptManual, ...freshS.map(x => x.id)] : null;
+    if (added) EXPLAIN = 'Added ' + freshS.length + ' new stop' + (freshS.length===1?'':'s') + (again > 0 ? ' (' + again + ' already on the route)' : ''); }
+  tlog('review-added', { added, skipped:asks, seconds:Math.round((Date.now()-READ_T0)/1000), decisions }, READ_ID);
+  recompute().then(()=>tlog('route-built', { summary:$('summary').innerText.replace(/\n/g,' | ') }, READ_ID)); if ($('dir').style.display!=='none') renderDir();
+  clearScan(); renderReview(); $('upl').style.display = 'none'; $('morebar').style.display = 'block'; $('toast').style.display = 'none';
   setSheet('half'); setTimeout(() => $('panel').scrollTo({ top:0, behavior:'smooth' }), 300);
-  $('uplMsg').textContent = 'Added '+added+' stop'+(added===1?'':'s')+(added<rest.length?'. '+(rest.length-added)+' could not be placed. Use the add-by-hand link on those.':'.');
-});
+  if (asks.length) say('Left out: ' + asks.join(', ') + '. Add them by hand if you need them.', true);
+}
+// Photos already read survive the app being closed before "Route now".
+function restoreScan(){
+  try {
+    const d = JSON.parse(localStorage.getItem('tfb-scan')||'null'); if (!d) return;
+    if (d.day !== runDay()) { localStorage.removeItem('tfb-scan'); return; }
+    if (PHOTOS.length) return;
+    PHOTOS = d.reads.map(read => ({ n:++photoSeq, state:'done', read })); rebuildRead();
+  } catch(_){}
+}
 $('sReader').value = S.reader.url||'';
 $('sReader').addEventListener('change', () => { S.reader.url = $('sReader').value.trim(); save(); });
 
@@ -1366,7 +1416,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) sync
 // iPhone can quietly stop location updates while the app is in the background, so start them again on return.
 document.addEventListener('visibilitychange', () => { if (!document.hidden && watchId != null) { navigator.geolocation.clearWatch(watchId); watchId = null; ensureWatch(); } });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && S.day !== runDay()) { newDayIfStale(); save(); location.reload(); } });
-fetch('accounts.json?v=50', { cache:'no-cache' }).then(r=>r.json()).then(j => { ACC = j; S.stops.forEach(s => { const a = j.accounts.find(x => x.name === s.name); if (a) { s.lat = a.lat; s.lng = a.lng; } }); save(); fillList(); recompute(); syncDoors(); })
+fetch('accounts.json?v=51', { cache:'no-cache' }).then(r=>r.json()).then(j => { ACC = j; S.stops.forEach(s => { const a = j.accounts.find(x => x.name === s.name); if (a) { s.lat = a.lat; s.lng = a.lng; } }); save(); fillList(); recompute(); syncDoors(); restoreScan(); })
   .catch(() => { $('summary').textContent = 'Could not load accounts.json'; });
 </script>
 <script data-goatcounter="https://jesserstrait.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

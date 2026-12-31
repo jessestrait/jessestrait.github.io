@@ -73,6 +73,7 @@
 
   const meters = (a, b) => { if (a.lat == null || b.lat == null) return Infinity; const d = Math.PI / 180, R = 6371000;
     const x = (b.lng - a.lng) * d * Math.cos((a.lat + b.lat) / 2 * d), y = (b.lat - a.lat) * d; return R * Math.sqrt(x * x + y * y); };
+  const plain = (s) => norm(s).split(' ').map((t) => ABBR[t] || t).join(' ');
   const subset = (a, b) => a.length && a.every((t) => b.includes(t));
   const parsedCache = new WeakMap();   // never store the parse on the place itself: places get saved to disk and localStorage
 const accAddr = (a) => { let p = parsedCache.get(a); if (!p) { p = parseAddress(a.address); parsedCache.set(a, p); } return p; };
@@ -98,13 +99,15 @@ const accAddr = (a) => { let p = parsedCache.get(a); if (!p) { p = parseAddress(
       const set = new Set(toks(a.name + ' ' + (a.chain || '') + ' ' + (a.address || '')));
       const nameHit = qn.length ? qn.filter((t) => set.has(t)).length / qn.length : 0;
       const hintHit = qh.length ? qh.filter((t) => set.has(t)).length / qh.length : 0;
-      const sameAddr = !!(p.num && ap.num === p.num && core.length && acore.length && (subset(core, acore) || subset(acore, core)));
+      const sameAddr = !!(p.num && ap.num === p.num && (core.length && acore.length ? (subset(core, acore) || subset(acore, core))
+        : !core.length && !acore.length && plain(p.street) === plain(ap.street)));      // "48 East Ave" is all filler words
       let score, why;
       if (sameAddr) { score = nameHit > 0 ? 1 : 0.6; why = nameHit > 0 ? 'address+name' : 'address only'; }
       else {
         score = nameHit * 0.8 + hintHit * 0.2; why = 'name';
         if (p.num && ap.num && p.num !== ap.num) score = Math.min(score, 0.5);   // a different branch
         if (score > 0.8) score = 0.8;
+        if (!p.num && norm(cleanName(item.name)) === norm(a.name)) { score = 0.95; why = 'exact name'; }   // card cut off at the edge of the photo
       }
       if (score >= 0.4) out.push({ a, score, why, nameHit, curated: a.source === 'osm' ? 0 : 1 });
     }
@@ -225,6 +228,7 @@ const accAddr = (a) => { let p = parsedCache.get(a); if (!p) { p = parseAddress(
       }
       if (at < 0) { infos.push({ key, nm, p }); out.push(s); continue; }
       const prev = out[at];
+      if (nm && infos[at].nm && nm !== infos[at].nm && p.num) prev.orders = uniq(prev.orders || [cleanName(prev.name)], cleanName(s.name));   // two accounts, one door
       ['address', 'items', 'instructions', 'location_hint', 'position', 'not_before', 'be_there_by', 'drop', 'list_code'].forEach((f) => { if ((prev[f] == null || prev[f] === '') && s[f] != null && s[f] !== '') prev[f] = s[f]; });
       if (s.items && prev.items && !prev.items.includes(s.items)) prev.items += ' · ' + s.items;
       if (prev.confidence === 'low' && s.confidence === 'high') prev.confidence = 'high';
@@ -233,6 +237,31 @@ const accAddr = (a) => { let p = parsedCache.get(a); if (!p) { p = parseAddress(
     return out;
   }
 
-  const api = { REGION3, CODE3, REGION_NAME, parseListCode, listKey, listName, sectionsOf, inferKind, tagStop, learnPlace, placeKey, norm, toks, cleanName, coreTokens, zipCity, parseAddress, candidates, autoPick, geocodeParams, geocodeFallback, geocodeStreetOnly, placeFromScan, dropOf, listOf, dedupeStops };
+  /** Several photos, each read on its own, into one list. A photo without the page header takes the list of the photo it
+   *  overlaps, or else the photo before it. Repeats are merged inside a list; a place on both lists stays on both. */
+  function mergePhotos(reads, regionMap) {
+    const ph = reads.map((r) => ({ stops: r.stops.map((s) => ({ ...s, name: cleanName(s.name) })), list: listOf(r, regionMap) }));
+    const code = ph.map((p) => (p.list && p.list.code) || null);
+    const idOf = (s) => { const p = parseAddress(s.address); return p.num ? placeKey(s) + '#' + norm(s.name) : null; };
+    const own = code.slice();
+    ph.forEach((p, i) => {
+      if (code[i]) return;
+      const ids = new Set(p.stops.filter((s) => !s.is_airport || idOf(s)).map(idOf).filter(Boolean));
+      const hits = ph.map((o, j) => (own[j] ? o.stops.filter((s) => ids.has(idOf(s))).length : 0)), best = Math.max(0, ...hits);
+      if (best) code[i] = own[hits.indexOf(best)];
+      else code[i] = code.slice(0, i).reverse().find(Boolean) || null;
+    });
+    const groups = new Map();
+    ph.forEach((p, i) => p.stops.forEach((s) => { s.list_code = code[i]; const k = code[i] || ''; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(s); }));
+    return { stops: [...groups.values()].flatMap(dedupeStops), uncoded: code.some((c, i) => !c && ph[i].stops.length), notes: reads.map((r) => r.notes).filter(Boolean).join(' ') };
+  }
+  /** A stand-in spot until the map answers: the middle of the places we know in that ZIP, else downtown. */
+  function roughSpot(item, accounts) {
+    const z = parseAddress(item.address).zip, near = accounts.filter((a) => z && (a.zip || accAddr(a).zip) === z && a.lat != null);
+    const mid = (f) => near.reduce((t, a) => t + a[f], 0) / near.length;
+    return near.length ? { lat: mid('lat'), lng: mid('lng') } : { lat: 30.2672, lng: -97.7431 };
+  }
+
+  const api = { mergePhotos, roughSpot, REGION3, CODE3, REGION_NAME, parseListCode, listKey, listName, sectionsOf, inferKind, tagStop, learnPlace, placeKey, norm, toks, cleanName, coreTokens, zipCity, parseAddress, candidates, autoPick, geocodeParams, geocodeFallback, geocodeStreetOnly, placeFromScan, dropOf, listOf, dedupeStops };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ScanMatch = api;
 })(typeof window !== 'undefined' ? window : globalThis);
