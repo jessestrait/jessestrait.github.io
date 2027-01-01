@@ -10,20 +10,20 @@
  ],
  "counts": {
   "dispatch": 31,
-  "dispatch_only": 26,
+  "dispatch_only": 25,
   "here": 0,
   "here_matched": 0,
-  "matched": 6,
-  "tomtom": 189,
-  "tomtom_only": 183
+  "matched": 7,
+  "tomtom": 205,
+  "tomtom_only": 198
  },
  "date": "2027-01-01",
  "dispatch_life_capped": false,
  "dispatch_record_life_min": {
   "max": 119.9,
-  "median": 117.7,
+  "median": 117.5,
   "min": 114.8,
-  "n": 16,
+  "n": 17,
   "q1": 116.8,
   "q3": 118.7
  },
@@ -37,19 +37,19 @@
    "pct": 16.7
   },
   "dispatch_surface": {
-   "matched": 4,
+   "matched": 5,
    "n": 25,
-   "pct": 16.0
+   "pct": 20.0
   },
   "tomtom_highway": {
    "matched": 2,
-   "n": 68,
-   "pct": 2.9
+   "n": 73,
+   "pct": 2.7
   },
   "tomtom_surface": {
-   "matched": 4,
-   "n": 121,
-   "pct": 3.3
+   "matched": 5,
+   "n": 132,
+   "pct": 3.8
   }
  },
  "matcher": {
@@ -59,11 +59,11 @@
   "tolerance_min": 20.0
  },
  "onset_offset_min": {
-  "max": 4.1,
-  "median": 2.6,
+  "max": 77.1,
+  "median": 3.0,
   "min": -73.4,
-  "n": 6,
-  "q1": -23.2,
+  "n": 7,
+  "q1": -6.5,
   "q3": 4.1
  },
  "persistence_min": {
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 160,
+  "hotspot_buckets": 176,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 171
+  "unreported_congestion": 186
  },
  "sampling": {
   "flow_spent_this_month": 45,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 4,
+  "incidents_spent_this_month": 5,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -125,11 +125,11 @@
    "seg": "30.258,-97.756"
   },
   {
-   "from": "Cesar Chavez St (Congress Ave)",
-   "hour_of_week": 97,
+   "from": "Congress Ave S (Barton Springs Rd)",
+   "hour_of_week": 98,
    "n": 2,
    "roadworks": false,
-   "seg": "30.261,-97.746"
+   "seg": "30.258,-97.749"
   },
   {
    "from": "Manor Rd (Overpass) (I-35)",
@@ -144,13 +144,6 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.448,-97.631"
-  },
-  {
-   "from": "W Gibson St",
-   "hour_of_week": 95,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.256,-97.756"
   },
   {
    "from": "Bouldin Ave",
@@ -214,17 +207,24 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.249,-97.895"
+  },
+  {
+   "from": "Grand Avenue Pkwy (I-35)",
+   "hour_of_week": 95,
+   "n": 1,
+   "roadworks": false,
+   "seg": "30.443,-97.668"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 83.9,
-  "tomtom": 96.8
+  "dispatch": 80.6,
+  "tomtom": 96.6
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
   "n": 31,
-  "neither": 26,
-  "tomtom_only": 5
+  "neither": 25,
+  "tomtom_only": 6
  }
 }
