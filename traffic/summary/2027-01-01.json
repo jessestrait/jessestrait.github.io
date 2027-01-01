@@ -14,8 +14,8 @@
   "here": 0,
   "here_matched": 0,
   "matched": 0,
-  "tomtom": 114,
-  "tomtom_only": 114
+  "tomtom": 121,
+  "tomtom_only": 121
  },
  "date": "2027-01-01",
  "dispatch_life_capped": false,
@@ -43,12 +43,12 @@
   },
   "tomtom_highway": {
    "matched": 0,
-   "n": 35,
+   "n": 39,
    "pct": 0.0
   },
   "tomtom_surface": {
    "matched": 0,
-   "n": 79,
+   "n": 82,
    "pct": 0.0
   }
  },
@@ -79,15 +79,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 92,
+  "hotspot_buckets": 99,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 102
+  "unreported_congestion": 109
  },
  "sampling": {
-  "flow_spent_this_month": 0,
+  "flow_spent_this_month": 9,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 0,
+  "incidents_spent_this_month": 1,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -157,18 +157,39 @@
    "seg": "30.148,-97.704"
   },
   {
-   "from": "Lakeline Blvd (S Bell Blvd/US-183)",
-   "hour_of_week": 94,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.500,-97.816"
-  },
-  {
    "from": "Lakeline Mall Dr",
    "hour_of_week": 95,
    "n": 1,
    "roadworks": false,
    "seg": "30.475,-97.795"
+  },
+  {
+   "from": "Lamar Blvd (US-183)",
+   "hour_of_week": 95,
+   "n": 1,
+   "roadworks": false,
+   "seg": "30.344,-97.706"
+  },
+  {
+   "from": "Poppy Pass",
+   "hour_of_week": 95,
+   "n": 1,
+   "roadworks": false,
+   "seg": "30.436,-97.610"
+  },
+  {
+   "from": "Burleson Rd (E Oltorf St)",
+   "hour_of_week": 95,
+   "n": 1,
+   "roadworks": false,
+   "seg": "30.233,-97.739"
+  },
+  {
+   "from": "Lakeline Blvd (S Bell Blvd/US-183)",
+   "hour_of_week": 94,
+   "n": 1,
+   "roadworks": false,
+   "seg": "30.501,-97.816"
   },
   {
    "from": "Nandas Trl",
@@ -182,28 +203,7 @@
    "hour_of_week": 95,
    "n": 1,
    "roadworks": false,
-   "seg": "30.443,-97.669"
-  },
-  {
-   "from": "Double Creek Dr (Gattis School Rd)",
-   "hour_of_week": 95,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.497,-97.625"
-  },
-  {
-   "from": "Wells Branch Pkwy (W Howard Ln)",
-   "hour_of_week": 95,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.426,-97.675"
-  },
-  {
-   "from": "Wells Branch Pkwy (I-35)",
-   "hour_of_week": 95,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.427,-97.671"
+   "seg": "30.443,-97.668"
   }
  ],
  "unmatched_pct": {
