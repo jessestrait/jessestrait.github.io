@@ -9,13 +9,13 @@
   "HERE was not polled this day, so witnesses.here_only and .both are zero by absence rather than by measurement."
  ],
  "counts": {
-  "dispatch": 26,
-  "dispatch_only": 23,
+  "dispatch": 27,
+  "dispatch_only": 22,
   "here": 0,
   "here_matched": 0,
-  "matched": 4,
-  "tomtom": 172,
-  "tomtom_only": 169
+  "matched": 6,
+  "tomtom": 189,
+  "tomtom_only": 183
  },
  "date": "2027-01-01",
  "dispatch_life_capped": false,
@@ -37,19 +37,19 @@
    "pct": 16.7
   },
   "dispatch_surface": {
-   "matched": 2,
-   "n": 20,
-   "pct": 10.0
+   "matched": 4,
+   "n": 21,
+   "pct": 19.0
   },
   "tomtom_highway": {
-   "matched": 1,
-   "n": 62,
-   "pct": 1.6
+   "matched": 2,
+   "n": 68,
+   "pct": 2.9
   },
   "tomtom_surface": {
-   "matched": 2,
-   "n": 110,
-   "pct": 1.8
+   "matched": 4,
+   "n": 121,
+   "pct": 3.3
   }
  },
  "matcher": {
@@ -60,19 +60,19 @@
  },
  "onset_offset_min": {
   "max": 4.1,
-  "median": 3.5,
-  "min": -6.5,
-  "n": 4,
-  "q1": -4.1,
+  "median": 2.6,
+  "min": -73.4,
+  "n": 6,
+  "q1": -23.2,
   "q3": 4.1
  },
  "persistence_min": {
-  "max": -119.7,
-  "median": -119.7,
+  "max": -25.8,
+  "median": -72.8,
   "min": -119.7,
-  "n": 1,
+  "n": 2,
   "q1": -119.7,
-  "q3": -119.7
+  "q3": -25.8
  },
  "poll_interval_min": 5.0,
  "probe_agreement": {
@@ -89,15 +89,15 @@
  },
  "roadworks": {
   "explained_by_roadworks": 0,
-  "hotspot_buckets": 147,
+  "hotspot_buckets": 160,
   "hotspot_buckets_on_roadworks": 0,
   "txdot_rows": 0,
-  "unreported_congestion": 157
+  "unreported_congestion": 171
  },
  "sampling": {
   "flow_spent_this_month": 36,
   "incident_budget": 2500,
-  "incidents_spent_this_month": 3,
+  "incidents_spent_this_month": 4,
   "off_peak_min": 45,
   "rush_hours_local": [
    7,
@@ -125,6 +125,13 @@
    "seg": "30.258,-97.756"
   },
   {
+   "from": "Cesar Chavez St (Congress Ave)",
+   "hour_of_week": 97,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.261,-97.746"
+  },
+  {
    "from": "Adage Dr / Epiphany Ln",
    "hour_of_week": 60,
    "n": 2,
@@ -146,13 +153,6 @@
    "seg": "30.254,-97.755"
   },
   {
-   "from": "S Lamar Blvd (W Riverside Dr)",
-   "hour_of_week": 87,
-   "n": 2,
-   "roadworks": false,
-   "seg": "30.262,-97.752"
-  },
-  {
    "from": "Eastside Dr (Woodland Ave)",
    "hour_of_week": 17,
    "n": 2,
@@ -165,6 +165,13 @@
    "n": 2,
    "roadworks": false,
    "seg": "30.148,-97.704"
+  },
+  {
+   "from": "Manor Rd/Exit 235 (I-35)",
+   "hour_of_week": 98,
+   "n": 2,
+   "roadworks": false,
+   "seg": "30.280,-97.729"
   },
   {
    "from": "Lakeline Mall Dr",
@@ -207,24 +214,17 @@
    "n": 1,
    "roadworks": false,
    "seg": "30.249,-97.895"
-  },
-  {
-   "from": "Grand Avenue Pkwy (I-35)",
-   "hour_of_week": 95,
-   "n": 1,
-   "roadworks": false,
-   "seg": "30.443,-97.668"
   }
  ],
  "unmatched_pct": {
-  "dispatch": 88.5,
-  "tomtom": 98.3
+  "dispatch": 81.5,
+  "tomtom": 96.8
  },
  "witnesses": {
   "both": 0,
   "here_only": 0,
-  "n": 26,
-  "neither": 23,
-  "tomtom_only": 3
+  "n": 27,
+  "neither": 22,
+  "tomtom_only": 5
  }
 }
